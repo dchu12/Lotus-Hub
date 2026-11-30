@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "8"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "9"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -282,7 +282,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="brand" href="/"><img src="/assets/mark-160.webp" alt="" width="160" height="124"><span><b>Lotus</b>Pickleball Academy</span></a>
+    <a class="brand" href="/"><img src="/assets/logo-160.webp" alt="" width="160" height="124"><span><b>Lotus</b>Pickleball Academy</span></a>
     {head_tools}
   </div>
 </header>
@@ -293,7 +293,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
   <div class="wrap">
     <div class="foot-in">
       <div>
-        <div class="foot-brand"><img src="/assets/mark-light-160.webp" alt="" width="160" height="124"><b>Lotus Pickleball Academy</b></div>
+        <div class="foot-brand"><img src="/assets/logo-160.webp" alt="" width="160" height="124"><b>Lotus Pickleball Academy</b></div>
         <p class="muted">Bringing people together through pickleball. Toronto, Ontario.</p>
         <p><a href="{IG}" target="_blank" rel="noopener">Instagram @lotuspickleballacademy_to</a></p>
       </div>
