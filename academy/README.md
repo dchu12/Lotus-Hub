@@ -39,9 +39,24 @@ FAQ answers, edit `build_pages.py` and run `python3 academy/build_pages.py`,
 then commit the regenerated HTML with it. Don't edit the HTML files by hand;
 the next run would overwrite them.
 
-Look: deep burgundy `#710811`, champagne gold `#E4C477` and warm ivory
-`#FFF5E1`, with gold line-art icons (the `ICON` set in `build_pages.py`).
-Fraunces headings and Inter text are self-hosted in `site/assets/fonts/`.
+Look: the official Lotus palette, as CSS variables at the top of
+`site/assets/site.css` (no other colours are used):
+
+| Colour | Hex | Used for |
+|---|---|---|
+| Lotus Burgundy (primary) | `#710811` | Buttons, links, kickers, the events section, the sign-up/enquiry band |
+| Champagne Gold (secondary) | `#E4C477` | Hairlines, gold buttons and headings on burgundy, tags |
+| Warm Ivory (background) | `#FFF5E1` | Page background, text on burgundy |
+| Soft Charcoal | `#262626` | Body text |
+| Pure White | `#FFFFFF` | Cards, forms, photo placeholders |
+| Muted Gold | `#B89A56` | Icons, ticks, fine lines (never small text: too light) |
+| Dark Burgundy | `#50060C` | Footer, button hover |
+
+60-30-10: about 60% ivory (with white cards), 30% burgundy, 10% gold. No
+gold gradients or metallic effects. Secondary text is a charcoal tint
+(`#57524d`, 7:1 on ivory), and secondary text on burgundy is an ivory tint
+(`#e0c1b3`). Every page passes WCAG AA contrast checks (axe). Headings use
+Fraunces and body text Inter, both self-hosted in `site/assets/fonts/`.
 Styles are in `site/assets/site.css`. After changing `site.css` or `site.js`,
 bump `V` in `build_pages.py` so browsers fetch the new files.
 
@@ -126,8 +141,8 @@ name and the shot it wants. The slots are defined in `SHOTS` in
 
 ## Design notes
 
-- The header and footer use `mark-160.webp`: a flat burgundy-and-gold version
-  of the logo that sits calmly next to the palette. The full-colour logo
+- The header uses `mark-160.webp` (a flat burgundy-and-gold version of the
+  logo) and the Dark Burgundy footer uses `mark-light-160.webp` (gold and ivory). The full-colour logo
   (`logo-*.webp`) is kept for the 404 and link pages, the app icons and social.
   The flat mark is for light backgrounds only.
 - Only the home headline uses the burgundy italic accent ("*together*"). The
