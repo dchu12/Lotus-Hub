@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Lotus Pickleball Academy</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+  .admin { padding: 24px 0 60px; }
+  .admin .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .tabs { display: flex; gap: 6px; margin: 18px 0; }
+  .tabs button { font: 600 .95rem var(--sans); padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+  .tabs button[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #fff5e1; }
+  .rows { display: grid; gap: 10px; }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 4px; }
+  .row .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .row .when { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+  .row .meta { color: var(--muted); font-size: .88rem; }
+  .row .msg { white-space: pre-wrap; margin-top: 4px; }
+  .row .del { justify-self: end; font: 600 .82rem var(--sans); color: var(--brand); background: none; border: 0; cursor: pointer; padding: 4px; }
+  .pill { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--brand-dark); margin-right: 4px; }
+  .empty { color: var(--muted); padding: 20px 0; }
+</style>
+</head>
+<body>
+<main class="admin" id="main">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/"><img src="/assets/logo-160.webp" alt="" width="160" height="124" style="width:44px"><span><b>Lotus</b>Admin</span></a>
+      <div class="ctas" id="userBox"></div>
+    </div>
+    <div id="signedOut" hidden>
+      <h1>Sign-ups &amp; enquiries</h1>
+      <p class="muted">Sign in with the academy Google account to see what people have sent through the website.</p>
+      <button class="btn" type="button" id="signInBtn">Sign in with Google</button>
+      <p class="form-status err" id="authMsg" role="status"></p>
+    </div>
+    <div id="signedIn" hidden>
+      <h1>Sign-ups &amp; enquiries</h1>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabSignups" aria-selected="true" aria-controls="panel">Email sign-ups <span id="nSignups"></span></button>
+        <button type="button" role="tab" id="tabEnquiries" aria-selected="false" aria-controls="panel">Enquiries <span id="nEnquiries"></span></button>
+      </div>
+      <div class="ctas" style="margin-bottom:14px"><button class="btn sm ghost" type="button" id="csvBtn">Download as spreadsheet (CSV)</button></div>
+      <p class="form-status err" id="loadMsg" role="status"></p>
+      <div class="rows" id="panel" role="tabpanel"></div>
+    </div>
+  </div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="/assets/admin.js?v=3"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://www.lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "2"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "3"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -84,12 +84,91 @@ def ld(obj):
 
 PRICE = '<p class="price">Pricing coming soon</p>'
 
-def page(path, title, desc, body, extra_head=""):
+CONSENT = "Yes, email me Lotus news, events and openings. I can unsubscribe at any time."
+INTERESTS = [("first-rally", "First Rally"), ("lessons", "Lessons"), ("socials", "Socials"), ("events", "Events")]
+HONEYPOT = '<div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>'
+
+def signup_form(source, title, text, checked=()):
+    boxes = "".join(f'<label class="chip"><input type="checkbox" name="interest" value="{v}"{" checked" if v in checked else ""}><span>{t}</span></label>' for v, t in INTERESTS)
+    return f'''<section id="notify">
+  <div class="wrap">
+    <div class="form-card">
+      <div class="form-intro">
+        <p class="kicker">Stay in the loop</p>
+        <hr class="rule">
+        <h2>{title}</h2>
+        <p class="muted">{text}</p>
+      </div>
+      <form class="form" data-form="signup" data-source="{source}" data-done="You're on the list. We'll email you when there's something new." novalidate>
+        <div class="field-row">
+          <label class="field">Email<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+          <label class="field">First name <span class="opt">(optional)</span><input type="text" name="name" autocomplete="given-name" maxlength="80"></label>
+        </div>
+        <fieldset class="chips"><legend>I'm interested in</legend>{boxes}</fieldset>
+        <label class="check"><input type="checkbox" name="consent" required data-text="{CONSENT}"><span>{CONSENT}</span></label>
+        {HONEYPOT}
+        <button class="btn" type="submit">Get notified</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="fine">We only use your email for Lotus updates. See our <a href="/privacy/">privacy notice</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>'''
+
+def enquiry_form(kind, title, text, fields, button):
+    """kind: corporate | partnership | general (general shows a topic picker)."""
+    rows = []
+    if kind == "general":
+        rows.append('<label class="field">What is it about?<select name="kind"><option value="general">General question</option><option value="corporate">Corporate team building</option><option value="partnership">Partnership or sponsorship</option></select></label>')
+    else:
+        rows.append(f'<input type="hidden" name="kind" value="{kind}">')
+    rows.append('<div class="field-row"><label class="field">Your name<input type="text" name="name" autocomplete="name" required maxlength="80"></label><label class="field">Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label></div>')
+    if "organisation" in fields or "groupSize" in fields:
+        org = '<label class="field">Organisation <span class="opt">(optional)</span><input type="text" name="organisation" autocomplete="organization" maxlength="120"></label>' if "organisation" in fields else ""
+        size = '<label class="field">Group size <span class="opt">(approx.)</span><input type="text" name="groupSize" inputmode="numeric" maxlength="40" placeholder="e.g. 20"></label>' if "groupSize" in fields else ""
+        rows.append(f'<div class="field-row">{org}{size}</div>')
+    if "dates" in fields:
+        rows.append('<label class="field">Preferred dates <span class="opt">(optional)</span><input type="text" name="dates" maxlength="120" placeholder="e.g. a weekday evening in March"></label>')
+    rows.append('<label class="field">Message<textarea name="message" rows="5" required maxlength="2000"></textarea></label>')
+    return f'''<section id="enquire">
+  <div class="wrap">
+    <div class="form-card">
+      <div class="form-intro">
+        <p class="kicker">Get in touch</p>
+        <hr class="rule">
+        <h2>{title}</h2>
+        <p class="muted">{text}</p>
+        <p class="muted">Prefer Instagram? <a href="{DM}" target="_blank" rel="noopener">Send us a message</a>.</p>
+      </div>
+      <form class="form" data-form="enquiry" data-done="Thanks! We've got your message and will reply by email." novalidate>
+        {"".join(rows)}
+        {HONEYPOT}
+        <button class="btn" type="submit">{button}</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="fine">We use your details only to reply to you. See our <a href="/privacy/">privacy notice</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>'''
+
+
+def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", minimal=False, robots=""):
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if h == path else ""}>{t}</a>' for h, t in PRIMARY)
     more = '<span class="nav-label">For organisations</span>' + "".join(f'<a class="nav-more" href="{h}"{cur if h == path else ""}>{t}</a>' for h, t in ORGS)
     full_title = title if path == "/" else f"{title} · Lotus Pickleball Academy"
     foot = lambda items: "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
+    menu_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+    head_tools = "" if minimal else (
+        f'<nav class="nav" id="site-nav" aria-label="Main">{links}{more}{cta("Book a lesson", "lesson", "btn")}</nav>'
+        + cta("Book a lesson", "lesson", "btn sm head-book")
+        + f'<button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">{menu_icon}</button>')
+    # Phones: a bar that slides up once the visitor scrolls past the top.
+    sticky_bar = {
+        "rally": '<aside class="sticky-cta" aria-label="Get started" hidden><span>New to pickleball?</span><a class="btn sm gold" href="/first-rally/">Find your First Rally</a></aside>',
+        "book": '<aside class="sticky-cta" aria-label="Get started" hidden><span>Ready for your first game?</span>' + cta("Book your First Rally", "lesson", "btn sm gold") + '</aside>',
+    }.get(sticky, "")
+    scripts = f'<script src="/assets/site.js?v={V}" defer></script>' + (f'\n<script src="/assets/forms.js?v={V}" defer></script>' if forms else "")
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -97,7 +176,7 @@ def page(path, title, desc, body, extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{SITE}{path}">
+<link rel="canonical" href="{SITE}{path}">{robots}
 <meta name="theme-color" content="#fff5e1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lotus Pickleball Academy">
@@ -120,9 +199,7 @@ def page(path, title, desc, body, extra_head=""):
 <header class="site-head">
   <div class="wrap head-in">
     <a class="brand" href="/"><img src="/assets/logo-160.webp" alt="" width="160" height="124"><span><b>Lotus</b>Pickleball Academy</span></a>
-    <nav class="nav" id="site-nav" aria-label="Main">{links}{more}{cta("Book a lesson", "lesson", "btn")}</nav>
-    {cta("Book a lesson", "lesson", "btn sm head-book")}
-    <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    {head_tools}
   </div>
 </header>
 <main id="main">
@@ -138,17 +215,18 @@ def page(path, title, desc, body, extra_head=""):
       </div>
       <div>
         <h2>Learn · Play · Experience</h2>
-        <ul>{foot(PRIMARY[:3])}<li><a href="/lessons/#first-rally">First Rally</a></li></ul>
+        <ul>{foot(PRIMARY[:3])}<li><a href="/first-rally/">First Rally</a></li></ul>
       </div>
       <div>
         <h2>Lotus</h2>
-        <ul>{foot([("/about/", "About Lotus")] + ORGS + [("/contact/", "Contact")])}</ul>
+        <ul>{foot([("/about/", "About Lotus")] + ORGS + [("/contact/", "Contact"), ("/privacy/", "Privacy")])}</ul>
       </div>
     </div>
     <p class="copy">&copy; <span id="year">2026</span> Lotus Pickleball Academy</p>
   </div>
 </footer>
-<script src="/assets/site.js?v={V}" defer></script>
+{sticky_bar}
+{scripts}
 </body>
 </html>
 '''
@@ -172,7 +250,7 @@ f'''<section class="hero">
         <p class="kicker">Toronto · Pickleball, culture &amp; community</p>
         <h1>Where pickleball meets <em>culture &amp; community.</em></h1>
         <p class="lede">Learn the game, find your people and celebrate together, on and off the court. Everyone's welcome, whatever your age, background or level.</p>
-        <div class="ctas"><a class="btn" href="/lessons/#first-rally">Find your First Rally</a><a class="btn ghost" href="/socials/">Join a social</a></div>
+        <div class="ctas"><a class="btn" href="/first-rally/">Find your First Rally</a><a class="btn ghost" href="/socials/">Join a social</a></div>
       </div>
     </div>
   </div>
@@ -217,7 +295,7 @@ f'''<section class="hero">
       <hr class="rule">
       <h2>Start with <em>First Rally</em></h2>
       <p class="muted">Never held a paddle? First Rally is a relaxed introduction to pickleball. You'll learn the basics, play real points, and meet people starting out just like you.</p>
-      <div class="ctas"><a class="btn" href="/lessons/#first-rally">Find your First Rally</a></div>
+      <div class="ctas"><a class="btn" href="/first-rally/">Find your First Rally</a></div>
     </div>
     <div class="panel">
       <ul class="values">
@@ -234,10 +312,12 @@ f'''<section class="hero">
     <div class="band">
       <h2>Join our community</h2>
       <p>Follow along for upcoming socials, events and openings, and come say hi.</p>
-      <div class="ctas"><a class="btn gold" href="{IG}" target="_blank" rel="noopener">Follow on Instagram</a>{cta("Send us a message", "social", "btn ghost")}</div>
+      <div class="ctas"><a class="btn gold" href="{IG}" target="_blank" rel="noopener">Follow on Instagram</a><a class="btn ghost" href="#notify">Get email updates</a></div>
     </div>
   </div>
 </section>
+
+{signup_form("home", "Never miss a social or event", "Get an email when we announce new First Rallies, socials and signature events.")}
 
 <section style="padding-top:8px">
   <div class="wrap">
@@ -250,7 +330,7 @@ f'''<section class="hero">
       <article class="card">{icon("partner", "icon light")}<div><h3>Partnerships</h3><p>Sponsorships, activations and co-branded experiences.</p><a href="/partnerships/">Partner with Lotus</a></div></article>
     </div>
   </div>
-</section>''', ld(org))
+</section>''', ld(org), forms=True)
 
 # ================================================================= Lessons
 lesson_faq = [
@@ -268,7 +348,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball, <em>your way</em>",
   <div class="wrap">
     <h2 class="sr-only">Lessons and programs</h2>
     <div class="grid two">
-      {card("first", "First Rally", "An introduction to pickleball for people who have never played. Learn the basics, play real points and meet other new players.", ticks(["No experience or equipment needed", "Learn the rules, the serve and scoring", "The best first step into the Lotus community"]) + PRICE + cta("Find your First Rally", "lesson", "btn sm"), "Start here", "first-rally")}
+      {card("first", "First Rally", "An introduction to pickleball for people who have never played. Learn the basics, play real points and meet other new players.", ticks(["No experience or equipment needed", "Learn the rules, the serve and scoring", "The best first step into the Lotus community"]) + PRICE + '<a class="btn sm" href="/first-rally/">Find your First Rally</a>', "Start here", "first-rally")}
       {card("private", "Private Lessons", "Personalised one-on-one coaching focused entirely on your game.", ticks(["Work on the shots that matter to you", "Coaching at your pace", "Great for every level"]) + PRICE + cta("Book a lesson", "lesson", "btn sm"))}
       {card("group", "Group Lessons", "Structured coaching for small groups of similar skill levels.", ticks(["Learn with friends or other players at your level", "Coaching and lots of play", "A fun, social way to improve"]) + PRICE + cta("Book a group lesson", "lesson", "btn sm"))}
       {card("develop", "Player Development", "Progressive training programs to build your technique, consistency and game strategy.", ticks(["A plan that builds week to week", "Technique, consistency and strategy", "For players ready to level up"]) + PRICE + cta("Ask about programs", "lesson", "btn sm"))}
@@ -297,13 +377,13 @@ head_block("Lotus Community · Play &amp; connect", "Come for the games, <em>sta
     <div class="grid two">
       {card("social", "Social Play", "Friendly recreational pickleball. Rotate partners, play lots of games and make new friends.", ticks(["Relaxed and welcoming", "Great after a First Rally", "Come solo or bring friends"]) + cta("Join a social", "social", "btn sm"))}
       {card("ranked", "Ranked Play", "Structured competitive games for players who want more of a challenge.", ticks(["Competitive, organised matches", "Players of similar levels", "Matches can count toward your DUPR rating"]) + cta("Join Ranked Play", "social", "btn sm"))}
-      {card("challenge", "Community Challenges", "Participation-based challenges with rewards and friendly competition, like our October Lotus Challenge.", ticks(["Earn points for showing up and playing", "Rewards and prizes", "A fun reason to keep playing"]) + cta("Get notified", "social", "btn sm"))}
-      {card("gather", "Community Gatherings", "Ways to connect with other players, on and off the court.", ticks(["Meet the Lotus community", "Food, drinks and good company", "Everyone's welcome"]) + cta("Get notified", "social", "btn sm"))}
+      {card("challenge", "Community Challenges", "Participation-based challenges with rewards and friendly competition, like our October Lotus Challenge.", ticks(["Earn points for showing up and playing", "Rewards and prizes", "A fun reason to keep playing"]) + '<a class="btn sm" href="#notify">Get notified</a>')}
+      {card("gather", "Community Gatherings", "Ways to connect with other players, on and off the court.", ticks(["Meet the Lotus community", "Food, drinks and good company", "Everyone's welcome"]) + '<a class="btn sm" href="#notify">Get notified</a>')}
     </div>
     <p class="note" style="margin-top:20px">Upcoming socials are announced on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>. Follow along so you don't miss one.</p>
   </div>
 </section>
-''' + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold") + '<a class="btn ghost" href="/lessons/#first-rally">Find your First Rally</a>'))
+''' + signup_form("socials", "Hear about the next social", "We'll email you when new socials, Ranked Play sessions and challenges are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold") + '<a class="btn ghost" href="/first-rally/">Find your First Rally</a>'), forms=True)
 
 # ================================================================= Events
 page("/events/", "Events",
@@ -314,9 +394,9 @@ head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk about after
   <div class="wrap">
     <h2 class="sr-only">Signature events</h2>
     <div class="grid two">
-      {card("music", "Purple Rally", "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", '<p class="when">Date to be announced</p>' + cta("Get notified", "event", "btn sm"))}
-      {card("lantern", "Lunar Rally", "A Lunar New Year-themed pickleball celebration. Ring in the new year on the court.", '<p class="when">Date to be announced</p>' + cta("Get notified", "event", "btn sm"))}
-      {card("bowl", "Ramen Cup", "A themed competitive pickleball tournament.", '<p class="when">Date to be announced</p>' + cta("Get notified", "event", "btn sm"))}
+      {card("music", "Purple Rally", "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", '<p class="when">Date to be announced</p>' + '<a class="btn sm" href="#notify">Get notified</a>')}
+      {card("lantern", "Lunar Rally", "A Lunar New Year-themed pickleball celebration. Ring in the new year on the court.", '<p class="when">Date to be announced</p>' + '<a class="btn sm" href="#notify">Get notified</a>')}
+      {card("bowl", "Ramen Cup", "A themed competitive pickleball tournament.", '<p class="when">Date to be announced</p>' + '<a class="btn sm" href="#notify">Get notified</a>')}
       {card("spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", '<p class="when">Announced on Instagram</p>' + f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>')}
     </div>
   </div>
@@ -329,7 +409,7 @@ head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk about after
     </div>
   </div>
 </section>
-''' + band("Be first to know", "Event dates are announced on Instagram first. Follow us, or message us to get a heads-up.", f'<a class="btn gold" href="{IG}" target="_blank" rel="noopener">Follow on Instagram</a>' + cta("Get notified", "event", "btn ghost")))
+''' + signup_form("events", "Be first to know", "Get an email as soon as dates for Purple Rally, Lunar Rally, Ramen Cup and other events are announced.", ("events",)), forms=True)
 
 # ================================================================= Corporate
 page("/corporate/", "Corporate team building",
@@ -358,7 +438,7 @@ head_block("Lotus Corporate · Team building", "Bring your team <em>together</em
     </ol>
   </div>
 </section>
-''' + band("Plan a corporate event", "Send us a message with your group size and preferred dates. We'll come back with ideas.", cta("Plan a corporate event", "corporate", "btn gold")))
+''' + enquiry_form("corporate", "Plan a corporate event", "Tell us about your group, your goals and when you'd like to play. We'll come back with ideas.", ["organisation", "groupSize", "dates"], "Send enquiry"), forms=True)
 
 # ================================================================= Partnerships
 page("/partnerships/", "Partnerships",
@@ -395,7 +475,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
     </div>
   </div>
 </section>
-''' + band("Partner with Lotus", "Tell us about your organisation and what you'd like to create. We'd love to hear from you.", cta("Partner with Lotus", "partner", "btn gold")))
+''' + enquiry_form("partnership", "Partner with Lotus", "Tell us about your organisation and what you'd like to create together. We'd love to hear from you.", ["organisation"], "Send enquiry"), forms=True)
 
 # ================================================================= About
 page("/about/", "About Lotus",
@@ -445,7 +525,7 @@ head_block("About Lotus", "More than a <em>pickleball academy</em>",
     </div>
   </div>
 </section>
-''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/lessons/#first-rally">Find your First Rally</a><a class="btn ghost" href="/events/">Explore upcoming events</a>'))
+''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Find your First Rally</a><a class="btn ghost" href="/events/">Explore upcoming events</a>'))
 
 # ================================================================= Contact
 general_faq = [
@@ -472,17 +552,110 @@ head_block("Contact", "We'd love to <em>hear from you</em>",
 <section style="padding-top:0">
   <div class="wrap">
     <div class="grid two org">
-      <article class="card">{icon("corporate", "icon light")}<div><h3>Corporate team building</h3><p>Group size, dates and goals: tell us and we'll plan it.</p>{cta("Plan a corporate event", "corporate", "btn sm")}</div></article>
-      <article class="card">{icon("partner", "icon light")}<div><h3>Partnerships &amp; sponsorships</h3><p>Brands, venues and community groups.</p>{cta("Partner with Lotus", "partner", "btn sm")}</div></article>
+      <article class="card">{icon("corporate", "icon light")}<div><h3>Corporate team building</h3><p>Group size, dates and goals: tell us and we'll plan it.</p><a class="btn sm" href="/corporate/#enquire">Plan a corporate event</a></div></article>
+      <article class="card">{icon("partner", "icon light")}<div><h3>Partnerships &amp; sponsorships</h3><p>Brands, venues and community groups.</p><a class="btn sm" href="/partnerships/#enquire">Partner with Lotus</a></div></article>
     </div>
   </div>
 </section>
+''' + enquiry_form("general", "Send us a message", "Questions about lessons, socials or events? Planning something bigger? Write to us here and we'll reply by email.", ["organisation"], "Send message") + f'''
 <section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">FAQ</p><hr class="rule"><h2>Common questions</h2></div>
     {faq(general_faq)}
   </div>
-</section>''', ld(faq_ld(general_faq)))
+</section>''', ld(faq_ld(general_faq)), forms=True)
+
+# ================================================================= First Rally
+rally_faq = [
+ ("I've never played any racket sport. Is that OK?", "Absolutely. First Rally is made for complete beginners. Pickleball is one of the easiest sports to pick up, and you'll be playing points on your first day."),
+ ("Can I come on my own?", "Yes, and lots of people do. First Rally is a great way to meet other people who are new to the game."),
+ ("Can I bring a friend?", "Of course. Tell us when you book so we can save you both a spot."),
+ ("Do I need a paddle?", "If you don't have one, let us know when you book and we'll help you sort it out. Bring court shoes and water."),
+ ("What happens after First Rally?", "Most people jump into our Social Play sessions with the friends they've made, or book a lesson to keep improving."),
+ ("How much does it cost?", "Prices are being finalised. Message us for current rates."),
+]
+page("/first-rally/", "First Rally: pickleball for first-timers",
+     "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real points and meet other new players.",
+head_block("First Rally · New to pickleball", "Never played? <em>Start here.</em>",
+           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real points, and meet people who are starting out just like you.") + f'''
+<section style="padding-top:4px">
+  <div class="wrap">
+    <div class="ctas">{cta("Book your First Rally", "lesson", "btn")}<a class="btn ghost" href="#notify">Tell me about the next one</a></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">What happens</p><hr class="rule"><h2>Your first rally, <em>step by step</em></h2></div>
+    <ol class="steps grid two">
+      <li><h3>Arrive and say hi</h3><p>We'll welcome you, get you a paddle if you need one, and introduce you to the group.</p></li>
+      <li><h3>Learn the basics</h3><p>How to hold the paddle, serve, return and score, and what the "kitchen" is.</p></li>
+      <li><h3>Play real points</h3><p>Short instruction, lots of rallies. You'll be playing games before you know it.</p></li>
+      <li><h3>Keep the momentum</h3><p>Join a social with your new crew, or book a lesson to keep improving.</p></li>
+    </ol>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap grid two">
+    <article class="card">{icon("first")}<h3>Who it's for</h3>{ticks(["People who have never played", "Anyone curious about pickleball", "People looking to meet new friends", "All ages and backgrounds"])}</article>
+    <article class="card">{icon("gather")}<h3>What to bring</h3>{ticks(["Court shoes (no black soles)", "Water", "A paddle if you have one (or ask us)", "A friend, if you like"])}{PRICE}</article>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>First Rally FAQ</h2></div>
+    {faq(rally_faq)}
+  </div>
+</section>
+''' + signup_form("first-rally", "Tell me about the next First Rally", "Leave your email and we'll let you know when the next First Rally is scheduled.", ("first-rally",)),
+ld(faq_ld(rally_faq)), forms=True, sticky="book")
+
+# ================================================================= Link in bio (for Instagram)
+LINK_ITEMS = [
+    ('<a class="link-btn primary" href="/first-rally/">', "Find your First Rally", "New to pickleball? Start here"),
+    (f'<a class="link-btn" href="{DM}" data-cta="lesson" target="_blank" rel="noopener">', "Book a lesson", "Private, group and drilling"),
+    ('<a class="link-btn" href="/socials/">', "Join a social", "Social Play and Ranked Play"),
+    ('<a class="link-btn" href="/events/">', "Upcoming events", "Purple Rally, Lunar Rally, Ramen Cup"),
+    ('<a class="link-btn" href="#notify">', "Get email updates", "Hear about new sessions first"),
+    ('<a class="link-btn" href="/corporate/">', "Corporate team building", "Bring your team together"),
+    ('<a class="link-btn" href="/">', "Visit our website", "lotuspickleballacademy.com"),
+]
+links_html = "".join(f'{a}<b>{t}</b><span>{d}</span></a>' for a, t, d in LINK_ITEMS)
+page("/links/", "Links",
+     "Lotus Pickleball Academy: First Rally, lessons, socials, events and more, all in one place.",
+f'''<section class="links-page">
+  <div class="wrap">
+    <picture class="links-logo"><source srcset="/assets/logo-480.webp" type="image/webp"><img src="/assets/logo-480.png" alt="" width="480" height="371"></picture>
+    <h1>Lotus Pickleball Academy</h1>
+    <p class="muted">Where pickleball meets culture &amp; community · Toronto</p>
+    <nav class="link-list" aria-label="Quick links">{links_html}</nav>
+  </div>
+</section>
+''' + signup_form("links", "Get email updates", "New First Rallies, socials and events, straight to your inbox."),
+forms=True, sticky="", minimal=True)
+
+# ================================================================= Privacy
+page("/privacy/", "Privacy notice",
+     "How Lotus Pickleball Academy collects and uses the information you share through this website.",
+head_block("Privacy", "Privacy notice", "Plain and simple: what we collect through this website, why, and how to have it removed.") + f'''
+<section class="prose" style="padding-top:8px">
+  <div class="wrap">
+    <h2>What we collect</h2>
+    <p>We only collect what you choose to send us through our forms:</p>
+    <ul>
+      <li><b>Email updates:</b> your email address, your first name if you give it, the things you're interested in, and your consent to receive emails.</li>
+      <li><b>Enquiries:</b> your name, email address, organisation, group size, preferred dates and message, if you provide them.</li>
+    </ul>
+    <h2>How we use it</h2>
+    <p>We use your details to reply to your enquiry and, if you asked for them, to email you Lotus news, events and openings. We don't sell or share your information with anyone for their own marketing.</p>
+    <h2>Where it's stored</h2>
+    <p>Form submissions are stored securely in Google Firebase, which we use to run this website. Only the Lotus Pickleball Academy team can read them.</p>
+    <h2>Cookies and tracking</h2>
+    <p>This website doesn't use advertising or tracking cookies.</p>
+    <h2>Unsubscribing and removal</h2>
+    <p>Every email we send lets you unsubscribe. To have your details removed at any time, <a href="{DM}" target="_blank" rel="noopener">send us a message on Instagram</a> or reply to any of our emails, and we'll delete them.</p>
+    <p class="muted">Last updated: November 2026.</p>
+  </div>
+</section>''', sticky="")
 
 # ================================================================= 404
 page("/404.html", "Page not found", "This page doesn't exist.",
@@ -493,5 +666,9 @@ page("/404.html", "Page not found", "This page doesn't exist.",
     <p class="lede" style="margin:0 auto 24px">We couldn't find that page.</p>
     <div class="ctas" style="justify-content:center"><a class="btn" href="/">Go to the home page</a></div>
   </div>
-</section>''')
+</section>''', sticky="")
+PAGES = ["/", "/first-rally/", "/lessons/", "/socials/", "/events/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
+open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
 print("ok")
