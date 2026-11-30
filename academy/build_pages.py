@@ -1,6 +1,6 @@
 # Writes the site's HTML pages (shared header and footer in page()).
 # Edit the text here, then run:  python3 academy/build_pages.py
-import os, json
+import os, json, re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what gets published
 # The address search engines and shared links should use. It's the bare
@@ -10,14 +10,14 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "6"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "7"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
 
 # Gold line-art icons (24×24, stroke = currentColor)
 def svg(paths):
-    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>'
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>'
 ICON = {
     "learn": svg('<path d="M9.5 3.5a6 6 0 0 1 6 6c0 3.6-2.7 6-6 6s-6-2.4-6-6a6 6 0 0 1 6-6Z"/><path d="m13.8 13.8 6.2 6.2"/><circle cx="19" cy="5" r="1.6"/>'),
     "play": svg('<circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="8" r="2.5"/><path d="M2.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5"/><path d="M14.5 14.6c.6-.2 1.3-.3 2-.3 2.4 0 4.3 1.8 4.9 4.7"/>'),
@@ -41,19 +41,65 @@ ICON = {
     "chat": svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/>'),
     "camera": svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9"/>'),
 }
+# ---- Photo slots ------------------------------------------------------------
+# Each slot shows a gold court-line placeholder until a photo with the slot's
+# name is added to site/assets/photos/ (e.g. home-hero.webp or .jpg); the next
+# build then uses the photo. Add ?photos=1 to any page address to see each
+# slot's name and the shot it wants. PHOTOS.md (written below) is the shot list.
+PHOTO_DIR = os.path.join(ROOT, "assets", "photos")
+SHOTS = {
+    # slot: (page, what to shoot, shape)
+    "home-hero": ("Home, top", "Players laughing at the net mid-rally. Landscape, natural light, some empty space on one side.", "4/3"),
+    "home-first-rally": ("Home, New to pickleball", "A coach showing a first-timer how to hold the paddle or serve.", "4/3"),
+    "home-moment-1": ("Home, Moments gallery", "A high-five or celebration after a point.", "1/1"),
+    "home-moment-2": ("Home, Moments gallery", "A group photo after a social.", "1/1"),
+    "home-moment-3": ("Home, Moments gallery", "Close-up: paddle and ball, or someone's first serve.", "1/1"),
+    "home-moment-4": ("Home, Moments gallery", "Players chatting courtside, off the court.", "1/1"),
+    "home-moment-5": ("Home, Moments gallery", "An event moment (music, food, costumes).", "1/1"),
+    "home-moment-6": ("Home, Moments gallery", "A doubles game in action, wide shot.", "1/1"),
+    "first-rally-hero": ("First Rally, top", "Beginners smiling with paddles on their first day.", "4/3"),
+    "lessons-hero": ("Lessons, top", "A coach giving feedback to a player at the kitchen line.", "4/3"),
+    "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
+    "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
+    "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally: purple outfits, K-pop, karaoke on the court.", "3/2"),
+    "event-ramen-cup": ("Events + Home, Ramen Cup card", "Ramen Cup: tournament play, medals or a ramen-themed moment.", "3/2"),
+    "event-special": ("Events + Home, Special Events card", "Any seasonal or partner event.", "3/2"),
+    "corporate-hero": ("Corporate, top", "A team of colleagues playing and laughing together.", "4/3"),
+    "partnerships-hero": ("Partnerships, top", "A branded or co-hosted moment at a Lotus event.", "4/3"),
+    "about-story": ("About, top", "The founder or team on court; the face of Lotus.", "4/3"),
+    "about-characters": ("About, Meet the crew", "Artwork of Durian Danny and Lumpia Lou together.", "1/1"),
+}
+def photo(slot, alt, cls="", eager=False):
+    where, shot, ratio = SHOTS[slot]
+    for ext in ("webp", "jpg", "jpeg", "png"):
+        if os.path.exists(os.path.join(PHOTO_DIR, f"{slot}.{ext}")):
+            load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+            return f'<figure class="photo {cls}" style="aspect-ratio:{ratio}"><img src="/assets/photos/{slot}.{ext}" alt="{alt}" {load} decoding="async"></figure>'
+    return f'<figure class="photo ph {cls}" style="aspect-ratio:{ratio}" data-slot="{slot}" data-shot="{shot}" aria-hidden="true"></figure>'
+
 def icon(name, cls="icon"):
     return f'<span class="{cls}">{ICON[name]}</span>'
 
 def cta(label, kind, cls="btn"):
     return f'<a class="{cls}" href="{DM}" data-cta="{kind}" target="_blank" rel="noopener">{label}</a>'
 
-def head_block(kicker, title, lede):
-    return f'''<section class="page-head">
-  <div class="wrap">
+def head_block(kicker, title, lede, slot=None, alt=""):
+    text = f'''<div>
     <p class="kicker">{kicker}</p>
     <hr class="rule">
     <h1>{title}</h1>
     <p class="lede">{lede}</p>
+  </div>'''
+    if slot:
+        return f'''<section class="page-head with-photo">
+  <div class="wrap head-split">
+  {text}
+  {photo(slot, alt, eager=True)}
+  </div>
+</section>'''
+    return f'''<section class="page-head">
+  <div class="wrap">
+  {text}
   </div>
 </section>'''
 
@@ -72,6 +118,9 @@ def card(ic, title, text, extra="", tag="", anchor=""):
     t = f'<span class="tag">{tag}</span>' if tag else ""
     i = f' id="{anchor}"' if anchor else ""
     return f'<article class="card"{i}>{t}{icon(ic)}<h3>{title}</h3><p>{text}</p>{extra}</article>'
+
+def photo_card(slot, alt, ic, title, text, extra=""):
+    return f'<article class="card has-photo">{photo(slot, alt)}<div class="card-body">{icon(ic)}<h3>{title}</h3><p>{text}</p>{extra}</div></article>'
 
 def ticks(items):
     return '<ul class="ticks">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
@@ -195,8 +244,8 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
     foot = lambda items: "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
     menu_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
     head_tools = "" if minimal else (
-        f'<nav class="nav" id="site-nav" aria-label="Main">{links}{more}{cta("Book a lesson", "lesson", "btn")}</nav>'
-        + cta("Book a lesson", "lesson", "btn sm head-book")
+        f'<nav class="nav" id="site-nav" aria-label="Main">{links}{more}<a class="btn" href="/first-rally/">Try First Rally</a></nav>'
+        + '<a class="btn sm head-book" href="/first-rally/">Try First Rally</a>'
         + f'<button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">{menu_icon}</button>')
     # Phones: a bar that slides up once the visitor scrolls past the top.
     sticky_bar = {
@@ -233,7 +282,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="brand" href="/"><img src="/assets/logo-160.webp" alt="" width="160" height="124"><span><b>Lotus</b>Pickleball Academy</span></a>
+    <a class="brand" href="/"><img src="/assets/mark-160.webp" alt="" width="160" height="124"><span><b>Lotus</b>Pickleball Academy</span></a>
     {head_tools}
   </div>
 </header>
@@ -244,7 +293,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
   <div class="wrap">
     <div class="foot-in">
       <div>
-        <div class="foot-brand"><img src="/assets/logo-160.webp" alt="" width="160" height="124"><b>Lotus Pickleball Academy</b></div>
+        <div class="foot-brand"><img src="/assets/mark-160.webp" alt="" width="160" height="124"><b>Lotus Pickleball Academy</b></div>
         <p class="muted">Bringing people together through pickleball. Toronto, Ontario.</p>
         <p><a href="{IG}" target="_blank" rel="noopener">Instagram @lotuspickleballacademy_to</a></p>
       </div>
@@ -265,6 +314,9 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
 </body>
 </html>
 '''
+    html = re.sub(r"<(h1|h2)(?![^>]*keep-em)([^>]*)>(.*?)</\1>",
+                  lambda m: f"<{m.group(1)}{m.group(2)}>" + m.group(3).replace("<em>", "").replace("</em>", "") + f"</{m.group(1)}>",
+                  html, flags=re.S)
     out = ROOT + (path if path.endswith(".html") else path + "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(html)
@@ -278,30 +330,51 @@ org = {"@context": "https://schema.org", "@type": "SportsOrganization", "name": 
 page("/", "Lotus Pickleball Academy · Bringing people together through pickleball",
      "Pickleball lessons, socials and cultural events in Toronto. Learn the game, find your people and celebrate together. Everyone's welcome.",
 next_up() + f'''<section class="hero">
-  <div class="wrap">
-    <div class="hero-card">
-      <picture class="hero-logo"><source srcset="/assets/logo-480.webp" type="image/webp"><img src="/assets/logo-480.png" alt="Lotus Pickleball Academy logo: a red lotus holding a yellow pickleball" width="480" height="371"></picture>
-      <div>
-        <p class="kicker">Lotus Pickleball Academy · Toronto</p>
-        <h1>Bringing people <em>together</em> through pickleball.</h1>
-        <p class="lede">Learn the game, find your people and celebrate together, on and off the court. Everyone's welcome, whatever your age, background or level.</p>
-        <div class="ctas"><a class="btn" href="/first-rally/">Find your First Rally</a><a class="btn ghost" href="/socials/">Join a social</a></div>
-      </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">Lotus Pickleball Academy · Toronto</p>
+      <h1 class="keep-em">Bringing people <em>together</em> through pickleball.</h1>
+      <p class="lede">Learn the game, find your people and celebrate together, on and off the court. Everyone's welcome, whatever your age, background or level.</p>
+      <div class="ctas"><a class="btn" href="/first-rally/">Find your First Rally</a><a class="btn ghost" href="/lessons/">Explore lessons</a></div>
+      <ul class="reassure">
+        <li>No experience needed</li>
+        <li>All ages &amp; levels</li>
+        <li>Come solo or with friends</li>
+      </ul>
+    </div>
+    {photo("home-hero", "Players laughing at the net during a Lotus session", "hero-photo", eager=True)}
+  </div>
+</section>
+
+<section class="newbie">
+  <div class="wrap split">
+    {photo("home-first-rally", "A Lotus coach showing a first-timer how to serve")}
+    <div>
+      <p class="kicker">New to pickleball?</p>
+      <hr class="rule">
+      <h2>Start with First Rally</h2>
+      <p class="muted"><b>What's pickleball?</b> A paddle sport that mixes tennis, badminton and ping-pong, played on a small court. It's easy to learn and very social.</p>
+      <ol class="mini-steps">
+        <li><b>Come as you are.</b> No experience or partner needed.</li>
+        <li><b>Learn the basics.</b> Grip, serve, scoring and the "kitchen".</li>
+        <li><b>Play real points</b> and meet people starting out just like you.</li>
+      </ol>
+      <div class="ctas"><a class="btn" href="/first-rally/">Find your First Rally</a></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="section-head center" style="text-align:center">
+    <div class="section-head">
       <p class="kicker">How to get involved</p>
       <hr class="rule">
-      <h2>Learn. Play. <em>Experience.</em></h2>
+      <h2>Learn. Play. Experience.</h2>
     </div>
-    <div class="grid three pillars">
-      <article class="card">{icon("learn")}<p class="label">Learn</p><h3>Lotus Academy</h3><p>From your very first rally to sharper strategy: private and group lessons, drilling and player development.</p><a class="more" href="/lessons/">Book a lesson</a></article>
-      <article class="card">{icon("play")}<p class="label">Play</p><h3>Lotus Community</h3><p>Social Play, Ranked Play and community challenges. Show up, play, and leave with new friends.</p><a class="more" href="/socials/">Join a social</a></article>
-      <article class="card">{icon("experience")}<p class="label">Experience</p><h3>Lotus Experiences</h3><p>Signature events that mix pickleball with music, food and culture. Bring friends who've never played.</p><a class="more" href="/events/">Explore upcoming events</a></article>
+    <div class="pillars">
+      <article>{icon("learn")}<p class="label">Learn</p><h3>Lotus Academy</h3><p>From your very first rally to sharper strategy: private and group lessons, drilling and player development.</p><a class="more" href="/lessons/">Explore lessons</a></article>
+      <article>{icon("play")}<p class="label">Play</p><h3>Lotus Community</h3><p>Social Play, Ranked Play and community challenges. Show up, play, and leave with new friends.</p><a class="more" href="/socials/">Join a social</a></article>
+      <article>{icon("experience")}<p class="label">Experience</p><h3>Lotus Experiences</h3><p>Signature events that mix pickleball with music, food and culture. Bring friends who've never played.</p><a class="more" href="/events/">Explore upcoming events</a></article>
     </div>
   </div>
 </section>
@@ -311,58 +384,40 @@ next_up() + f'''<section class="hero">
     <div class="section-head">
       <p class="kicker">Lotus Experiences</p>
       <hr class="rule">
-      <h2>Pickleball, <em>but make it a celebration</em></h2>
+      <h2>Pickleball, but make it a celebration</h2>
       <p class="muted">Our signature events bring together players, music, food and culture. No experience needed.</p>
     </div>
     <div class="grid three">
-      {card("music", "Purple Rally", "A K-pop-inspired pickleball party with music, karaoke and culture.")}
-      {card("bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.")}
-      {card("spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
+      {photo_card("event-purple-rally", "Purple Rally", "music", "Purple Rally", "A K-pop-inspired pickleball party with music, karaoke and culture.")}
+      {photo_card("event-ramen-cup", "Ramen Cup", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.")}
+      {photo_card("event-special", "A Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
     </div>
-    <div class="ctas" style="margin-top:24px"><a class="btn gold" href="/events/">Explore upcoming events</a></div>
+    <div class="ctas" style="margin-top:28px"><a class="btn gold" href="/events/">Explore upcoming events</a></div>
   </div>
 </section>
 
-<section>
-  <div class="wrap split">
-    <div>
-      <p class="kicker">New to pickleball?</p>
-      <hr class="rule">
-      <h2>Start with <em>First Rally</em></h2>
-      <p class="muted">Never held a paddle? First Rally is a relaxed introduction to pickleball. You'll learn the basics, play real points, and meet people starting out just like you.</p>
-      <div class="ctas"><a class="btn" href="/first-rally/">Find your First Rally</a></div>
-    </div>
-    <div class="panel">
-      <ul class="values">
-        <li><b>No experience needed</b><span>We start from the very first serve.</span></li>
-        <li><b>Learn by playing</b><span>Short instruction, lots of rallies.</span></li>
-        <li><b>Leave with a crew</b><span>Meet other new players and keep playing together at our socials.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="band">
-      <h2>Join our community</h2>
-      <p>Follow along for upcoming socials, events and openings, and come say hi.</p>
-      <div class="ctas"><a class="btn gold" href="{IG}" target="_blank" rel="noopener">Follow on Instagram</a><a class="btn ghost" href="#notify">Get email updates</a></div>
-    </div>
-  </div>
-</section>
-
-{signup_form("home", "Never miss a social or event", "Get an email when we announce new First Rallies, socials and signature events.")}
-
-<section style="padding-top:8px">
+<section class="moments">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">For organisations</p>
+      <p class="kicker">Moments</p>
       <hr class="rule">
+      <h2>Life at Lotus</h2>
+      <p class="muted">Rallies, high-fives and new friends. See more on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
-    <div class="grid two org">
-      <article class="card">{icon("corporate", "icon light")}<div><h3>Corporate team building</h3><p>Pickleball experiences that bring colleagues together.</p><a href="/corporate/">Plan a corporate event</a></div></article>
-      <article class="card">{icon("partner", "icon light")}<div><h3>Partnerships</h3><p>Sponsorships, activations and co-branded experiences.</p><a href="/partnerships/">Partner with Lotus</a></div></article>
+    <div class="gallery">
+      {"".join(photo(f"home-moment-{n}", "A moment from a Lotus session") for n in range(1, 7))}
+    </div>
+  </div>
+</section>
+
+''' + signup_form("home", "Join the Lotus community", "Get an email when we announce new First Rallies, socials and signature events. Or follow along on Instagram.") + f'''
+
+<section class="orgs-row">
+  <div class="wrap">
+    <p class="kicker">For organisations</p>
+    <div class="org-links">
+      <a href="/corporate/">{icon("corporate")}<span><b>Corporate team building</b>Pickleball experiences that bring colleagues together</span></a>
+      <a href="/partnerships/">{icon("partner")}<span><b>Partnerships</b>Sponsorships, activations and co-branded experiences</span></a>
     </div>
   </div>
 </section>''', ld(org), forms=True)
@@ -378,7 +433,7 @@ lesson_faq = [
 page("/lessons/", "Lessons",
      "Pickleball lessons in Toronto for every level: First Rally for first-timers, private and group lessons, player development and drilling sessions.",
 head_block("Lotus Academy · Learn", "Learn pickleball, <em>your way</em>",
-           "From your very first rally to sharper strategy, our coaching meets you where you are, in a supportive and welcoming environment.") + f'''
+           "From your very first rally to sharper strategy, our coaching meets you where you are, in a supportive and welcoming environment.", "lessons-hero", "A Lotus coach giving feedback to a player") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Lessons and programs</h2>
@@ -405,7 +460,7 @@ ld(faq_ld(lesson_faq)))
 page("/socials/", "Socials",
      "Social Play, Ranked Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Lotus Community · Play &amp; connect", "Come for the games, <em>stay for the people</em>",
-           "Regular ways to play, meet new people and be part of something. Whether you want friendly games or real competition, there's a spot for you.") + f'''
+           "Regular ways to play, meet new people and be part of something. Whether you want friendly games or real competition, there's a spot for you.", "socials-hero", "A friendly doubles game at a Lotus social") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>
@@ -424,14 +479,14 @@ head_block("Lotus Community · Play &amp; connect", "Come for the games, <em>sta
 page("/events/", "Events",
      "Lotus Experiences: Purple Rally, Ramen Cup and more. Signature Toronto pickleball events that mix sport, music, food and culture.",
 next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk about after</em>",
-           "Our signature events combine pickleball with culture, music, food and entertainment. Bring friends who've never played, because everyone's welcome.") + f'''
+           "Our signature events combine pickleball with culture, music, food and entertainment. Bring friends who've never played, because everyone's welcome.", "events-hero", "A crowd enjoying a Lotus event") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Signature events</h2>
     <div class="grid three">
-      {card("music", "Purple Rally", "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm" href="#notify">Get notified</a>')}
-      {card("bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>')}
-      {card("spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>')}
+      {photo_card("event-purple-rally", "Purple Rally", "music", "Purple Rally", "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm" href="#notify">Get notified</a>')}
+      {photo_card("event-ramen-cup", "Ramen Cup", "bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>')}
+      {photo_card("event-special", "A Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>')}
     </div>
     <p class="note" style="margin-top:20px">New dates are announced by email and on Instagram first. <a href="#notify">Get notified</a> so you don't miss one.</p>
   </div>
@@ -450,7 +505,7 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk
 page("/corporate/", "Corporate team building",
      "Pickleball team-building, employee wellness and private group experiences in Toronto, customised for your organisation.",
 head_block("Lotus Corporate · Team building", "Bring your team <em>together</em>",
-           "Pickleball is easy to learn, fun to play and naturally social. That makes it a great way to bring colleagues together. We plan the experience, you enjoy it.") + f'''
+           "Pickleball is easy to learn, fun to play and naturally social. That makes it a great way to bring colleagues together. We plan the experience, you enjoy it.", "corporate-hero", "Colleagues playing pickleball together") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">What we offer</h2>
@@ -479,7 +534,7 @@ head_block("Lotus Corporate · Team building", "Bring your team <em>together</em
 page("/partnerships/", "Partnerships",
      "Partner with Lotus Pickleball Academy: event sponsorships, brand activations, venue partnerships and co-branded experiences in Toronto.",
 head_block("Lotus Partnerships · Collaborate", "Let's create <em>something together</em>",
-           "We collaborate with businesses, pickleball facilities, community organisations, cultural groups and brands that share our values.") + f'''
+           "We collaborate with businesses, pickleball facilities, community organisations, cultural groups and brands that share our values.", "partnerships-hero", "A co-hosted moment at a Lotus event") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Partnership opportunities</h2>
@@ -516,7 +571,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
 page("/about/", "About Lotus",
      "Lotus Pickleball Academy is a Toronto pickleball community where sport, culture and community meet. Our vision, mission and story.",
 head_block("About Lotus", "More than a <em>pickleball academy</em>",
-           "Lotus Pickleball Academy is a Toronto-based pickleball community that brings people together through sport, culture and community. We create meaningful experiences on and off the court, and we welcome everyone.") + f'''
+           "Lotus Pickleball Academy is a Toronto-based pickleball community that brings people together through sport, culture and community. We create meaningful experiences on and off the court, and we welcome everyone.", "about-story", "The Lotus Pickleball Academy team on court") + f'''
 <section style="padding-top:12px">
   <h2 class="sr-only">Vision and mission</h2>
   <div class="wrap grid two">
@@ -541,14 +596,13 @@ head_block("About Lotus", "More than a <em>pickleball academy</em>",
       <hr class="rule">
       <h2>Say hi to <em>Durian Danny</em> &amp; <em>Lumpia Lou</em></h2>
       <p class="muted">Every community needs its characters. Durian Danny and Lumpia Lou bring the playful side of Lotus to life. Keep an eye out for them at our events and on our Instagram.</p>
-    </div>
-    <div class="panel">
       <ul class="values">
         <li><b>Welcoming</b><span>People of every background, age and level.</span></li>
         <li><b>Playful</b><span>Serious about fun, on and off the court.</span></li>
         <li><b>Authentic</b><span>Inspired by Asian culture, open to everyone.</span></li>
       </ul>
     </div>
+    {photo("about-characters", "Durian Danny and Lumpia Lou, the Lotus characters")}
   </div>
 </section>
 ''' + (f'''<section>
@@ -609,7 +663,7 @@ rally_faq = [
 page("/first-rally/", "First Rally: pickleball for first-timers",
      "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real points and meet other new players.",
 head_block("First Rally · New to pickleball", "Never played? <em>Start here.</em>",
-           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real points, and meet people who are starting out just like you.") + f'''
+           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real points, and meet people who are starting out just like you.", "first-rally-hero", "First-timers smiling with their paddles") + f'''
 <section style="padding-top:4px">
   <div class="wrap">
     <div class="ctas">{cta("Book your First Rally", "lesson", "btn")}<a class="btn ghost" href="#notify">Tell me about the next one</a></div>
@@ -699,6 +753,15 @@ page("/404.html", "Page not found", "This page doesn't exist.",
     <div class="ctas" style="justify-content:center"><a class="btn" href="/">Go to the home page</a></div>
   </div>
 </section>''', sticky="")
+shot_rows = "".join(f"| `{k}` | {v[0]} | {v[1]} | {v[2].replace('/', ':')} |\n" for k, v in SHOTS.items())
+open(os.path.join(os.path.dirname(ROOT), "PHOTOS.md"), "w").write(
+    "# Photo shot list\n\n"
+    "Each slot on the website shows a gold court-line placeholder until its photo is added.\n"
+    "Save a photo as `site/assets/photos/<slot>.webp` (or `.jpg`), about 1600px on the long side,\n"
+    "then run `python3 academy/build_pages.py`. Add `?photos=1` to any page address to see the slots.\n\n"
+    "Style: warm natural light, real candid moments (laughing, high-fives, first serves), a mix of ages\n"
+    "and backgrounds, edited with the same warm look. Leave some empty space in the wide shots.\n\n"
+    "| Slot | Where | What to shoot | Shape |\n|---|---|---|---|\n" + shot_rows)
 PAGES = ["/", "/first-rally/", "/lessons/", "/socials/", "/events/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
