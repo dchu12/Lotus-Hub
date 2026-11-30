@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "5"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "6"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -96,11 +96,11 @@ def rates_note():
 def price(key):
     return f'<p class="price">{PRICES[key]}</p>' if PRICES.get(key) else ""
 # Event dates, e.g. "Saturday, February 6 · 7–10pm".
-EVENT_DATES = {"purple-rally": None, "lunar-rally": None, "ramen-cup": None}
+EVENT_DATES = {"purple-rally": None, "ramen-cup": None}
 def when(key):
     return f'<p class="when">{EVENT_DATES[key]}</p>' if EVENT_DATES.get(key) else ""
 # The "Next up" strip at the top of the home and events pages, e.g.
-#   NEXT_UP = {"title": "Lunar Rally", "when": "Sat, Feb 6", "href": "/events/", "cta": "Get notified"}
+#   NEXT_UP = {"title": "Purple Rally", "when": "Sat, Mar 14", "href": "/events/", "cta": "Get notified"}
 NEXT_UP = None
 def next_up():
     if not NEXT_UP:
@@ -316,8 +316,8 @@ next_up() + f'''<section class="hero">
     </div>
     <div class="grid three">
       {card("music", "Purple Rally", "A K-pop-inspired pickleball party with music, karaoke and culture.")}
-      {card("lantern", "Lunar Rally", "Celebrate Lunar New Year on the court, with friends old and new.")}
       {card("bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.")}
+      {card("spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
     </div>
     <div class="ctas" style="margin-top:24px"><a class="btn gold" href="/events/">Explore upcoming events</a></div>
   </div>
@@ -422,15 +422,14 @@ head_block("Lotus Community · Play &amp; connect", "Come for the games, <em>sta
 
 # ================================================================= Events
 page("/events/", "Events",
-     "Lotus Experiences: Purple Rally, Lunar Rally, Ramen Cup and more. Signature Toronto pickleball events that mix sport, music, food and culture.",
+     "Lotus Experiences: Purple Rally, Ramen Cup and more. Signature Toronto pickleball events that mix sport, music, food and culture.",
 next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk about after</em>",
            "Our signature events combine pickleball with culture, music, food and entertainment. Bring friends who've never played, because everyone's welcome.") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Signature events</h2>
-    <div class="grid two">
+    <div class="grid three">
       {card("music", "Purple Rally", "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm" href="#notify">Get notified</a>')}
-      {card("lantern", "Lunar Rally", "A Lunar New Year-themed pickleball celebration. Ring in the new year on the court.", when("lunar-rally") + '<a class="btn sm" href="#notify">Get notified</a>')}
       {card("bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>')}
       {card("spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>')}
     </div>
@@ -445,7 +444,7 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk
     </div>
   </div>
 </section>
-''' + signup_form("events", "Be first to know", "Get an email as soon as dates for Purple Rally, Lunar Rally, Ramen Cup and other events are announced.", ("events",)), forms=True)
+''' + signup_form("events", "Be first to know", "Get an email as soon as dates for Purple Rally, Ramen Cup and other events are announced.", ("events",)), forms=True)
 
 # ================================================================= Corporate
 page("/corporate/", "Corporate team building",
@@ -505,7 +504,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
     <div class="panel">
       <ul class="values">
         <li><b>Engaged community</b><span>Players who show up, week after week.</span></li>
-        <li><b>Culturally distinctive</b><span>Events like Purple Rally and Lunar Rally that people remember and share.</span></li>
+        <li><b>Culturally distinctive</b><span>Events like Purple Rally and Ramen Cup that people remember and share.</span></li>
         <li><b>Beyond pickleball</b><span>Our events attract people who've never played.</span></li>
       </ul>
     </div>
@@ -647,7 +646,7 @@ LINK_ITEMS = [
     ('<a class="link-btn primary" href="/first-rally/">', "Find your First Rally", "New to pickleball? Start here"),
     (f'<a class="link-btn" href="{DM}" data-cta="lesson" target="_blank" rel="noopener">', "Book a lesson", "Private, group and drilling"),
     ('<a class="link-btn" href="/socials/">', "Join a social", "Social Play and Ranked Play"),
-    ('<a class="link-btn" href="/events/">', "Upcoming events", "Purple Rally, Lunar Rally, Ramen Cup"),
+    ('<a class="link-btn" href="/events/">', "Upcoming events", "Purple Rally, Ramen Cup and more"),
     ('<a class="link-btn" href="#notify">', "Get email updates", "Hear about new sessions first"),
     ('<a class="link-btn" href="/corporate/">', "Corporate team building", "Bring your team together"),
     ('<a class="link-btn" href="/">', "Visit our website", "lotuspickleballacademy.com"),
