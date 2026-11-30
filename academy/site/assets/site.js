@@ -60,6 +60,9 @@
     }
   }
 
+  // ?photos=1: label every photo placeholder with its slot and the shot it wants
+  if (/[?&]photos=1\b/.test(location.search)) document.documentElement.classList.add("show-shots");
+
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();

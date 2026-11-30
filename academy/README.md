@@ -113,6 +113,32 @@ Lotus Pickleball Academy Asia) would be its own section under
 Toronto / Asia switch in the menu. Membership, merchandise and online
 payments would each be a new page plus a `LINKS` entry.
 
+## Photos
+
+Every page has photo slots (20 in all). Until a photo is added, a slot shows
+a gold court-line placeholder with the lotus mark, which looks intentional to
+visitors. **`PHOTOS.md`** lists every slot: where it is, what to shoot, and
+its shape. To add one, save it as `site/assets/photos/<slot>.webp` (or
+`.jpg`), about 1600px on the long side, and run the build; the slot switches
+to the photo. Add **`?photos=1`** to any page address to see each slot's
+name and the shot it wants. The slots are defined in `SHOTS` in
+`build_pages.py`.
+
+## Design notes
+
+- The header and footer use `mark-160.webp`: a flat burgundy-and-gold version
+  of the logo that sits calmly next to the palette. The full-colour logo
+  (`logo-*.webp`) is kept for the 404 and link pages, the app icons and social.
+  The flat mark is for light backgrounds only.
+- Only the home headline uses the burgundy italic accent ("*together*"). The
+  build strips `<em>` from every other h1 and h2.
+- Cards are kept for things you compare (lessons, events). Other sections
+  are open: dividers, gold rules and photos instead of boxes.
+- Icons are gold line art without tiles.
+- For newcomers: the header button is "Try First Rally", and the home page
+  goes hero, "New to pickleball?", Learn · Play · Experience, events, the
+  Moments gallery, then email sign-up.
+
 ## Logo and images
 
 `site/assets/logo-160.webp` / `logo-480.webp` / `logo-480.png` are the new logo cut
