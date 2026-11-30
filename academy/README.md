@@ -117,30 +117,34 @@ shown when the link is shared.
 on this domain and on lots-hub.web.app. `site/leaderboard/sw.js` stays on purpose:
 it removes the old leaderboard's offline cache from phones that had it.
 
-## Making www the main address (one-time, Firebase console)
+## Domains: making www the main address
 
-Firebase decides which of `lotuspickleballacademy.com` and
-`www.lotuspickleballacademy.com` is the main address. To make **www** the main
-one, so the address bar always shows `www.lotuspickleballacademy.com`:
+**Where things stand:** `lotuspickleballacademy.com` is connected to the
+**lotuspickleballacademy** Hosting site and shows this website.
+`www.lotuspickleballacademy.com` is still connected to the **lots-hub** site
+(the Lotus Hub apps). Until that's moved, a short script at the top of the
+Lotus Hub page (`/index.html` in the repo root) forwards anyone on www to the
+same page on `lotuspickleballacademy.com`. `SITE` in `build_pages.py` (the
+address in search-engine tags and the sitemap) is the bare domain for now.
 
-1. Open **console.firebase.google.com**, signed in with the academy Google
-   account. Open the **lots-hub** project.
-2. Go to **Build**, then **Hosting**. In the list of sites, open
-   **lotuspickleballacademy** (not lots-hub).
-3. Under **Custom domains**:
-   - If `www.lotuspickleballacademy.com` is listed and says it redirects,
-     open its menu (⋮), choose **Edit**, and turn the redirect **off**.
-   - If it isn't listed, tap **Add custom domain**, type
-     `www.lotuspickleballacademy.com`, leave the redirect **off**, and add the
-     DNS record it shows in Squarespace (**Domains**, then
-     **lotuspickleballacademy.com**, then **DNS Settings**, then **Add record**;
-     the Host is `www`).
-4. Open the menu (⋮) on `lotuspickleballacademy.com`, choose **Edit**, turn on
-   **Redirect to an existing website**, and pick
+**To move www and make it the main address** (Firebase console, signed in
+with the academy Google account, project **lots-hub**, then **Hosting**):
+
+1. Open the **lots-hub** site, then **Custom domains**. On
+   `www.lotuspickleballacademy.com`, open the menu (⋮) and remove it.
+2. Open the **lotuspickleballacademy** site, tap **Add custom domain**, type
+   `www.lotuspickleballacademy.com`, and leave "redirect" **off**.
+3. Firebase lists DNS records for www. In Squarespace (**Domains**, then
+   **lotuspickleballacademy.com**, then **DNS Settings**), make the `www`
+   records match exactly: edit or delete the old `www` ones, and add any TXT
+   record it asks for.
+4. Wait until www shows **Connected** and its certificate is ready. That can
+   take a few hours, and www may show a security warning in the meantime;
+   the bare domain keeps working the whole time.
+5. On `lotuspickleballacademy.com` (same site), open the menu (⋮), choose
+   **Edit**, turn on **Redirect to an existing website**, and pick
    `www.lotuspickleballacademy.com`.
-5. Wait until both show **Connected**. DNS changes can take a few hours, and
-   the padlock certificate up to a day.
-
-After that, both `lotuspickleballacademy.com` and
-`lotuspickleballacademy.web.app` lead to the www address. The pages already
-tell search engines that www is the main address.
+6. In the code: set `SITE` in `build_pages.py` to
+   `https://www.lotuspickleballacademy.com` and rebuild, point the lots-hub
+   redirects in `firebase.json` at www, and remove the forwarding script from
+   the root `index.html`.

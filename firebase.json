@@ -23,37 +23,37 @@
       "redirects": [
         {
           "source": "/lotus",
-          "destination": "https://www.lotuspickleballacademy.com/",
+          "destination": "https://lotuspickleballacademy.com/",
           "type": 301
         },
         {
           "source": "/lotus/**",
-          "destination": "https://www.lotuspickleballacademy.com/",
+          "destination": "https://lotuspickleballacademy.com/",
           "type": 301
         },
         {
           "source": "/lotusoctoberchallenge",
-          "destination": "https://www.lotuspickleballacademy.com/",
+          "destination": "https://lotuspickleballacademy.com/",
           "type": 301
         },
         {
           "source": "/lotusoctoberchallenge/**",
-          "destination": "https://www.lotuspickleballacademy.com/",
+          "destination": "https://lotuspickleballacademy.com/",
           "type": 301
         },
         {
           "source": "/leaderboard",
-          "destination": "https://www.lotuspickleballacademy.com/",
+          "destination": "https://lotuspickleballacademy.com/",
           "type": 301
         },
         {
           "source": "/leaderboard/",
-          "destination": "https://www.lotuspickleballacademy.com/",
+          "destination": "https://lotuspickleballacademy.com/",
           "type": 301
         },
         {
           "source": "/leaderboard/index.html",
-          "destination": "https://www.lotuspickleballacademy.com/",
+          "destination": "https://lotuspickleballacademy.com/",
           "type": 301
         }
       ]

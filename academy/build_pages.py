@@ -3,7 +3,11 @@
 import os, json
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what gets published
-SITE = "https://www.lotuspickleballacademy.com"
+# The address search engines and shared links should use. It's the bare
+# domain while www.lotuspickleballacademy.com is still attached to the lots-hub
+# Hosting site; switch to "https://www.lotuspickleballacademy.com" once www is
+# moved to the lotuspickleballacademy site (academy/README.md).
+SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 V = "3"  # bump after changing site.css or site.js so browsers fetch the new files
