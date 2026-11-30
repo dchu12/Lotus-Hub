@@ -66,9 +66,10 @@ p { margin: 0 0 1em; }
 .site-head.scrolled { border-bottom-color: var(--line); }
 .head-in { display: flex; align-items: center; gap: 16px; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; margin-right: auto; }
-.brand img { width: 48px; }
-.brand span { font-size: .88rem; line-height: 1.15; }
-.brand b { display: block; font: 600 1.2rem/1 var(--serif); letter-spacing: -.01em; }
+.brand img { width: 50px; }
+/* Wordmark lockup: bold burgundy LOTUS over a small, tracked PICKLEBALL ACADEMY */
+.brand span { font: 600 .66rem/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--charcoal); }
+.brand b { display: block; font: 700 1.45rem/1 var(--serif); letter-spacing: .02em; color: var(--burgundy); margin-bottom: 3px; }
 .nav { display: flex; align-items: center; gap: 4px; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; padding: 8px 12px; border-radius: 999px; }
 .nav a:hover { background: var(--soft); }
@@ -184,7 +185,8 @@ section { padding: 56px 0; }
 .site-foot a:hover { color: var(--brand); text-decoration: underline; }
 .foot-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
 .foot-brand img { width: 52px; }
-.foot-brand b { font: 600 1.2rem/1.1 var(--serif); }
+.foot-brand span { font: 600 .66rem/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.foot-brand b { display: block; font: 700 1.45rem/1 var(--serif); letter-spacing: .02em; color: var(--ivory); margin-bottom: 3px; }
 .copy { color: var(--muted); font-size: .85rem; margin-top: 20px; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
