@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "10"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "11"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -372,9 +372,9 @@ next_up() + f'''<section class="hero">
       <h2>Learn. Play. Experience.</h2>
     </div>
     <div class="pillars">
-      <article>{icon("learn")}<p class="label">Learn</p><h3>Lotus Academy</h3><p>From your very first rally to sharper strategy: private and group lessons, drilling and player development.</p><a class="more" href="/lessons/">Explore lessons</a></article>
-      <article>{icon("play")}<p class="label">Play</p><h3>Lotus Community</h3><p>Social Play, Ranked Play and community challenges. Show up, play, and leave with new friends.</p><a class="more" href="/socials/">Join a social</a></article>
-      <article>{icon("experience")}<p class="label">Experience</p><h3>Lotus Experiences</h3><p>Signature events that mix pickleball with music, food and culture. Bring friends who've never played.</p><a class="more" href="/events/">Explore upcoming events</a></article>
+      <article>{icon("learn")}<h3>Lotus Academy</h3><p>From your very first rally to sharper strategy: private and group lessons, drilling and player development.</p><a class="more" href="/lessons/">Explore lessons</a></article>
+      <article>{icon("play")}<h3>Lotus Community</h3><p>Social Play, Ranked Play and community challenges. Show up, play, and leave with new friends.</p><a class="more" href="/socials/">Join a social</a></article>
+      <article>{icon("experience")}<h3>Lotus Experiences</h3><p>Signature events that mix pickleball with music, food and culture. Bring friends who've never played.</p><a class="more" href="/events/">Explore upcoming events</a></article>
     </div>
   </div>
 </section>
@@ -671,7 +671,7 @@ head_block("First Rally · New to pickleball", "Never played? <em>Start here.</e
 </section>
 <section>
   <div class="wrap">
-    <div class="section-head"><p class="kicker">What happens</p><hr class="rule"><h2>Your first rally, <em>step by step</em></h2></div>
+    <div class="section-head"><p class="kicker">What happens</p><hr class="rule"><h2>Your First Rally, step by step</h2></div>
     <ol class="steps grid two">
       <li><h3>Arrive and say hi</h3><p>We'll welcome you, get you a paddle if you need one, and introduce you to the group.</p></li>
       <li><h3>Learn the basics</h3><p>How to hold the paddle, serve, return and score, and what the "kitchen" is.</p></li>

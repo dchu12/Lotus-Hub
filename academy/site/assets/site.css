@@ -35,7 +35,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--sans); }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--brand); text-underline-offset: 3px; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; letter-spacing: -.015em; margin: 0 0 .5em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .5em; text-wrap: balance; }
 h1 { font-size: clamp(2.3rem, 6vw, 4rem); }
 h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
 h3 { font-size: 1.3rem; font-weight: 600; }
@@ -198,7 +198,6 @@ section { padding: 56px 0; }
 
 /* Learn · Play · Experience */
 .pillars .card { padding: 28px 24px; }
-.pillars .label { font: 700 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin: 0 0 8px; }
 .pillars .card a.more { margin-top: auto; padding-top: 10px; font-weight: 600; text-decoration: none; }
 .pillars .card a.more::after { content: " \2192"; }
 .pillars .card a.more:hover { text-decoration: underline; }
@@ -373,3 +372,9 @@ section { padding: 56px 0; }
 .deep :focus-visible, .band :focus-visible, .site-foot :focus-visible, .next-up :focus-visible, .sticky-cta :focus-visible, .link-btn.primary:focus-visible { outline-color: var(--gold); }
 /* The red logo sits on an ivory tile in the dark footer so it stays vivid */
 .site-foot .foot-brand img { width: 60px; background: var(--ivory); border-radius: 16px; padding: 7px 6px; box-sizing: border-box; }
+
+/* Labels are burgundy everywhere, including inside cards */
+.card .kicker { color: var(--brand); }
+/* Bold lead-ins read darker than the paragraph around them */
+.muted b, .muted strong { color: var(--ink); }
+.deep .muted b, .deep .muted strong { color: var(--on-dark); }
