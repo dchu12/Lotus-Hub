@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    // www.lotuspickleballacademy.com is still connected to this Hosting site
+    // (lots-hub) in the Firebase console. Visitors there want the academy
+    // website, which lives on the lotuspickleballacademy site, so send them
+    // to the same path on lotuspickleballacademy.com. Remove once www is
+    // moved to the lotuspickleballacademy site (see academy/README.md).
+    if (location.hostname === "www.lotuspickleballacademy.com") {
+      location.replace("https://lotuspickleballacademy.com" + location.pathname + location.search + location.hash);
+    }
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
