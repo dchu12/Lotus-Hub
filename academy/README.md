@@ -7,7 +7,7 @@ CSS and a little JavaScript, with no build tools or frameworks. Every merge to
 
 ## Pages
 
-Positioning: **Where pickleball meets culture & community.** The home page
+Motto: **Bringing people together through pickleball.** The home page
 introduces the three customer experiences, **Learn. Play. Experience.**
 
 | URL | File | Division |

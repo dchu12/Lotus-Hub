@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "3"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "4"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -214,7 +214,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
     <div class="foot-in">
       <div>
         <div class="foot-brand"><img src="/assets/logo-160.webp" alt="" width="160" height="124"><b>Lotus Pickleball Academy</b></div>
-        <p class="muted">Where pickleball meets culture &amp; community. Toronto, Ontario.</p>
+        <p class="muted">Bringing people together through pickleball. Toronto, Ontario.</p>
         <p><a href="{IG}" target="_blank" rel="noopener">Instagram @lotuspickleballacademy_to</a></p>
       </div>
       <div>
@@ -241,10 +241,10 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
 # ================================================================= Home
 org = {"@context": "https://schema.org", "@type": "SportsOrganization", "name": "Lotus Pickleball Academy",
        "url": SITE + "/", "logo": SITE + "/assets/logo-480.png", "sport": "Pickleball",
-       "slogan": "Where pickleball meets culture & community",
+       "slogan": "Bringing people together through pickleball",
        "description": "A Toronto pickleball community: lessons, social and ranked play, and signature cultural events.",
        "areaServed": "Toronto, Ontario", "sameAs": [IG]}
-page("/", "Lotus Pickleball Academy · Where pickleball meets culture & community",
+page("/", "Lotus Pickleball Academy · Bringing people together through pickleball",
      "Pickleball lessons, socials and cultural events in Toronto. Learn the game, find your people and celebrate together. Everyone's welcome.",
 f'''<section class="hero">
   <div class="wrap">
@@ -252,7 +252,7 @@ f'''<section class="hero">
       <picture class="hero-logo"><source srcset="/assets/logo-480.webp" type="image/webp"><img src="/assets/logo-480.png" alt="Lotus Pickleball Academy logo: a red lotus holding a yellow pickleball" width="480" height="371"></picture>
       <div>
         <p class="kicker">Toronto · Pickleball, culture &amp; community</p>
-        <h1>Where pickleball meets <em>culture &amp; community.</em></h1>
+        <h1>Bringing people <em>together</em> through pickleball.</h1>
         <p class="lede">Learn the game, find your people and celebrate together, on and off the court. Everyone's welcome, whatever your age, background or level.</p>
         <div class="ctas"><a class="btn" href="/first-rally/">Find your First Rally</a><a class="btn ghost" href="/socials/">Join a social</a></div>
       </div>
@@ -630,7 +630,7 @@ f'''<section class="links-page">
   <div class="wrap">
     <picture class="links-logo"><source srcset="/assets/logo-480.webp" type="image/webp"><img src="/assets/logo-480.png" alt="" width="480" height="371"></picture>
     <h1>Lotus Pickleball Academy</h1>
-    <p class="muted">Where pickleball meets culture &amp; community · Toronto</p>
+    <p class="muted">Bringing people together through pickleball · Toronto</p>
     <nav class="link-list" aria-label="Quick links">{links_html}</nav>
   </div>
 </section>
