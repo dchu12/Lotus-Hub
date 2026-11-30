@@ -1,14 +1,21 @@
 /* Lotus Pickleball Academy — small site script (no dependencies). */
 (function () {
-  // Where every "Book" button goes. While this is empty, they open an
+  // Where each kind of button goes. While a link is empty, the button opens an
   // Instagram DM to the academy (the href already in the HTML). When a booking
-  // tool is ready (Calendly, Square, Acuity…), paste its link here, e.g.
-  //   var BOOKING_URL = "https://calendly.com/lotuspickleballacademy";
-  var BOOKING_URL = "";
+  // or sign-up page is ready, paste its link here, e.g.
+  //   lesson: "https://calendly.com/lotuspickleballacademy",
+  var LINKS = {
+    lesson: "",     // Book a lesson, Find your First Rally
+    social: "",     // Join a social
+    event: "",      // Event sign-ups ("Get notified")
+    corporate: "",  // Plan a corporate event
+    partner: "",    // Partner with Lotus
+  };
 
-  if (BOOKING_URL) {
-    document.querySelectorAll("a[data-book]").forEach(function (a) { a.href = BOOKING_URL; });
-  }
+  document.querySelectorAll("a[data-cta]").forEach(function (a) {
+    var url = LINKS[a.getAttribute("data-cta")];
+    if (url) a.href = url;
+  });
 
   // Mobile menu
   var btn = document.querySelector(".menu-btn"), nav = document.getElementById("site-nav");

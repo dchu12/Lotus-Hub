@@ -7,40 +7,68 @@ CSS and a little JavaScript, with no build tools or frameworks. Every merge to
 
 ## Pages
 
-| URL | File |
-|-----|------|
-| `/` | `site/index.html`: Home |
-| `/programs/` | `site/programs/index.html`: Programs & pricing |
-| `/about/` | `site/about/index.html`: About & coaches |
-| `/schedule/` | `site/schedule/index.html`: Schedule & FAQ |
-| anything else | `site/404.html` |
+Positioning: **Where pickleball meets culture & community.** The home page
+introduces the three customer experiences, **Learn. Play. Experience.**
+
+| URL | File | Division |
+|-----|------|----------|
+| `/` | `site/index.html` | Home: Learn · Play · Experience |
+| `/lessons/` | `site/lessons/index.html` | Lotus Academy: First Rally (`#first-rally`), Private, Group, Player Development, Drilling |
+| `/socials/` | `site/socials/index.html` | Lotus Community: Social Play, Ranked Play, Challenges, Gatherings |
+| `/events/` | `site/events/index.html` | Lotus Experiences: Purple Rally, Lunar Rally, Ramen Cup, Special Events |
+| `/corporate/` | `site/corporate/index.html` | Lotus Corporate: team building |
+| `/partnerships/` | `site/partnerships/index.html` | Lotus Partnerships |
+| `/about/` | `site/about/index.html` | Vision, mission, Sport · Culture · Community, Durian Danny & Lumpia Lou, coaches |
+| `/contact/` | `site/contact/index.html` | Ways to reach us and the general FAQ |
+| anything else | `site/404.html` | |
+
+The header shows the consumer pages (Lessons, Socials, Events, About,
+Contact, and Book a lesson). Corporate and Partnerships are under "For
+organisations" in the phone menu, in the footer, and in a small section at
+the bottom of the home page, so they're easy to find without competing with
+the consumer offers. The old `/programs/` and `/schedule/` links redirect to
+`/lessons/` and `/contact/`.
 
 The pages are written by **`build_pages.py`**, which holds all the text and
-the shared header and footer. To change wording, prices, coaches or FAQ
-answers, edit `build_pages.py` and run `python3 academy/build_pages.py`, then
-commit the regenerated HTML with it. Don't edit the HTML files by hand; the
-next run would overwrite them.
+the shared header and footer. To change wording, prices, events, coaches or
+FAQ answers, edit `build_pages.py` and run `python3 academy/build_pages.py`,
+then commit the regenerated HTML with it. Don't edit the HTML files by hand;
+the next run would overwrite them.
 
-Styles are in `site/assets/site.css` ("Warm Studio": the logo's cream, Lotus red
-and gold; Fraunces headings and Inter text, both self-hosted in
-`site/assets/fonts/`). After changing `site.css` or `site.js`, bump `V` in
-`build_pages.py` so browsers fetch the new files.
+Look: deep burgundy `#710811`, champagne gold `#E4C477` and warm ivory
+`#FFF5E1`, with gold line-art icons (the `ICON` set in `build_pages.py`).
+Fraunces headings and Inter text are self-hosted in `site/assets/fonts/`.
+Styles are in `site/assets/site.css`. After changing `site.css` or `site.js`,
+bump `V` in `build_pages.py` so browsers fetch the new files.
 
-## The Book buttons
+## Buttons and sign-up links
 
-Every "Book" button links to an Instagram DM to @lotuspickleballacademy_to
-for now. When a booking tool is ready (Calendly, Square, Acuity…), put its
-link in `BOOKING_URL` at the top of `site/assets/site.js`. Every Book button on
-every page then opens it.
+Every call to action has a `data-cta` type: `lesson` (Book a lesson, Find your
+First Rally), `social`, `event`, `corporate` or `partner`. They all open an
+Instagram DM to @lotuspickleballacademy_to for now. When a booking or sign-up
+page is ready for one of them, put its link in `LINKS` at the top of
+`site/assets/site.js`, and every button of that type on every page switches
+to it.
 
 ## Still to fill in
 
-- **Prices**: every program shows "Pricing coming soon" (`PRICE` in
-  `build_pages.py`).
+- **Prices** for lessons ("Pricing coming soon", `PRICE` in `build_pages.py`).
+- **Event dates** ("Date to be announced" on the Events page).
 - **Coaches**: one "Coach profiles coming soon" card on the About page. Copy
   the card once per coach (name, role, bio, and a photo in `site/assets/`).
-- **Where and when**: the Schedule page says sessions run in Toronto and are
-  announced on Instagram. Add courts and regular times once they're set.
+- **Photos, testimonials and past event highlights.** There are none yet. Add
+  real photos of players and events first; they'll do more for the site than
+  anything else.
+- **Durian Danny and Lumpia Lou artwork** for the About page.
+- **Courts and regular times** once they're set.
+
+## Growing later
+
+The structure is meant to grow without a redesign. A new region (for example
+Lotus Pickleball Academy Asia) would be its own section under
+`/asia/` on this domain, with its own prices, links and Instagram, and a
+Toronto / Asia switch in the menu. Membership, merchandise and online
+payments would each be a new page plus a `LINKS` entry.
 
 ## Logo and images
 
