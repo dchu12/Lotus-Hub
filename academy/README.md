@@ -86,13 +86,22 @@ says **Book your First Rally** instead. Pages can turn it off with
 
 ## Still to fill in
 
-- **Prices** for lessons ("Pricing coming soon", `PRICE` in `build_pages.py`).
-- **Event dates** ("Date to be announced" on the Events page).
-- **Coaches**: one "Coach profiles coming soon" card on the About page. Copy
-  the card once per coach (name, role, bio, and a photo in `site/assets/`).
-- **Photos, testimonials and past event highlights.** There are none yet. Add
-  real photos of players and events first; they'll do more for the site than
-  anything else.
+These live at the top of `build_pages.py`. Anything left as `None` (or an
+empty list) simply isn't shown, so the site never says "coming soon".
+
+- **`PRICES`**: one per lesson type, e.g. `"private": "from $80 / hour"`.
+  Until every price is set, Lessons shows one "Ask us about rates" note.
+- **`EVENT_DATES`**: e.g. `"lunar-rally": "Saturday, February 6 · 7–10pm"`.
+  It shows on that event's card.
+- **`NEXT_UP`**: switches on the burgundy "Next up" strip at the top of
+  Home and Events, e.g. `{"title": "Lunar Rally", "when": "Sat, Feb 6",
+  "href": "/events/", "cta": "Get notified"}`. Set it back to `None` after
+  the event.
+- **`COACHES`**: the "Meet the coaches" section on About appears once there's
+  at least one, e.g. `{"name": "...", "role": "Head coach", "bio": "...",
+  "photo": "/assets/coach-name.webp"}` (no photo shows their initials).
+- **Photos, testimonials and past event highlights.** Real photos of players
+  and events will do more for the site than anything else.
 - **Durian Danny and Lumpia Lou artwork** for the About page.
 - **Courts and regular times** once they're set.
 
