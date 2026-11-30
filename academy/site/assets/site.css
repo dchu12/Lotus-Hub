@@ -312,7 +312,7 @@ section { padding: 56px 0; }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ph {
   background:
-    url("mark-160.webp") center / 56px auto no-repeat,
+    url("logo-160.webp") center / 60px auto no-repeat,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' fill='none' stroke='%23b89a56' stroke-width='1' opacity='.6'%3E%3Crect x='20' y='14' width='160' height='92'/%3E%3Cpath d='M100 14v92M70 14v92M130 14v92M20 60h50M130 60h50'/%3E%3C/svg%3E") center / 88% auto no-repeat,
     var(--white);
 }
@@ -369,3 +369,5 @@ section { padding: 56px 0; }
 .site-foot .muted, .site-foot .copy { color: var(--on-dark-muted); }
 /* Focus ring stays visible on burgundy */
 .deep :focus-visible, .band :focus-visible, .site-foot :focus-visible, .next-up :focus-visible, .sticky-cta :focus-visible, .link-btn.primary:focus-visible { outline-color: var(--gold); }
+/* The red logo sits on an ivory tile in the dark footer so it stays vivid */
+.site-foot .foot-brand img { width: 60px; background: var(--ivory); border-radius: 16px; padding: 7px 6px; box-sizing: border-box; }

@@ -141,10 +141,10 @@ name and the shot it wants. The slots are defined in `SHOTS` in
 
 ## Design notes
 
-- The header uses `mark-160.webp` (a flat burgundy-and-gold version of the
-  logo) and the Dark Burgundy footer uses `mark-light-160.webp` (gold and ivory). The full-colour logo
-  (`logo-*.webp`) is kept for the 404 and link pages, the app icons and social.
-  The flat mark is for light backgrounds only.
+- The site uses the official full-colour red logo everywhere
+  (`logo-160.webp`, `logo-480.webp`/`.png`). In the Dark Burgundy footer it
+  sits on a Warm Ivory tile so the red stays vivid. The photo placeholders
+  show it small in the middle.
 - Only the home headline uses the burgundy italic accent ("*together*"). The
   build strips `<em>` from every other h1 and h2.
 - Cards are kept for things you compare (lessons, events). Other sections
