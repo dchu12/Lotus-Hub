@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "7"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "8"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -293,7 +293,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
   <div class="wrap">
     <div class="foot-in">
       <div>
-        <div class="foot-brand"><img src="/assets/mark-160.webp" alt="" width="160" height="124"><b>Lotus Pickleball Academy</b></div>
+        <div class="foot-brand"><img src="/assets/mark-light-160.webp" alt="" width="160" height="124"><b>Lotus Pickleball Academy</b></div>
         <p class="muted">Bringing people together through pickleball. Toronto, Ontario.</p>
         <p><a href="{IG}" target="_blank" rel="noopener">Instagram @lotuspickleballacademy_to</a></p>
       </div>
@@ -410,8 +410,6 @@ next_up() + f'''<section class="hero">
   </div>
 </section>
 
-''' + signup_form("home", "Join the Lotus community", "Get an email when we announce new First Rallies, socials and signature events. Or follow along on Instagram.") + f'''
-
 <section class="orgs-row">
   <div class="wrap">
     <p class="kicker">For organisations</p>
@@ -420,7 +418,9 @@ next_up() + f'''<section class="hero">
       <a href="/partnerships/">{icon("partner")}<span><b>Partnerships</b>Sponsorships, activations and co-branded experiences</span></a>
     </div>
   </div>
-</section>''', ld(org), forms=True)
+</section>
+
+''' + signup_form("home", "Join the Lotus community", "Get an email when we announce new First Rallies, socials and signature events. Or follow along on Instagram."), ld(org), forms=True)
 
 # ================================================================= Lessons
 lesson_faq = [
