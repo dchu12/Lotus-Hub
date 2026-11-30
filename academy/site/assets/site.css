@@ -114,6 +114,9 @@ section { padding: 56px 0; }
 .ticks li { position: relative; padding-left: 26px; margin: 6px 0; }
 .ticks li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 12px; height: 7px; border-left: 2px solid var(--gold-ink); border-bottom: 2px solid var(--gold-ink); transform: rotate(-45deg); }
 .card .btn { align-self: flex-start; margin-top: 16px; }
+/* Buttons at the end of a card line up across a row of cards */
+.card > .btn:last-child { margin-top: auto; }
+.card > p + .btn:last-child, .card > .ticks + .btn:last-child { margin-top: auto; }
 
 /* Steps */
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }

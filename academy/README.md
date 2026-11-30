@@ -15,7 +15,7 @@ introduces the three customer experiences, **Learn. Play. Experience.**
 | `/` | `site/index.html` | Home: Learn · Play · Experience |
 | `/lessons/` | `site/lessons/index.html` | Lotus Academy: First Rally (`#first-rally`), Private, Group, Player Development, Drilling |
 | `/socials/` | `site/socials/index.html` | Lotus Community: Social Play, Ranked Play, Challenges, Gatherings |
-| `/events/` | `site/events/index.html` | Lotus Experiences: Purple Rally, Lunar Rally, Ramen Cup, Special Events |
+| `/events/` | `site/events/index.html` | Lotus Experiences: Purple Rally, Ramen Cup, Special Events |
 | `/corporate/` | `site/corporate/index.html` | Lotus Corporate: team building |
 | `/partnerships/` | `site/partnerships/index.html` | Lotus Partnerships |
 | `/about/` | `site/about/index.html` | Vision, mission, Sport · Culture · Community, Durian Danny & Lumpia Lou, coaches |
@@ -91,10 +91,10 @@ empty list) simply isn't shown, so the site never says "coming soon".
 
 - **`PRICES`**: one per lesson type, e.g. `"private": "from $80 / hour"`.
   Until every price is set, Lessons shows one "Ask us about rates" note.
-- **`EVENT_DATES`**: e.g. `"lunar-rally": "Saturday, February 6 · 7–10pm"`.
+- **`EVENT_DATES`**: e.g. `"purple-rally": "Saturday, March 14 · 7–10pm"`.
   It shows on that event's card.
 - **`NEXT_UP`**: switches on the burgundy "Next up" strip at the top of
-  Home and Events, e.g. `{"title": "Lunar Rally", "when": "Sat, Feb 6",
+  Home and Events, e.g. `{"title": "Purple Rally", "when": "Sat, Mar 14",
   "href": "/events/", "cta": "Get notified"}`. Set it back to `None` after
   the event.
 - **`COACHES`**: the "Meet the coaches" section on About appears once there's
