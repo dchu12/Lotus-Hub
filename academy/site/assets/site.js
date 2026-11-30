@@ -42,6 +42,24 @@
     onScroll();
   }
 
+  // Phones: the call-to-action bar slides up after the first screen and
+  // tucks away again at the footer (or near a form) so it never covers it.
+  var bar = document.querySelector(".sticky-cta");
+  if (bar) {
+    bar.hidden = false;
+    var past = false, blocked = false;
+    var update = function () { bar.classList.toggle("show", past && !blocked); };
+    window.addEventListener("scroll", function () { past = window.scrollY > window.innerHeight * 0.6; update(); }, { passive: true });
+    if ("IntersectionObserver" in window) {
+      var seen = new Set();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+        blocked = seen.size > 0; update();
+      });
+      document.querySelectorAll(".site-foot, .form-card").forEach(function (el) { io.observe(el); });
+    }
+  }
+
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();

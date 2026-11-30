@@ -133,6 +133,50 @@ service cloud.firestore {
       }
     }
 
+    // Academy website forms (www.lotuspickleballacademy.com). Anyone can
+    // submit (create only, no sign-in); only the academy account can read or
+    // delete, on /admin/ of the website. Each write must match the form's
+    // shape and stamp createdAt with the server time.
+    function isEmail(v) {
+      return v is string && v.size() <= 254 && v.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$');
+    }
+    function optText(d, k, n) {
+      return !(k in d) || (d[k] is string && d[k].size() <= n);
+    }
+    // "Get notified" sign-ups. consent must be true (Canada's anti-spam law
+    // needs express consent), and the wording they agreed to is kept with it.
+    match /academySignups/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'name', 'interests', 'source', 'consent', 'consentText', 'page', 'createdAt'])
+        && request.resource.data.keys().hasAll(['email', 'consent', 'consentText', 'createdAt'])
+        && isEmail(request.resource.data.email)
+        && request.resource.data.consent == true
+        && request.resource.data.consentText is string && request.resource.data.consentText.size() <= 300
+        && optText(request.resource.data, 'name', 80)
+        && optText(request.resource.data, 'source', 40)
+        && optText(request.resource.data, 'page', 100)
+        && (!('interests' in request.resource.data)
+            || (request.resource.data.interests is list && request.resource.data.interests.size() <= 8))
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isLeaderboardCoach();
+      allow update: if false;
+    }
+    // Corporate, partnership and general enquiries.
+    match /academyEnquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['kind', 'name', 'email', 'organisation', 'groupSize', 'dates', 'message', 'page', 'createdAt'])
+        && request.resource.data.keys().hasAll(['kind', 'name', 'email', 'message', 'createdAt'])
+        && request.resource.data.kind in ['corporate', 'partnership', 'general']
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && isEmail(request.resource.data.email)
+        && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 2000
+        && optText(request.resource.data, 'organisation', 120)
+        && optText(request.resource.data, 'groupSize', 40)
+        && optText(request.resource.data, 'dates', 120)
+        && optText(request.resource.data, 'page', 100)
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isLeaderboardCoach();
+      allow update: if false;
+    }
+
     // TapMenu — multi-tenant QR menu / link pages for local businesses.
     // Anyone (a customer scanning the QR) can READ a menu; only the signed-in
     // owner can create and edit their own. The doc id is the public slug used

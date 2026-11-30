@@ -19,7 +19,11 @@ introduces the three customer experiences, **Learn. Play. Experience.**
 | `/corporate/` | `site/corporate/index.html` | Lotus Corporate: team building |
 | `/partnerships/` | `site/partnerships/index.html` | Lotus Partnerships |
 | `/about/` | `site/about/index.html` | Vision, mission, Sport · Culture · Community, Durian Danny & Lumpia Lou, coaches |
-| `/contact/` | `site/contact/index.html` | Ways to reach us and the general FAQ |
+| `/contact/` | `site/contact/index.html` | Ways to reach us, enquiry form, general FAQ |
+| `/first-rally/` | `site/first-rally/index.html` | Landing page for first-timers (for Instagram and ads) |
+| `/links/` | `site/links/index.html` | Link-in-bio page: put `lotuspickleballacademy.com/links` in the Instagram bio |
+| `/privacy/` | `site/privacy/index.html` | Privacy notice for the forms |
+| `/admin/` | `site/admin/index.html` | Sign-ups and enquiries (academy account only; not linked or indexed) |
 | anything else | `site/404.html` | |
 
 The header shows the consumer pages (Lessons, Socials, Events, About,
@@ -49,6 +53,36 @@ Instagram DM to @lotuspickleballacademy_to for now. When a booking or sign-up
 page is ready for one of them, put its link in `LINKS` at the top of
 `site/assets/site.js`, and every button of that type on every page switches
 to it.
+
+## Forms, sign-ups and enquiries
+
+- **"Get notified"** (Home, Socials, Events, First Rally, Links) saves the
+  email, optional first name, interests, and the consent wording the person
+  ticked to Firestore `academySignups`. Ticking consent is required, which is
+  what Canada's anti-spam law (CASL) needs before you send marketing email.
+- **Enquiry forms** (Corporate, Partnerships, Contact) save to
+  `academyEnquiries`, with `kind` set to corporate, partnership or general.
+- `site/assets/forms.js` writes them through the Firestore REST API (no
+  Firebase library on public pages). A hidden "website" field catches spam
+  bots. If a save fails, the form offers an Instagram DM instead.
+- `firestore.rules` lets anyone create a submission of the right shape
+  (server timestamp included). Only the academy account can read or delete
+  them; nobody can edit them.
+- **Reading them:** open `/admin/` and sign in with the academy Google
+  account. Each tab can be downloaded as a CSV, e.g. to import the email list
+  into Mailchimp. Firebase only allows Google sign-in on addresses it trusts,
+  so add the website once: Firebase console, then **Authentication**, then
+  **Settings**, then **Authorized domains**, then add
+  `www.lotuspickleballacademy.com` and `lotuspickleballacademy.com`. (Until
+  then, the same data is in the Firebase console under **Firestore
+  Database**.)
+
+## Sticky "First Rally" bar (phones)
+
+On phones, a bar with **Find your First Rally** slides up after the first
+screen and tucks away at forms and the footer. On the First Rally page it
+says **Book your First Rally** instead. Pages can turn it off with
+`sticky=""` in `build_pages.py` (Links, Privacy and 404 do).
 
 ## Still to fill in
 
