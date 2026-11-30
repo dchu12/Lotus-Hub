@@ -1,0 +1,4 @@
+Fraunces (Undercase Type) and Inter (Rasmus Andersson) are licensed under the
+SIL Open Font License, Version 1.1: https://openfontlicense.org
+Files from the Fontsource packages @fontsource-variable/fraunces and
+@fontsource-variable/inter (Latin subset, variable weight).

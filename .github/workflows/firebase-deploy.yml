@@ -57,9 +57,9 @@ jobs:
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/service-account.json"
 
       # Second Hosting site for the custom domain lotuspickleballacademy.com
-      # (target "academy" in .firebaserc / firebase.json): its home page
-      # redirects to the challenge. Create it on first run; if that isn't
-      # possible (e.g. the site ID is taken), still deploy the main site.
+      # (target "academy" in .firebaserc / firebase.json): the academy
+      # website, served from the academy/ folder. Create it on first run; if
+      # that isn't possible (e.g. the site ID is taken), still deploy the main site.
       - name: Make sure the lotuspickleballacademy site exists
         id: academy
         env:
@@ -81,4 +81,4 @@ jobs:
       - name: Done
         run: |
           echo "Deployed → https://lots-hub.web.app  (tracker at /thank-you.html)"
-          echo "Custom-domain site → https://lotuspickleballacademy.web.app (home opens the challenge)"
+          echo "Academy website → https://www.lotuspickleballacademy.com (also https://lotuspickleballacademy.web.app)"
