@@ -20,10 +20,14 @@ app and its Coach Console:
 | 🏓 **Pickleball** | `/` (this app) | Open play, live roster & rankings |
 | 🎯 **Coach Console** | [`/coach/`](./coach/) | Schedule lessons, track students & DUPR goals, drill library, who-owes-you |
 | 🍽️ **TapMenu** | [`/menu/`](./menu/) | QR menus & link pages for local businesses |
-| 🏆 **Leaderboard** | [`/leaderboard/`](./leaderboard/) | Lotus Challenge leaderboard — DUPR improvement + community points |
 
 The Coach Console stores its data locally on the device (no server); the
-pickleball app, TapMenu, and the Leaderboard use Firebase.
+pickleball app and TapMenu use Firebase.
+
+The **Lotus Pickleball Academy website** (www.lotuspickleballacademy.com)
+lives in [`academy/`](./academy/) and is deployed to its own Hosting site;
+see [`academy/README.md`](./academy/README.md). The October Challenge
+leaderboard has been retired; its old links redirect to the website.
 
 > The `retirement/` and `trip-planner/` folders are separate, standalone apps
 > and are intentionally **not** part of this launcher.

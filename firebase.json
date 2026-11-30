@@ -11,169 +11,133 @@
         "**/node_modules/**",
         "functions/**",
         "docs/**",
-        "*.md"
-      ],
-      "headers": [
-        {
-          "source": "/lotus",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/lotus/**",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/lotusoctoberchallenge",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/lotusoctoberchallenge/**",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/leaderboard/**",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        }
+        "*.md",
+        "academy/**"
       ],
       "rewrites": [
         {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "redirects": [
+        {
           "source": "/lotus",
-          "destination": "/leaderboard/index.html"
+          "destination": "https://www.lotuspickleballacademy.com/",
+          "type": 301
         },
         {
           "source": "/lotus/**",
-          "destination": "/leaderboard/index.html"
+          "destination": "https://www.lotuspickleballacademy.com/",
+          "type": 301
         },
         {
           "source": "/lotusoctoberchallenge",
-          "destination": "/leaderboard/index.html"
+          "destination": "https://www.lotuspickleballacademy.com/",
+          "type": 301
         },
         {
           "source": "/lotusoctoberchallenge/**",
-          "destination": "/leaderboard/index.html"
+          "destination": "https://www.lotuspickleballacademy.com/",
+          "type": 301
         },
         {
-          "source": "/leaderboard/**",
-          "destination": "/leaderboard/index.html"
+          "source": "/leaderboard",
+          "destination": "https://www.lotuspickleballacademy.com/",
+          "type": 301
         },
         {
-          "source": "**",
-          "destination": "/index.html"
+          "source": "/leaderboard/",
+          "destination": "https://www.lotuspickleballacademy.com/",
+          "type": 301
+        },
+        {
+          "source": "/leaderboard/index.html",
+          "destination": "https://www.lotuspickleballacademy.com/",
+          "type": 301
         }
       ]
     },
     {
       "target": "academy",
-      "public": ".",
+      "public": "academy/site",
+      "cleanUrls": true,
       "ignore": [
-        "firebase.json",
-        ".firebaserc",
-        "firestore.rules",
-        "**/.git/**",
-        "**/node_modules/**",
-        "functions/**",
-        "docs/**",
-        "*.md"
-      ],
-      "headers": [
-        {
-          "source": "/lotus",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/lotus/**",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/lotusoctoberchallenge",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/lotusoctoberchallenge/**",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/leaderboard/**",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        }
+        "**/.*"
       ],
       "redirects": [
         {
-          "source": "/",
-          "destination": "/lotusoctoberchallenge",
-          "type": 302
-        }
-      ],
-      "rewrites": [
-        {
           "source": "/lotus",
-          "destination": "/leaderboard/index.html"
+          "destination": "/",
+          "type": 301
         },
         {
           "source": "/lotus/**",
-          "destination": "/leaderboard/index.html"
+          "destination": "/",
+          "type": 301
         },
         {
           "source": "/lotusoctoberchallenge",
-          "destination": "/leaderboard/index.html"
+          "destination": "/",
+          "type": 301
         },
         {
           "source": "/lotusoctoberchallenge/**",
-          "destination": "/leaderboard/index.html"
+          "destination": "/",
+          "type": 301
         },
         {
-          "source": "/leaderboard/**",
-          "destination": "/leaderboard/index.html"
+          "source": "/leaderboard",
+          "destination": "/",
+          "type": 301
+        },
+        {
+          "source": "/leaderboard/",
+          "destination": "/",
+          "type": 301
+        },
+        {
+          "source": "/leaderboard/index.html",
+          "destination": "/",
+          "type": 301
+        }
+      ],
+      "headers": [
+        {
+          "source": "/assets/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=604800"
+            }
+          ]
+        },
+        {
+          "source": "/assets/fonts/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=31536000, immutable"
+            }
+          ]
+        },
+        {
+          "source": "**/*.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "/leaderboard/sw.js",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
         }
       ]
     }

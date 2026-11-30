@@ -1,13 +1,13 @@
 /* Lotus Hub launcher service worker — installable + offline.
    Network-first for same-origin GETs, cache fallback when offline.
    Only manages caches under its own prefix so it never touches the other apps. */
-var CACHE = "lotus-hub-v2";
+var CACHE = "lotus-hub-v3";
 var CACHE_PREFIX = "lotus-hub-";
 var ASSETS = [
   "./",
   "./index.html",
   "./styles.css?v=1",
-  "./app.js?v=2",
+  "./app.js?v=3",
   "./manifest.webmanifest",
   "./icon.svg",
   "/firebase-config.js",
