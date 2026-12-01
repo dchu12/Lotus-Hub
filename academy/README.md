@@ -144,7 +144,7 @@ empty list) simply isn't shown, so the site never says "coming soon".
   Until every price is set, Lessons shows one "Ask us about rates" note.
 - **`EVENT_DATES`**: e.g. `"purple-rally": "Saturday, March 14 · 7–10pm"`.
   It shows on that event's card.
-- **`EVENT_VENUES`**: e.g. `"purple-rally": "Downsview Pickleplex"`. Shows
+- **`EVENT_VENUES`**: e.g. `"purple-rally": "Pickleplex Social Club – Downsview"`. Shows
   with a map pin on that event's card (Home and Events).
 - **`NEXT_UP`**: switches on the burgundy "Next up" strip at the top of
   Home and Events, e.g. `{"title": "Purple Rally", "when": "Sat, Mar 14",
