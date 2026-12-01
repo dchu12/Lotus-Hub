@@ -556,7 +556,7 @@ next_up() + f'''<section class="hero">
 # ================================================================= Lessons
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
- ("Which lesson is right for me?", "Private lessons give you one-on-one attention. Group lessons are great with friends or players at a similar level. Player Development and Drilling Sessions are for players who want to keep improving. Not sure? Send us a message and we'll recommend one."),
+ ("Which lesson is right for me?", "Private lessons give you one-on-one attention. Group lessons are great with friends or players at a similar level. Lotus Rise (our player development program) and Drilling Sessions are for players who want to keep improving. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
  ("Do I need a DUPR rating?", "No. DUPR only matters for Ranked Play. Lessons are open to everyone."),
  ("How long is a lesson?", "First Rally and private lessons are 1 hour. For other programs, ask us when you book."),
@@ -582,7 +582,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
     <div class="grid two lesson-grid">
       {card("private", "Private Lessons", "One-on-one coaching focused entirely on your game.", length("private") + best("working on specific shots") + ticks(["Your coach's full attention", "Work on the shots that matter to you", "Beginner and low intermediate"]) + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
       {card("group", "Group Lessons", "Coaching for small groups of players at a similar level.", best("learning with friends or players at your level") + ticks(["Coaching plus lots of game play", "A fun, social way to improve"]) + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
-      {card("develop", "Player Development", "Progressive training to build your technique, consistency and game strategy.", best("players ready for a structured plan") + ticks(["A plan that builds week to week", "Technique, consistency and strategy"]) + price("development") + cta("Book player development", "lesson", "btn sm", "development"))}
+      {card("develop", "Lotus Rise", "Our player development program: progressive training to build your technique, consistency and game strategy.", best("players ready for a structured plan") + ticks(["A plan that builds week to week", "Technique, consistency and strategy"]) + price("development") + cta("Book Lotus Rise", "lesson", "btn sm", "development"))}
       {card("drill", "Drilling Sessions", "Focused practice on one pickleball skill at a time.", best("sharpening a skill with lots of reps") + ticks(["Dinks, drives, drops, resets and more", "Turn practice into habits you use in games"]) + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
     </div>
     <div class="how-book">
@@ -886,7 +886,7 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
 
 # ================================================================= Book a session
 BOOK_OPTIONS = [("first-rally", "First Rally (never played)"), ("private", "Private lesson"), ("group", "Group lesson"),
-                ("development", "Player development"), ("drilling", "Drilling session"), ("social", "Social Play"),
+                ("development", "Lotus Rise (player development)"), ("drilling", "Drilling session"), ("social", "Social Play"),
                 ("ranked", "Ranked Play"), ("unsure", "Not sure yet")]
 LEVELS = [("", "Choose one (optional)"), ("new", "Never played"), ("beginner", "Beginner"), ("intermediate", "Intermediate"), ("advanced", "Advanced")]
 book_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in BOOK_OPTIONS)
