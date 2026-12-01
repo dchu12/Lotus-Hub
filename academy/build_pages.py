@@ -50,7 +50,7 @@ PHOTO_DIR = os.path.join(ROOT, "assets", "photos")
 SHOTS = {
     # slot: (page, what to shoot, shape)
     "home-hero": ("Home, top", "Smiling players in Lotus shirts on court with paddles. Portrait (4:5), natural light.", "4/5"),
-    "home-first-rally": ("Home, New to pickleball", "A coach showing a first-timer how to hold the paddle or serve.", "4/3"),
+    "home-first-rally": ("Home, New to pickleball", "Players tapping paddles over the net before a game. Landscape.", "4/3"),
     "home-moment-1": ("Home, Moments gallery", "A high-five or celebration after a point.", "1/1"),
     "home-moment-2": ("Home, Moments gallery", "A group photo after a social.", "1/1"),
     "home-moment-3": ("Home, Moments gallery", "Close-up: paddle and ball, or someone's first serve.", "1/1"),
@@ -380,7 +380,7 @@ next_up() + f'''<section class="hero">
 
 <section class="newbie">
   <div class="wrap split">
-    {photo("home-first-rally", "A Lotus coach showing a first-timer how to serve")}
+    {photo("home-first-rally", "Four smiling players tapping paddles over the net before a game")}
     <div>
       <p class="kicker">New to pickleball?</p>
       <hr class="rule">
