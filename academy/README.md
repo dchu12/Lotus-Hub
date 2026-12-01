@@ -20,15 +20,16 @@ introduces the three customer experiences, **Learn. Play. Experience.**
 | `/partnerships/` | `site/partnerships/index.html` | Lotus Partnerships |
 | `/about/` | `site/about/index.html` | Vision, mission, Sport · Culture · Community, Durian Danny & Lumpia Lou, coaches |
 | `/contact/` | `site/contact/index.html` | Ways to reach us, enquiry form, general FAQ |
+| `/book/` | `site/book/index.html` | Booking request form (every lesson, First Rally and social button leads here) |
 | `/first-rally/` | `site/first-rally/index.html` | Landing page for first-timers (for Instagram and ads) |
 | `/links/` | `site/links/index.html` | Link-in-bio page: put `lotuspickleballacademy.com/links` in the Instagram bio |
 | `/privacy/` | `site/privacy/index.html` | Privacy notice for the forms |
-| `/admin/` | `site/admin/index.html` | Sign-ups and enquiries (academy account only; not linked or indexed) |
+| `/admin/` | `site/admin/index.html` | Booking requests, sign-ups, enquiries and visitor stats (academy account only; not linked or indexed) |
 | anything else | `site/404.html` | |
 
 The header shows the consumer pages (Lessons, Socials, Events, About,
-Contact, and Book a lesson). Corporate and Partnerships are under "For
-organisations" in the phone menu, in the footer, and in a small section at
+Contact, and Try pickleball). Corporate and Partnerships are under "For
+organizations" in the phone menu, in the footer, and in a small section at
 the bottom of the home page, so they're easy to find without competing with
 the consumer offers. The old `/programs/` and `/schedule/` links redirect to
 `/lessons/` and `/contact/`.
@@ -62,12 +63,21 @@ bump `V` in `build_pages.py` so browsers fetch the new files.
 
 ## Buttons and sign-up links
 
-Every call to action has a `data-cta` type: `lesson` (Book a lesson, Find your
-First Rally), `social`, `event`, `corporate` or `partner`. They all open an
-Instagram DM to @lotuspickleballacademy_to for now. When a booking or sign-up
-page is ready for one of them, put its link in `LINKS` at the top of
-`site/assets/site.js`, and every button of that type on every page switches
-to it.
+Every call to action has a `data-cta` type, set by `cta()` in
+`build_pages.py`:
+
+- `lesson` and `social` buttons go to the booking form at `/book/`, with
+  the program already picked (e.g. `/book/?for=private`; the options are
+  `first-rally`, `private`, `group`, `development`, `drilling`, `social`,
+  `ranked`).
+- `event`, `corporate` and `partner` buttons, and "Message us", open an
+  Instagram DM to @lotuspickleballacademy_to.
+
+To send every button of one type somewhere else (say, an online booking
+system later), put its link in `LINKS` at the top of `site/assets/site.js`.
+
+The header button is **Try pickleball** (to `/first-rally/`); on the First
+Rally page itself it's **Book your spot** (to `/book/?for=first-rally`).
 
 ## Forms, sign-ups and enquiries
 
@@ -75,6 +85,9 @@ to it.
   email, optional first name, interests, and the consent wording the person
   ticked to Firestore `academySignups`. Ticking consent is required, which is
   what Canada's anti-spam law (CASL) needs before you send marketing email.
+- **Booking requests** (`/book/`) save the session they want, name, email,
+  and optional phone, level, group size, availability and message to
+  `academyBookings`. Reply by email to confirm a time, place and price.
 - **Enquiry forms** (Corporate, Partnerships, Contact) save to
   `academyEnquiries`, with `kind` set to corporate, partnership or general.
 - `site/assets/forms.js` writes them through the Firestore REST API (no
@@ -91,6 +104,29 @@ to it.
   `www.lotuspickleballacademy.com` and `lotuspickleballacademy.com`. (Until
   then, the same data is in the Firebase console under **Firestore
   Database**.)
+
+## Visitor stats
+
+`site/assets/site.js` keeps simple, anonymous counts in Firestore
+`academyStats`, with no cookies and nothing personal. Each document is one
+counter (`n`) named `day_kind_page_what`:
+
+- `2026-12-01_view_lessons_instagram`: page views. A browser counts each page
+  once a day. "What" is where the visit came from: `google`, `instagram`,
+  `facebook`, `bing`, `linktree`, `tiktok`, `direct`, `internal` (another
+  page on this site) or `other`.
+- `2026-12-01_click_lessons_book-private`: button taps (`instagram-dm`,
+  `book-first-rally`, `notify`, ...). Sent forms count as `submit-<kind>`.
+
+**Track your own links** by adding `?src=` with any short name, e.g.
+`lotuspickleballacademy.com/first-rally/?src=flyer` on a printed QR code or
+`/links/?src=ig-bio` in the Instagram bio. The name shows under "Where
+visitors came from" on `/admin/` (Visitor stats tab: views by page, source
+and day, and button clicks, for the last 7, 30 or 90 days).
+
+Counting only runs on the live domain and skips search-engine bots. The
+rules only allow adding one at a time, so anyone could nudge a count up, but
+nobody can read, edit or delete the numbers except the academy account.
 
 ## Sticky "First Rally" bar (phones)
 
@@ -115,8 +151,13 @@ empty list) simply isn't shown, so the site never says "coming soon".
 - **`COACHES`**: the "Meet the coaches" section on About appears once there's
   at least one, e.g. `{"name": "...", "role": "Head coach", "bio": "...",
   "photo": "/assets/coach-name.webp"}` (no photo shows their initials).
-- **Photos, testimonials and past event highlights.** Real photos of players
-  and events will do more for the site than anything else.
+- **`TESTIMONIALS`**: a "What players say" section appears on Home (and
+  "What first-timers say" on First Rally) once there's at least one, e.g.
+  `{"quote": "Came knowing nobody, now I play every week.", "name": "Mia",
+  "detail": "Started at First Rally"}`. Three reads best. Ask before using
+  someone's words and first name.
+- **Photos and past event highlights.** Real photos of players and events
+  will do more for the site than anything else.
 - **Durian Danny and Lumpia Lou artwork** for the About page.
 - **Courts and regular times** once they're set.
 

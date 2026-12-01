@@ -176,6 +176,34 @@ service cloud.firestore {
       allow read, delete: if isLeaderboardCoach();
       allow update: if false;
     }
+    // Booking requests from /book/ (lessons, First Rally, socials).
+    match /academyBookings/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['kind', 'level', 'people', 'name', 'email', 'phone', 'times', 'message', 'page', 'createdAt'])
+        && request.resource.data.keys().hasAll(['kind', 'name', 'email', 'createdAt'])
+        && request.resource.data.kind in ['first-rally', 'private', 'group', 'development', 'drilling', 'social', 'ranked', 'unsure']
+        && (!('level' in request.resource.data) || request.resource.data.level in ['new', 'beginner', 'intermediate', 'advanced'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && isEmail(request.resource.data.email)
+        && optText(request.resource.data, 'people', 40)
+        && optText(request.resource.data, 'phone', 30)
+        && optText(request.resource.data, 'times', 200)
+        && optText(request.resource.data, 'message', 1000)
+        && optText(request.resource.data, 'page', 100)
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isLeaderboardCoach();
+      allow update: if false;
+    }
+    // Anonymous visit counts (no cookies, nothing personal): one document per
+    // day, kind, page and source/target, e.g. 2026-12-01_view_home_instagram,
+    // holding only a counter n that can go up by one at a time.
+    match /academyStats/{id} {
+      allow create: if id.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_(view|click)_[a-z0-9-]{1,40}_[a-z0-9-]{1,40}$')
+        && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n == 1;
+      allow update: if request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n == resource.data.n + 1;
+      allow read, delete: if isLeaderboardCoach();
+    }
 
     // TapMenu — multi-tenant QR menu / link pages for local businesses.
     // Anyone (a customer scanning the QR) can READ a menu; only the signed-in

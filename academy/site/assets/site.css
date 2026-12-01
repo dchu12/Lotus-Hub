@@ -424,3 +424,11 @@ section { padding: 56px 0; }
   .stand-for .card h3 { margin: 0; font-size: 1.25rem; }
   .stand-for .card p { grid-column: 1 / -1; margin: 10px 0 0; }
 }
+
+/* Testimonials (Home, First Rally): shown once TESTIMONIALS in build_pages.py has quotes */
+.testimonials .grid { align-items: stretch; }
+.quote { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px 22px; display: flex; flex-direction: column; gap: 14px; position: relative; }
+.quote::before { content: "\201C"; position: absolute; top: 6px; left: 18px; font: 600 3.4rem/1 var(--serif); color: var(--gold-muted); opacity: .55; }
+.quote blockquote { margin: 0; padding-top: 14px; font: 500 1.08rem/1.5 var(--serif); color: var(--charcoal); flex: 1; }
+.quote figcaption { font-size: .92rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+.quote figcaption b { color: var(--burgundy); font-weight: 600; }

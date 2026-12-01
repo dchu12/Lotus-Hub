@@ -6,11 +6,12 @@
 <title>Admin · Lotus Pickleball Academy</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="/assets/site.css?v=17">
+<link rel="stylesheet" href="/assets/site.css?v=18">
 <style>
   .admin { padding: 24px 0 60px; }
+  .admin [hidden] { display: none !important; }
   .admin .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-  .tabs { display: flex; gap: 6px; margin: 18px 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0; }
   .tabs button { font: 600 .95rem var(--sans); padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
   .tabs button[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #fff5e1; }
   .rows { display: grid; gap: 10px; }
@@ -22,6 +23,18 @@
   .row .del { justify-self: end; font: 600 .82rem var(--sans); color: var(--brand); background: none; border: 0; cursor: pointer; padding: 4px; }
   .pill { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--brand-dark); margin-right: 4px; }
   .empty { color: var(--muted); padding: 20px 0; }
+  .stat-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .stat-tiles div { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .stat-tiles b { display: block; font: 600 1.8rem var(--serif); color: var(--burgundy); }
+  .stat-tiles span { color: var(--muted); font-size: .88rem; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .stat-box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .stat-box h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .stat-box table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .stat-box th { text-align: left; font-weight: 500; padding: 4px 8px 4px 0; width: 45%; overflow-wrap: anywhere; }
+  .stat-box td { padding: 4px 0; }
+  .stat-box .num { text-align: right; font-variant-numeric: tabular-nums; width: 3.5em; font-weight: 600; }
+  .bar-fill { display: block; height: 8px; border-radius: 4px; background: var(--burgundy); opacity: .75; }
 </style>
 </head>
 <body>
@@ -32,16 +45,18 @@
       <div class="ctas" id="userBox"></div>
     </div>
     <div id="signedOut" hidden>
-      <h1>Sign-ups &amp; enquiries</h1>
+      <h1>Bookings, sign-ups &amp; stats</h1>
       <p class="muted">Sign in with the academy Google account to see what people have sent through the website.</p>
       <button class="btn" type="button" id="signInBtn">Sign in with Google</button>
       <p class="form-status err" id="authMsg" role="status"></p>
     </div>
     <div id="signedIn" hidden>
-      <h1>Sign-ups &amp; enquiries</h1>
+      <h1>Bookings, sign-ups &amp; stats</h1>
       <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tabSignups" aria-selected="true" aria-controls="panel">Email sign-ups <span id="nSignups"></span></button>
-        <button type="button" role="tab" id="tabEnquiries" aria-selected="false" aria-controls="panel">Enquiries <span id="nEnquiries"></span></button>
+        <button type="button" role="tab" id="tabBookings" aria-selected="true" aria-controls="panel">Booking requests <span id="nBookings"></span></button>
+        <button type="button" role="tab" id="tabSignups" aria-selected="false" aria-controls="panel">Email sign-ups <span id="nSignups"></span></button>
+        <button type="button" role="tab" id="tabEnquiries" aria-selected="false" aria-controls="panel">Inquiries <span id="nEnquiries"></span></button>
+        <button type="button" role="tab" id="tabStats" aria-selected="false" aria-controls="panel">Visitor stats</button>
       </div>
       <div class="ctas" style="margin-bottom:14px"><button class="btn sm ghost" type="button" id="csvBtn">Download as spreadsheet (CSV)</button></div>
       <p class="form-status err" id="loadMsg" role="status"></p>
@@ -52,6 +67,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
-<script src="/assets/admin.js?v=17"></script>
+<script src="/assets/admin.js?v=18"></script>
 </body>
 </html>
