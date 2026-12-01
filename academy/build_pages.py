@@ -519,7 +519,7 @@ next_up() + f'''<section class="hero">
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
  ("Which lesson is right for me?", "Private lessons give you one-on-one attention. Group lessons are great with friends or players at a similar level. Player Development and Drilling Sessions are for players who want to keep improving. Not sure? Send us a message and we'll recommend one."),
- ("What should I bring?", "Just sport shoes and water. Paddles are provided, or bring your own if you have one."),
+ ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
  ("Do I need a DUPR rating?", "No. DUPR only matters for Ranked Play. Lessons are open to everyone."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
@@ -711,7 +711,7 @@ general_faq = [
  ("Who is Lotus for?", "Everyone. People who have never played, recreational players at every level, people looking to make new friends, and anyone interested in culture and community. Lotus draws inspiration from Asian culture and welcomes everyone."),
  ("Where do you play?", "In Toronto. We confirm the court and time when you book or sign up."),
  ("How do I book or sign up?", "Use the buttons on our Lessons, Socials and Events pages, or send us a message on Instagram with what you're interested in."),
- ("I don't have a paddle. Can I still come?", "Yes. Paddles are provided, so just bring sport shoes and water."),
+ ("I don't have a paddle. Can I still come?", "Yes. Paddles are provided, so just bring sport shoes and a water bottle."),
  ("Do you run private or corporate events?", "Yes. See Corporate team building, or send us a message with your group size and dates."),
 ]
 page("/contact/", "Contact",
@@ -749,7 +749,7 @@ rally_faq = [
  ("I've never played any racket sport. Is that OK?", "Absolutely. First Rally is made for complete beginners. Pickleball is one of the easiest sports to pick up, and you'll be playing points on your first day."),
  ("Can I come on my own?", "Yes, and lots of people do. First Rally is a great way to meet other people who are new to the game."),
  ("Can I bring a friend?", "Of course. Tell us when you book so we can save you both a spot."),
- ("Do I need a paddle?", "No. Paddles are provided. Just bring sport shoes and water."),
+ ("Do I need a paddle?", "No. Paddles are provided. Just bring sport shoes and a water bottle."),
  ("What happens after First Rally?", "Most people jump into our Social Play sessions with the friends they've made, or book a lesson to keep improving."),
  ("How much does it cost?", "Rates depend on the session and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
@@ -762,7 +762,7 @@ head_block("First Rally · New to pickleball", "Never played? <em>Start here.</e
   <div class="wrap">
     <div class="section-head"><p class="kicker">How it works</p><hr class="rule"><h2>What to expect at First Rally</h2></div>
     <ol class="steps grid two">
-      <li><h3>Arrive and meet the group</h3><p>We'll greet you, hand you a paddle and introduce you to everyone. Just bring sport shoes and water.</p></li>
+      <li><h3>Arrive and meet the group</h3><p>We'll greet you, hand you a paddle and introduce you to everyone. Just bring sport shoes and a water bottle.</p></li>
       <li><h3>Learn the basics</h3><p>Grip, serve and scoring, plus the one rule everyone asks about: the kitchen.</p></li>
       <li><h3>Play real games</h3><p>Less talking, more playing. You'll be in your first game before you know it.</p></li>
       <li><h3>Keep playing</h3><p>Come back anytime for a social with the friends you've made.</p></li>
@@ -772,7 +772,7 @@ head_block("First Rally · New to pickleball", "Never played? <em>Start here.</e
 <section style="padding-top:0">
   <div class="wrap grid two">
     <article class="card">{icon("first")}<h3>Who it's for</h3>{ticks(["People who have never played", "Anyone curious about pickleball", "People looking to meet new friends", "All ages and backgrounds"])}</article>
-    <article class="card">{icon("gather")}<h3>What to bring</h3>{ticks(["Sport shoes", "Water", "No paddle needed: we provide one"])}{price("first-rally")}</article>
+    <article class="card">{icon("gather")}<h3>What to bring</h3>{ticks(["Sport shoes", "Water bottle", "No paddle needed: we provide one"])}{price("first-rally")}</article>
   </div>
 </section>
 {testimonials("What first-timers say")}<section>
