@@ -523,3 +523,8 @@ section { padding: 56px 0; }
 .card .meta-line, .start-banner .start-text > .meta-line { color: var(--brand); }
 .coach-text .ticks { margin: 14px 0 6px; }
 .coach-text .ticks li { color: var(--ink); }
+
+/* Home hero polish: phones sit the hero closer to the header; the
+   "or explore lessons" link is quieter than the main button */
+@media (max-width: 899px) { .hero { padding-top: 8px; } }
+.hero-ctas .text-link { font-weight: 500; font-size: .98rem; }
