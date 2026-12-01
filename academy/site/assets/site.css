@@ -31,7 +31,7 @@
   --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 88px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--sans); }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--brand); text-underline-offset: 3px; }
@@ -438,3 +438,23 @@ section { padding: 56px 0; }
 .nowrap { white-space: nowrap; }
 /* Phones: "New to pickleball?" text comes before its photo, so the hero photo and this one don't stack */
 @media (max-width: 859px) { .newbie .split > .photo { order: 2; } .hero { padding-bottom: 12px; } }
+
+/* Lotus Championship Wall (Events): photo + gold-trimmed plaque per title */
+.champ { display: grid; gap: 0; max-width: 960px; margin: 0 auto 20px; border: 1px solid rgba(228, 196, 119, .45); border-radius: var(--radius); overflow: hidden; background: rgba(255, 245, 225, .05); }
+.champ .photo { border-radius: 0; }
+.champ-plaque { padding: 28px 26px 30px; display: flex; flex-direction: column; justify-content: center; }
+.champ-plaque .icon { width: 44px; height: 44px; margin-bottom: 10px; }
+.champ-plaque .icon svg { width: 100%; height: 100%; }
+.champ-event { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
+.champ-plaque h3 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 6px; }
+.champ-when { color: var(--on-dark-muted); margin: 0 0 4px; }
+.champ-names { list-style: none; padding: 0; margin: 14px 0 0; display: grid; }
+.champ-names li { display: grid; gap: 2px; padding: 14px 0; border-top: 1px solid rgba(228, 196, 119, .35); }
+.champ-names li:last-child { border-bottom: 1px solid rgba(228, 196, 119, .35); }
+.champ-names b { font: 600 1.35rem/1.2 var(--serif); color: var(--ivory); }
+.champ-names span { color: var(--on-dark-muted); font-size: .95rem; }
+@media (min-width: 760px) {
+  .champ { grid-template-columns: 5fr 6fr; align-items: stretch; }
+  .champ .photo { height: 100%; }
+  .champ-plaque { padding: 40px 44px; }
+}
