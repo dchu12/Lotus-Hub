@@ -142,8 +142,10 @@ empty list) simply isn't shown, so the site never says "coming soon".
 
 - **`PRICES`**: one per lesson type, e.g. `"private": "from $80 / hour"`.
   Until every price is set, Lessons shows one "Ask us about rates" note.
-- **`EVENT_DATES`**: e.g. `"purple-rally": "Saturday, March 14 · 7–10pm"`.
-  It shows on that event's card.
+- **`EVENT_DATES`**: `(ISO date, day, time)`, e.g. `"purple-rally": ("2027-03-14",
+  "Saturday, March 14, 2027", "7–10 pm")`. Shows on that event's card; the day
+  after, it reads "Last held Saturday, March 14, 2027" on its own (site.js
+  updates it in the browser, so no rebuild is needed).
 - **`EVENT_VENUES`**: e.g. `"purple-rally": "Pickleplex Social Club – Downsview"`. Shows
   with a map pin on that event's card (Home and Events).
 - **`NEXT_UP`**: switches on the burgundy "Next up" strip at the top of
@@ -178,9 +180,10 @@ payments would each be a new page plus a `LINKS` entry.
 
 ## Photos
 
-Every page has photo slots (20 in all). Until a photo is added, a slot shows
-a gold court-line placeholder with the lotus mark, which looks intentional to
-visitors. **`PHOTOS.md`** lists every slot: where it is, what to shoot, and
+Every page has photo slots (20 in all). Empty slots stay out of sight: a
+page-top photo that's missing gives a text-only top, and the Home "Life at
+Lotus" gallery (`home-moment-1` to `-6`) only appears once at least 3 of its
+photos exist. Card photos that are missing show a court-line placeholder. **`PHOTOS.md`** lists every slot: where it is, what to shoot, and
 its shape. To add one, save it as `site/assets/photos/<slot>.webp` (or
 `.jpg`), about 1600px on the long side, and run the build; the slot switches
 to the photo. Add **`?photos=1`** to any page address to see each slot's
