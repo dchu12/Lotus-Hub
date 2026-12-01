@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "31"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "32"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -475,7 +475,7 @@ page("/", "Lotus Pickleball Academy · Pickleball in Toronto",
 next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">Pickleball in Toronto</p>
+      <p class="kicker">Lessons &middot; Socials &middot; Events in Toronto</p>
       <h1 class="keep-em">Bringing people <em>together</em> through pickleball.</h1>
       <p class="lede"><span class="nowrap">Learn the game.</span> <span class="nowrap">Find your people.</span> <span class="nowrap">Embrace the culture.</span> <span class="nowrap">Everyone's welcome!</span></p>
       <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a><a class="text-link" href="/lessons/">or explore lessons</a></div>
