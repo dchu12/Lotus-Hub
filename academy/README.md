@@ -152,9 +152,13 @@ empty list) simply isn't shown, so the site never says "coming soon".
   Home and Events, e.g. `{"title": "Purple Rally", "when": "Sat, Mar 14",
   "href": "/events/", "cta": "Get notified"}`. Set it back to `None` after
   the event.
-- **`COACHES`**: the "Meet the coaches" section on About appears once there's
-  at least one, e.g. `{"name": "...", "role": "Head coach", "bio": "...",
-  "photo": "/assets/coach-name.webp"}` (no photo shows their initials).
+- **`COACHES`**: the "Meet your coach" section on Lessons (with a Book a
+  private lesson button) and About. Each coach: `{"name": "Derek", "role":
+  "Founder &amp; Head Coach", "bio": "...", "slot": "coach-derek", "alt":
+  "..."}`, with the photo saved as `site/assets/photos/<slot>.webp` and the
+  slot listed in `SHOTS`. With two or more it says "Meet the coaches".
+- **`DURATIONS`**: session lengths shown with a clock on Lessons, e.g.
+  `"private": "1 hour"`; `None` hides it.
 - **`CHAMPIONS`**: the **Lotus Championship Wall** on Events (`/events/#champions`,
   linked from the Home events section). Add each new title at the top, e.g.
   `{"event": "Ramen Cup", "when": "Fall 2026", "photo": "champ-ramen-cup",

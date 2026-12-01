@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "30"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "31"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -40,6 +40,7 @@ ICON = {
     "spark": svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m6 6 2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'),
     "corporate": svg('<rect x="4" y="3.5" width="11" height="17" rx="1"/><path d="M15 9h4a1 1 0 0 1 1 1v10.5"/><path d="M7.5 7h4M7.5 10.5h4M7.5 14h4"/><path d="M3 20.5h18"/>'),
     "partner": svg('<path d="m3 12 4-4 3 1 2.5-1.5L17 8l4 4"/><path d="m7 8-1 7 3.5 3.5a1.4 1.4 0 0 0 2-2"/><path d="m11 18 1 1a1.4 1.4 0 0 0 2-2l-1-1"/><path d="m14 17 .5.5a1.4 1.4 0 0 0 2-2L13 12"/><path d="m17 8 1 7-1.5 1.5"/>'),
+    "clock": svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
     "mail": svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>'),
     "instagram": svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>'),
     "pin": svg('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
@@ -68,6 +69,7 @@ SHOTS = {
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
     "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally group shot under the purple balloon arch. Landscape.", "16/9"),
     "event-ramen-cup": ("Events + Home, Ramen Cup card", "Ramen Cup poster art or tournament play. Landscape.", "16/9"),
+    "coach-derek": ("Lessons + About, Meet your coach", "Derek coaching players at the net. Landscape (4:3).", "4/3"),
     "champ-ramen-cup": ("Events, Championship Wall", "Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5).", "4/5"),
     "event-special": ("Events + Home, Special Events card", "Any seasonal or partner event.", "16/9"),
     "corporate-hero": ("Corporate, top", "A team of colleagues playing and laughing together.", "4/3"),
@@ -178,6 +180,10 @@ def ld(obj):
 # ---- Things to fill in. Anything left as None simply isn't shown. ----------
 # Lesson prices, e.g. "$40 per person" or "from $80 / hour".
 PRICES = {"first-rally": None, "private": None, "group": None, "development": None, "drilling": None}
+# Session lengths, shown with a clock on Lessons. None = not shown yet.
+DURATIONS = {"first-rally": "1 hour", "private": "1 hour", "group": None, "development": None, "drilling": None}
+def length(key):
+    return f'<p class="meta-line">{ICON["clock"]}<span>{DURATIONS[key]}</span></p>' if DURATIONS.get(key) else ""
 def rates_note():
     if all(PRICES.values()):
         return ""
@@ -257,9 +263,34 @@ def testimonials(title="What players say"):
   </div>
 </section>
 '''
-# Coaches for the About page; the section appears once there's at least one.
-#   {"name": "...", "role": "Head coach", "bio": "...", "photo": "/assets/coach-name.webp"}
-COACHES = []
+# Coaches: "Meet your coach" on Lessons and About; the section appears once there's at least one.
+#   {"name": "...", "role": "Head coach", "bio": "...", "slot": "coach-name" (photo slot in SHOTS), "alt": "..."}
+COACHES = [
+    {"name": "Derek", "role": "Founder &amp; Head Coach", "slot": "coach-derek",
+     "alt": "A Lotus coaching session: the coach explains a shot at the net while players listen",
+     "bio": "Derek started Lotus Pickleball Academy to bring people together through pickleball. Whether it's your very first rally or a shot you've been working on, Derek's lessons are relaxed, encouraging and full of play. Expect simple tips you can use right away, lots of rallies and a warm welcome."},
+]
+def coach_feature(c, button=""):
+    return f"""<article class="coach-feature">
+      {photo(c["slot"], c["alt"])}
+      <div class="coach-text">
+        <h3>{c["name"]}</h3>
+        <p class="role">{c["role"]}</p>
+        <p>{c["bio"]}</p>{button}
+      </div>
+    </article>"""
+def coaches_section(kicker, button=""):
+    if not COACHES:
+        return ""
+    title = "Meet your coach" if len(COACHES) == 1 else "Meet the coaches"
+    items = "".join(coach_feature(c, button) for c in COACHES)
+    return f"""<section class="coaches">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">{kicker}</p><hr class="rule"><h2>{title}</h2></div>
+    {items}
+  </div>
+</section>
+"""
 def coach_card(c):
     if c.get("photo"):
         pic = f'<img src="{c["photo"]}" alt="" width="128" height="128" loading="lazy">'
@@ -525,6 +556,7 @@ lesson_faq = [
  ("Which lesson is right for me?", "Private lessons give you one-on-one attention. Group lessons are great with friends or players at a similar level. Player Development and Drilling Sessions are for players who want to keep improving. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
  ("Do I need a DUPR rating?", "No. DUPR only matters for Ranked Play. Lessons are open to everyone."),
+ ("How long is a lesson?", "First Rally and private lessons are 1 hour. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
 page("/lessons/", "Lessons",
@@ -539,12 +571,13 @@ head_block("Lotus Academy · Learn", "Learn pickleball, <em>your way</em>",
         <p class="kicker">New to pickleball? Start here</p>
         <h2>First Rally</h2>
         <p>A relaxed introduction for people who have never played. Learn the basics, play real points and meet other new players. No experience or equipment needed.</p>
+        {length("first-rally")}
       </div>
       <div class="ctas">{price("first-rally")}<a class="btn" href="/first-rally/">Try pickleball</a></div>
     </article>
     <h2 class="sr-only">Lessons</h2>
     <div class="grid two lesson-grid">
-      {card("private", "Private Lessons", "One-on-one coaching focused entirely on your game.", best("working on specific shots") + ticks(["Your coach's full attention", "Work on the shots that matter to you", "Any level, beginner to advanced"]) + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
+      {card("private", "Private Lessons", "One-on-one coaching focused entirely on your game.", length("private") + best("working on specific shots") + ticks(["Your coach's full attention", "Work on the shots that matter to you", "Any level, beginner to advanced"]) + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
       {card("group", "Group Lessons", "Coaching for small groups of players at a similar level.", best("learning with friends or players at your level") + ticks(["Coaching plus lots of game play", "A fun, social way to improve"]) + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
       {card("develop", "Player Development", "Progressive training to build your technique, consistency and game strategy.", best("players ready for a structured plan") + ticks(["A plan that builds week to week", "Technique, consistency and strategy"]) + price("development") + cta("Book player development", "lesson", "btn sm", "development"))}
       {card("drill", "Drilling Sessions", "Focused practice on one pickleball skill at a time.", best("sharpening a skill with lots of reps") + ticks(["Dinks, drives, drops, resets and more", "Turn practice into habits you use in games"]) + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
@@ -560,7 +593,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball, <em>your way</em>",
     </div>
   </div>
 </section>
-<section>
+{coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"))}<section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Lesson FAQ</h2></div>
     {faq(lesson_faq)}
@@ -718,13 +751,7 @@ head_block("About Lotus", "An academy built on community",
     {photo("about-characters", "Durian Danny and Lumpia Lou, the Lotus characters, in Team Downsview shirts with paddles")}
   </div>
 </section>
-''' + (f'''<section>
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Coaches</p><hr class="rule"><h2>Meet the coaches</h2></div>
-    <div class="grid two">{"".join(coach_card(c) for c in COACHES)}</div>
-  </div>
-</section>
-''' if COACHES else "") + '''''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore upcoming events</a>'))
+''' + coaches_section("Coaching") + '''''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore upcoming events</a>'))
 
 # ================================================================= Contact
 general_faq = [
@@ -767,6 +794,7 @@ head_block("Contact", "We'd love to <em>hear from you</em>",
 # ================================================================= First Rally
 rally_faq = [
  ("I've never played any racket sport. Is that OK?", "Absolutely. First Rally is made for complete beginners. Pickleball is one of the easiest sports to pick up, and you'll be playing points on your first day."),
+ ("How long is First Rally?", "One hour: a short welcome, the basics, then lots of real games."),
  ("Can I come on my own?", "Yes, and lots of people do. First Rally is a great way to meet other people who are new to the game."),
  ("Can I bring a friend?", "Of course. Tell us when you book so we can save you both a spot."),
  ("Do I need a paddle?", "No. Paddles are provided. Just bring sport shoes and a water bottle."),

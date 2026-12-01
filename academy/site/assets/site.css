@@ -501,3 +501,23 @@ section { padding: 56px 0; }
 .how-book .mini-steps { margin-bottom: 14px; }
 .how-book > p { margin: 0; font-size: .95rem; }
 @media (min-width: 760px) { .how-book .mini-steps { grid-template-columns: repeat(3, 1fr); gap: 20px; } .how-book { padding: 28px 32px; } }
+
+/* Session length line ("1 hour") with a clock */
+.meta-line { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: .92rem; color: var(--brand); margin: 0 0 10px; }
+.meta-line svg { width: 1.15em; height: 1.15em; flex: none; }
+.start-banner .meta-line { margin: 10px 0 0; }
+
+/* Meet your coach (Lessons, About) */
+.coach-feature { display: grid; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.coach-feature .photo { border-radius: 0; }
+.coach-text { padding: 24px; }
+.coach-text h3 { font-size: clamp(1.6rem, 3vw, 2rem); margin: 0 0 2px; }
+.coach-text .role { color: var(--brand); font-weight: 600; margin: 0 0 12px; }
+.coach-text p:not(.role) { color: var(--muted); }
+.coach-text .btn { margin-top: 8px; }
+@media (min-width: 760px) {
+  .coach-feature { grid-template-columns: 1fr 1fr; align-items: center; }
+  .coach-feature .photo { height: 100%; }
+  .coach-text { padding: 36px 40px; }
+}
+.card .meta-line, .start-banner .start-text > .meta-line { color: var(--brand); }
