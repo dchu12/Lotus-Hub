@@ -458,3 +458,24 @@ section { padding: 56px 0; }
   .champ .photo { height: 100%; }
   .champ-plaque { padding: 40px 44px; }
 }
+
+/* Footer: brand + actions, two link groups side by side (also on phones), small bottom line */
+.foot-in { gap: 32px; }
+@media (min-width: 760px) { .foot-in { grid-template-columns: 1.15fr 1fr; gap: 48px; } }
+.foot-motto { color: var(--on-dark); margin: 6px 0 6px; }
+.foot-loc { display: flex; align-items: center; gap: 6px; color: var(--on-dark-muted); margin: 0 0 18px; }
+.foot-loc svg, .foot-ig svg { width: 1.15em; height: 1.15em; flex: none; }
+.foot-loc svg { color: var(--gold); }
+.site-foot .foot-ctas { margin: 0 0 18px; }
+.site-foot .btn.ghost { color: var(--ivory); box-shadow: inset 0 0 0 1.5px rgba(228, 196, 119, .6); }
+.site-foot .btn.ghost:hover { background: rgba(255, 245, 225, .08); color: var(--ivory); text-decoration: none; }
+.site-foot .btn.gold:hover { color: var(--burgundy-dark); text-decoration: none; }
+.foot-social { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.site-foot .foot-ig { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: rgba(255, 245, 225, .08); border: 1px solid rgba(228, 196, 119, .35); font-weight: 600; }
+.site-foot .foot-ig svg { color: var(--gold); }
+.site-foot .foot-ig:hover { background: rgba(255, 245, 225, .14); text-decoration: none; }
+.site-foot .foot-dm { text-decoration: underline; text-underline-offset: 3px; }
+.foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.foot-links h2 { line-height: 1.35; }
+.foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(228, 196, 119, .25); font-size: .85rem; }
+.foot-bottom .copy { margin: 0; }

@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "25"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "26"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -38,6 +38,7 @@ ICON = {
     "spark": svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m6 6 2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'),
     "corporate": svg('<rect x="4" y="3.5" width="11" height="17" rx="1"/><path d="M15 9h4a1 1 0 0 1 1 1v10.5"/><path d="M7.5 7h4M7.5 10.5h4M7.5 14h4"/><path d="M3 20.5h18"/>'),
     "partner": svg('<path d="m3 12 4-4 3 1 2.5-1.5L17 8l4 4"/><path d="m7 8-1 7 3.5 3.5a1.4 1.4 0 0 0 2-2"/><path d="m11 18 1 1a1.4 1.4 0 0 0 2-2l-1-1"/><path d="m14 17 .5.5a1.4 1.4 0 0 0 2-2L13 12"/><path d="m17 8 1 7-1.5 1.5"/>'),
+    "instagram": svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>'),
     "pin": svg('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
     "chat": svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/>'),
     "camera": svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9"/>'),
@@ -356,21 +357,25 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-in">
-      <div>
+      <div class="foot-main">
         <div class="foot-brand"><img src="/assets/logo-160.webp" alt="" width="160" height="124"><span><b>Lotus</b>Pickleball Academy</span></div>
-        <p class="muted">Bringing people together through pickleball. Toronto, Ontario.</p>
-        <p><a href="{IG}" target="_blank" rel="noopener">Instagram @lotuspickleballacademy_to</a></p>
+        <p class="foot-motto">Bringing people together through pickleball.</p>
+        <p class="foot-loc">{ICON["pin"]}Toronto, Ontario</p>
+        <div class="ctas foot-ctas"><a class="btn sm gold" href="/first-rally/">Try pickleball</a><a class="btn sm ghost" href="/book/">Book a session</a></div>
+        <div class="foot-social"><a class="foot-ig" href="{IG}" target="_blank" rel="noopener">{ICON["instagram"]}@lotuspickleballacademy_to</a><a class="foot-dm" href="{DM}" target="_blank" rel="noopener">Message us</a></div>
       </div>
-      <div>
-        <h2>Learn · Play · Experience</h2>
-        <ul>{foot(PRIMARY[:3])}<li><a href="/first-rally/">First Rally</a></li></ul>
-      </div>
-      <div>
-        <h2>Lotus</h2>
-        <ul>{foot([("/about/", "About Lotus")] + ORGS + [("/contact/", "Contact"), ("/privacy/", "Privacy")])}</ul>
+      <div class="foot-links">
+        <div>
+          <h2>Learn&nbsp;· Play&nbsp;· Experience</h2>
+          <ul>{foot(PRIMARY[:3])}<li><a href="/first-rally/">First Rally</a></li><li><a href="/book/">Book a session</a></li></ul>
+        </div>
+        <div>
+          <h2>About</h2>
+          <ul>{foot([("/about/", "About Lotus"), ("/corporate/", "Team building"), ("/partnerships/", "Partnerships"), ("/contact/", "Contact")])}</ul>
+        </div>
       </div>
     </div>
-    <p class="copy">&copy; <span id="year">2026</span> Lotus Pickleball Academy</p>
+    <div class="foot-bottom"><p class="copy">&copy; <span id="year">2026</span> Lotus Pickleball Academy</p><a href="/privacy/">Privacy</a></div>
   </div>
 </footer>
 {sticky_bar}
