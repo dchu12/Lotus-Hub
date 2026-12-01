@@ -528,3 +528,13 @@ section { padding: 56px 0; }
    "or explore lessons" link is quieter than the main button */
 @media (max-width: 899px) { .hero { padding-top: 8px; } }
 .hero-ctas .text-link { font-weight: 500; font-size: .98rem; }
+
+/* Lessons: "Coached by Derek" trust line under the intro, links to the profile */
+.coach-byline { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 10px 18px 10px 14px; border-radius: 16px; background: var(--white); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .92rem; line-height: 1.35; }
+.coach-byline svg { width: 22px; height: 22px; flex: none; color: var(--gold-muted); }
+.coach-byline b { color: var(--brand); font-weight: 600; }
+.coach-byline:hover { border-color: var(--gold-muted); }
+.how-book { margin-top: 0; }
+.coach-byline .cb-text { display: grid; gap: 1px; }
+.coach-byline .cb-meta { color: var(--muted); font-size: .88rem; }
+.coach-byline svg { width: 26px; height: 26px; }
