@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "18"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "19"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -49,7 +49,7 @@ ICON = {
 PHOTO_DIR = os.path.join(ROOT, "assets", "photos")
 SHOTS = {
     # slot: (page, what to shoot, shape)
-    "home-hero": ("Home, top", "Players laughing at the net mid-rally. Landscape, natural light, some empty space on one side.", "4/3"),
+    "home-hero": ("Home, top", "Smiling players in Lotus shirts on court with paddles. Portrait (4:5), natural light.", "4/5"),
     "home-first-rally": ("Home, New to pickleball", "A coach showing a first-timer how to hold the paddle or serve.", "4/3"),
     "home-moment-1": ("Home, Moments gallery", "A high-five or celebration after a point.", "1/1"),
     "home-moment-2": ("Home, Moments gallery", "A group photo after a social.", "1/1"),
@@ -368,7 +368,7 @@ next_up() + f'''<section class="hero">
         <li>Come solo or with friends</li>
       </ul>
     </div>
-    {photo("home-hero", "Players laughing at the net during a Lotus session", "hero-photo", eager=True)}
+    {photo("home-hero", "Two smiling players in Lotus Pickleball Academy shirts holding paddles on an outdoor court in Toronto", "hero-photo", eager=True)}
   </div>
 </section>
 

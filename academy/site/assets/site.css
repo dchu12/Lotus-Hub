@@ -303,6 +303,7 @@ section { padding: 56px 0; }
 @media (min-width: 900px) {
   .hero { padding: 40px 0 72px; }
   .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 56px; }
+  .hero-photo { max-width: 460px; justify-self: end; }
 }
 
 /* ---- Photos and placeholders ---- */
