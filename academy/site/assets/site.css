@@ -382,3 +382,13 @@ section { padding: 56px 0; }
 /* Vision and mission: the statement itself is the headline */
 .card .statement { font: 500 1.25rem/1.45 var(--serif); letter-spacing: -.005em; color: var(--ink); margin: 0; text-wrap: pretty; }
 @media (min-width: 900px) { .card .statement { font-size: 1.4rem; } }
+
+/* Home hero: natural line breaks for the motto (no balancing), one clear button */
+.hero-copy h1 { text-wrap: wrap; }
+.hero-ctas { align-items: center; gap: 14px 22px; }
+.text-link { font-weight: 600; color: var(--brand); text-decoration: none; padding: 10px 2px; }
+.text-link::after { content: " \2192"; }
+.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Reassurance ticks: one per line on phones */
+@media (max-width: 620px) { .reassure { flex-direction: column; gap: 8px; } }
+.hero-copy .lede { text-wrap: pretty; }
