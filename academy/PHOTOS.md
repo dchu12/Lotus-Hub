@@ -23,7 +23,8 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `events-hero` | Events, top | A crowd at a Lotus event, music and energy. | 4:3 |
 | `event-purple-rally` | Events + Home, Purple Rally card | Purple Rally group shot under the purple balloon arch. Landscape. | 16:9 |
 | `event-ramen-cup` | Events + Home, Ramen Cup card | Ramen Cup poster art or tournament play. Landscape. | 16:9 |
-| `coach-derek` | Lessons + About, Meet your coach | Derek coaching players at the net. Landscape (4:3). | 4:3 |
+| `coach-derek` | Lessons + About, Meet your coach (main) | Derek on court in a ready position with paddle and ball. Landscape (4:3). | 4:3 |
+| `coach-derek-2` | Lessons + About, Meet your coach (second) | Derek coaching players at the net. Landscape (4:3). | 4:3 |
 | `champ-ramen-cup` | Events, Championship Wall | Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5). | 4:5 |
 | `event-special` | Events + Home, Special Events card | Any seasonal or partner event. | 16:9 |
 | `corporate-hero` | Corporate, top | A team of colleagues playing and laughing together. | 4:3 |

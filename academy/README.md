@@ -157,6 +157,8 @@ empty list) simply isn't shown, so the site never says "coming soon".
   "Founder &amp; Head Coach", "bio": "...", "slot": "coach-derek", "alt":
   "..."}`, with the photo saved as `site/assets/photos/<slot>.webp` and the
   slot listed in `SHOTS`. With two or more it says "Meet the coaches".
+  Optional `"slot2"`/`"alt2"` add a second photo: side by side with the
+  main one on desktop, and after the bio on phones.
   The first coach's optional `"byline"` (e.g. "NCCP-certified &middot; 50+
   beginners taught") shows as a "Coached by" badge at the top of Lessons,
   linking to the profile (`#coach`).

@@ -513,7 +513,7 @@ section { padding: 56px 0; }
 .coach-text { padding: 24px; }
 .coach-text h3 { font-size: clamp(1.6rem, 3vw, 2rem); margin: 0 0 2px; }
 .coach-text .role { color: var(--brand); font-weight: 600; margin: 0 0 12px; }
-.coach-text p:not(.role) { color: var(--muted); }
+.coach-text .ct-main p:not(.role) { color: var(--muted); margin-bottom: 0; }
 .coach-text .btn { margin-top: 8px; }
 @media (min-width: 760px) {
   .coach-feature { grid-template-columns: 1fr 1fr; align-items: center; }
@@ -538,3 +538,16 @@ section { padding: 56px 0; }
 .coach-byline .cb-text { display: grid; gap: 1px; }
 .coach-byline .cb-meta { color: var(--muted); font-size: .88rem; }
 .coach-byline svg { width: 26px; height: 26px; }
+
+/* Meet your coach with two photos: phones = main photo, text, second photo;
+   desktop = both photos side by side on top, text below in two columns */
+.coach-feature.two-photos { display: grid; grid-template-areas: "p1" "text" "p2"; }
+.coach-feature.two-photos .coach-photo-1 { grid-area: p1; }
+.coach-feature.two-photos .coach-photo-2 { grid-area: p2; }
+.coach-feature.two-photos .coach-text { grid-area: text; }
+@media (min-width: 760px) {
+  .coach-feature.two-photos { grid-template-columns: 1fr 1fr; grid-template-areas: "p1 p2" "text text"; align-items: stretch; }
+  .coach-feature.two-photos .photo { height: auto; }
+  .coach-feature.two-photos .coach-text { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 44px; align-items: start; }
+  .coach-feature.two-photos .ct-side .ticks { margin-top: 8px; }
+}
