@@ -477,7 +477,7 @@ next_up() + f'''<section class="hero">
     <div class="hero-copy">
       <p class="kicker">Pickleball in Toronto</p>
       <h1 class="keep-em">Bringing people <em>together</em> through pickleball.</h1>
-      <p class="lede">Learn the game, find your people and have fun on and off the court. Everyone's welcome.</p>
+      <p class="lede">Learn the game. Find your people. Embrace the culture of pickleball. Everyone's welcome!</p>
       <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a><a class="text-link" href="/lessons/">or explore lessons</a></div>
       <ul class="reassure">
         <li>No experience needed</li>
