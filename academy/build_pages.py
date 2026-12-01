@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "13"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "14"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -355,11 +355,11 @@ next_up() + f'''<section class="hero">
       <h2>Start with First Rally</h2>
       <p class="muted"><b>What's pickleball?</b> A paddle sport that mixes tennis, badminton and ping-pong, played on a small court. It's easy to learn and very social.</p>
       <ol class="mini-steps">
-        <li><b>Come as you are.</b> No experience or partner needed.</li>
+        <li><b>Book your spot.</b> Pick a First Rally that fits your schedule.</li>
         <li><b>Learn the basics.</b> Grip, serve, scoring and the "kitchen".</li>
         <li><b>Play real points</b> and meet people starting out just like you.</li>
       </ol>
-      <div class="ctas"><a class="btn" href="/first-rally/">Find your First Rally</a></div>
+      <div class="ctas"><a class="btn" href="/first-rally/">See how First Rally works</a></div>
     </div>
   </div>
 </section>
