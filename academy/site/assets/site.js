@@ -56,7 +56,8 @@
         entries.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
         blocked = seen.size > 0; update();
       });
-      document.querySelectorAll(".site-foot, .form-card").forEach(function (el) { io.observe(el); });
+      // ...and while the hero or "New to pickleball?" is on screen, which carry the same button.
+      document.querySelectorAll(".site-foot, .form-card, .hero, .newbie").forEach(function (el) { io.observe(el); });
     }
   }
 
