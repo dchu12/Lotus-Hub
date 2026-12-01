@@ -198,10 +198,6 @@ section { padding: 56px 0; }
 .icon.light { color: var(--gold-ink); }
 
 /* Learn · Play · Experience */
-.pillars .card { padding: 28px 24px; }
-.pillars .card a.more { margin-top: auto; padding-top: 10px; font-weight: 600; text-decoration: none; }
-.pillars .card a.more::after { content: " \2192"; }
-.pillars .card a.more:hover { text-decoration: underline; }
 
 /* Burgundy section */
 .deep { background: var(--brand); color: var(--ivory); }
@@ -393,3 +389,18 @@ section { padding: 56px 0; }
 /* Reassurance ticks: one per line on phones */
 @media (max-width: 620px) { .reassure { flex-direction: column; gap: 8px; } }
 .hero-copy .lede { text-wrap: pretty; }
+
+/* Learn · Play · Experience */
+.pillars .verb { color: var(--brand); }
+.pillars .text-link { align-self: flex-start; margin-top: auto; padding-top: 6px; }
+/* Phones: icon beside the heading, dividers only between items, tighter spacing */
+@media (max-width: 759px) {
+  .pillars { gap: 0; }
+  .pillars article { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: center; border-top: 1px solid var(--line); padding: 22px 0; }
+  .pillars article:first-child { border-top: 0; padding-top: 4px; }
+  .pillars article .icon { margin: 0; width: 40px; height: 40px; }
+  .pillars article .icon svg { width: 34px; height: 34px; }
+  .pillars article h3 { margin: 0; font-size: 1.2rem; }
+  .pillars article p, .pillars article .text-link { grid-column: 1 / -1; }
+  .pillars article p { margin: 10px 0 4px; }
+}
