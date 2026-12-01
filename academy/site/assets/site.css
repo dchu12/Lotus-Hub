@@ -436,3 +436,5 @@ section { padding: 56px 0; }
 .card .venue { display: flex; align-items: center; gap: 6px; }
 .card .venue .pin svg { width: 1.1em; height: 1.1em; display: block; }
 .nowrap { white-space: nowrap; }
+/* Phones: "New to pickleball?" text comes before its photo, so the hero photo and this one don't stack */
+@media (max-width: 859px) { .newbie .split > .photo { order: 2; } .hero { padding-bottom: 12px; } }
