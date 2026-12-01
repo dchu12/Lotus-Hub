@@ -378,3 +378,7 @@ section { padding: 56px 0; }
 /* Bold lead-ins read darker than the paragraph around them */
 .muted b, .muted strong { color: var(--ink); }
 .deep .muted b, .deep .muted strong { color: var(--on-dark); }
+
+/* Vision and mission: the statement itself is the headline */
+.card .statement { font: 500 1.25rem/1.45 var(--serif); letter-spacing: -.005em; color: var(--ink); margin: 0; text-wrap: pretty; }
+@media (min-width: 900px) { .card .statement { font-size: 1.4rem; } }

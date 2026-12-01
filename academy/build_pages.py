@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "11"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "12"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -575,8 +575,8 @@ head_block("About Lotus", "An academy built on community",
 <section style="padding-top:12px">
   <h2 class="sr-only">Vision and mission</h2>
   <div class="wrap grid two">
-    <article class="card"><p class="kicker">Our vision</p><h3>Connect. Grow. Thrive.</h3><p>A world where pickleball helps everyone connect, grow and thrive as a community.</p></article>
-    <article class="card"><p class="kicker">Our mission</p><h3>Learn. Play. Belong.</h3><p>To bring people together through pickleball by making it welcoming, fun and easy to start for everyone, whatever their age, background or level.</p></article>
+    <article class="card"><p class="kicker">Our vision</p><p class="statement">A world where pickleball helps everyone connect, grow and thrive as a community.</p></article>
+    <article class="card"><p class="kicker">Our mission</p><p class="statement">To bring people together through pickleball by making it welcoming, fun and easy to start for everyone, whatever their age, background or level.</p></article>
   </div>
 </section>
 <section class="deep">
