@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "28"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "29"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -116,12 +116,14 @@ def moments():
 </section>
 '''
 
-def head_block(kicker, title, lede, slot=None, alt=""):
+def head_block(kicker, title, lede, slot=None, alt="", ctas=""):
+    """ctas: optional buttons under the lede (above the photo on phones)."""
+    buttons = f'\n    <div class="ctas hero-ctas head-ctas">{ctas}</div>' if ctas else ""
     text = f'''<div>
     <p class="kicker">{kicker}</p>
     <hr class="rule">
     <h1>{title}</h1>
-    <p class="lede">{lede}</p>
+    <p class="lede">{lede}</p>{buttons}
   </div>'''
     if slot and has_photo(slot):  # no photo yet: a clean text-only top instead of a placeholder
         return f'''<section class="page-head with-photo">
@@ -754,12 +756,8 @@ rally_faq = [
 page("/first-rally/", "First Rally: pickleball for first-timers",
      "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real points and meet other new players.",
 head_block("First Rally · New to pickleball", "Never played? <em>Start here.</em>",
-           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real points, and meet people who are starting out just like you.", "first-rally-hero", "Four smiling players tapping paddles over the net") + f'''
-<section style="padding-top:4px">
-  <div class="wrap">
-    <div class="ctas">{cta("Book your First Rally", "lesson", "btn", "first-rally")}<a class="btn ghost" href="#notify">Tell me about the next one</a></div>
-  </div>
-</section>
+           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real points, and meet people who are starting out just like you.", "first-rally-hero", "Four smiling players tapping paddles over the net",
+           cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>') + f'''
 <section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">What happens</p><hr class="rule"><h2>Your First Rally, step by step</h2></div>
