@@ -1,6 +1,6 @@
 # Writes the site's HTML pages (shared header and footer in page()).
 # Edit the text here, then run:  python3 academy/build_pages.py
-import os, json, re, datetime
+import os, json, re, datetime, hashlib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what gets published
 # The address search engines and shared links should use. It's the bare
@@ -83,7 +83,10 @@ def photo(slot, alt, cls="", eager=False):
     for ext in ("webp", "jpg", "jpeg", "png"):
         if os.path.exists(os.path.join(PHOTO_DIR, f"{slot}.{ext}")):
             load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-            return f'<figure class="photo {cls}" style="aspect-ratio:{ratio}"><img src="/assets/photos/{slot}.{ext}" alt="{alt}" {load} decoding="async"></figure>'
+            # ?v=<content hash>: a replaced photo gets a new address, so phones that
+            # saved the old one (photos are cached for a week) fetch the new one.
+            ver = hashlib.sha1(open(os.path.join(PHOTO_DIR, f"{slot}.{ext}"), "rb").read()).hexdigest()[:8]
+            return f'<figure class="photo {cls}" style="aspect-ratio:{ratio}"><img src="/assets/photos/{slot}.{ext}?v={ver}" alt="{alt}" {load} decoding="async"></figure>'
     return f'<figure class="photo ph {cls}" style="aspect-ratio:{ratio}" data-slot="{slot}" data-shot="{shot}" aria-hidden="true"></figure>'
 
 def icon(name, cls="icon"):
