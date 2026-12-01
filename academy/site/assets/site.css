@@ -521,3 +521,5 @@ section { padding: 56px 0; }
   .coach-text { padding: 36px 40px; }
 }
 .card .meta-line, .start-banner .start-text > .meta-line { color: var(--brand); }
+.coach-text .ticks { margin: 14px 0 6px; }
+.coach-text .ticks li { color: var(--ink); }
