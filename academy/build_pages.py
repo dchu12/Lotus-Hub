@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "33"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "34"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -70,7 +70,8 @@ SHOTS = {
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
     "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally group shot under the purple balloon arch. Landscape.", "16/9"),
     "event-ramen-cup": ("Events + Home, Ramen Cup card", "Ramen Cup poster art or tournament play. Landscape.", "16/9"),
-    "coach-derek": ("Lessons + About, Meet your coach", "Derek coaching players at the net. Landscape (4:3).", "4/3"),
+    "coach-derek": ("Lessons + About, Meet your coach (main)", "Derek on court in a ready position with paddle and ball. Landscape (4:3).", "4/3"),
+    "coach-derek-2": ("Lessons + About, Meet your coach (second)", "Derek coaching players at the net. Landscape (4:3).", "4/3"),
     "champ-ramen-cup": ("Events, Championship Wall", "Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5).", "4/5"),
     "event-special": ("Events + Home, Special Events card", "Any seasonal or partner event.", "16/9"),
     "corporate-hero": ("Corporate, top", "A team of colleagues playing and laughing together.", "4/3"),
@@ -269,22 +270,28 @@ def testimonials(title="What players say"):
 '''
 # Coaches: "Meet your coach" on Lessons and About; the section appears once there's at least one.
 #   {"name": "...", "role": "Head coach", "bio": "...", "slot": "coach-name" (photo slot in SHOTS), "alt": "...",
+#    "slot2": "coach-name-2", "alt2": "..."  (optional second photo),
 #    "highlights": ["...", "..."]}  (optional ticked list: experience, certifications)
 COACHES = [
     {"name": "Derek", "role": "Founder &amp; Head Coach", "slot": "coach-derek",
-     "alt": "A Lotus coaching session: the coach explains a shot at the net while players listen",
+     "alt": "Derek, Founder and Head Coach, in a ready position on court with a paddle and ball",
+     "slot2": "coach-derek-2",
+     "alt2": "A Lotus coaching session: Derek explains a shot at the net while players listen",
      "byline": "NCCP-certified &middot; 50+ beginners taught",
      "highlights": ["Introduced and taught 50+ brand&#8209;new beginner students how to play pickleball",
                     "NCCP Level 1 Intro to Pickleball Instructional Certificate"],
      "bio": "Derek started Lotus Pickleball Academy to bring people together through pickleball. Whether it's your very first rally or a shot you've been working on, Derek's lessons are relaxed, encouraging and full of play. Expect simple tips you can use right away, lots of rallies and a warm welcome."},
 ]
 def coach_feature(c, button=""):
-    return f"""<article class="coach-feature">
-      {photo(c["slot"], c["alt"])}
+    second = photo(c["slot2"], c["alt2"], "coach-photo-2") if c.get("slot2") and has_photo(c["slot2"]) else ""
+    cls = "coach-feature two-photos" if second else "coach-feature"
+    return f"""<article class="{cls}">
+      {photo(c["slot"], c["alt"], "coach-photo-1")}{second}
       <div class="coach-text">
-        <h3>{c["name"]}</h3>
+        <div class="ct-main"><h3>{c["name"]}</h3>
         <p class="role">{c["role"]}</p>
-        <p>{c["bio"]}</p>{ticks(c["highlights"]) if c.get("highlights") else ""}{button}
+        <p>{c["bio"]}</p></div>
+        <div class="ct-side">{ticks(c["highlights"]) if c.get("highlights") else ""}{button}</div>
       </div>
     </article>"""
 def coach_byline():
