@@ -245,12 +245,12 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
     foot = lambda items: "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
     menu_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
     head_tools = "" if minimal else (
-        f'<nav class="nav" id="site-nav" aria-label="Main">{links}{more}<a class="btn" href="/first-rally/">Try First Rally</a></nav>'
-        + '<a class="btn sm head-book" href="/first-rally/">Try First Rally</a>'
+        f'<nav class="nav" id="site-nav" aria-label="Main">{links}{more}<a class="btn" href="/first-rally/">Try pickleball</a></nav>'
+        + '<a class="btn sm head-book" href="/first-rally/">Try pickleball</a>'
         + f'<button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">{menu_icon}</button>')
     # Phones: a bar that slides up once the visitor scrolls past the top.
     sticky_bar = {
-        "rally": '<aside class="sticky-cta" aria-label="Get started" hidden><span>New to pickleball?</span><a class="btn sm gold" href="/first-rally/">Find your First Rally</a></aside>',
+        "rally": '<aside class="sticky-cta" aria-label="Get started" hidden><span>New here?</span><a class="btn sm gold" href="/first-rally/">Try pickleball</a></aside>',
         "book": '<aside class="sticky-cta" aria-label="Get started" hidden><span>Ready for your first game?</span>' + cta("Book your First Rally", "lesson", "btn sm gold") + '</aside>',
     }.get(sticky, "")
     scripts = f'<script src="/assets/site.js?v={V}" defer></script>' + (f'\n<script src="/assets/forms.js?v={V}" defer></script>' if forms else "")
@@ -336,7 +336,7 @@ next_up() + f'''<section class="hero">
       <p class="kicker">Pickleball in Toronto</p>
       <h1 class="keep-em">Bringing people <em>together</em> through pickleball.</h1>
       <p class="lede">Learn the game, find your people and have fun on and off the court. Everyone's welcome.</p>
-      <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Find your First Rally</a><a class="text-link" href="/lessons/">or explore lessons</a></div>
+      <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a><a class="text-link" href="/lessons/">or explore lessons</a></div>
       <ul class="reassure">
         <li>No experience needed</li>
         <li>Paddles provided</li>
@@ -439,7 +439,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball, <em>your way</em>",
   <div class="wrap">
     <h2 class="sr-only">Lessons and programs</h2>
     <div class="grid two">
-      {card("first", "First Rally", "An introduction to pickleball for people who have never played. Learn the basics, play real points and meet other new players.", ticks(["No experience or equipment needed", "Learn the rules, the serve and scoring", "The best first step into the Lotus community"]) + price("first-rally") + '<a class="btn sm" href="/first-rally/">Find your First Rally</a>', "Start here", "first-rally")}
+      {card("first", "First Rally", "An introduction to pickleball for people who have never played. Learn the basics, play real points and meet other new players.", ticks(["No experience or equipment needed", "Learn the rules, the serve and scoring", "The best first step into the Lotus community"]) + price("first-rally") + '<a class="btn sm" href="/first-rally/">Try pickleball</a>', "Start here", "first-rally")}
       {card("private", "Private Lessons", "Personalised one-on-one coaching focused entirely on your game.", ticks(["Work on the shots that matter to you", "Coaching at your pace", "Great for every level"]) + price("private") + cta("Book a lesson", "lesson", "btn sm"))}
       {card("group", "Group Lessons", "Structured coaching for small groups of similar skill levels.", ticks(["Learn with friends or other players at your level", "Coaching and lots of play", "A fun, social way to improve"]) + price("group") + cta("Book a group lesson", "lesson", "btn sm"))}
       {card("develop", "Player Development", "Progressive training programs to build your technique, consistency and game strategy.", ticks(["A plan that builds week to week", "Technique, consistency and strategy", "For players ready to level up"]) + price("development") + cta("Ask about programs", "lesson", "btn sm"))}
@@ -474,7 +474,7 @@ head_block("Lotus Community · Play &amp; connect", "Come for the games, <em>sta
     <p class="note" style="margin-top:20px">Upcoming socials are announced on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>. Follow along so you don't miss one.</p>
   </div>
 </section>
-''' + signup_form("socials", "Hear about the next social", "We'll email you when new socials, Ranked Play sessions and challenges are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold") + '<a class="btn ghost" href="/first-rally/">Find your First Rally</a>'), forms=True)
+''' + signup_form("socials", "Hear about the next social", "We'll email you when new socials, Ranked Play sessions and challenges are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold") + '<a class="btn ghost" href="/first-rally/">Try pickleball</a>'), forms=True)
 
 # ================================================================= Events
 page("/events/", "Events",
@@ -612,7 +612,7 @@ head_block("About Lotus", "An academy built on community",
     <div class="grid two">{"".join(coach_card(c) for c in COACHES)}</div>
   </div>
 </section>
-''' if COACHES else "") + '''''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Find your First Rally</a><a class="btn ghost" href="/events/">Explore upcoming events</a>'))
+''' if COACHES else "") + '''''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore upcoming events</a>'))
 
 # ================================================================= Contact
 general_faq = [
@@ -698,7 +698,7 @@ ld(faq_ld(rally_faq)), forms=True, sticky="book")
 
 # ================================================================= Link in bio (for Instagram)
 LINK_ITEMS = [
-    ('<a class="link-btn primary" href="/first-rally/">', "Find your First Rally", "New to pickleball? Start here"),
+    ('<a class="link-btn primary" href="/first-rally/">', "Try pickleball", "Start with First Rally, our beginner session"),
     (f'<a class="link-btn" href="{DM}" data-cta="lesson" target="_blank" rel="noopener">', "Book a lesson", "Private, group and drilling"),
     ('<a class="link-btn" href="/socials/">', "Join a social", "Social Play and Ranked Play"),
     ('<a class="link-btn" href="/events/">', "Upcoming events", "Purple Rally, Ramen Cup and more"),
