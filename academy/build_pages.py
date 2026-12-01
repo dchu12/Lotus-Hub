@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "16"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "17"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -582,8 +582,8 @@ head_block("About Lotus", "An academy built on community",
 </section>
 <section class="deep">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">What we stand for</p><hr class="rule"><h2>Sport. Culture. <em>Community.</em></h2></div>
-    <div class="grid three">
+    <div class="section-head"><p class="kicker">What we stand for</p><hr class="rule"><h2>Sport, culture and community</h2></div>
+    <div class="grid three stand-for">
       {card("learn", "Sport", "Coaching, player development and competition for every level.")}
       {card("lantern", "Culture", "Cultural celebrations, creative storytelling and entertainment.")}
       {card("play", "Community", "Friendships, meaningful connections and a place to belong.")}

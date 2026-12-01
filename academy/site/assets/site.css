@@ -413,3 +413,14 @@ section { padding: 56px 0; }
 .card.theme-purple .when { color: var(--gold); }
 .card.theme-purple .ph { background-color: var(--purple-deep); }
 .card.theme-purple :focus-visible { outline-color: var(--gold); }
+
+/* About, "What we stand for": on phones, icon beside the heading and thin dividers instead of boxes */
+@media (max-width: 759px) {
+  .stand-for { gap: 0; }
+  .stand-for .card { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: center; background: transparent; border: 0; border-top: 1px solid rgba(228, 196, 119, .3); border-radius: 0; padding: 22px 0; }
+  .stand-for .card:first-child { border-top: 0; padding-top: 4px; }
+  .stand-for .card .icon { margin: 0; width: 40px; height: 40px; }
+  .stand-for .card .icon svg { width: 34px; height: 34px; }
+  .stand-for .card h3 { margin: 0; font-size: 1.25rem; }
+  .stand-for .card p { grid-column: 1 / -1; margin: 10px 0 0; }
+}
