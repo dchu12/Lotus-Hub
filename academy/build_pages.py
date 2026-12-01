@@ -564,7 +564,7 @@ lesson_faq = [
 ]
 page("/lessons/", "Lessons",
      "Pickleball lessons in Toronto for every level: First Rally for first-timers, private and group lessons, player development and drilling sessions.",
-head_block("Lotus Academy · Learn", "Learn pickleball <em>the Lotus way</em>",
+head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
            "Private, group and drilling sessions for every level, from your first rally to competitive play.", "lessons-hero", "A Lotus coach giving feedback to a player") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
