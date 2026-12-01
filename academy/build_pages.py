@@ -58,12 +58,12 @@ SHOTS = {
     # slot: (page, what to shoot, shape)
     "home-hero": ("Home, top", "Smiling players in Lotus shirts on court with paddles. Portrait (4:5), natural light.", "4/5"),
     "home-first-rally": ("Home, New to pickleball", "Players tapping paddles over the net before a game. Landscape.", "4/3"),
-    "home-moment-1": ("Home, Moments gallery", "A high-five or celebration after a point.", "1/1"),
-    "home-moment-2": ("Home, Moments gallery", "A group photo after a social.", "1/1"),
-    "home-moment-3": ("Home, Moments gallery", "Close-up: paddle and ball, or someone's first serve.", "1/1"),
-    "home-moment-4": ("Home, Moments gallery", "Players chatting courtside, off the court.", "1/1"),
-    "home-moment-5": ("Home, Moments gallery", "An event moment (music, food, costumes).", "1/1"),
-    "home-moment-6": ("Home, Moments gallery", "A doubles game in action, wide shot.", "1/1"),
+    "home-moment-1": ("Home, Moments gallery", "Night drill session, practice balls everywhere.", "1/1"),
+    "home-moment-2": ("Home, Moments gallery", "Two players on a winners' podium.", "1/1"),
+    "home-moment-3": ("Home, Moments gallery", "Night selfie after a game.", "1/1"),
+    "home-moment-4": ("Home, Moments gallery", "Group lineup on an outdoor court at dusk.", "1/1"),
+    "home-moment-5": ("Home, Moments gallery", "Big group at the net, indoor court.", "1/1"),
+    "home-moment-6": ("Home, Moments gallery", "Group shot on an outdoor court at night.", "1/1"),
     "first-rally-hero": ("First Rally, top", "Beginners smiling with paddles on their first day.", "4/3"),
     "lessons-hero": ("Lessons, top", "A coach giving feedback to a player at the kitchen line.", "4/3"),
     "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
@@ -104,6 +104,14 @@ def cta(label, kind, cls="btn", opt=""):
 def has_photo(slot):
     return any(os.path.exists(os.path.join(PHOTO_DIR, f"{slot}.{ext}")) for ext in ("webp", "jpg", "jpeg", "png"))
 
+MOMENT_ALTS = {
+    1: "Four players laughing at a night drill session, with practice balls all over the court",
+    2: "Two players with paddles sitting on a winners' podium in front of a colourful mural",
+    3: "A night selfie of smiling players with their paddles after a game",
+    4: "Eight players with paddles lined up on an outdoor court at dusk",
+    5: "A big group of players with paddles at the net on an indoor court",
+    6: "Smiling players with paddles posing together on an outdoor court at night",
+}
 # Home "Life at Lotus" gallery: shows the moment photos that exist, once there are at least 3.
 def moments():
     have = [n for n in range(1, 7) if has_photo(f"home-moment-{n}")]
@@ -118,7 +126,7 @@ def moments():
       <p class="muted">Rallies, high-fives and new friends. See more on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
     <div class="gallery">
-      {"".join(photo(f"home-moment-{n}", "A moment from a Lotus session") for n in have)}
+      {"".join(photo(f"home-moment-{n}", MOMENT_ALTS.get(n, "A moment from a Lotus session")) for n in have)}
     </div>
   </div>
 </section>
@@ -587,7 +595,7 @@ lesson_faq = [
 page("/lessons/", "Lessons",
      "Pickleball lessons in Toronto for every level: First Rally for first-timers, private and group lessons, player development and drilling sessions.",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
-           "Private, group and drilling sessions for every level, from your first rally to competitive play.", "lessons-hero", "A Lotus coach giving feedback to a player",
+           "Private, group and drilling sessions for every level, from your first rally to competitive play.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            after=coach_byline()) + f'''
 <section style="padding-top:12px">
   <div class="wrap">
@@ -655,7 +663,7 @@ head_block("Lotus Community · Play &amp; connect", "Come for the games, <em>sta
 page("/events/", "Events",
      "Lotus Experiences: Purple Rally, Ramen Cup and more. Signature Toronto pickleball events that mix sport, music, food and culture.",
 next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk about after</em>",
-           "Our signature events combine pickleball with culture, music, food and entertainment. Bring friends who've never played, because everyone's welcome.", "events-hero", "A crowd enjoying a Lotus event") + f'''
+           "Our signature events combine pickleball with culture, music, food and entertainment. Bring friends who've never played, because everyone's welcome.", "events-hero", "A big group of smiling players with paddles and a pickle mascot at a Lotus night event") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Signature events</h2>
@@ -681,7 +689,7 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk
 page("/corporate/", "Corporate team building",
      "Pickleball team-building, employee wellness and private group experiences in Toronto, customized for your organization.",
 head_block("Lotus Corporate · Team building", "Bring your team <em>together</em>",
-           "Pickleball is easy to learn, fun to play and naturally social. That makes it a great way to bring colleagues together. We plan the experience, you enjoy it.", "corporate-hero", "Colleagues playing pickleball together") + f'''
+           "Pickleball is easy to learn, fun to play and naturally social. That makes it a great way to bring colleagues together. We plan the experience, you enjoy it.", "corporate-hero", "A group of adults with paddles smiling together at an indoor pickleball venue") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">What we offer</h2>
