@@ -141,7 +141,7 @@ These live at the top of `build_pages.py`. Anything left as `None` (or an
 empty list) simply isn't shown, so the site never says "coming soon".
 
 - **`PRICES`**: one per lesson type, e.g. `"private": "from $80 / hour"`.
-  Until every price is set, Lessons shows one "Ask us about rates" note.
+  Each price shows on its card on Lessons; the page also explains how booking works (request, confirm by email, play).
 - **`EVENT_DATES`**: `(ISO date, day, time)`, e.g. `"purple-rally": ("2027-03-14",
   "Saturday, March 14, 2027", "7–10 pm")`. Shows on that event's card; the day
   after, it reads "Last held Saturday, March 14, 2027" on its own (site.js

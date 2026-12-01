@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "29"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "30"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -149,6 +149,9 @@ def band(title, text, buttons):
     </div>
   </div>
 </section>'''
+
+def best(text):
+    return f'<p class="best"><b>Best for:</b> {text}</p>'
 
 def card(ic, title, text, extra="", tag="", anchor=""):
     t = f'<span class="tag">{tag}</span>' if tag else ""
@@ -527,18 +530,34 @@ lesson_faq = [
 page("/lessons/", "Lessons",
      "Pickleball lessons in Toronto for every level: First Rally for first-timers, private and group lessons, player development and drilling sessions.",
 head_block("Lotus Academy · Learn", "Learn pickleball, <em>your way</em>",
-           "From your very first rally to sharper strategy, our coaching meets you where you are, in a supportive and welcoming environment.", "lessons-hero", "A Lotus coach giving feedback to a player") + f'''
+           "Private, group and drilling sessions for every level, from your first rally to competitive play.", "lessons-hero", "A Lotus coach giving feedback to a player") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
-    <h2 class="sr-only">Lessons and programs</h2>
-    <div class="grid two">
-      {card("first", "First Rally", "An introduction to pickleball for people who have never played. Learn the basics, play real points and meet other new players.", ticks(["No experience or equipment needed", "Learn the rules, the serve and scoring", "The best first step into the Lotus community"]) + price("first-rally") + '<a class="btn sm" href="/first-rally/">Try pickleball</a>', "Start here", "first-rally")}
-      {card("private", "Private Lessons", "Personalized one-on-one coaching focused entirely on your game.", ticks(["Work on the shots that matter to you", "Coaching at your pace", "Great for every level"]) + price("private") + cta("Book a lesson", "lesson", "btn sm", "private"))}
-      {card("group", "Group Lessons", "Structured coaching for small groups of similar skill levels.", ticks(["Learn with friends or other players at your level", "Coaching and lots of play", "A fun, social way to improve"]) + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
-      {card("develop", "Player Development", "Progressive training programs to build your technique, consistency and game strategy.", ticks(["A plan that builds week to week", "Technique, consistency and strategy", "For players ready to level up"]) + price("development") + cta("Ask about programs", "lesson", "btn sm", "development"))}
-      {card("drill", "Drilling Sessions", "Focused practice sessions targeting specific pickleball skills.", ticks(["High-rep practice on one skill at a time", "Dinks, drives, drops, resets and more", "Turn practice into habits you use in games"]) + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
+    <article class="start-banner" id="first-rally">
+      {icon("first")}
+      <div class="start-text">
+        <p class="kicker">New to pickleball? Start here</p>
+        <h2>First Rally</h2>
+        <p>A relaxed introduction for people who have never played. Learn the basics, play real points and meet other new players. No experience or equipment needed.</p>
+      </div>
+      <div class="ctas">{price("first-rally")}<a class="btn" href="/first-rally/">Try pickleball</a></div>
+    </article>
+    <h2 class="sr-only">Lessons</h2>
+    <div class="grid two lesson-grid">
+      {card("private", "Private Lessons", "One-on-one coaching focused entirely on your game.", best("working on specific shots") + ticks(["Your coach's full attention", "Work on the shots that matter to you", "Any level, beginner to advanced"]) + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
+      {card("group", "Group Lessons", "Coaching for small groups of players at a similar level.", best("learning with friends or players at your level") + ticks(["Coaching plus lots of game play", "A fun, social way to improve"]) + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
+      {card("develop", "Player Development", "Progressive training to build your technique, consistency and game strategy.", best("players ready for a structured plan") + ticks(["A plan that builds week to week", "Technique, consistency and strategy"]) + price("development") + cta("Book player development", "lesson", "btn sm", "development"))}
+      {card("drill", "Drilling Sessions", "Focused practice on one pickleball skill at a time.", best("sharpening a skill with lots of reps") + ticks(["Dinks, drives, drops, resets and more", "Turn practice into habits you use in games"]) + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
     </div>
-    {rates_note()}
+    <div class="how-book">
+      <h2>How booking works</h2>
+      <ol class="mini-steps">
+        <li><b>Send a request.</b> Pick a lesson and tell us when you're free. No payment needed yet.</li>
+        <li><b>We confirm by email</b> with the time, place and price.</li>
+        <li><b>Show up and play.</b> Paddles provided.</li>
+      </ol>
+      <p class="muted">Not sure which lesson fits? Choose "Not sure yet" on the <a href="/book/">booking form</a> and we'll recommend one.</p>
+    </div>
   </div>
 </section>
 <section>

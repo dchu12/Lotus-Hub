@@ -483,3 +483,21 @@ section { padding: 56px 0; }
 .site-foot .foot-ig { max-width: 100%; }
 .site-foot .foot-mail { font-size: .88rem; }
 .head-ctas { margin-top: 22px; }
+
+/* Lessons: First Rally "start here" banner, "Best for" lines, How booking works */
+.start-banner { display: grid; gap: 14px 24px; align-items: center; background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 18px; }
+.start-banner .icon { width: 48px; height: 48px; }
+.start-banner .icon svg { width: 100%; height: 100%; }
+.start-banner .kicker { margin-bottom: 4px; }
+.start-banner h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin: 0 0 6px; }
+.start-banner p { margin: 0; }
+.start-banner .start-text > p:not(.kicker) { color: var(--muted); }
+.start-banner .ctas { margin: 0; }
+@media (min-width: 760px) { .start-banner { grid-template-columns: auto 1fr auto; padding: 28px 32px; } }
+.card .best { margin: -2px 0 12px; font-size: .95rem; color: var(--ink); }
+.card .best b { color: var(--brand); font-weight: 600; }
+.how-book { margin-top: 18px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.how-book h2 { font-size: 1.3rem; margin: 0 0 16px; }
+.how-book .mini-steps { margin-bottom: 14px; }
+.how-book > p { margin: 0; font-size: .95rem; }
+@media (min-width: 760px) { .how-book .mini-steps { grid-template-columns: repeat(3, 1fr); gap: 20px; } .how-book { padding: 28px 32px; } }
