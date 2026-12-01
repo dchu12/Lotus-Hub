@@ -545,7 +545,7 @@ next_up() + f'''<section class="hero">
     <div class="grid three">
       {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party with music, karaoke and culture.", when("purple-rally"), theme="purple")}
       {photo_card("event-ramen-cup", "Durian Danny and Lumpia Lou in Team Downsview shirts on the Ramen Cup: Pickleball Showdown poster", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.", when("ramen-cup"))}
-      {photo_card("event-special", "Two ramen cups wrapped in the red Lotus logo", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
+      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
     </div>
     <div class="ctas" style="margin-top:28px"><a class="btn gold" href="/events/">Explore upcoming events</a>{'<a class="btn ghost" href="/events/#champions">See the Championship Wall</a>' if CHAMPIONS else ""}</div>
   </div>
@@ -652,7 +652,7 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk
     <div class="grid three">
       {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Get notified</a>', theme="purple")}
       {photo_card("event-ramen-cup", "Durian Danny and Lumpia Lou in Team Downsview shirts on the Ramen Cup: Pickleball Showdown poster", "bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>')}
-      {photo_card("event-special", "Two ramen cups wrapped in the red Lotus logo", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>')}
+      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>')}
     </div>
     <p class="note" style="margin-top:20px">New dates are announced by email and on Instagram first. <a href="#notify">Get notified</a> so you don't miss one.</p>
   </div>
