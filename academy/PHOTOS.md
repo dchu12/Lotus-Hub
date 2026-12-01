@@ -9,7 +9,7 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 
 | Slot | Where | What to shoot | Shape |
 |---|---|---|---|
-| `home-hero` | Home, top | Players laughing at the net mid-rally. Landscape, natural light, some empty space on one side. | 4:3 |
+| `home-hero` | Home, top | Smiling players in Lotus shirts on court with paddles. Portrait (4:5), natural light. | 4:5 |
 | `home-first-rally` | Home, New to pickleball | A coach showing a first-timer how to hold the paddle or serve. | 4:3 |
 | `home-moment-1` | Home, Moments gallery | A high-five or celebration after a point. | 1:1 |
 | `home-moment-2` | Home, Moments gallery | A group photo after a social. | 1:1 |
