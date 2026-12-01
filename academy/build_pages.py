@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "22"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "24"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -34,6 +34,7 @@ ICON = {
     "music": svg('<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'),
     "lantern": svg('<path d="M12 2v2"/><path d="M9 4h6"/><path d="M7 8.5C7 6 9.2 4 12 4s5 2 5 4.5v6C17 17 14.8 19 12 19s-5-2-5-4.5Z"/><path d="M7.5 9.5h9M7.5 13.5h9"/><path d="M10 19v1.5h4V19"/><path d="M12 20.5V22"/>'),
     "bowl": svg('<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z"/><path d="M9 19.5h6"/><path d="M14 3 9 10M18 4l-6 6"/>'),
+    "trophy": svg('<path d="M8 3.5h8V9a4 4 0 0 1-8 0Z"/><path d="M8 5.5H5.5a3 3 0 0 0 3 4M16 5.5h2.5a3 3 0 0 1-3 4"/><path d="M12 13v3.5M9 20.5h6M10 16.5h4v4h-4z"/>'),
     "spark": svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m6 6 2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'),
     "corporate": svg('<rect x="4" y="3.5" width="11" height="17" rx="1"/><path d="M15 9h4a1 1 0 0 1 1 1v10.5"/><path d="M7.5 7h4M7.5 10.5h4M7.5 14h4"/><path d="M3 20.5h18"/>'),
     "partner": svg('<path d="m3 12 4-4 3 1 2.5-1.5L17 8l4 4"/><path d="m7 8-1 7 3.5 3.5a1.4 1.4 0 0 0 2-2"/><path d="m11 18 1 1a1.4 1.4 0 0 0 2-2l-1-1"/><path d="m14 17 .5.5a1.4 1.4 0 0 0 2-2L13 12"/><path d="m17 8 1 7-1.5 1.5"/>'),
@@ -63,6 +64,7 @@ SHOTS = {
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
     "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally group shot under the purple balloon arch. Landscape.", "16/9"),
     "event-ramen-cup": ("Events + Home, Ramen Cup card", "Ramen Cup: tournament play, medals or a ramen-themed moment.", "16/9"),
+    "champ-ramen-cup": ("Events, Championship Wall", "Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5).", "4/5"),
     "event-special": ("Events + Home, Special Events card", "Any seasonal or partner event.", "16/9"),
     "corporate-hero": ("Corporate, top", "A team of colleagues playing and laughing together.", "4/3"),
     "partnerships-hero": ("Partnerships, top", "A branded or co-hosted moment at a Lotus event.", "4/3"),
@@ -153,6 +155,37 @@ def price(key):
 # Event dates, e.g. "Saturday, February 6 · 7–10pm".
 EVENT_DATES = {"purple-rally": None, "ramen-cup": None}
 PURPLE_TITLE = 'Purple Rally: <span class="nowrap">K&#8209;Pop Pickleball Party</span>'
+# The Lotus Championship Wall on the Events page (newest first). Each entry:
+#   {"event": "Ramen Cup", "when": "Fall 2026" or None, "photo": slot in SHOTS,
+#    "alt": "...", "players": [("Name", "Home club"), ...]}
+CHAMPIONS = [
+    {"event": "Ramen Cup", "when": None, "photo": "champ-ramen-cup",
+     "alt": "Ramen Cup champions Carl X and Adrian L holding their paddles beside the Lotus Championship Wall board",
+     "players": [("Carl X", "Pickleplex Downsview"), ("Adrian L", "Vaughan Pickleball")]},
+]
+def champion_wall():
+    if not CHAMPIONS:
+        return ""
+    def entry(c):
+        names = "".join(f'<li><b>{n}</b><span>{club}</span></li>' for n, club in c["players"])
+        when_ = f'<p class="champ-when">{c["when"]}</p>' if c.get("when") else ""
+        return f'''<article class="champ">
+      {photo(c["photo"], c["alt"])}
+      <div class="champ-plaque">
+        {icon("trophy")}
+        <p class="champ-event">{c["event"]}</p>
+        <h3>Champions</h3>{when_}
+        <ul class="champ-names">{names}</ul>
+      </div>
+    </article>'''
+    return f'''<section class="deep champions" id="champions">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Hall of fame</p><hr class="rule"><h2>Lotus Championship Wall</h2>
+      <p class="muted">Celebrating the players who've taken home a Lotus title. Could you be next?</p></div>
+    {"".join(entry(c) for c in CHAMPIONS)}
+  </div>
+</section>
+'''
 # Event venues, shown with a pin under the event name.
 EVENT_VENUES = {"purple-rally": "Pickleplex Social Club &ndash; Downsview", "ramen-cup": None}
 def when(key):
@@ -424,7 +457,7 @@ next_up() + f'''<section class="hero">
       {photo_card("event-ramen-cup", "Ramen Cup", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.")}
       {photo_card("event-special", "A Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
     </div>
-    <div class="ctas" style="margin-top:28px"><a class="btn gold" href="/events/">Explore upcoming events</a></div>
+    <div class="ctas" style="margin-top:28px"><a class="btn gold" href="/events/">Explore upcoming events</a>{'<a class="btn ghost" href="/events/#champions">See the Championship Wall</a>' if CHAMPIONS else ""}</div>
   </div>
 </section>
 
@@ -523,7 +556,7 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk
     <p class="note" style="margin-top:20px">New dates are announced by email and on Instagram first. <a href="#notify">Get notified</a> so you don't miss one.</p>
   </div>
 </section>
-<section style="padding-top:0">
+{champion_wall()}<section>
   <div class="wrap">
     <div class="grid two org">
       <article class="card">{icon("corporate", "icon light")}<div><h3>Want a private event?</h3><p>We create custom pickleball experiences for teams and groups.</p><a href="/corporate/">Plan a corporate event</a></div></article>

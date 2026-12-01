@@ -23,6 +23,7 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `events-hero` | Events, top | A crowd at a Lotus event, music and energy. | 4:3 |
 | `event-purple-rally` | Events + Home, Purple Rally card | Purple Rally group shot under the purple balloon arch. Landscape. | 16:9 |
 | `event-ramen-cup` | Events + Home, Ramen Cup card | Ramen Cup: tournament play, medals or a ramen-themed moment. | 16:9 |
+| `champ-ramen-cup` | Events, Championship Wall | Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5). | 4:5 |
 | `event-special` | Events + Home, Special Events card | Any seasonal or partner event. | 16:9 |
 | `corporate-hero` | Corporate, top | A team of colleagues playing and laughing together. | 4:3 |
 | `partnerships-hero` | Partnerships, top | A branded or co-hosted moment at a Lotus event. | 4:3 |

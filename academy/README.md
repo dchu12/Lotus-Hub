@@ -153,6 +153,11 @@ empty list) simply isn't shown, so the site never says "coming soon".
 - **`COACHES`**: the "Meet the coaches" section on About appears once there's
   at least one, e.g. `{"name": "...", "role": "Head coach", "bio": "...",
   "photo": "/assets/coach-name.webp"}` (no photo shows their initials).
+- **`CHAMPIONS`**: the **Lotus Championship Wall** on Events (`/events/#champions`,
+  linked from the Home events section). Add each new title at the top, e.g.
+  `{"event": "Ramen Cup", "when": "Fall 2026", "photo": "champ-ramen-cup",
+  "alt": "...", "players": [("Carl X", "Pickleplex Downsview"), ...]}`, and
+  put the photo in `site/assets/photos/` under a new slot in `SHOTS`.
 - **`TESTIMONIALS`**: a "What players say" section appears on Home (and
   "What first-timers say" on First Rally) once there's at least one, e.g.
   `{"quote": "Came knowing nobody, now I play every week.", "name": "Mia",
