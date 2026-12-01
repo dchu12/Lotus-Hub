@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "12"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "13"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -332,10 +332,10 @@ page("/", "Lotus Pickleball Academy · Bringing people together through pickleba
 next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker">Lotus Pickleball Academy · Toronto</p>
+      <p class="kicker">Pickleball in Toronto</p>
       <h1 class="keep-em">Bringing people <em>together</em> through pickleball.</h1>
-      <p class="lede">Learn the game, find your people and celebrate together, on and off the court. Everyone's welcome, whatever your age, background or level.</p>
-      <div class="ctas"><a class="btn" href="/first-rally/">Find your First Rally</a><a class="btn ghost" href="/lessons/">Explore lessons</a></div>
+      <p class="lede">Learn the game, find your people and have fun on and off the court. Everyone's welcome.</p>
+      <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Find your First Rally</a><a class="text-link" href="/lessons/">or explore lessons</a></div>
       <ul class="reassure">
         <li>No experience needed</li>
         <li>All ages &amp; levels</li>
