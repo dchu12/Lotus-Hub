@@ -94,7 +94,7 @@ to it.
 
 ## Sticky "First Rally" bar (phones)
 
-On phones, a bar with **Find your First Rally** slides up after the first
+On phones, a bar with **Try pickleball** slides up after the first
 screen and tucks away at forms and the footer. On the First Rally page it
 says **Book your First Rally** instead. Pages can turn it off with
 `sticky=""` in `build_pages.py` (Links, Privacy and 404 do).
@@ -150,7 +150,7 @@ name and the shot it wants. The slots are defined in `SHOTS` in
 - Cards are kept for things you compare (lessons, events). Other sections
   are open: dividers, gold rules and photos instead of boxes.
 - Icons are gold line art without tiles.
-- For newcomers: the header button is "Try First Rally", and the home page
+- For newcomers: the header button is "Try pickleball", and the home page
   goes hero, "New to pickleball?", Learn · Play · Experience, events, the
   Moments gallery, then email sign-up.
 
