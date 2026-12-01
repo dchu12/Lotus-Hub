@@ -636,7 +636,7 @@ ld(faq_ld(lesson_faq)), seo_title="Pickleball Lessons in Toronto · Lotus Pickle
 page("/socials/", "Socials",
      "Social Play, Ranked Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Lotus Community · Play &amp; connect", "Come for the games, <em>stay for the people</em>",
-           "Regular ways to play, meet new people and be part of something. Whether you want friendly games or real competition, there's a spot for you.", "socials-hero", "A big group of smiling players with paddles under a purple balloon arch") + f'''
+           "Regular ways to play, meet new people and be part of something. Whether you want friendly games or real competition, there's a spot for you.", "socials-hero", "Six smiling players tapping paddles together over the net at a Lotus social") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>
