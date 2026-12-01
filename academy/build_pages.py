@@ -339,7 +339,6 @@ next_up() + f'''<section class="hero">
       <ul class="reassure">
         <li>No experience needed</li>
         <li>Paddles provided</li>
-        <li>All ages &amp; levels</li>
         <li>Come solo or with friends</li>
       </ul>
     </div>
