@@ -21,7 +21,7 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `lessons-hero` | Lessons, top | A coach giving feedback to a player at the kitchen line. | 4:3 |
 | `socials-hero` | Socials, top | A friendly doubles game at a social, everyone smiling. | 4:3 |
 | `events-hero` | Events, top | A crowd at a Lotus event, music and energy. | 4:3 |
-| `event-purple-rally` | Events + Home, Purple Rally card | Purple Rally: purple outfits, K-pop, karaoke on the court. | 3:2 |
+| `event-purple-rally` | Events + Home, Purple Rally card | Purple Rally group shot under the purple balloon arch. Landscape. | 3:2 |
 | `event-ramen-cup` | Events + Home, Ramen Cup card | Ramen Cup: tournament play, medals or a ramen-themed moment. | 3:2 |
 | `event-special` | Events + Home, Special Events card | Any seasonal or partner event. | 3:2 |
 | `corporate-hero` | Corporate, top | A team of colleagues playing and laughing together. | 4:3 |
