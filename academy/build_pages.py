@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "24"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "25"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -63,7 +63,7 @@ SHOTS = {
     "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
     "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally group shot under the purple balloon arch. Landscape.", "16/9"),
-    "event-ramen-cup": ("Events + Home, Ramen Cup card", "Ramen Cup: tournament play, medals or a ramen-themed moment.", "16/9"),
+    "event-ramen-cup": ("Events + Home, Ramen Cup card", "Ramen Cup poster art or tournament play. Landscape.", "16/9"),
     "champ-ramen-cup": ("Events, Championship Wall", "Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5).", "4/5"),
     "event-special": ("Events + Home, Special Events card", "Any seasonal or partner event.", "16/9"),
     "corporate-hero": ("Corporate, top", "A team of colleagues playing and laughing together.", "4/3"),
@@ -153,7 +153,8 @@ def rates_note():
 def price(key):
     return f'<p class="price">{PRICES[key]}</p>' if PRICES.get(key) else ""
 # Event dates, e.g. "Saturday, February 6 · 7–10pm".
-EVENT_DATES = {"purple-rally": None, "ramen-cup": None}
+NOV21 = "Saturday, November 21, 2026 &middot; 2&ndash;5 pm"
+EVENT_DATES = {"purple-rally": NOV21, "ramen-cup": NOV21}
 PURPLE_TITLE = 'Purple Rally: <span class="nowrap">K&#8209;Pop Pickleball Party</span>'
 # The Lotus Championship Wall on the Events page (newest first). Each entry:
 #   {"event": "Ramen Cup", "when": "Fall 2026" or None, "photo": slot in SHOTS,
@@ -187,7 +188,7 @@ def champion_wall():
 </section>
 '''
 # Event venues, shown with a pin under the event name.
-EVENT_VENUES = {"purple-rally": "Pickleplex Social Club &ndash; Downsview", "ramen-cup": None}
+EVENT_VENUES = {"purple-rally": "Pickleplex Social Club &ndash; Downsview", "ramen-cup": "Pickleplex Social Club &ndash; Downsview"}
 def when(key):
     out = f'<p class="when">{EVENT_DATES[key]}</p>' if EVENT_DATES.get(key) else ""
     if EVENT_VENUES.get(key):
@@ -454,7 +455,7 @@ next_up() + f'''<section class="hero">
     </div>
     <div class="grid three">
       {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party with music, karaoke and culture.", when("purple-rally"), theme="purple")}
-      {photo_card("event-ramen-cup", "Ramen Cup", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.")}
+      {photo_card("event-ramen-cup", "Durian Danny and Lumpia Lou in Team Downsview shirts on the Ramen Cup: Pickleball Showdown poster", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.", when("ramen-cup"))}
       {photo_card("event-special", "A Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
     </div>
     <div class="ctas" style="margin-top:28px"><a class="btn gold" href="/events/">Explore upcoming events</a>{'<a class="btn ghost" href="/events/#champions">See the Championship Wall</a>' if CHAMPIONS else ""}</div>
@@ -550,7 +551,7 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk
     <h2 class="sr-only">Signature events</h2>
     <div class="grid three">
       {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Get notified</a>', theme="purple")}
-      {photo_card("event-ramen-cup", "Ramen Cup", "bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>')}
+      {photo_card("event-ramen-cup", "Durian Danny and Lumpia Lou in Team Downsview shirts on the Ramen Cup: Pickleball Showdown poster", "bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>')}
       {photo_card("event-special", "A Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>')}
     </div>
     <p class="note" style="margin-top:20px">New dates are announced by email and on Instagram first. <a href="#notify">Get notified</a> so you don't miss one.</p>
