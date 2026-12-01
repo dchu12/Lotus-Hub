@@ -823,7 +823,7 @@ head_block("First Rally · New to pickleball", "Never played? <em>Start here.</e
 <section style="padding-top:0">
   <div class="wrap grid two">
     <article class="card">{icon("first")}<h3>Who it's for</h3>{ticks(["People who have never played", "Anyone curious about pickleball", "People looking to meet new friends", "All ages and backgrounds"])}</article>
-    <article class="card">{icon("gather")}<h3>What to bring</h3>{ticks(["Sport shoes", "Water bottle", "No paddle needed: we provide one"])}{price("first-rally")}</article>
+    <article class="card">{icon("gather")}<h3>What to bring</h3>{ticks(["Sport shoes", "Water bottle", "Comfortable athletic clothing"])}{price("first-rally")}</article>
   </div>
 </section>
 {testimonials("What first-timers say")}<section>
