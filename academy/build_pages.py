@@ -264,10 +264,13 @@ def testimonials(title="What players say"):
 </section>
 '''
 # Coaches: "Meet your coach" on Lessons and About; the section appears once there's at least one.
-#   {"name": "...", "role": "Head coach", "bio": "...", "slot": "coach-name" (photo slot in SHOTS), "alt": "..."}
+#   {"name": "...", "role": "Head coach", "bio": "...", "slot": "coach-name" (photo slot in SHOTS), "alt": "...",
+#    "highlights": ["...", "..."]}  (optional ticked list: experience, certifications)
 COACHES = [
     {"name": "Derek", "role": "Founder &amp; Head Coach", "slot": "coach-derek",
      "alt": "A Lotus coaching session: the coach explains a shot at the net while players listen",
+     "highlights": ["Introduced and taught 50+ brand&#8209;new beginner students how to play pickleball",
+                    "NCCP Level 1 Intro to Pickleball Instructional Certificate"],
      "bio": "Derek started Lotus Pickleball Academy to bring people together through pickleball. Whether it's your very first rally or a shot you've been working on, Derek's lessons are relaxed, encouraging and full of play. Expect simple tips you can use right away, lots of rallies and a warm welcome."},
 ]
 def coach_feature(c, button=""):
@@ -276,7 +279,7 @@ def coach_feature(c, button=""):
       <div class="coach-text">
         <h3>{c["name"]}</h3>
         <p class="role">{c["role"]}</p>
-        <p>{c["bio"]}</p>{button}
+        <p>{c["bio"]}</p>{ticks(c["highlights"]) if c.get("highlights") else ""}{button}
       </div>
     </article>"""
 def coaches_section(kicker, button=""):
