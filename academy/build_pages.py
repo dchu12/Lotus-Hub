@@ -498,7 +498,7 @@ next_up() + f'''<section class="hero">
       <h2>Start with First Rally</h2>
       <p class="muted"><b>What's pickleball?</b> Think tennis meets ping‑pong, on a smaller court. It's easy to pick up, and most games are doubles, so you'll meet people fast.</p>
       <ol class="mini-steps">
-        <li><b>Book your spot.</b> Pick a First Rally that fits your schedule.</li>
+        <li><b>Book your spot.</b> Pick a First Rally session that fits your schedule.</li>
         <li><b>Learn the basics.</b> Grip, serve, scoring and the "kitchen".</li>
         <li><b>Play real points.</b> Meet people starting out just like you.</li>
       </ol>
