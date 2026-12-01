@@ -14,7 +14,7 @@ introduces the three customer experiences, **Learn. Play. Experience.**
 |-----|------|----------|
 | `/` | `site/index.html` | Home: Learn · Play · Experience |
 | `/lessons/` | `site/lessons/index.html` | Lotus Academy: First Rally (`#first-rally`), Private, Group, Lotus Rise (player development), Drilling |
-| `/socials/` | `site/socials/index.html` | Lotus Community: Social Play, Ranked Play, Challenges, Gatherings |
+| `/socials/` | `site/socials/index.html` | Lotus Community: Social Play, Challenges, Gatherings |
 | `/events/` | `site/events/index.html` | Lotus Experiences: Purple Rally, Ramen Cup, Special Events |
 | `/corporate/` | `site/corporate/index.html` | Lotus Corporate: team building |
 | `/partnerships/` | `site/partnerships/index.html` | Lotus Partnerships |
@@ -68,8 +68,7 @@ Every call to action has a `data-cta` type, set by `cta()` in
 
 - `lesson` and `social` buttons go to the booking form at `/book/`, with
   the program already picked (e.g. `/book/?for=private`; the options are
-  `first-rally`, `private`, `group`, `development`, `drilling`, `social`,
-  `ranked`).
+  `first-rally`, `private`, `group`, `development`, `drilling`, `social`).
 - `event`, `corporate` and `partner` buttons, and "Message us", open an
   Instagram DM to @lotuspickleballacademy_to.
 

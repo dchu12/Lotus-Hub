@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "35"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "36"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -30,7 +30,6 @@ ICON = {
     "develop": svg('<path d="M4 20h16"/><path d="M6 20v-5M11 20v-9M16 20V6"/><path d="m14 7 2-2.5L18 7"/>'),
     "drill": svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2"/>'),
     "social": svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/>'),
-    "ranked": svg('<path d="M8 4h8v4.5a4 4 0 0 1-8 0Z"/><path d="M8 5.5H5.5a2.5 2.5 0 0 0 2.6 3.5M16 5.5h2.5a2.5 2.5 0 0 1-2.6 3.5"/><path d="M12 12.5V16"/><path d="M9 20h6l-.8-4H9.8Z"/>'),
     "challenge": svg('<path d="M12 3.5 14.4 8l5 .7-3.6 3.5.9 5-4.7-2.4-4.7 2.4.9-5L4.6 8.7l5-.7Z"/>'),
     "gather": svg('<path d="M5 10h14l-1.2 8.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M8 10V8.5a4 4 0 0 1 8 0V10"/><path d="M9.5 14h5"/>'),
     "music": svg('<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'),
@@ -215,7 +214,7 @@ PURPLE_TITLE = 'Purple Rally: <span class="nowrap">K&#8209;Pop Pickleball Party<
 CHAMPIONS = [
     {"event": "Ramen Cup", "when": None, "photo": "champ-ramen-cup",
      "alt": "Ramen Cup champions Carl X and Adrian L holding their paddles beside the Lotus Championship Wall board",
-     "players": [("Carl X", "Pickleplex Downsview"), ("Adrian L", "Vaughan Pickleball")]},
+     "players": [("Carl X", "Pickleplex Social Club &ndash; Downsview"), ("Adrian L", "Vaughan Pickleball")]},
 ]
 def champion_wall():
     if not CHAMPIONS:
@@ -287,7 +286,7 @@ COACHES = [
      "alt2": "A Lotus coaching session: Derek explains a shot at the net while players listen",
      "byline": "NCCP-certified &middot; 50+ beginners taught",
      "highlights": ["Introduced and taught 50+ brand&#8209;new beginner students how to play pickleball",
-                    "NCCP Level 1 Intro to Pickleball Instructional Certificate"],
+                    "Pickleball Canada NCCP Instructor 1: Instructing Beginners"],
      "bio": "Derek started Lotus Pickleball Academy to bring people together through pickleball. Whether it's your very first rally or a shot you've been working on, Derek's lessons are relaxed, encouraging and full of play. Expect simple tips you can use right away, lots of rallies and a warm welcome."},
 ]
 def coach_feature(c, button=""):
@@ -498,10 +497,10 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
 org = {"@context": "https://schema.org", "@type": "SportsOrganization", "name": "Lotus Pickleball Academy",
        "url": SITE + "/", "logo": SITE + "/assets/logo-480.png", "sport": "Pickleball",
        "slogan": "Bringing people together through pickleball",
-       "description": "A Toronto pickleball community: lessons, social and ranked play, and signature cultural events.",
+       "description": "A Toronto pickleball community: lessons, social play and signature cultural events.",
        "areaServed": "Toronto, Ontario", "email": EMAIL, "sameAs": [IG]}
 page("/", "Lotus Pickleball Academy · Pickleball in Toronto",
-     "Pickleball lessons, socials and cultural events in Toronto. Learn the game, find your people and celebrate together. Everyone's welcome.",
+     "Pickleball lessons, socials and cultural events in Toronto. Learn the game, find your people and embrace the Lotus culture. Everyone's welcome.",
 next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -529,7 +528,7 @@ next_up() + f'''<section class="hero">
       <ol class="mini-steps">
         <li><b>Book your spot.</b> Pick a First Rally session that fits your schedule.</li>
         <li><b>Learn the basics.</b> Grip, serve, gameplay, scoring, and the rules of the "kitchen".</li>
-        <li><b>Play real points.</b> Meet people starting out just like you.</li>
+        <li><b>Play real games.</b> Meet people starting out just like you.</li>
       </ol>
       <div class="ctas"><a class="btn" href="/first-rally/">See how First Rally works</a></div>
     </div>
@@ -544,9 +543,9 @@ next_up() + f'''<section class="hero">
       <h2>Learn. Play. Experience.</h2>
     </div>
     <div class="pillars">
-      <article>{icon("learn")}<h3><span class="verb">Learn</span> with Lotus Academy</h3><p>From your very first rally to sharper strategy: private and group lessons, drilling and player development.</p><a class="text-link" href="/lessons/">Explore lessons</a></article>
-      <article>{icon("play")}<h3><span class="verb">Play</span> with Lotus Community</h3><p>Social Play, Ranked Play and community challenges. Show up, play, and leave with new friends.</p><a class="text-link" href="/socials/">Join a social</a></article>
-      <article>{icon("experience")}<h3><span class="verb">Experience</span> Lotus events</h3><p>Signature events that mix pickleball with music, food and culture. Bring friends who've never played.</p><a class="text-link" href="/events/">Explore upcoming events</a></article>
+      <article>{icon("learn")}<h3><span class="verb">Learn</span> with Lotus Academy</h3><p>From your very first rally to sharper strategy: private and group lessons, drilling and Lotus Rise.</p><a class="text-link" href="/lessons/">Explore lessons</a></article>
+      <article>{icon("play")}<h3><span class="verb">Play</span> with Lotus Community</h3><p>Social Play, community challenges and gatherings. Show up, play, and leave with new friends.</p><a class="text-link" href="/socials/">Join a social</a></article>
+      <article>{icon("experience")}<h3><span class="verb">Experience</span> Lotus events</h3><p>Signature events that mix pickleball with music, food and culture. Bring friends who've never played.</p><a class="text-link" href="/events/">Explore our events</a></article>
     </div>
   </div>
 </section>
@@ -564,7 +563,7 @@ next_up() + f'''<section class="hero">
       {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.", when("ramen-cup"))}
       {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
     </div>
-    <div class="ctas" style="margin-top:28px"><a class="btn gold" href="/events/">Explore upcoming events</a>{'<a class="btn ghost" href="/events/#champions">See the Championship Wall</a>' if CHAMPIONS else ""}</div>
+    <div class="ctas" style="margin-top:28px"><a class="btn gold" href="/events/">Explore our events</a>{'<a class="btn ghost" href="/events/#champions">See the Championship Wall</a>' if CHAMPIONS else ""}</div>
   </div>
 </section>
 
@@ -587,14 +586,13 @@ lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
  ("Which lesson is right for me?", "Private lessons give you one-on-one attention. Group lessons are great with friends or players at a similar level. Lotus Rise (our player development program) and Drilling Sessions are for players who want to keep improving. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
- ("Do I need a DUPR rating?", "No. DUPR only matters for Ranked Play. Lessons are open to everyone."),
  ("How long is a lesson?", "First Rally and private lessons are 1 hour. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
 page("/lessons/", "Lessons",
-     "Pickleball lessons in Toronto for every level: First Rally for first-timers, private and group lessons, player development and drilling sessions.",
+     "Pickleball lessons in Toronto for beginners and improving players: First Rally for first-timers, private and group lessons, Lotus Rise player development and drilling sessions.",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
-           "Private, group and drilling sessions for every level, from your first rally to competitive play.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
+           "Private, group and drilling sessions for beginners and improving players, from your first rally to your next level up.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            after=coach_byline()) + f'''
 <section style="padding-top:12px">
   <div class="wrap">
@@ -603,14 +601,14 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
       <div class="start-text">
         <p class="kicker">New to pickleball? Start here</p>
         <h2>First Rally</h2>
-        <p>A relaxed introduction for people who have never played. Learn the basics, play real points and meet other new players. No experience or equipment needed.</p>
+        <p>A relaxed introduction for people who have never played. Learn the basics, play real games and meet other new players. No experience or equipment needed.</p>
         {length("first-rally")}
       </div>
       <div class="ctas">{price("first-rally")}<a class="btn" href="/first-rally/">Try pickleball</a></div>
     </article>
     <h2 class="sr-only">Lessons</h2>
     <div class="grid two lesson-grid">
-      {card("private", "Private Lessons", "One-on-one coaching focused entirely on your game.", length("private") + best("working on specific shots") + ticks(["Your coach's full attention", "Work on the shots that matter to you", "Beginner and low intermediate"]) + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
+      {card("private", "Private Lessons", "One-on-one coaching focused entirely on your game.", length("private") + best("working on specific shots") + ticks(["Your coach's full attention", "Lessons built around your goals", "Beginner and low intermediate"]) + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
       {card("group", "Group Lessons", "Coaching for small groups of players at a similar level.", best("learning with friends or players at your level") + ticks(["Coaching plus lots of game play", "A fun, social way to improve"]) + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
       {card("develop", "Lotus Rise", "Our player development program: progressive training to build your technique, consistency and game strategy.", best("players ready for a structured plan") + ticks(["A plan that builds week to week", "Technique, consistency and strategy"]) + price("development") + cta("Book Lotus Rise", "lesson", "btn sm", "development"))}
       {card("drill", "Drilling Sessions", "Focused practice on one pickleball skill at a time.", best("sharpening a skill with lots of reps") + ticks(["Dinks, drives, drops, resets and more", "Turn practice into habits you use in games"]) + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
@@ -641,27 +639,26 @@ ld(faq_ld(lesson_faq)), seo_title="Pickleball Lessons in Toronto · Lotus Pickle
 
 # ================================================================= Socials
 page("/socials/", "Socials",
-     "Social Play, Ranked Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
-head_block("Lotus Community · Play &amp; connect", "Come for the games, <em>stay for the people</em>",
-           "Regular ways to play, meet new people and be part of something. Whether you want friendly games or real competition, there's a spot for you.", "socials-hero", "Six smiling players tapping paddles together over the net at a Lotus social") + f'''
+     "Social Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
+head_block("Lotus Community · Play &amp; connect", "Come for the game, <em>stay for the people</em>",
+           "Weekly games, new friends and a community to belong to. Whether you're brand new or have played for years, there's a spot for you.", "socials-hero", "Six smiling players tapping paddles together over the net at a Lotus social") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>
-    <div class="grid two">
+    <div class="grid three">
       {card("social", "Social Play", "Friendly recreational pickleball. Rotate partners, play lots of games and make new friends.", ticks(["Relaxed and welcoming", "Great after a First Rally", "Come solo or bring friends"]) + cta("Join a social", "social", "btn sm", "social"))}
-      {card("ranked", "Ranked Play", "Structured competitive games for players who want more of a challenge.", ticks(["Competitive, organized matches", "Players of similar levels", "Matches can count toward your DUPR rating"]) + cta("Join Ranked Play", "social", "btn sm", "ranked"))}
-      {card("challenge", "Community Challenges", "Participation-based challenges with rewards and friendly competition, like our October Lotus Challenge.", ticks(["Earn points for showing up and playing", "Rewards and prizes", "A fun reason to keep playing"]) + '<a class="btn sm" href="#notify">Get notified</a>')}
+      {card("challenge", "Community Challenges", "Participation-based challenges with rewards and friendly competition.", ticks(["Earn points for showing up and playing", "Rewards and prizes", "A fun reason to keep playing"]) + '<a class="btn sm" href="#notify">Get notified</a>')}
       {card("gather", "Community Gatherings", "Ways to connect with other players, on and off the court.", ticks(["Meet the Lotus community", "Food, drinks and good company", "Everyone's welcome"]) + '<a class="btn sm" href="#notify">Get notified</a>')}
     </div>
     <p class="note" style="margin-top:20px">Upcoming socials are announced on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>. Follow along so you don't miss one.</p>
   </div>
 </section>
-''' + signup_form("socials", "Hear about the next social", "We'll email you when new socials, Ranked Play sessions and challenges are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/first-rally/">Try pickleball</a>'), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
+''' + signup_form("socials", "Hear about the next social", "We'll email you when new socials and challenges are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/first-rally/">Try pickleball</a>'), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Events
 page("/events/", "Events",
      "Lotus Experiences: Purple Rally, Ramen Cup and more. Signature Toronto pickleball events that mix sport, music, food and culture.",
-next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk about after</em>",
+next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll be <em>talking about for weeks</em>",
            "Our signature events combine pickleball with culture, music, food and entertainment. Bring friends who've never played, because everyone's welcome.", "events-hero", "A big group of smiling players with paddles and a pickle mascot at a Lotus night event") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
@@ -737,7 +734,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
       <p class="kicker">Why Lotus</p>
       <hr class="rule">
       <h2>A community people <em>want to belong to</em></h2>
-      <p class="muted">Lotus sits where sport, culture and community meet. Our audience includes young professionals, people new to pickleball, players at every level and people interested in Asian culture and cultural experiences.</p>
+      <p class="muted">Lotus sits where sport, culture and community meet. Our audience includes young professionals, people new to pickleball, players at every level and people who love Asian culture.</p>
     </div>
     <div class="panel">
       <ul class="values">
@@ -766,7 +763,7 @@ head_block("About Lotus", "An academy built on community",
   <div class="wrap">
     <div class="section-head"><p class="kicker">What we stand for</p><hr class="rule"><h2>Sport, culture and community</h2></div>
     <div class="grid three stand-for">
-      {card("learn", "Sport", "Coaching, player development and competition for every level.")}
+      {card("learn", "Sport", "Coaching, player development and friendly competition.")}
       {card("lantern", "Culture", "Cultural celebrations, creative storytelling and entertainment.")}
       {card("play", "Community", "Friendships, meaningful connections and a place to belong.")}
     </div>
@@ -788,13 +785,13 @@ head_block("About Lotus", "An academy built on community",
     {photo("about-characters", "Durian Danny and Lumpia Lou, the Lotus characters, in Team Downsview shirts with paddles")}
   </div>
 </section>
-''' + coaches_section("Coaching") + '''''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore upcoming events</a>'))
+''' + coaches_section("Coaching") + '''''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore our events</a>'))
 
 # ================================================================= Contact
 general_faq = [
  ("Who is Lotus for?", "Everyone. People who have never played, recreational players at every level, people looking to make new friends, and anyone interested in culture and community. Lotus draws inspiration from Asian culture and welcomes everyone."),
- ("Where do you play?", "In Toronto. We confirm the court and time when you book or sign up."),
- ("How do I book or sign up?", "Use the buttons on our Lessons, Socials and Events pages, or send us a message on Instagram with what you're interested in."),
+ ("Where do you play?", "At pickleball clubs across Toronto. We confirm the court and time when you book or sign up."),
+ ("How do I book or sign up?", "Use our <a href=\"/book/\">booking form</a>, or message us on Instagram or by email with what you're interested in."),
  ("I don't have a paddle. Can I still come?", "Yes. Paddles are provided, so just bring sport shoes and a water bottle."),
  ("Do you run private or corporate events?", "Yes. See Corporate team building, or send us a message with your group size and dates."),
 ]
@@ -820,7 +817,7 @@ head_block("Contact", "We'd love to <em>hear from you</em>",
     </div>
   </div>
 </section>
-''' + enquiry_form("general", "Send us a message", "Questions about lessons, socials or events? Planning something bigger? Write to us here and we'll reply by email.", ["organisation"], "Send message") + f'''
+''' + enquiry_form("general", "Write to us", "Questions about lessons, socials or events? Planning something bigger? Write to us here and we'll reply by email.", ["organisation"], "Send message") + f'''
 <section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">FAQ</p><hr class="rule"><h2>Common questions</h2></div>
@@ -830,18 +827,18 @@ head_block("Contact", "We'd love to <em>hear from you</em>",
 
 # ================================================================= First Rally
 rally_faq = [
- ("I've never played any racket sport. Is that OK?", "Absolutely. First Rally is made for complete beginners. Pickleball is one of the easiest sports to pick up, and you'll be playing points on your first day."),
+ ("I've never played any racket sport. Is that OK?", "Absolutely. First Rally is made for complete beginners. Pickleball is one of the easiest sports to pick up, and you'll be playing real games on your very first day."),
  ("How long is First Rally?", "One hour: a short welcome, the basics, then lots of real games."),
  ("Can I come on my own?", "Yes, and lots of people do. First Rally is a great way to meet other people who are new to the game."),
  ("Can I bring a friend?", "Of course. Tell us when you book so we can save you both a spot."),
  ("Do I need a paddle?", "No. Paddles are provided. Just bring sport shoes and a water bottle."),
- ("What happens after First Rally?", "Most people jump into our Social Play sessions with the friends they've made, or book a lesson to keep improving."),
+ ("What happens after First Rally?", "Most people jump into our Social Play sessions with the friends they've made, and some book a lesson when they're ready."),
  ("How much does it cost?", "Rates depend on the session and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
 page("/first-rally/", "First Rally: pickleball for first-timers",
-     "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real points and meet other new players.",
+     "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real games and meet other new players.",
 head_block("First Rally · New to pickleball", "Never played? <em>Start here.</em>",
-           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real points, and meet people who are starting out just like you.", "first-rally-hero", "Four smiling players tapping paddles over the net",
+           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games, and meet people who are starting out just like you.", "first-rally-hero", "Four smiling players tapping paddles over the net",
            cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>') + f'''
 <section>
   <div class="wrap">
@@ -873,8 +870,8 @@ ld(faq_ld(rally_faq)), forms=True, sticky="book", seo_title="Beginner Pickleball
 LINK_ITEMS = [
     ('<a class="link-btn primary" href="/first-rally/">', "Try pickleball", "Start with First Rally, our beginner session"),
     ('<a class="link-btn" href="/book/" data-cta="lesson">', "Book a session", "Lessons, drilling and socials"),
-    ('<a class="link-btn" href="/socials/">', "Join a social", "Social Play and Ranked Play"),
-    ('<a class="link-btn" href="/events/">', "Upcoming events", "Purple Rally, Ramen Cup and more"),
+    ('<a class="link-btn" href="/socials/">', "Join a social", "Social Play and community challenges"),
+    ('<a class="link-btn" href="/events/">', "Our events", "Purple Rally, Ramen Cup and more"),
     ('<a class="link-btn" href="#notify">', "Get email updates", "Hear about new sessions first"),
     ('<a class="link-btn" href="/corporate/">', "Corporate team building", "Bring your team together"),
     ('<a class="link-btn" href="/">', "Visit our website", "lotuspickleballacademy.com"),
@@ -921,8 +918,8 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
 # ================================================================= Book a session
 BOOK_OPTIONS = [("first-rally", "First Rally (never played)"), ("private", "Private lesson"), ("group", "Group lesson"),
                 ("development", "Lotus Rise (player development)"), ("drilling", "Drilling session"), ("social", "Social Play"),
-                ("ranked", "Ranked Play"), ("unsure", "Not sure yet")]
-LEVELS = [("", "Choose one (optional)"), ("new", "Never played"), ("beginner", "Beginner"), ("intermediate", "Intermediate"), ("advanced", "Advanced")]
+                ("unsure", "Not sure yet")]
+LEVELS = [("", "Choose one (optional)"), ("new", "Never played"), ("beginner", "Beginner"), ("intermediate", "Intermediate"), ]
 book_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in BOOK_OPTIONS)
 level_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in LEVELS)
 page("/book/", "Book a session",
