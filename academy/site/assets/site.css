@@ -433,3 +433,6 @@ section { padding: 56px 0; }
 .quote blockquote { margin: 0; padding-top: 14px; font: 500 1.08rem/1.5 var(--serif); color: var(--charcoal); flex: 1; }
 .quote figcaption { font-size: .92rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
 .quote figcaption b { color: var(--burgundy); font-weight: 600; }
+.card .venue { display: flex; align-items: center; gap: 6px; }
+.card .venue .pin svg { width: 1.1em; height: 1.1em; display: block; }
+.nowrap { white-space: nowrap; }
