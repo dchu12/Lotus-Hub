@@ -404,3 +404,12 @@ section { padding: 56px 0; }
   .pillars article p, .pillars article .text-link { grid-column: 1 / -1; }
   .pillars article p { margin: 10px 0 4px; }
 }
+
+/* Purple Rally: the event's own colour (deep royal purple), with Lotus gold and ivory */
+.card.theme-purple { --purple: #4a1d6e; --purple-deep: #34124f; background: var(--purple); border-color: #6b3a91; color: var(--ivory); }
+.card.theme-purple h3 { color: var(--ivory); }
+.card.theme-purple p { color: #e3d6ef; }
+.card.theme-purple .icon { color: var(--gold); }
+.card.theme-purple .when { color: var(--gold); }
+.card.theme-purple .ph { background-color: var(--purple-deep); }
+.card.theme-purple :focus-visible { outline-color: var(--gold); }

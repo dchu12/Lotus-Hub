@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "15"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "16"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -119,8 +119,9 @@ def card(ic, title, text, extra="", tag="", anchor=""):
     i = f' id="{anchor}"' if anchor else ""
     return f'<article class="card"{i}>{t}{icon(ic)}<h3>{title}</h3><p>{text}</p>{extra}</article>'
 
-def photo_card(slot, alt, ic, title, text, extra=""):
-    return f'<article class="card has-photo">{photo(slot, alt)}<div class="card-body">{icon(ic)}<h3>{title}</h3><p>{text}</p>{extra}</div></article>'
+def photo_card(slot, alt, ic, title, text, extra="", theme=""):
+    cls = f"card has-photo theme-{theme}" if theme else "card has-photo"
+    return f'<article class="{cls}">{photo(slot, alt)}<div class="card-body">{icon(ic)}<h3>{title}</h3><p>{text}</p>{extra}</div></article>'
 
 def ticks(items):
     return '<ul class="ticks">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
@@ -388,7 +389,7 @@ next_up() + f'''<section class="hero">
       <p class="muted">Our signature events bring together players, music, food and culture. No experience needed.</p>
     </div>
     <div class="grid three">
-      {photo_card("event-purple-rally", "Purple Rally", "music", "Purple Rally", "A K-pop-inspired pickleball party with music, karaoke and culture.")}
+      {photo_card("event-purple-rally", "Purple Rally", "music", "Purple Rally", "A K-pop-inspired pickleball party with music, karaoke and culture.", theme="purple")}
       {photo_card("event-ramen-cup", "Ramen Cup", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.")}
       {photo_card("event-special", "A Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
     </div>
@@ -484,7 +485,7 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk
   <div class="wrap">
     <h2 class="sr-only">Signature events</h2>
     <div class="grid three">
-      {photo_card("event-purple-rally", "Purple Rally", "music", "Purple Rally", "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm" href="#notify">Get notified</a>')}
+      {photo_card("event-purple-rally", "Purple Rally", "music", "Purple Rally", "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Get notified</a>', theme="purple")}
       {photo_card("event-ramen-cup", "Ramen Cup", "bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>')}
       {photo_card("event-special", "A Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>')}
     </div>
