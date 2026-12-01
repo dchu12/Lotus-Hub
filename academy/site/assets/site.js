@@ -64,6 +64,77 @@
   // ?photos=1: label every photo placeholder with its slot and the shot it wants
   if (/[?&]photos=1\b/.test(location.search)) document.documentElement.classList.add("show-shots");
 
+  // Visitor counts: no cookies and nothing personal. Each page view (once per
+  // page, per day, per browser) and each button click adds one to a daily
+  // counter in Firestore, e.g. 2026-12-01_view_lessons_instagram. Add
+  // ?src=flyer (any short name) to links you share to see where visits come
+  // from. Only counts on the live site; the academy sees totals on /admin/.
+  var STATS = "https://firestore.googleapis.com/v1/projects/lots-hub/databases/(default)/documents";
+  var STATS_KEY = "AIzaSyC9b-VCWEG3K1yf7WZee6uo4az95VItJqc"; // public web key
+  var slugify = function (t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40); };
+  var pageSlug = slugify(document.body.getAttribute("data-page")) || "home";
+  var tracking = /(^|\.)lotuspickleballacademy\.com$/.test(location.hostname) || window.LOTUS_TRACK === true;
+  if (/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent) || pageSlug === "admin") tracking = false;
+  var today = function () {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  };
+  var stat = function (kind, what) {
+    what = slugify(what) || "other";
+    if (!tracking) return;
+    var name = "projects/lots-hub/databases/(default)/documents/academyStats/" + today() + "_" + kind + "_" + pageSlug + "_" + what;
+    try {
+      fetch(STATS + ":commit?key=" + STATS_KEY, {
+        method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ writes: [{ update: { name: name, fields: {} }, updateMask: { fieldPaths: [] },
+          updateTransforms: [{ fieldPath: "n", increment: { integerValue: "1" } }] }] }),
+      }).catch(function () {});
+    } catch (e) { /* counting must never break the page */ }
+  };
+  window.lotusStat = stat;
+
+  // Where the visit came from: ?src=… if the link has one, else the referring site.
+  var source = function () {
+    var m = location.search.match(/[?&](?:src|utm_source)=([^&#]+)/);
+    if (m) { try { return slugify(decodeURIComponent(m[1])); } catch (e) { return slugify(m[1]); } }
+    var host = "";
+    try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+    if (!host) return "direct";
+    if (host === location.hostname || /lotuspickleballacademy\.com$/.test(host)) return "internal";
+    var known = [["google", /(^|\.)google\./], ["instagram", /instagram\.com$/], ["facebook", /(facebook\.com|fb\.me)$/],
+                 ["bing", /bing\.com$/], ["linktree", /linktr\.ee$/], ["tiktok", /tiktok\.com$/], ["duckduckgo", /duckduckgo\.com$/]];
+    for (var i = 0; i < known.length; i++) if (known[i][1].test(host)) return known[i][0];
+    return "other";
+  };
+  if (tracking) {
+    var seenKey = "lpa-seen-" + today() + "-" + pageSlug, first = true;
+    try { first = !localStorage.getItem(seenKey); localStorage.setItem(seenKey, "1"); } catch (e) {}
+    if (first) stat("view", source());
+  }
+
+  // Button clicks: Instagram messages, booking, sign-ups and other buttons.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !a.matches(".btn, [data-cta], .text-link, a[href*='ig.me'], a[href*='instagram.com']")) return;
+    var href = a.getAttribute("href"), what;
+    if (/ig\.me\//.test(href)) what = "instagram-dm";
+    else if (/instagram\.com/.test(href)) what = "instagram";
+    else if (/^mailto:/.test(href)) what = "email";
+    else if (/^tel:/.test(href)) what = "phone";
+    else if (href.charAt(0) === "#") what = href.slice(1);
+    else {
+      try {
+        var u = new URL(href, location.href);
+        if (u.hostname !== location.hostname) what = "external";
+        else {
+          var f = u.search.match(/[?&]for=([a-z-]+)/);
+          what = (slugify(u.pathname) || "home") + (f ? "-" + f[1] : "") + (u.hash ? "-" + u.hash.slice(1) : "");
+        }
+      } catch (err) { what = "other"; }
+    }
+    stat("click", what);
+  });
+
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();

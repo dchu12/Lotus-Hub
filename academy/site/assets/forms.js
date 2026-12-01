@@ -1,4 +1,4 @@
-/* Website forms: "Get notified" sign-ups and enquiries. Each submission is
+/* Website forms: "Get notified" sign-ups, booking requests and enquiries. Each submission is
    saved to the academy's Firebase project (Firestore) through its REST API,
    so no Firebase library has to load. firestore.rules decides what may be
    written; the academy reads submissions on /admin/. */
@@ -72,6 +72,13 @@
       data = { email: email, consent: true, consentText: consent.getAttribute("data-text"), source: form.getAttribute("data-source") || "", page: page };
       if (text(form, "name")) data.name = text(form, "name").slice(0, 80);
       if (interests.length) data.interests = interests;
+    } else if (kind === "booking") {
+      collection = "academyBookings";
+      data = { kind: text(form, "kind") || "unsure", name: text(form, "name").slice(0, 80), email: email, page: page };
+      [["level", 20], ["people", 40], ["phone", 30], ["times", 200], ["message", 1000]].forEach(function (f) {
+        var v = text(form, f[0]);
+        if (v) data[f[0]] = v.slice(0, f[1]);
+      });
     } else {
       collection = "academyEnquiries";
       data = { kind: text(form, "kind") || "general", name: text(form, "name").slice(0, 80), email: email, message: text(form, "message").slice(0, 2000), page: page };
@@ -83,7 +90,9 @@
     setBusy(form, true);
     status(form, "Sending…");
     save(collection, data).then(function () {
+      var what = kind === "booking" ? data.kind : kind;
       form.reset();
+      if (window.lotusStat) window.lotusStat("click", "submit-" + what);
       var done = form.getAttribute("data-done") || "Thanks! We'll be in touch.";
       status(form, done, "ok");
     }).catch(function () {
@@ -91,4 +100,10 @@
     }).then(function () { setBusy(form, false); });
   }
   document.addEventListener("submit", onSubmit);
+
+  // /book/?for=private: start the booking form on the program the visitor came from.
+  var pick = (location.search.match(/[?&]for=([a-z-]+)/) || [])[1];
+  document.querySelectorAll('form[data-form="booking"] select[name=kind]').forEach(function (sel) {
+    if (pick && sel.querySelector('option[value="' + pick + '"]')) sel.value = pick;
+  });
 })();
