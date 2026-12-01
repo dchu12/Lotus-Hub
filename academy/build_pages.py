@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "14"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "15"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -19,7 +19,7 @@ ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partners
 def svg(paths):
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>'
 ICON = {
-    "learn": svg('<path d="M9.5 3.5a6 6 0 0 1 6 6c0 3.6-2.7 6-6 6s-6-2.4-6-6a6 6 0 0 1 6-6Z"/><path d="m13.8 13.8 6.2 6.2"/><circle cx="19" cy="5" r="1.6"/>'),
+    "learn": svg('<rect x="3.5" y="2.5" width="11" height="12.5" rx="5.5"/><path d="M7.5 15v5.2a1.3 1.3 0 0 0 1.3 1.3h.4a1.3 1.3 0 0 0 1.3-1.3V15"/><circle cx="19" cy="17.5" r="2.5"/>'),
     "play": svg('<circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="8" r="2.5"/><path d="M2.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5"/><path d="M14.5 14.6c.6-.2 1.3-.3 2-.3 2.4 0 4.3 1.8 4.9 4.7"/>'),
     "experience": svg('<path d="M12 2v2"/><path d="M9 4h6"/><path d="M7 8.5C7 6 9.2 4 12 4s5 2 5 4.5v6C17 17 14.8 19 12 19s-5-2-5-4.5Z"/><path d="M7.5 9.5h9M7.5 13.5h9"/><path d="M10 19v1.5h4V19"/><path d="M12 20.5V22"/>'),
     "first": svg('<circle cx="12" cy="12" r="7.5"/><circle cx="9.5" cy="9.5" r=".9"/><circle cx="14.5" cy="9.5" r=".9"/><circle cx="12" cy="13" r=".9"/><circle cx="9" cy="14.5" r=".9"/><circle cx="15" cy="14.5" r=".9"/>'),
@@ -372,9 +372,9 @@ next_up() + f'''<section class="hero">
       <h2>Learn. Play. Experience.</h2>
     </div>
     <div class="pillars">
-      <article>{icon("learn")}<h3>Lotus Academy</h3><p>From your very first rally to sharper strategy: private and group lessons, drilling and player development.</p><a class="more" href="/lessons/">Explore lessons</a></article>
-      <article>{icon("play")}<h3>Lotus Community</h3><p>Social Play, Ranked Play and community challenges. Show up, play, and leave with new friends.</p><a class="more" href="/socials/">Join a social</a></article>
-      <article>{icon("experience")}<h3>Lotus Experiences</h3><p>Signature events that mix pickleball with music, food and culture. Bring friends who've never played.</p><a class="more" href="/events/">Explore upcoming events</a></article>
+      <article>{icon("learn")}<h3><span class="verb">Learn</span> with Lotus Academy</h3><p>From your very first rally to sharper strategy: private and group lessons, drilling and player development.</p><a class="text-link" href="/lessons/">Explore lessons</a></article>
+      <article>{icon("play")}<h3><span class="verb">Play</span> with Lotus Community</h3><p>Social Play, Ranked Play and community challenges. Show up, play, and leave with new friends.</p><a class="text-link" href="/socials/">Join a social</a></article>
+      <article>{icon("experience")}<h3><span class="verb">Experience</span> Lotus events</h3><p>Signature events that mix pickleball with music, food and culture. Bring friends who've never played.</p><a class="text-link" href="/events/">Explore upcoming events</a></article>
     </div>
   </div>
 </section>
