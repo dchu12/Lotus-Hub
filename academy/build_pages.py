@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "32"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "33"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -40,6 +40,7 @@ ICON = {
     "spark": svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m6 6 2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'),
     "corporate": svg('<rect x="4" y="3.5" width="11" height="17" rx="1"/><path d="M15 9h4a1 1 0 0 1 1 1v10.5"/><path d="M7.5 7h4M7.5 10.5h4M7.5 14h4"/><path d="M3 20.5h18"/>'),
     "partner": svg('<path d="m3 12 4-4 3 1 2.5-1.5L17 8l4 4"/><path d="m7 8-1 7 3.5 3.5a1.4 1.4 0 0 0 2-2"/><path d="m11 18 1 1a1.4 1.4 0 0 0 2-2l-1-1"/><path d="m14 17 .5.5a1.4 1.4 0 0 0 2-2L13 12"/><path d="m17 8 1 7-1.5 1.5"/>'),
+    "medal": svg('<circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.3 7 21l5-2.6 5 2.6-1.6-7.7"/>'),
     "clock": svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
     "mail": svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>'),
     "instagram": svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>'),
@@ -119,14 +120,14 @@ def moments():
 </section>
 '''
 
-def head_block(kicker, title, lede, slot=None, alt="", ctas=""):
+def head_block(kicker, title, lede, slot=None, alt="", ctas="", after=""):
     """ctas: optional buttons under the lede (above the photo on phones)."""
     buttons = f'\n    <div class="ctas hero-ctas head-ctas">{ctas}</div>' if ctas else ""
     text = f'''<div>
     <p class="kicker">{kicker}</p>
     <hr class="rule">
     <h1>{title}</h1>
-    <p class="lede">{lede}</p>{buttons}
+    <p class="lede">{lede}</p>{buttons}{after}
   </div>'''
     if slot and has_photo(slot):  # no photo yet: a clean text-only top instead of a placeholder
         return f'''<section class="page-head with-photo">
@@ -269,6 +270,7 @@ def testimonials(title="What players say"):
 COACHES = [
     {"name": "Derek", "role": "Founder &amp; Head Coach", "slot": "coach-derek",
      "alt": "A Lotus coaching session: the coach explains a shot at the net while players listen",
+     "byline": "NCCP-certified &middot; 50+ beginners taught",
      "highlights": ["Introduced and taught 50+ brand&#8209;new beginner students how to play pickleball",
                     "NCCP Level 1 Intro to Pickleball Instructional Certificate"],
      "bio": "Derek started Lotus Pickleball Academy to bring people together through pickleball. Whether it's your very first rally or a shot you've been working on, Derek's lessons are relaxed, encouraging and full of play. Expect simple tips you can use right away, lots of rallies and a warm welcome."},
@@ -282,12 +284,22 @@ def coach_feature(c, button=""):
         <p>{c["bio"]}</p>{ticks(c["highlights"]) if c.get("highlights") else ""}{button}
       </div>
     </article>"""
+def coach_byline():
+    """Small "Coached by ..." line for the top of Lessons; links to the full profile."""
+    if not COACHES:
+        return ""
+    c = COACHES[0]
+    meta = ""
+    if c.get("byline"):
+        meta = '<span class="cb-meta">' + " &middot; ".join(f'<span class="nowrap">{x.strip()}</span>' for x in c["byline"].split("&middot;")) + "</span>"
+    return f'\n    <a class="coach-byline" href="#coach">{ICON["medal"]}<span class="cb-text"><b>Coached by {c["name"]}</b>{meta}</span></a>'
+
 def coaches_section(kicker, button=""):
     if not COACHES:
         return ""
     title = "Meet your coach" if len(COACHES) == 1 else "Meet the coaches"
     items = "".join(coach_feature(c, button) for c in COACHES)
-    return f"""<section class="coaches">
+    return f"""<section class="coaches" id="coach">
   <div class="wrap">
     <div class="section-head"><p class="kicker">{kicker}</p><hr class="rule"><h2>{title}</h2></div>
     {items}
@@ -565,7 +577,8 @@ lesson_faq = [
 page("/lessons/", "Lessons",
      "Pickleball lessons in Toronto for every level: First Rally for first-timers, private and group lessons, player development and drilling sessions.",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
-           "Private, group and drilling sessions for every level, from your first rally to competitive play.", "lessons-hero", "A Lotus coach giving feedback to a player") + f'''
+           "Private, group and drilling sessions for every level, from your first rally to competitive play.", "lessons-hero", "A Lotus coach giving feedback to a player",
+           after=coach_byline()) + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <article class="start-banner" id="first-rally">
@@ -585,6 +598,10 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
       {card("develop", "Lotus Rise", "Our player development program: progressive training to build your technique, consistency and game strategy.", best("players ready for a structured plan") + ticks(["A plan that builds week to week", "Technique, consistency and strategy"]) + price("development") + cta("Book Lotus Rise", "lesson", "btn sm", "development"))}
       {card("drill", "Drilling Sessions", "Focused practice on one pickleball skill at a time.", best("sharpening a skill with lots of reps") + ticks(["Dinks, drives, drops, resets and more", "Turn practice into habits you use in games"]) + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
     </div>
+  </div>
+</section>
+{coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"))}<section>
+  <div class="wrap">
     <div class="how-book">
       <h2>How booking works</h2>
       <ol class="mini-steps">
@@ -596,7 +613,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
     </div>
   </div>
 </section>
-{coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"))}<section>
+<section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Lesson FAQ</h2></div>
     {faq(lesson_faq)}

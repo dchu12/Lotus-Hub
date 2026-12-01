@@ -157,6 +157,9 @@ empty list) simply isn't shown, so the site never says "coming soon".
   "Founder &amp; Head Coach", "bio": "...", "slot": "coach-derek", "alt":
   "..."}`, with the photo saved as `site/assets/photos/<slot>.webp` and the
   slot listed in `SHOTS`. With two or more it says "Meet the coaches".
+  The first coach's optional `"byline"` (e.g. "NCCP-certified &middot; 50+
+  beginners taught") shows as a "Coached by" badge at the top of Lessons,
+  linking to the profile (`#coach`).
 - **`DURATIONS`**: session lengths shown with a clock on Lessons, e.g.
   `"private": "1 hour"`; `None` hides it.
 - **`CHAMPIONS`**: the **Lotus Championship Wall** on Events (`/events/#champions`,
