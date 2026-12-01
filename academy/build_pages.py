@@ -154,7 +154,7 @@ def price(key):
 EVENT_DATES = {"purple-rally": None, "ramen-cup": None}
 PURPLE_TITLE = 'Purple Rally: <span class="nowrap">K&#8209;Pop Pickleball Party</span>'
 # Event venues, shown with a pin under the event name.
-EVENT_VENUES = {"purple-rally": "Downsview Pickleplex", "ramen-cup": None}
+EVENT_VENUES = {"purple-rally": "Pickleplex Social Club &ndash; Downsview", "ramen-cup": None}
 def when(key):
     out = f'<p class="when">{EVENT_DATES[key]}</p>' if EVENT_DATES.get(key) else ""
     if EVENT_VENUES.get(key):
