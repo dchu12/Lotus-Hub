@@ -10,7 +10,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
-V = "26"  # bump after changing site.css or site.js so browsers fetch the new files
+EMAIL = "lotuspickleballacademy@gmail.com"
+V = "27"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -38,6 +39,7 @@ ICON = {
     "spark": svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m6 6 2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'),
     "corporate": svg('<rect x="4" y="3.5" width="11" height="17" rx="1"/><path d="M15 9h4a1 1 0 0 1 1 1v10.5"/><path d="M7.5 7h4M7.5 10.5h4M7.5 14h4"/><path d="M3 20.5h18"/>'),
     "partner": svg('<path d="m3 12 4-4 3 1 2.5-1.5L17 8l4 4"/><path d="m7 8-1 7 3.5 3.5a1.4 1.4 0 0 0 2-2"/><path d="m11 18 1 1a1.4 1.4 0 0 0 2-2l-1-1"/><path d="m14 17 .5.5a1.4 1.4 0 0 0 2-2L13 12"/><path d="m17 8 1 7-1.5 1.5"/>'),
+    "mail": svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>'),
     "instagram": svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>'),
     "pin": svg('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
     "chat": svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/>'),
@@ -362,7 +364,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
         <p class="foot-motto">Bringing people together through pickleball.</p>
         <p class="foot-loc">{ICON["pin"]}Toronto, Ontario</p>
         <div class="ctas foot-ctas"><a class="btn sm gold" href="/first-rally/">Try pickleball</a><a class="btn sm ghost" href="/book/">Book a session</a></div>
-        <div class="foot-social"><a class="foot-ig" href="{IG}" target="_blank" rel="noopener">{ICON["instagram"]}@lotuspickleballacademy_to</a><a class="foot-dm" href="{DM}" target="_blank" rel="noopener">Message us</a></div>
+        <div class="foot-social"><a class="foot-ig" href="{IG}" target="_blank" rel="noopener">{ICON["instagram"]}@lotuspickleballacademy_to</a><a class="foot-ig foot-mail" href="mailto:{EMAIL}">{ICON["mail"]}<span>{EMAIL.replace("@", "@<wbr>")}</span></a><a class="foot-dm" href="{DM}" target="_blank" rel="noopener">Message us</a></div>
       </div>
       <div class="foot-links">
         <div>
@@ -397,7 +399,7 @@ org = {"@context": "https://schema.org", "@type": "SportsOrganization", "name": 
        "url": SITE + "/", "logo": SITE + "/assets/logo-480.png", "sport": "Pickleball",
        "slogan": "Bringing people together through pickleball",
        "description": "A Toronto pickleball community: lessons, social and ranked play, and signature cultural events.",
-       "areaServed": "Toronto, Ontario", "sameAs": [IG]}
+       "areaServed": "Toronto, Ontario", "email": EMAIL, "sameAs": [IG]}
 page("/", "Lotus Pickleball Academy · Pickleball in Toronto",
      "Pickleball lessons, socials and cultural events in Toronto. Learn the game, find your people and celebrate together. Everyone's welcome.",
 next_up() + f'''<section class="hero">
@@ -695,12 +697,12 @@ general_faq = [
 page("/contact/", "Contact",
      "Get in touch with Lotus Pickleball Academy in Toronto: lessons, socials, events, corporate team building and partnerships.",
 head_block("Contact", "We'd love to <em>hear from you</em>",
-           "Questions about lessons, socials or events? Planning something for your team? The quickest way to reach us is a message on Instagram.") + f'''
+           "Questions about lessons, socials or events? Planning something for your team? Message us on Instagram or email us, and we'll get back to you.") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to reach us</h2>
     <div class="grid three">
-      {card("chat", "Send us a message", "Lessons, socials, events or anything else.", cta("Message us", "message", "btn sm"))}
+      {card("chat", "Send us a message", "Lessons, socials, events or anything else, on Instagram or by email.", cta("Message us", "message", "btn sm") + f'<p class="card-mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>')}
       {card("camera", "Follow along", "Upcoming socials, events and openings are posted on Instagram.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">@lotuspickleballacademy_to</a>')}
       {card("pin", "Where we are", "Toronto, Ontario. We confirm the court and time when you book.")}
     </div>
@@ -810,7 +812,7 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
     <h2>Cookies and tracking</h2>
     <p>This website doesn't use cookies. To see which pages are useful, it keeps simple anonymous counts, like how many times a page was viewed each day, which website a visit came from, and which buttons were tapped. These counts contain nothing that identifies you. Your browser remembers which pages it has already counted that day so a visit isn't counted twice; that note stays on your device.</p>
     <h2>Unsubscribing and removal</h2>
-    <p>Every email we send lets you unsubscribe. To have your details removed at any time, <a href="{DM}" target="_blank" rel="noopener">send us a message on Instagram</a> or reply to any of our emails, and we'll delete them.</p>
+    <p>Every email we send lets you unsubscribe. To have your details removed at any time, email <a href="mailto:{EMAIL}">{EMAIL}</a>, <a href="{DM}" target="_blank" rel="noopener">send us a message on Instagram</a> or reply to any of our emails, and we'll delete them.</p>
     <p class="muted">Last updated: December 2026.</p>
   </div>
 </section>''', sticky="")
