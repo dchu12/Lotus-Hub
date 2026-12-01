@@ -135,6 +135,15 @@
     stat("click", what);
   });
 
+  // Event dates switch to "Last held …" the day after they happen, even before the site is rebuilt.
+  (function () {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    var today = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+    document.querySelectorAll(".when[data-date][data-past]").forEach(function (el) {
+      if (el.getAttribute("data-date") < today) el.innerHTML = el.getAttribute("data-past");
+    });
+  })();
+
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();

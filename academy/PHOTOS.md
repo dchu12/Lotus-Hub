@@ -28,4 +28,4 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `corporate-hero` | Corporate, top | A team of colleagues playing and laughing together. | 4:3 |
 | `partnerships-hero` | Partnerships, top | A branded or co-hosted moment at a Lotus event. | 4:3 |
 | `about-story` | About, top | The founder or team on court; the face of Lotus. | 4:3 |
-| `about-characters` | About, Meet the crew | Artwork of Durian Danny and Lumpia Lou together. | 1:1 |
+| `about-characters` | About, Meet the crew | Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9). | 16:9 |

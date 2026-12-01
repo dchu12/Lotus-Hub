@@ -1,6 +1,6 @@
 # Writes the site's HTML pages (shared header and footer in page()).
 # Edit the text here, then run:  python3 academy/build_pages.py
-import os, json, re
+import os, json, re, datetime
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what gets published
 # The address search engines and shared links should use. It's the bare
@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "27"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "28"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -72,7 +72,7 @@ SHOTS = {
     "corporate-hero": ("Corporate, top", "A team of colleagues playing and laughing together.", "4/3"),
     "partnerships-hero": ("Partnerships, top", "A branded or co-hosted moment at a Lotus event.", "4/3"),
     "about-story": ("About, top", "The founder or team on court; the face of Lotus.", "4/3"),
-    "about-characters": ("About, Meet the crew", "Artwork of Durian Danny and Lumpia Lou together.", "1/1"),
+    "about-characters": ("About, Meet the crew", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
 }
 def photo(slot, alt, cls="", eager=False):
     where, shot, ratio = SHOTS[slot]
@@ -93,6 +93,29 @@ def cta(label, kind, cls="btn", opt=""):
         return f'<a class="{cls}" href="{href}" data-cta="{kind}">{label}</a>'
     return f'<a class="{cls}" href="{DM}" data-cta="{kind}" target="_blank" rel="noopener">{label}</a>'
 
+def has_photo(slot):
+    return any(os.path.exists(os.path.join(PHOTO_DIR, f"{slot}.{ext}")) for ext in ("webp", "jpg", "jpeg", "png"))
+
+# Home "Life at Lotus" gallery: shows the moment photos that exist, once there are at least 3.
+def moments():
+    have = [n for n in range(1, 7) if has_photo(f"home-moment-{n}")]
+    if len(have) < 3:
+        return ""
+    return f'''<section class="moments">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Moments</p>
+      <hr class="rule">
+      <h2>Life at Lotus</h2>
+      <p class="muted">Rallies, high-fives and new friends. See more on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</p>
+    </div>
+    <div class="gallery">
+      {"".join(photo(f"home-moment-{n}", "A moment from a Lotus session") for n in have)}
+    </div>
+  </div>
+</section>
+'''
+
 def head_block(kicker, title, lede, slot=None, alt=""):
     text = f'''<div>
     <p class="kicker">{kicker}</p>
@@ -100,7 +123,7 @@ def head_block(kicker, title, lede, slot=None, alt=""):
     <h1>{title}</h1>
     <p class="lede">{lede}</p>
   </div>'''
-    if slot:
+    if slot and has_photo(slot):  # no photo yet: a clean text-only top instead of a placeholder
         return f'''<section class="page-head with-photo">
   <div class="wrap head-split">
   {text}
@@ -156,7 +179,9 @@ def rates_note():
 def price(key):
     return f'<p class="price">{PRICES[key]}</p>' if PRICES.get(key) else ""
 # Event dates, e.g. "Saturday, February 6 · 7–10pm".
-NOV21 = "Saturday, November 21, 2026 &middot; 2&ndash;5 pm"
+# (ISO date, day as shown, time). Once the date has passed, the card says
+# "Last held <day>" instead (at build time, and in the browser via site.js).
+NOV21 = ("2026-11-21", "Saturday, November 21, 2026", "2&ndash;5 pm")
 EVENT_DATES = {"purple-rally": NOV21, "ramen-cup": NOV21}
 PURPLE_TITLE = 'Purple Rally: <span class="nowrap">K&#8209;Pop Pickleball Party</span>'
 # The Lotus Championship Wall on the Events page (newest first). Each entry:
@@ -193,7 +218,12 @@ def champion_wall():
 # Event venues, shown with a pin under the event name.
 EVENT_VENUES = {"purple-rally": "Pickleplex Social Club &ndash; Downsview", "ramen-cup": "Pickleplex Social Club &ndash; Downsview"}
 def when(key):
-    out = f'<p class="when">{EVENT_DATES[key]}</p>' if EVENT_DATES.get(key) else ""
+    out = ""
+    if EVENT_DATES.get(key):
+        iso, day, time_ = EVENT_DATES[key]
+        upcoming, past = f"{day} &middot; {time_}" if time_ else day, f"Last held {day}"
+        shown = past if iso < datetime.date.today().isoformat() else upcoming
+        out = f'<p class="when" data-date="{iso}" data-past="{past}">{shown}</p>'
     if EVENT_VENUES.get(key):
         out += f'<p class="when venue"><span class="pin" aria-hidden="true">{ICON["pin"]}</span>{EVENT_VENUES[key]}</p>'
     return out
@@ -463,25 +493,13 @@ next_up() + f'''<section class="hero">
     <div class="grid three">
       {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party with music, karaoke and culture.", when("purple-rally"), theme="purple")}
       {photo_card("event-ramen-cup", "Durian Danny and Lumpia Lou in Team Downsview shirts on the Ramen Cup: Pickleball Showdown poster", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.", when("ramen-cup"))}
-      {photo_card("event-special", "A Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
+      {photo_card("event-special", "Two ramen cups wrapped in the red Lotus logo", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
     </div>
     <div class="ctas" style="margin-top:28px"><a class="btn gold" href="/events/">Explore upcoming events</a>{'<a class="btn ghost" href="/events/#champions">See the Championship Wall</a>' if CHAMPIONS else ""}</div>
   </div>
 </section>
 
-<section class="moments">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Moments</p>
-      <hr class="rule">
-      <h2>Life at Lotus</h2>
-      <p class="muted">Rallies, high-fives and new friends. See more on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</p>
-    </div>
-    <div class="gallery">
-      {"".join(photo(f"home-moment-{n}", "A moment from a Lotus session") for n in range(1, 7))}
-    </div>
-  </div>
-</section>
+{moments()}
 
 {testimonials()}<section class="orgs-row">
   <div class="wrap">
@@ -533,7 +551,7 @@ ld(faq_ld(lesson_faq)), seo_title="Pickleball Lessons in Toronto · Lotus Pickle
 page("/socials/", "Socials",
      "Social Play, Ranked Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Lotus Community · Play &amp; connect", "Come for the games, <em>stay for the people</em>",
-           "Regular ways to play, meet new people and be part of something. Whether you want friendly games or real competition, there's a spot for you.", "socials-hero", "A friendly doubles game at a Lotus social") + f'''
+           "Regular ways to play, meet new people and be part of something. Whether you want friendly games or real competition, there's a spot for you.", "socials-hero", "A big group of smiling players with paddles under a purple balloon arch") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>
@@ -559,7 +577,7 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll <em>talk
     <div class="grid three">
       {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Get notified</a>', theme="purple")}
       {photo_card("event-ramen-cup", "Durian Danny and Lumpia Lou in Team Downsview shirts on the Ramen Cup: Pickleball Showdown poster", "bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>')}
-      {photo_card("event-special", "A Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>')}
+      {photo_card("event-special", "Two ramen cups wrapped in the red Lotus logo", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>')}
     </div>
     <p class="note" style="margin-top:20px">New dates are announced by email and on Instagram first. <a href="#notify">Get notified</a> so you don't miss one.</p>
   </div>
@@ -644,7 +662,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
 page("/about/", "About Lotus",
      "Lotus Pickleball Academy is a Toronto pickleball community where sport, culture and community meet. Our vision, mission and story.",
 head_block("About Lotus", "An academy built on community",
-           "Based in Toronto, Lotus Pickleball Academy brings people together through pickleball, culture and community. Come for the game, stay for the people. Everyone's welcome.", "about-story", "The Lotus Pickleball Academy team on court") + f'''
+           "Based in Toronto, Lotus Pickleball Academy brings people together through pickleball, culture and community. Come for the game, stay for the people. Everyone's welcome.", "about-story", "Two smiling players in Lotus Pickleball Academy shirts holding paddles on an outdoor court") + f'''
 <section style="padding-top:12px">
   <h2 class="sr-only">Vision and mission</h2>
   <div class="wrap grid two">
@@ -675,7 +693,7 @@ head_block("About Lotus", "An academy built on community",
         <li><b>Authentic</b><span>Inspired by Asian culture, open to everyone.</span></li>
       </ul>
     </div>
-    {photo("about-characters", "Durian Danny and Lumpia Lou, the Lotus characters")}
+    {photo("about-characters", "Durian Danny and Lumpia Lou, the Lotus characters, in Team Downsview shirts with paddles")}
   </div>
 </section>
 ''' + (f'''<section>
@@ -736,7 +754,7 @@ rally_faq = [
 page("/first-rally/", "First Rally: pickleball for first-timers",
      "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real points and meet other new players.",
 head_block("First Rally · New to pickleball", "Never played? <em>Start here.</em>",
-           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real points, and meet people who are starting out just like you.", "first-rally-hero", "First-timers smiling with their paddles") + f'''
+           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real points, and meet people who are starting out just like you.", "first-rally-hero", "Four smiling players tapping paddles over the net") + f'''
 <section style="padding-top:4px">
   <div class="wrap">
     <div class="ctas">{cta("Book your First Rally", "lesson", "btn", "first-rally")}<a class="btn ghost" href="#notify">Tell me about the next one</a></div>
