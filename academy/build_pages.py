@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "40"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "41"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -45,6 +45,7 @@ ICON = {
     "mail": svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>'),
     "instagram": svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>'),
     "pin": svg('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
+    "heart": svg('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/>'),
     "chat": svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/>'),
     "camera": svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9"/>'),
 }
@@ -607,6 +608,23 @@ page("/lessons/", "Lessons",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
            "Private, group and drilling sessions for beginners and improving players, from your first rally to your next level up.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            after=coach_byline()) + f'''
+<section class="lotus-way-sec">
+  <div class="wrap">
+    <div class="lotus-way">
+      <div class="lw-quote">
+        <p class="kicker">The Lotus Way</p>
+        <blockquote>{icon("heart")}<p>Kindness is costless but also priceless.</p></blockquote>
+        <p class="lw-intro">It's how we coach every lesson.</p>
+      </div>
+      <ul class="lw-points">
+        <li><b>Patience first.</b> Every question is a good question, especially your first one.</li>
+        <li><b>Celebrate small wins.</b> Your first rally, your first dink, your first point.</li>
+        <li><b>Encouragement over criticism.</b> We show you what to try next, not what you did wrong.</li>
+        <li><b>Everyone plays.</b> Equal court time, whatever your level.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <section style="padding-top:12px">
   <div class="wrap">
     <article class="start-banner" id="first-rally">
