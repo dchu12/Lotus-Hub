@@ -178,7 +178,9 @@ empty list) simply isn't shown, so the site never says "coming soon".
 - **`LUCKY_PRIZES`**: the winners wall on `/lucky-draw/`. Add each prize at
   the top, e.g. `{"prize": "BTS concert movie screening tickets", "count": "4
   tickets", "ball": "red", "grand": True, "winners": ["Hanny C", "Salomon
-  P"]}`. Ball colours: red, yellow, blue, green. Use first name and last
+  P"]}`. A winner can be `{"name": "Hanny C", "slot": "lucky-hanny"}` to show
+  their photo (add the slot to `SHOTS`; cover any ticket or booking codes
+  first). Ball colours: red, yellow, blue, green. Use first name and last
   initial, with the winner's OK.
 - **`TESTIMONIALS`**: a "What players say" section appears on Home (and
   "What first-timers say" on First Rally) once there's at least one, e.g.
