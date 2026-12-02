@@ -298,8 +298,8 @@ COACHES = [
      "alt": "Derek, Founder and Head Coach, in a ready position on court with a paddle and ball",
      "slot2": "coach-derek-2",
      "alt2": "A Lotus coaching session: Derek explains a shot at the net while players listen",
-     "byline": "NCCP-certified &middot; 50+ beginners taught",
-     "highlights": ["Introduced and taught 50+ brand&#8209;new beginner students how to play pickleball",
+     "byline": "NCCP-certified &middot; 75+ beginners taught",
+     "highlights": ["Introduced and taught 75+ brand&#8209;new beginner students how to play pickleball",
                     "Pickleball Canada NCCP Instructor 1: Instructing Beginners"],
      "bio": "Derek started Lotus Pickleball Academy to bring people together through pickleball. Whether it's your very first rally or a shot you've been working on, Derek's lessons are relaxed, encouraging and full of play. Expect simple tips you can use right away, lots of rallies and a warm welcome."},
 ]
