@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "42"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "43"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -608,6 +608,19 @@ page("/lessons/", "Lessons",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
            "Private, group and drilling sessions for beginners and improving players, from your first rally to your next level up.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            after=coach_byline()) + f'''
+<section class="lw-teaser-sec">
+  <div class="wrap">
+    <aside class="lw-teaser" aria-label="The Lotus Way">
+      {icon("heart")}
+      <div>
+        <p class="kicker">The Lotus Way</p>
+        <p class="lw-t-quote">Kindness is costless but also priceless.</p>
+        <p class="lw-t-text">Every lesson is patient, encouraging and full of play. Every question is welcome, and every small win gets celebrated.</p>
+      </div>
+      <a class="text-link" href="/about/#lotus-way">How we coach</a>
+    </aside>
+  </div>
+</section>
 <section style="padding-top:12px">
   <div class="wrap">
     <article class="start-banner" id="first-rally">
