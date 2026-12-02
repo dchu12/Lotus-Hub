@@ -53,6 +53,12 @@ Look: the official Lotus palette, as CSS variables at the top of
 | Muted Gold | `#B89A56` | Icons, ticks, fine lines (never small text: too light) |
 | Dark Burgundy | `#50060C` | Footer, button hover |
 
+Each signature event card has its own colour, with champagne-gold icons and
+ivory text (`theme=` on `photo_card`, styles in `site.css`):
+Purple Rally `#6525A8` (royal purple), Ramen Cup `#A65316` (burnt orange,
+`#B85C18` deepened slightly so ivory text passes contrast), Special Events
+`#205B50` (jade green).
+
 60-30-10: about 60% ivory (with white cards), 30% burgundy, 10% gold. No
 gold gradients or metallic effects. Secondary text is a charcoal tint
 (`#57524d`, 7:1 on ivory), and secondary text on burgundy is an ivory tint

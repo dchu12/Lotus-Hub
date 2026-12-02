@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "36"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "37"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -560,8 +560,8 @@ next_up() + f'''<section class="hero">
     </div>
     <div class="grid three">
       {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party with music, karaoke and culture.", when("purple-rally"), theme="purple")}
-      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.", when("ramen-cup"))}
-      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.")}
+      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.", when("ramen-cup"), theme="orange")}
+      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", theme="jade")}
     </div>
     <div class="ctas" style="margin-top:28px"><a class="btn gold" href="/events/">Explore our events</a>{'<a class="btn ghost" href="/events/#champions">See the Championship Wall</a>' if CHAMPIONS else ""}</div>
   </div>
@@ -665,8 +665,8 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll be <em>t
     <h2 class="sr-only">Signature events</h2>
     <div class="grid three">
       {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Get notified</a>', theme="purple")}
-      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>')}
-      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>')}
+      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>', theme="orange")}
+      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>', theme="jade")}
     </div>
     <p class="note" style="margin-top:20px">New dates are announced by email and on Instagram first. <a href="#notify">Get notified</a> so you don't miss one.</p>
   </div>
