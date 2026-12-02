@@ -929,7 +929,9 @@ LUCKY_EVENTS = [
             ("red", "Canada maple plush"), ("blue", "Jin ramen"), ("red", "Canada maple plush")])]},
 ]
 def lucky_event(ev):
-    ws = [w for w in ev["winners"] if has_photo(w["slot"])]
+    # Grouped by ball colour in the Lucky Draw box's order (red, yellow, blue, green).
+    order = list(BALL)
+    ws = sorted((w for w in ev["winners"] if has_photo(w["slot"])), key=lambda w: order.index(w["ball"]))
     if not ws:
         return ""
     tiles = "".join(
