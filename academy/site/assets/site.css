@@ -560,3 +560,28 @@ section { padding: 56px 0; }
   .coach-feature.two-photos .coach-text { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 44px; align-items: start; }
   .coach-feature.two-photos .ct-side .ticks { margin-top: 8px; }
 }
+
+/* Lotus Lucky Draw page */
+.ball { display: block; flex: none; filter: drop-shadow(0 3px 6px rgba(38, 38, 38, .18)); }
+.lucky-how { display: grid; gap: 28px; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; }
+.lucky-how h2 { margin-bottom: 18px; }
+.lucky-how .mini-steps { margin: 0; }
+.ball-key { display: grid; gap: 14px; }
+.ball-grand, .ball-rest { display: flex; align-items: center; gap: 16px; background: var(--soft); border-radius: 18px; padding: 16px 18px; }
+.ball-grand b { display: block; font: 600 1.4rem/1.2 var(--serif); color: var(--burgundy); }
+.ball-grand span { font-weight: 600; color: var(--ink); }
+.ball-rest .balls { display: flex; gap: 6px; }
+.ball-rest > span:last-child { color: var(--muted); font-size: .95rem; }
+@media (min-width: 760px) { .lucky-how { grid-template-columns: 1.1fr 1fr; padding: 36px 40px; gap: 40px; } }
+.prizes { display: grid; gap: 16px; }
+@media (min-width: 760px) { .prizes { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); } }
+.prize-card { background: rgba(255, 245, 225, .06); border: 1px solid rgba(228, 196, 119, .45); border-radius: var(--radius); padding: 26px 24px; }
+.prize-top { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+.prize-tag { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
+.prize-card h3 { color: var(--ivory); font-size: clamp(1.3rem, 3vw, 1.6rem); margin: 0 0 4px; }
+.prize-count { color: var(--on-dark-muted); margin: 0; }
+.prize-won { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-muted); margin: 0 0 8px; }
+.winners { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.winners li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; background: rgba(255, 245, 225, .1); border: 1px solid rgba(228, 196, 119, .4); font: 600 1.05rem var(--serif); color: var(--ivory); }
+.winners li .icon { width: 18px; height: 18px; color: var(--gold); margin: 0; }
+.winners li .icon svg { width: 100%; height: 100%; }

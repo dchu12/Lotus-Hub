@@ -11,9 +11,9 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "37"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "38"  # bump after changing site.css or site.js so browsers fetch the new files
 
-PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/about/", "About"), ("/contact/", "Contact")]
+PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
 
 # Gold line-art icons (24×24, stroke = currentColor)
@@ -36,6 +36,7 @@ ICON = {
     "lantern": svg('<path d="M12 2v2"/><path d="M9 4h6"/><path d="M7 8.5C7 6 9.2 4 12 4s5 2 5 4.5v6C17 17 14.8 19 12 19s-5-2-5-4.5Z"/><path d="M7.5 9.5h9M7.5 13.5h9"/><path d="M10 19v1.5h4V19"/><path d="M12 20.5V22"/>'),
     "bowl": svg('<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z"/><path d="M9 19.5h6"/><path d="M14 3 9 10M18 4l-6 6"/>'),
     "trophy": svg('<path d="M8 3.5h8V9a4 4 0 0 1-8 0Z"/><path d="M8 5.5H5.5a3 3 0 0 0 3 4M16 5.5h2.5a3 3 0 0 1-3 4"/><path d="M12 13v3.5M9 20.5h6M10 16.5h4v4h-4z"/>'),
+    "star": svg('<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z"/>'),
     "spark": svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m6 6 2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'),
     "corporate": svg('<rect x="4" y="3.5" width="11" height="17" rx="1"/><path d="M15 9h4a1 1 0 0 1 1 1v10.5"/><path d="M7.5 7h4M7.5 10.5h4M7.5 14h4"/><path d="M3 20.5h18"/>'),
     "partner": svg('<path d="m3 12 4-4 3 1 2.5-1.5L17 8l4 4"/><path d="m7 8-1 7 3.5 3.5a1.4 1.4 0 0 0 2-2"/><path d="m11 18 1 1a1.4 1.4 0 0 0 2-2l-1-1"/><path d="m14 17 .5.5a1.4 1.4 0 0 0 2-2L13 12"/><path d="m17 8 1 7-1.5 1.5"/>'),
@@ -890,6 +891,65 @@ f'''<section class="links-page">
 ''' + signup_form("links", "Get email updates", "New First Rallies, socials and events, straight to your inbox."),
 forms=True, sticky="", minimal=True)
 
+# ================================================================= Lucky Draw
+# Ball colours for the Lucky Draw game (decorative).
+BALL = {"red": "#D7262E", "yellow": "#F2C230", "blue": "#2F6FD6", "green": "#3A9A4A"}
+def ball(colour, size=56):
+    c = BALL[colour]
+    holes = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="rgba(0,0,0,.22)"/>' for x, y, r in
+                    [(32, 32, 3.4), (32, 18, 3), (32, 46, 3), (19, 25, 3), (45, 25, 3), (19, 39, 3), (45, 39, 3),
+                     (32, 7, 2), (32, 57, 2), (10, 32, 2), (54, 32, 2)])
+    return (f'<svg class="ball" width="{size}" height="{size}" viewBox="0 0 64 64" aria-hidden="true">'
+            f'<circle cx="32" cy="32" r="29" fill="{c}"/><circle cx="24" cy="21" r="9" fill="rgba(255,255,255,.18)"/>{holes}</svg>')
+# Lucky Draw prizes given out, newest first. Each: prize, how many, the ball colour, winners (first name + last initial).
+LUCKY_PRIZES = [
+    {"prize": "BTS concert movie screening tickets", "count": "4 tickets", "ball": "red", "grand": True,
+     "winners": ["Hanny C", "Salomon P"]},
+]
+def lucky_prize(pz):
+    tag = "Grand prize &middot; Red ball" if pz.get("grand") else f'{pz["ball"].title()} ball'
+    names = "".join(f'<li>{icon("star")}<span>{n}</span></li>' for n in pz["winners"])
+    return f"""<article class="prize-card">
+      <div class="prize-top">{ball(pz["ball"], 64)}<div><p class="prize-tag">{tag}</p><h3>{pz["prize"]}</h3><p class="prize-count">{pz["count"]} given away</p></div></div>
+      <p class="prize-won">Won by</p>
+      <ul class="winners">{names}</ul>
+    </article>"""
+total_winners = sum(len(pz["winners"]) for pz in LUCKY_PRIZES)
+page("/lucky-draw/", "Lotus Lucky Draw",
+     "The Lotus Lucky Draw: a blindfolded pick of a pickleball at Lotus events, with a prize for every colour. See our past winners and prizes.",
+head_block("Lotus Lucky Draw", "Pick a ball, <em>win a prize</em>",
+           "Our favourite mini game at Lotus socials and events. Put on a blindfold, reach into the bucket and pull out a pickleball. Every colour wins something, and red wins the grand prize.") + f"""
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="lucky-how">
+      <div>
+        <p class="kicker">How it works</p>
+        <hr class="rule">
+        <h2>Three steps to a prize</h2>
+        <ol class="mini-steps">
+          <li><b>Put on the blindfold.</b> No peeking!</li>
+          <li><b>Pick a pickleball</b> from the bucket.</li>
+          <li><b>Win the prize</b> for that colour.</li>
+        </ol>
+      </div>
+      <div class="ball-key">
+        <div class="ball-grand">{ball("red", 88)}<div><b>Red ball</b><span>Grand prize</span></div></div>
+        <div class="ball-rest"><span class="balls">{ball("yellow", 44)}{ball("blue", 44)}{ball("green", 44)}</span><span>Every other colour wins a prize too.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="deep lucky-winners" id="winners">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Winners wall</p><hr class="rule"><h2>Lucky Draw winners</h2>
+      <p class="muted">Congratulations to everyone who pulled a winner. Could you be next?</p></div>
+    <div class="prizes">{"".join(lucky_prize(pz) for pz in LUCKY_PRIZES)}</div>
+  </div>
+</section>
+""" + band("Want your turn?", "The Lucky Draw happens at Lotus socials and events. Come play, then try your luck.",
+           cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/events/">Explore our events</a>'),
+     seo_title="Lotus Lucky Draw: Winners and Prizes · Lotus Pickleball Academy")
+
 # ================================================================= Privacy
 page("/privacy/", "Privacy notice",
      "How Lotus Pickleball Academy collects and uses the information you share through this website.",
@@ -982,7 +1042,7 @@ open(os.path.join(os.path.dirname(ROOT), "PHOTOS.md"), "w").write(
     "Style: warm natural light, real candid moments (laughing, high-fives, first serves), a mix of ages\n"
     "and backgrounds, edited with the same warm look. Leave some empty space in the wide shots.\n\n"
     "| Slot | Where | What to shoot | Shape |\n|---|---|---|---|\n" + shot_rows)
-PAGES = ["/", "/book/", "/first-rally/", "/lessons/", "/socials/", "/events/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
+PAGES = ["/", "/book/", "/first-rally/", "/lessons/", "/socials/", "/events/", "/lucky-draw/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
