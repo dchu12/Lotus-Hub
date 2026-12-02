@@ -21,6 +21,7 @@ introduces the three customer experiences, **Learn. Play. Experience.**
 | `/about/` | `site/about/index.html` | Vision, mission, Sport · Culture · Community, Durian Danny & Lumpia Lou, coaches |
 | `/contact/` | `site/contact/index.html` | Ways to reach us, enquiry form, general FAQ |
 | `/book/` | `site/book/index.html` | Booking request form (every lesson, First Rally and social button leads here) |
+| `/lucky-draw/` | `site/lucky-draw/index.html` | Lotus Lucky Draw: how the blindfold ball game works, and the winners wall |
 | `/first-rally/` | `site/first-rally/index.html` | Landing page for first-timers (for Instagram and ads) |
 | `/links/` | `site/links/index.html` | Link-in-bio page: put `lotuspickleballacademy.com/links` in the Instagram bio |
 | `/privacy/` | `site/privacy/index.html` | Privacy notice for the forms |
@@ -174,6 +175,11 @@ empty list) simply isn't shown, so the site never says "coming soon".
   `{"event": "Ramen Cup", "when": "Fall 2026", "photo": "champ-ramen-cup",
   "alt": "...", "players": [("Carl X", "Pickleplex Downsview"), ...]}`, and
   put the photo in `site/assets/photos/` under a new slot in `SHOTS`.
+- **`LUCKY_PRIZES`**: the winners wall on `/lucky-draw/`. Add each prize at
+  the top, e.g. `{"prize": "BTS concert movie screening tickets", "count": "4
+  tickets", "ball": "red", "grand": True, "winners": ["Hanny C", "Salomon
+  P"]}`. Ball colours: red, yellow, blue, green. Use first name and last
+  initial, with the winner's OK.
 - **`TESTIMONIALS`**: a "What players say" section appears on Home (and
   "What first-timers say" on First Rally) once there's at least one, e.g.
   `{"quote": "Came knowing nobody, now I play every week.", "name": "Mia",
