@@ -616,3 +616,4 @@ section { padding: 56px 0; }
   .lw-points { grid-template-columns: 1fr 1fr; }
 }
 .lotus-way :focus-visible { outline-color: var(--gold); }
+.values-sec { padding-bottom: 24px; }

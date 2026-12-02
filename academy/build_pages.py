@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "41"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "42"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -783,23 +783,17 @@ head_block("About Lotus", "An academy built on community",
     </div>
   </div>
 </section>
-<section>
-  <div class="wrap split">
-    <div>
-      <p class="kicker">Meet the crew</p>
-      <hr class="rule">
-      <h2>Say hi to <em>Durian Danny</em> &amp; <em>Lumpia Lou</em></h2>
-      <p class="muted">Every community needs its characters. Durian Danny and Lumpia Lou bring the playful side of Lotus to life. Keep an eye out for them at our events and on our Instagram.</p>
-      <ul class="values">
-        <li><b>Welcoming</b><span>People of every background, age and level.</span></li>
-        <li><b>Playful</b><span>Serious about fun, on and off the court.</span></li>
-        <li><b>Authentic</b><span>Inspired by Asian culture, open to everyone.</span></li>
-      </ul>
+<section class="values-sec">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Our values</p><hr class="rule"><h2>How we show up</h2></div>
+    <div class="grid three">
+      {card("gather", "Welcoming", "People of every background, age and level.")}
+      {card("spark", "Playful", "Serious about fun, on and off the court.")}
+      {card("star", "Authentic", "Inspired by Asian culture, open to everyone.")}
     </div>
-    {photo("about-characters", "Durian Danny and Lumpia Lou, the Lotus characters, in Team Downsview shirts with paddles")}
   </div>
 </section>
-<section class="lotus-way-sec">
+<section class="lotus-way-sec" id="lotus-way">
   <div class="wrap">
     <div class="lotus-way">
       <div class="lw-quote">
@@ -816,7 +810,19 @@ head_block("About Lotus", "An academy built on community",
     </div>
   </div>
 </section>
-''' + coaches_section("Coaching") + '''''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore our events</a>'))
+''' + coaches_section("Coaching") + f'''
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Meet the crew</p>
+      <hr class="rule">
+      <h2>Say hi to <em>Durian Danny</em> &amp; <em>Lumpia Lou</em></h2>
+      <p class="muted">Every community needs its characters. Durian Danny and Lumpia Lou bring the playful side of Lotus to life. Keep an eye out for them at our events and on our Instagram.</p>
+    </div>
+    {photo("about-characters", "Durian Danny and Lumpia Lou, the Lotus characters, in Team Downsview shirts with paddles")}
+  </div>
+</section>
+''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore our events</a>'))
 
 # ================================================================= Contact
 general_faq = [
