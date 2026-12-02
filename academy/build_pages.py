@@ -608,23 +608,6 @@ page("/lessons/", "Lessons",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
            "Private, group and drilling sessions for beginners and improving players, from your first rally to your next level up.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            after=coach_byline()) + f'''
-<section class="lotus-way-sec">
-  <div class="wrap">
-    <div class="lotus-way">
-      <div class="lw-quote">
-        <p class="kicker">The Lotus Way</p>
-        <blockquote>{icon("heart")}<p>Kindness is costless but also priceless.</p></blockquote>
-        <p class="lw-intro">It's how we coach every lesson.</p>
-      </div>
-      <ul class="lw-points">
-        <li><b>Patience first.</b> Every question is a good question, especially your first one.</li>
-        <li><b>Celebrate small wins.</b> Your first rally, your first dink, your first point.</li>
-        <li><b>Encouragement over criticism.</b> We show you what to try next, not what you did wrong.</li>
-        <li><b>Everyone plays.</b> Equal court time, whatever your level.</li>
-      </ul>
-    </div>
-  </div>
-</section>
 <section style="padding-top:12px">
   <div class="wrap">
     <article class="start-banner" id="first-rally">
@@ -814,6 +797,23 @@ head_block("About Lotus", "An academy built on community",
       </ul>
     </div>
     {photo("about-characters", "Durian Danny and Lumpia Lou, the Lotus characters, in Team Downsview shirts with paddles")}
+  </div>
+</section>
+<section class="lotus-way-sec">
+  <div class="wrap">
+    <div class="lotus-way">
+      <div class="lw-quote">
+        <p class="kicker">The Lotus Way</p>
+        <blockquote>{icon("heart")}<p>Kindness is costless but also priceless.</p></blockquote>
+        <p class="lw-intro">It's how we coach every lesson.</p>
+      </div>
+      <ul class="lw-points">
+        <li><b>Patience first.</b> Every question is a good question, especially your first one.</li>
+        <li><b>Celebrate small wins.</b> Your first rally, your first dink, your first point.</li>
+        <li><b>Encouragement over criticism.</b> We show you what to try next, not what you did wrong.</li>
+        <li><b>Everyone plays.</b> Equal court time, whatever your level.</li>
+      </ul>
+    </div>
   </div>
 </section>
 ''' + coaches_section("Coaching") + '''''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore our events</a>'))
