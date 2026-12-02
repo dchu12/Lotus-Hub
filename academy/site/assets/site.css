@@ -617,3 +617,15 @@ section { padding: 56px 0; }
 }
 .lotus-way :focus-visible { outline-color: var(--gold); }
 .values-sec { padding-bottom: 24px; }
+
+/* Lessons: short Lotus Way teaser linking to the full section on About */
+.lw-teaser-sec { padding-top: 8px; padding-bottom: 0; }
+.lw-teaser { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: start; background: var(--burgundy); color: var(--ivory); border-radius: var(--radius); padding: 22px 22px 18px; }
+.lw-teaser > .icon { width: 30px; height: 30px; color: var(--gold); margin: 2px 0 0; }
+.lw-teaser > .icon svg { width: 100%; height: 100%; }
+.lw-teaser .kicker { color: var(--gold); margin: 0 0 4px; }
+.lw-t-quote { text-wrap: balance; margin: 0 0 6px; font: 600 clamp(1.2rem, 3vw, 1.5rem)/1.25 var(--serif); color: var(--ivory); }
+.lw-t-text { margin: 0; color: var(--on-dark-muted); font-size: .96rem; }
+.lw-teaser .text-link { grid-column: 2; justify-self: start; color: var(--gold); padding: 8px 0 0; }
+.lw-teaser :focus-visible { outline-color: var(--gold); }
+@media (min-width: 860px) { .lw-teaser { grid-template-columns: auto 1fr auto; align-items: center; padding: 24px 32px; gap: 6px 22px; } .lw-teaser .text-link { grid-column: 3; padding: 0; white-space: nowrap; } }
