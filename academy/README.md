@@ -182,6 +182,9 @@ empty list) simply isn't shown, so the site never says "coming soon".
   their photo (add the slot to `SHOTS`; cover any ticket or booking codes
   first). Ball colours: red, yellow, blue, green. Use first name and last
   initial, with the winner's OK.
+- **`LUCKY_EVENTS`**: a photo grid of every winner from one event's draw
+  (e.g. BTS ARMY Lessons). Each winner: `{"slot": "lucky-army-1", "ball":
+  "yellow", "prize": "Goldfish crackers"}`, plus an optional `"name"`.
 - **`TESTIMONIALS`**: a "What players say" section appears on Home (and
   "What first-timers say" on First Rally) once there's at least one, e.g.
   `{"quote": "Came knowing nobody, now I play every week.", "name": "Mia",

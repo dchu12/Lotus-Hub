@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "39"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "40"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -72,6 +72,16 @@ SHOTS = {
     "event-ramen-cup": ("Events + Home, Ramen Cup card", "Ramen Cup poster art or tournament play. Landscape.", "16/9"),
     "coach-derek": ("Lessons + About, Meet your coach (main)", "Derek on court in a ready position with paddle and ball. Landscape (4:3).", "4/3"),
     "coach-derek-2": ("Lessons + About, Meet your coach (second)", "Derek coaching players at the net. Landscape (4:3).", "4/3"),
+    "lucky-army-1": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
+    "lucky-army-2": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
+    "lucky-army-3": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
+    "lucky-army-4": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
+    "lucky-army-5": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
+    "lucky-army-6": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
+    "lucky-army-7": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
+    "lucky-army-8": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
+    "lucky-army-9": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
+    "lucky-army-10": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
     "lucky-hanny": ("Lucky Draw, winners wall", "Winner holding their prize and the ball they drew. Portrait (4:5).", "4/5"),
     "lucky-salomon": ("Lucky Draw, winners wall", "Winner holding their prize and the ball they drew. Portrait (4:5).", "4/5"),
     "champ-ramen-cup": ("Events, Championship Wall", "Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5).", "4/5"),
@@ -909,6 +919,27 @@ LUCKY_PRIZES = [
     {"prize": "BTS concert movie screening tickets", "count": "4 tickets", "ball": "red", "grand": True,
      "winners": [{"name": "Hanny C", "slot": "lucky-hanny"}, {"name": "Salomon P", "slot": "lucky-salomon"}]},
 ]
+# Lucky Draw rounds at a single event: every winner's photo with the ball they pulled and their prize.
+#   {"event": "...", "winners": [{"slot": "lucky-...", "ball": "red", "prize": "...", "name": "optional"}]}
+LUCKY_EVENTS = [
+    {"event": "BTS ARMY Lessons", "winners": [
+        {"slot": f"lucky-army-{i + 1}", "ball": b, "prize": pz} for i, (b, pz) in enumerate([
+            ("yellow", "Goldfish crackers"), ("blue", "Jin ramen"), ("red", "Canada maple plush"), ("blue", "Jin ramen"),
+            ("yellow", "Goldfish crackers"), ("red", "Canada maple plush"), ("red", "Canada maple plush"),
+            ("red", "Canada maple plush"), ("blue", "Jin ramen"), ("red", "Canada maple plush")])]},
+]
+def lucky_event(ev):
+    ws = [w for w in ev["winners"] if has_photo(w["slot"])]
+    if not ws:
+        return ""
+    tiles = "".join(
+        f'''<figure class="winner-photo small">{photo(w["slot"], f'A {ev["event"]} Lucky Draw winner holding the {w["ball"]} ball and their prize: {w["prize"]}')}<figcaption class="ball-cap">{ball(w["ball"], 22)}<span>{(w["name"] + " &middot; ") if w.get("name") else ""}{w["prize"]}</span></figcaption></figure>'''
+        for w in ws)
+    return f"""<article class="prize-card event-draw">
+      <div class="prize-top"><div><p class="prize-tag">Lucky Draw at</p><h3>{ev["event"]}</h3><p class="prize-count">{len(ws)} winners</p></div></div>
+      <div class="winner-photos many">{tiles}</div>
+    </article>"""
+
 def lucky_prize(pz):
     tag = "Grand prize &middot; Red ball" if pz.get("grand") else f'{pz["ball"].title()} ball'
     ws = [w if isinstance(w, dict) else {"name": w} for w in pz["winners"]]
@@ -931,7 +962,7 @@ def lucky_prize(pz):
 page("/lucky-draw/", "Lotus Lucky Draw",
      "The Lotus Lucky Draw: a blindfolded pick of a pickleball at Lotus events, with a prize for every colour. See our past winners and prizes.",
 head_block("Lotus Lucky Draw", "Pick a ball, <em>win a prize</em>",
-           "Our favourite mini game at Lotus socials and events. Put on a blindfold, reach into the bucket and pull out a pickleball. Every colour wins something, and red wins the grand prize.") + f"""
+           "Our favourite mini game at Lotus socials and events. Put on a blindfold, reach into the bucket and pull out a pickleball. Every colour wins something, and red is usually the grand prize.") + f"""
 <section style="padding-top:8px">
   <div class="wrap">
     <div class="lucky-how">
@@ -956,7 +987,7 @@ head_block("Lotus Lucky Draw", "Pick a ball, <em>win a prize</em>",
   <div class="wrap">
     <div class="section-head"><p class="kicker">Winners wall</p><hr class="rule"><h2>Lucky Draw winners</h2>
       <p class="muted">Congratulations to everyone who pulled a winner. Could you be next?</p></div>
-    <div class="prizes">{"".join(lucky_prize(pz) for pz in LUCKY_PRIZES)}</div>
+    <div class="prizes">{"".join(lucky_prize(pz) for pz in LUCKY_PRIZES)}{"".join(lucky_event(ev) for ev in LUCKY_EVENTS)}</div>
   </div>
 </section>
 """ + band("Want your turn?", "The Lucky Draw happens at Lotus socials and events. Come play, then try your luck.",
