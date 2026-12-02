@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "38"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "39"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -72,6 +72,8 @@ SHOTS = {
     "event-ramen-cup": ("Events + Home, Ramen Cup card", "Ramen Cup poster art or tournament play. Landscape.", "16/9"),
     "coach-derek": ("Lessons + About, Meet your coach (main)", "Derek on court in a ready position with paddle and ball. Landscape (4:3).", "4/3"),
     "coach-derek-2": ("Lessons + About, Meet your coach (second)", "Derek coaching players at the net. Landscape (4:3).", "4/3"),
+    "lucky-hanny": ("Lucky Draw, winners wall", "Winner holding their prize and the ball they drew. Portrait (4:5).", "4/5"),
+    "lucky-salomon": ("Lucky Draw, winners wall", "Winner holding their prize and the ball they drew. Portrait (4:5).", "4/5"),
     "champ-ramen-cup": ("Events, Championship Wall", "Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5).", "4/5"),
     "event-special": ("Events + Home, Special Events card", "Any seasonal or partner event.", "16/9"),
     "corporate-hero": ("Corporate, top", "A team of colleagues playing and laughing together.", "4/3"),
@@ -901,20 +903,31 @@ def ball(colour, size=56):
                      (32, 7, 2), (32, 57, 2), (10, 32, 2), (54, 32, 2)])
     return (f'<svg class="ball" width="{size}" height="{size}" viewBox="0 0 64 64" aria-hidden="true">'
             f'<circle cx="32" cy="32" r="29" fill="{c}"/><circle cx="24" cy="21" r="9" fill="rgba(255,255,255,.18)"/>{holes}</svg>')
-# Lucky Draw prizes given out, newest first. Each: prize, how many, the ball colour, winners (first name + last initial).
+# Lucky Draw prizes given out, newest first. Each: prize, how many, the ball colour, and winners
+# (first name + last initial; "slot" = an optional photo in SHOTS, e.g. holding the prize and the ball).
 LUCKY_PRIZES = [
     {"prize": "BTS concert movie screening tickets", "count": "4 tickets", "ball": "red", "grand": True,
-     "winners": ["Hanny C", "Salomon P"]},
+     "winners": [{"name": "Hanny C", "slot": "lucky-hanny"}, {"name": "Salomon P", "slot": "lucky-salomon"}]},
 ]
 def lucky_prize(pz):
     tag = "Grand prize &middot; Red ball" if pz.get("grand") else f'{pz["ball"].title()} ball'
-    names = "".join(f'<li>{icon("star")}<span>{n}</span></li>' for n in pz["winners"])
+    ws = [w if isinstance(w, dict) else {"name": w} for w in pz["winners"]]
+    shots = [w for w in ws if w.get("slot") and has_photo(w["slot"])]
+    if shots:
+        tiles = "".join(f'''<figure class="winner-photo">{photo(w["slot"], f'{w["name"]} holding the {pz["prize"]} and the {pz["ball"]} ball from the Lucky Draw')}<figcaption>{icon("star")}<span>{w["name"]}</span></figcaption></figure>''' for w in shots)
+        rest = [w for w in ws if w not in shots]
+        extra = ('<ul class="winners">' + "".join(f'<li>{icon("star")}<span>{w["name"]}</span></li>' for w in rest) + "</ul>") if rest else ""
+        return f"""<article class="prize-card">
+      <div class="prize-top">{ball(pz["ball"], 64)}<div><p class="prize-tag">{"Grand prize &middot; Red ball" if pz.get("grand") else pz["ball"].title() + " ball"}</p><h3>{pz["prize"]}</h3><p class="prize-count">{pz["count"]} given away</p></div></div>
+      <p class="prize-won">Won by</p>
+      <div class="winner-photos">{tiles}</div>{extra}
+    </article>"""
+    names = "".join(f'<li>{icon("star")}<span>{w["name"]}</span></li>' for w in ws)
     return f"""<article class="prize-card">
       <div class="prize-top">{ball(pz["ball"], 64)}<div><p class="prize-tag">{tag}</p><h3>{pz["prize"]}</h3><p class="prize-count">{pz["count"]} given away</p></div></div>
       <p class="prize-won">Won by</p>
       <ul class="winners">{names}</ul>
     </article>"""
-total_winners = sum(len(pz["winners"]) for pz in LUCKY_PRIZES)
 page("/lucky-draw/", "Lotus Lucky Draw",
      "The Lotus Lucky Draw: a blindfolded pick of a pickleball at Lotus events, with a prize for every colour. See our past winners and prizes.",
 head_block("Lotus Lucky Draw", "Pick a ball, <em>win a prize</em>",
