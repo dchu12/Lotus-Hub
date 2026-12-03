@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "43"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "44"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -526,6 +526,7 @@ next_up() + f'''<section class="hero">
         <li>Paddles provided</li>
         <li>Come solo or with friends</li>
       </ul>
+      <p class="hero-trust">{ICON["pin"]}<span><span class="nowrap"><b>Toronto</b> &middot; NCCP-certified</span><span class="ht-sep"> &middot; </span><span class="ht-3 nowrap">75+ beginners taught</span></span></p>
     </div>
     {photo("home-hero", "Two smiling players in Lotus Pickleball Academy shirts holding paddles on an outdoor court in Toronto", "hero-photo", eager=True)}
   </div>

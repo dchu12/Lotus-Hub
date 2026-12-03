@@ -388,7 +388,15 @@ section { padding: 56px 0; }
 .text-link::after { content: " \2192"; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* Reassurance ticks: one per line on phones */
-@media (max-width: 620px) { .reassure { flex-direction: column; gap: 8px; } }
+/* Phones: the three reassurances are compact chips, so the hero photo shows sooner */
+@media (max-width: 620px) {
+  .hero-copy .lede { margin-bottom: 20px; }
+  .reassure { gap: 6px; margin-top: 16px; }
+  .reassure li { padding: 4px 10px 4px 26px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: .8rem; }
+  .hero-trust { margin-top: 12px; font-size: .86rem; }
+  .hero-grid { gap: 16px; }
+  .reassure li::before { left: 10px; top: 50%; margin-top: -4px; width: 8px; height: 4px; }
+}
 .hero-copy .lede { text-wrap: pretty; }
 
 /* Learn · Play · Experience */
@@ -629,3 +637,10 @@ section { padding: 56px 0; }
 .lw-teaser .text-link { grid-column: 2; justify-self: start; color: var(--gold); padding: 8px 0 0; }
 .lw-teaser :focus-visible { outline-color: var(--gold); }
 @media (min-width: 860px) { .lw-teaser { grid-template-columns: auto 1fr auto; align-items: center; padding: 24px 32px; gap: 6px 22px; } .lw-teaser .text-link { grid-column: 3; padding: 0; white-space: nowrap; } }
+
+/* Home hero: where we are and why to trust us, in one quiet line */
+.hero-trust { display: flex; gap: 8px; align-items: flex-start; margin: 16px 0 0; font-size: .9rem; line-height: 1.45; color: var(--muted); }
+.hero-trust svg { width: 1.15em; height: 1.15em; flex: none; margin-top: .1em; color: var(--gold-ink); }
+.hero-trust b { color: var(--ink); font-weight: 600; }
+/* Too narrow for one line: break cleanly after "NCCP-certified" (no stray dot) */
+@media (max-width: 409px) { .hero-trust .ht-sep { display: none; } .hero-trust .ht-3 { display: block; } }
