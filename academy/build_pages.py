@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "46"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "47"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -417,6 +417,9 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
     links = "".join(f'<a href="{h}"{cur if h == path else ""}>{t}</a>' for h, t in PRIMARY)
     more = '<span class="nav-label">For organizations</span>' + "".join(f'<a class="nav-more" href="{h}"{cur if h == path else ""}>{t}</a>' for h, t in ORGS)
     full_title = seo_title or (title if path == "/" else f"{title} · Lotus Pickleball Academy")
+    # Business details for Google on every page (Home already passes them in extra_head).
+    if path != "/" and "ORG_LD" in globals() and '"SportsOrganization"' not in extra_head:
+        extra_head = ld(ORG_LD) + extra_head
     slug = "home" if path == "/" else path.strip("/").replace(".html", "") or "home"
     # On the First Rally page, the header button books instead of reloading the page.
     head_btn = ('<a class="btn{x}" href="/book/?for=first-rally">Book your spot</a>' if path == "/first-rally/"
@@ -482,7 +485,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
       <div class="foot-links">
         <div>
           <h2>Learn&nbsp;· Play&nbsp;· Experience</h2>
-          <ul>{foot(PRIMARY[:3])}<li><a href="/first-rally/">First Rally</a></li><li><a href="/book/">Book a session</a></li></ul>
+          <ul>{foot(PRIMARY[:4])}<li><a href="/first-rally/">First Rally</a></li><li><a href="/book/">Book a session</a></li></ul>
         </div>
         <div>
           <h2>About</h2>
@@ -512,7 +515,10 @@ org = {"@context": "https://schema.org", "@type": "SportsOrganization", "name": 
        "url": SITE + "/", "logo": SITE + "/assets/logo-480.png", "sport": "Pickleball",
        "slogan": "Bringing people together through pickleball",
        "description": "A Toronto pickleball community: lessons, social play and signature cultural events.",
-       "areaServed": "Toronto, Ontario", "email": EMAIL, "sameAs": [IG]}
+       "areaServed": "Toronto, Ontario", "email": EMAIL, "sameAs": [IG],
+       "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"},
+       "founder": {"@type": "Person", "name": "Derek"}}
+ORG_LD = org
 page("/", "Lotus Pickleball Academy · Pickleball in Toronto",
      "Pickleball lessons, socials and cultural events in Toronto. Learn the game, find your people and embrace the Lotus culture. Everyone's welcome.",
 next_up() + f'''<section class="hero">
@@ -636,7 +642,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
     </article>
     <h2 class="sr-only">Lessons</h2>
     <div class="grid two lesson-grid">
-      {card("private", "Private Lessons", "One-on-one coaching focused entirely on your game.", length("private") + best("working on specific shots") + ticks(["Your coach's full attention", "Lessons built around your goals", "Beginner and low intermediate"]) + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
+      {card("private", "Private Lessons", "One-on-one coaching focused entirely on your game.", length("private") + best("beginner and low-intermediate players working on specific shots") + ticks(["Your coach's full attention", "Lessons built around your goals"]) + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
       {card("group", "Group Lessons", "Coaching for small groups of players at a similar level.", best("learning with friends or players at your level") + ticks(["Coaching plus lots of game play", "A fun, social way to improve"]) + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
       {card("develop", "Lotus Rise", "Our player development program: progressive training to build your technique, consistency and game strategy.", best("players ready for a structured plan") + ticks(["A plan that builds week to week", "Technique, consistency and strategy"]) + price("development") + cta("Book Lotus Rise", "lesson", "btn sm", "development"))}
       {card("drill", "Drilling Sessions", "Focused practice on one pickleball skill at a time.", best("sharpening a skill with lots of reps") + ticks(["Dinks, drives, drops, resets and more", "Turn practice into habits you use in games"]) + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}

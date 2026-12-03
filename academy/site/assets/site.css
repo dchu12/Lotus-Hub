@@ -655,3 +655,12 @@ section { padding: 56px 0; }
 .involve .cm-role { margin: 0 0 4px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
 .involve .cm-host { margin: 0 0 8px; color: var(--muted); font-size: .92rem; font-weight: 600; }
 .involve p:last-child { margin: 0; color: var(--muted); }
+
+/* Lessons on phones: shorter page. Lesson cards keep the summary, "Best for",
+   length and button (tick details show on larger screens); the second coach
+   photo shows on About and on larger screens. */
+@media (max-width: 620px) {
+  .lesson-grid .card .ticks { display: none; }
+  .lesson-grid .card .best { margin-bottom: 16px; }
+  [data-page="lessons"] .coach-photo-2 { display: none; }
+}
