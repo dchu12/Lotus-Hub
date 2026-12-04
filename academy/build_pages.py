@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "50"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "51"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -57,13 +57,13 @@ ICON = {
 PHOTO_DIR = os.path.join(ROOT, "assets", "photos")
 SHOTS = {
     # slot: (page, what to shoot, shape)
-    "home-hero": ("Home, top", "Smiling players in Lotus shirts on court with paddles. Portrait (4:5), natural light.", "4/5"),
+    "home-hero": ("Home, top", "A big, smiling group with paddles at a Lotus session. Landscape (4:3).", "4/3"),
     "home-first-rally": ("Home, New to pickleball", "Players tapping paddles over the net before a game. Landscape.", "4/3"),
     "home-moment-1": ("Home, Moments gallery", "Night drill session, practice balls everywhere.", "1/1"),
     "home-moment-2": ("Home, Moments gallery", "Two players on a winners' podium.", "1/1"),
     "home-moment-3": ("Home, Moments gallery", "Night selfie after a game.", "1/1"),
     "home-moment-4": ("Home, Moments gallery", "Group lineup on an outdoor court at dusk.", "1/1"),
-    "home-moment-5": ("Home, Moments gallery", "Big group at the net, indoor court.", "1/1"),
+    "home-moment-5": ("Home, Moments gallery", "Coach and player in Lotus shirts on court.", "1/1"),
     "home-moment-6": ("Home, Moments gallery", "Group shot on an outdoor court at night.", "1/1"),
     "first-rally-hero": ("First Rally, top", "Beginners smiling with paddles on their first day.", "4/3"),
     "lessons-hero": ("Lessons, top", "A coach giving feedback to a player at the kitchen line.", "4/3"),
@@ -93,7 +93,7 @@ SHOTS = {
     "about-story": ("About, top", "The founder or team on court; the face of Lotus.", "4/3"),
     "about-characters": ("About, Meet the crew", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
 }
-def photo(slot, alt, cls="", eager=False):
+def photo(slot, alt, cls="", eager=False, caption=""):
     where, shot, ratio = SHOTS[slot]
     for ext in ("webp", "jpg", "jpeg", "png"):
         if os.path.exists(os.path.join(PHOTO_DIR, f"{slot}.{ext}")):
@@ -101,7 +101,8 @@ def photo(slot, alt, cls="", eager=False):
             # ?v=<content hash>: a replaced photo gets a new address, so phones that
             # saved the old one (photos are cached for a week) fetch the new one.
             ver = hashlib.sha1(open(os.path.join(PHOTO_DIR, f"{slot}.{ext}"), "rb").read()).hexdigest()[:8]
-            return f'<figure class="photo {cls}" style="aspect-ratio:{ratio}"><img src="/assets/photos/{slot}.{ext}?v={ver}" alt="{alt}" {load} decoding="async"></figure>'
+            cap = f'<figcaption class="photo-cap">{ICON["pin"]}<span>{caption}</span></figcaption>' if caption else ""
+            return f'<figure class="photo {cls}" style="aspect-ratio:{ratio}"><img src="/assets/photos/{slot}.{ext}?v={ver}" alt="{alt}" {load} decoding="async">{cap}</figure>'
     return f'<figure class="photo ph {cls}" style="aspect-ratio:{ratio}" data-slot="{slot}" data-shot="{shot}" aria-hidden="true"></figure>'
 
 def icon(name, cls="icon"):
@@ -123,7 +124,7 @@ MOMENT_ALTS = {
     2: "Two players with paddles sitting on a winners' podium in front of a colourful mural",
     3: "A night selfie of smiling players with their paddles after a game",
     4: "Eight players with paddles lined up on an outdoor court at dusk",
-    5: "A big group of players with paddles at the net on an indoor court",
+    5: "Derek and a smiling player in Lotus shirts holding paddles on an outdoor court",
     6: "Smiling players with paddles posing together on an outdoor court at night",
 }
 # Home "Life at Lotus" gallery: shows the moment photos that exist, once there are at least 3.
@@ -535,7 +536,7 @@ next_up() + f'''<section class="hero">
       </ul>
       <p class="hero-trust">{ICON["pin"]}<span><span class="nowrap"><b>Toronto</b> &middot; NCCP-certified</span><span class="ht-sep"> &middot; </span><span class="ht-3 nowrap">75+ beginners taught</span></span></p>
     </div>
-    {photo("home-hero", "Two smiling players in Lotus Pickleball Academy shirts holding paddles on an outdoor court in Toronto", "hero-photo", eager=True)}
+    {photo("home-hero", "Eleven smiling players with paddles lined up at the net during Social Play at Picktopia Racquet Sports in Scarborough", "hero-photo", eager=True, caption="Social Play at Picktopia Racquet Sports &ndash; Scarborough")}
   </div>
 </section>
 

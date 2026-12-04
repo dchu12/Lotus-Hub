@@ -9,13 +9,13 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 
 | Slot | Where | What to shoot | Shape |
 |---|---|---|---|
-| `home-hero` | Home, top | Smiling players in Lotus shirts on court with paddles. Portrait (4:5), natural light. | 4:5 |
+| `home-hero` | Home, top | A big, smiling group with paddles at a Lotus session. Landscape (4:3). | 4:3 |
 | `home-first-rally` | Home, New to pickleball | Players tapping paddles over the net before a game. Landscape. | 4:3 |
 | `home-moment-1` | Home, Moments gallery | Night drill session, practice balls everywhere. | 1:1 |
 | `home-moment-2` | Home, Moments gallery | Two players on a winners' podium. | 1:1 |
 | `home-moment-3` | Home, Moments gallery | Night selfie after a game. | 1:1 |
 | `home-moment-4` | Home, Moments gallery | Group lineup on an outdoor court at dusk. | 1:1 |
-| `home-moment-5` | Home, Moments gallery | Big group at the net, indoor court. | 1:1 |
+| `home-moment-5` | Home, Moments gallery | Coach and player in Lotus shirts on court. | 1:1 |
 | `home-moment-6` | Home, Moments gallery | Group shot on an outdoor court at night. | 1:1 |
 | `first-rally-hero` | First Rally, top | Beginners smiling with paddles on their first day. | 4:3 |
 | `lessons-hero` | Lessons, top | A coach giving feedback to a player at the kitchen line. | 4:3 |
