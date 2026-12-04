@@ -23,6 +23,12 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `socials-hero` | Socials, top | A friendly doubles game at a social, everyone smiling. | 4:3 |
 | `events-hero` | Events, top | A crowd at a Lotus event, music and energy. | 4:3 |
 | `event-purple-rally` | Events + Home, Purple Rally card | Purple Rally group shot under the purple balloon arch. Landscape. | 16:9 |
+| `purple-rally-1` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
+| `purple-rally-2` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
+| `purple-rally-3` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
+| `purple-rally-4` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
+| `purple-rally-5` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
+| `purple-rally-6` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
 | `event-ramen-cup` | Events + Home, Ramen Cup card | Ramen Cup poster art or tournament play. Landscape. | 16:9 |
 | `coach-derek` | Lessons + About, Meet your coach (main) | Derek on court in a ready position with paddle and ball. Landscape (4:3). | 4:3 |
 | `coach-derek-2` | Lessons + About, Meet your coach (second) | Derek coaching players at the net. Landscape (4:3). | 4:3 |

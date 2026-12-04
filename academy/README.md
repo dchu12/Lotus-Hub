@@ -180,6 +180,7 @@ empty list) simply isn't shown, so the site never says "coming soon".
   linking to the profile (`#coach`).
 - **`DURATIONS`**: session lengths shown with a clock on Lessons, e.g.
   `"private": "1 hour"`; `None` hides it.
+- **Purple Rally page** (`/events/purple-rally/`): the Purple Rally cards on Home and Events open it. `PURPLE_REEL` is the Instagram recap link; add gallery photos as `purple-rally-1` to `purple-rally-6` in `site/assets/photos/` (alt text in `PURPLE_ALTS`).
 - **`CHAMPIONS`**: the **Lotus Championship Wall** on Events (`/events/#champions`,
   linked from the Home events section). Add each new title at the top, e.g.
   `{"event": "Ramen Cup", "when": "Fall 2026", "photo": "champ-ramen-cup",
