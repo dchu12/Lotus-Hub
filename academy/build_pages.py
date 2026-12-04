@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "56"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "57"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -61,14 +61,14 @@ PHOTO_DIR = os.path.join(ROOT, "assets", "photos")
 SHOTS = {
     # slot: (page, what to shoot, shape)
     "home-hero": ("Home, top", "A big, smiling group with paddles at a Lotus session. Landscape (4:3).", "4/3"),
-    "home-first-rally": ("Home, New to pickleball", "Players tapping paddles over the net before a game. Landscape.", "4/3"),
+    "home-first-rally": ("Home, New to pickleball", "Smiling beginners crossing paddles over the net. Landscape (4:3).", "4/3"),
     "home-moment-1": ("Home, Moments gallery", "Night drill session, practice balls everywhere.", "1/1"),
     "home-moment-2": ("Home, Moments gallery", "Two players on a winners' podium.", "1/1"),
     "home-moment-3": ("Home, Moments gallery", "Night selfie after a game.", "1/1"),
     "home-moment-4": ("Home, Moments gallery", "Group lineup on an outdoor court at dusk.", "1/1"),
     "home-moment-5": ("Home, Moments gallery", "Coach and player in Lotus shirts on court.", "1/1"),
     "home-moment-6": ("Home, Moments gallery", "Group shot on an outdoor court at night.", "1/1"),
-    "first-rally-hero": ("First Rally, top", "Beginners smiling with paddles on their first day.", "4/3"),
+    "first-rally-hero": ("First Rally, top", "Smiling beginners crossing paddles over the net. Landscape (4:3).", "4/3"),
     "lessons-hero": ("Lessons, top", "A coach giving feedback to a player at the kitchen line.", "4/3"),
     "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
@@ -153,7 +153,7 @@ def moments():
 </section>
 '''
 
-def head_block(kicker, title, lede, slot=None, alt="", ctas="", after=""):
+def head_block(kicker, title, lede, slot=None, alt="", ctas="", after="", caption=""):
     """ctas: optional buttons under the lede (above the photo on phones)."""
     buttons = f'\n    <div class="ctas hero-ctas head-ctas">{ctas}</div>' if ctas else ""
     text = f'''<div>
@@ -166,7 +166,7 @@ def head_block(kicker, title, lede, slot=None, alt="", ctas="", after=""):
         return f'''<section class="page-head with-photo">
   <div class="wrap head-split">
   {text}
-  {photo(slot, alt, eager=True)}
+  {photo(slot, alt, eager=True, caption=caption)}
   </div>
 </section>'''
     return f'''<section class="page-head">
@@ -548,7 +548,7 @@ next_up() + f'''<section class="hero">
 
 <section class="newbie">
   <div class="wrap split">
-    {photo("home-first-rally", "Four smiling players tapping paddles over the net before a game")}
+    {photo("home-first-rally", "Four smiling players crossing paddles over the net on an indoor court at Pickleplex Social Club in Downsview", caption="Pickleplex Social Club &ndash; Downsview")}
     <div>
       <p class="kicker">New to pickleball?</p>
       <hr class="rule">
@@ -925,8 +925,8 @@ rally_faq = [
 page("/first-rally/", "First Rally: pickleball for first-timers",
      "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real games and meet other new players.",
 head_block("First Rally · New to pickleball", "Never played? <em>Start here.</em>",
-           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games, and meet people who are starting out just like you.", "first-rally-hero", "Four smiling players tapping paddles over the net",
-           cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>') + f'''
+           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games, and meet people who are starting out just like you.", "first-rally-hero", "Four smiling players crossing paddles over the net on an indoor court at Pickleplex Social Club in Downsview",
+           cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', caption="Pickleplex Social Club &ndash; Downsview") + f'''
 <section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">How it works</p><hr class="rule"><h2>What to expect at First Rally</h2></div>
