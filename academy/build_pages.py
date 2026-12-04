@@ -588,9 +588,9 @@ next_up() + f'''<section class="hero">
       <h2>Learn. Play. Experience.</h2>
     </div>
     <div class="pillars">
-      <article>{icon("learn")}<h3><span class="verb">Learn</span> with Lotus Academy</h3><p>From your very first rally to sharper strategy: private and group lessons, drilling and Lotus Rise.</p><a class="text-link" href="/lessons/">Explore lessons</a></article>
-      <article>{icon("play")}<h3><span class="verb">Play</span> with Lotus Community</h3><p>Social Play, community challenges and gatherings. Show up, play, and leave with new friends.</p><a class="text-link" href="/socials/">Join a social</a></article>
-      <article>{icon("experience")}<h3><span class="verb">Experience</span> Lotus events</h3><p>Signature events that mix pickleball with music, food and culture. Bring friends who've never played.</p><a class="text-link" href="/events/">Explore our events</a></article>
+      <article>{icon("learn")}<h3><span class="verb">Learn</span> with Lotus Academy</h3><p>Private and group lessons, from your very first rally to sharper strategy.</p><a class="text-link" href="/lessons/">Explore lessons</a></article>
+      <article>{icon("play")}<h3><span class="verb">Play</span> with Lotus Community</h3><p>Friendly social games, community challenges and get&#8209;togethers. Come solo, leave with new friends.</p><a class="text-link" href="/socials/">Join a social</a></article>
+      <article>{icon("experience")}<h3><span class="verb">Experience</span> Lotus Events</h3><p>Signature events that mix pickleball with music, food and culture. Bring friends who've never played.</p><a class="text-link" href="/events/">See upcoming events</a></article>
     </div>
   </div>
 </section>
