@@ -13,7 +13,7 @@ DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "66"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "67"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -89,12 +89,12 @@ SHOTS = {
     "ramen-cup-4": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
     "ramen-cup-5": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
     "ramen-cup-6": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
-    "special-malaysia-1": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Square (1:1).", "1/1"),
-    "special-malaysia-2": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Square (1:1).", "1/1"),
-    "special-malaysia-3": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Square (1:1).", "1/1"),
-    "special-malaysia-4": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Square (1:1).", "1/1"),
-    "special-malaysia-5": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Square (1:1).", "1/1"),
-    "special-malaysia-6": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Square (1:1).", "1/1"),
+    "special-malaysia-1": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
+    "special-malaysia-2": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
+    "special-malaysia-3": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
+    "special-malaysia-4": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
+    "special-malaysia-5": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
+    "special-malaysia-6": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
     "event-ramen-cup": ("Events + Home, Ramen Cup card", "Ramen Cup poster art or tournament play. Landscape.", "16/9"),
     "coach-derek": ("Lessons + About, Meet your coach (main)", "Derek on court in a ready position with paddle and ball. Landscape (4:3).", "4/3"),
     "coach-derek-2": ("Lessons + About, Meet your coach (second)", "Derek coaching players at the net. Landscape (4:3).", "4/3"),
@@ -271,7 +271,7 @@ RAMEN_PAGE = "/events/ramen-cup/"
 RAMEN_REEL = None  # Instagram recap link, e.g. "https://www.instagram.com/reel/..."; None = "coming soon"
 SPECIAL_PAGE = "/events/special-events/"
 SPECIAL_EVENT = "Malaysians in Toronto Community &ndash; First Rally"
-SPECIAL_REEL = None
+SPECIAL_REEL = "https://www.instagram.com/reel/Ddh6tKPvd1K1oP0CQSf5n8o5ZhyTuWSC1RuVKc0/"
 # The Lotus Championship Wall on the Events page (newest first). Each entry:
 #   {"event": "Ramen Cup", "when": "Fall 2026" or None, "photo": slot in SHOTS,
 #    "alt": "...", "players": [("Name", "Home club"), ...]}
@@ -304,7 +304,8 @@ def champion_wall():
 </section>
 '''
 # Event venues, shown with a pin under the event name.
-EVENT_VENUES = {"purple-rally": "Pickleplex Social Club &ndash; Downsview", "ramen-cup": "Pickleplex Social Club &ndash; Downsview"}
+EVENT_VENUES = {"purple-rally": "Pickleplex Social Club &ndash; Downsview", "ramen-cup": "Pickleplex Social Club &ndash; Downsview",
+               "malaysia-first-rally": "Pickleplex Social Club &ndash; Downsview"}
 def when(key):
     out = ""
     if EVENT_DATES.get(key):
@@ -779,7 +780,14 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll be <em>t
 # Purple Rally, Ramen Cup and Special Events each have a page with a recap
 # video link and a photo gallery. Gallery photos: <prefix>-1 ... <prefix>-6 in
 # site/assets/photos/ (placeholders until added). Alt text per photo: EVENT_ALTS.
-EVENT_ALTS = {}  # e.g. {"purple-rally-1": "Players singing karaoke at Purple Rally"}
+EVENT_ALTS = {  # e.g. "purple-rally-1": "Players singing karaoke at Purple Rally"
+    "special-malaysia-1": "Four smiling players touching paddles over the net at the Malaysians in Toronto First Rally",
+    "special-malaysia-2": "A coach showing two new players how to serve, with Malaysian flag bunting behind them",
+    "special-malaysia-3": "A player hitting a forehand as his partner gets ready behind him",
+    "special-malaysia-4": "New players gathered in a circle on court while a coach demonstrates a serve",
+    "special-malaysia-5": "Players sharing fruit and juice around a table between games",
+    "special-malaysia-6": "A toddler in a pink tennis shirt holding a pickleball",
+}
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
 
 def ev_recap(theme, name, reel, kicker="The recap", title=None, text=None):
@@ -879,11 +887,12 @@ head_block("Lotus Experiences &middot; Special Events", "Special Events",
 + f"""<section class="ev-intro" id="latest">
   <div class="wrap">
     <div class="section-head"><p class="kicker">Community collaboration</p><hr class="rule"><h2>{SPECIAL_EVENT}</h2>
-      <p class="muted">We teamed up with the Malaysians in Toronto community for a First Rally: a relaxed introduction to pickleball for people who had never played. More details and photos are coming soon.</p></div>
+      <p class="muted">We teamed up with the Malaysians in Toronto community for a First Rally: a relaxed introduction to pickleball for people who had never played, with coaching, real games and snacks between rounds.</p>
+      <div class="event-meta ev-jade">{when("malaysia-first-rally")}</div></div>
   </div>
 </section>
 """
-+ ev_recap("jade", "the First Rally", SPECIAL_REEL, kicker="Malaysians in Toronto &middot; Recap", title="Watch the recap")
++ ev_recap("jade", "First Rally", SPECIAL_REEL, kicker="Malaysians in Toronto &middot; Recap", title="Watch the recap")
 + ev_gallery("jade", "special-malaysia", "Malaysians in Toronto First Rally moments", alt="A moment from the Malaysians in Toronto Community First Rally")
 + ev_links([("partner", "Bring Lotus to your community", "Want a First Rally or special event for your group? Let's plan it together.", "/partnerships/", "Partner with Lotus"), MORE_EVENTS])
 + signup_form("events", "Be first to know", "Get an email when new special events are announced.", ("events",)),
