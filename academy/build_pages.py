@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "77"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "78"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -119,6 +119,7 @@ SHOTS = {
     "lucky-gacha-7": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
     "lucky-gacha-8": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
 
+    "lucky-hero": ("Lucky Draw, top", "A blindfolded player holding the Lucky Draw box. Landscape (4:3).", "4/3"),
     "lucky-hanny": ("Lucky Draw, winners wall", "Winner holding their prize and the ball they drew. Portrait (4:5).", "4/5"),
     "lucky-salomon": ("Lucky Draw, winners wall", "Winner holding their prize and the ball they drew. Portrait (4:5).", "4/5"),
     "champ-ramen-cup": ("Events, Championship Wall", "Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5).", "4/5"),
@@ -1389,28 +1390,52 @@ def lucky_prize(pz):
       <p class="prize-won">Won by</p>
       <ul class="winners">{names}</ul>
     </article>"""
+LUCKY_FAQ = [
+    ("Is it free?", "Yes. The Lucky Draw is always free."),
+    ("Who gets to play?", "At each Lotus social or event, we pick select lucky participants to take a turn. Come along and it could be you."),
+    ("How many pulls do I get?", "One. Put on the blindfold, reach into the box and pull out a single ball."),
+    ("What can I win?", "Red is always the grand prize, like BTS concert screening tickets. Every other colour wins a prize too, from Japanese snacks to Canada maple plushies."),
+    ("How do I get a chance?", "Come to a Lotus <a href='/socials/'>social</a> or <a href='/events/'>event</a>. That's where the Lucky Draw happens."),
+]
+def recent_prizes():
+    seen = []
+    for pz in LUCKY_PRIZES:
+        seen.append((pz["prize"], pz["ball"]))
+    for ev in LUCKY_EVENTS:
+        for w in ev["winners"]:
+            if w.get("prize") and w["prize"] not in [x for x, _ in seen]:
+                seen.append((w["prize"], w.get("ball")))
+    order = list(BALL)
+    seen.sort(key=lambda x: order.index(x[1]) if x[1] in order else 9)
+    chips = "".join(f'<li>{ball(b, 18) if b else ""}<span>{t}</span></li>' for t, b in seen)
+    return f'<div class="recent-prizes"><p class="kicker">Recent prizes</p><ul>{chips}</ul></div>'
 page("/lucky-draw/", "Lotus Lucky Draw",
-     "The Lotus Lucky Draw: a blindfolded pick of a pickleball at Lotus events, with a prize for every colour. See our past winners and prizes.",
-head_block("Lotus Lucky Draw", "Pick a ball, <em>win a prize</em>",
-           "Our favourite mini game at Lotus socials and events. Put on a blindfold, reach into the box and pull out a pickleball. Every colour wins something, and red is usually the grand prize.") + f"""
-<section style="padding-top:8px">
+     "The Lotus Lucky Draw: a free mini game at Lotus socials and events in Toronto. Blindfold on, pull one ball from the box and win the prize for that colour. Red is always the grand prize.",
+head_block("Lotus Lucky Draw", "The Lotus Lucky Draw",
+           "A free mini game at our socials and events. Select lucky participants put on a blindfold, pull one ball from the box and win the prize for that colour.",
+           "lucky-hero", "A blindfolded, smiling player holding the Lotus Lucky Draw box with its red, yellow, blue and green balls",
+           ctas='<a class="btn" href="#how">See how it works</a><a class="text-link" href="#winners">or meet the winners</a>',
+           after='<ul class="reassure"><li>Free to play</li><li>At Lotus socials and events</li><li>Red is always the grand prize</li></ul>') + f"""
+<section style="padding-top:8px" id="how">
   <div class="wrap">
     <div class="lucky-how">
       <div>
         <p class="kicker">How it works</p>
         <hr class="rule">
-        <h2>Three steps to a prize</h2>
+        <h2>Four steps to a prize</h2>
         <ol class="mini-steps">
+          <li><b>Get picked.</b> At each social or event, we choose select lucky participants.</li>
           <li><b>Put on the blindfold.</b> No peeking!</li>
-          <li><b>Pick a pickleball</b> from the box.</li>
+          <li><b>Pull one ball</b> from the box.</li>
           <li><b>Win the prize</b> for that colour.</li>
         </ol>
       </div>
       <div class="ball-key">
-        <div class="ball-grand">{ball("red", 88)}<div><b>Red ball</b><span>Grand prize</span></div></div>
+        <div class="ball-grand">{ball("red", 88)}<div><b>Red ball</b><span>Always the grand prize</span></div></div>
         <div class="ball-rest"><span class="balls">{ball("yellow", 44)}{ball("blue", 44)}{ball("green", 44)}</span><span>Every other colour wins a prize too.</span></div>
       </div>
     </div>
+    {recent_prizes()}
   </div>
 </section>
 <section class="deep lucky-winners" id="winners">
@@ -1420,9 +1445,15 @@ head_block("Lotus Lucky Draw", "Pick a ball, <em>win a prize</em>",
     <div class="prizes">{"".join(lucky_prize(pz) for pz in LUCKY_PRIZES)}{"".join(lucky_event(ev) for ev in LUCKY_EVENTS)}</div>
   </div>
 </section>
-""" + band("Want your turn?", "The Lucky Draw happens at Lotus socials and events. Come play, then try your luck.",
+<section>
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Lucky Draw FAQ</h2></div>
+    {faq(LUCKY_FAQ)}
+  </div>
+</section>
+""" + band("Want your turn?", "The Lucky Draw happens at Lotus socials and events. Come play, and you could be picked.",
            cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/events/">Explore our events</a>'),
-     seo_title="Lotus Lucky Draw: Winners and Prizes · Lotus Pickleball Academy")
+     ld(faq_ld(LUCKY_FAQ)), seo_title="Lotus Lucky Draw: Free Prize Game and Winners · Lotus Pickleball Academy")
 
 # ================================================================= What is pickleball? (FAQ)
 # Edit, add or remove questions here; each is (question, answer). Answers can use simple HTML links.
