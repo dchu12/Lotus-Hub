@@ -181,6 +181,21 @@
     });
   })();
 
+  // YouTube: click-to-play. Nothing but the preview image loads from YouTube until play is pressed.
+  document.querySelectorAll(".yt-play[data-yt]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-yt") + "?autoplay=1&rel=0&playsinline=1";
+      f.title = a.getAttribute("data-title") || "Video";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.setAttribute("allowfullscreen", "");
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      a.parentNode.replaceChild(f, a);
+      f.focus();
+    });
+  });
+
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();
