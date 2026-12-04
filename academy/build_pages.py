@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "63"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "64"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -74,6 +74,12 @@ SHOTS = {
     "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
     "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally group shot under the purple balloon arch. Landscape.", "16/9"),
+    "purple-rally-1": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
+    "purple-rally-2": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
+    "purple-rally-3": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
+    "purple-rally-4": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
+    "purple-rally-5": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
+    "purple-rally-6": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
     "event-ramen-cup": ("Events + Home, Ramen Cup card", "Ramen Cup poster art or tournament play. Landscape.", "16/9"),
     "coach-derek": ("Lessons + About, Meet your coach (main)", "Derek on court in a ready position with paddle and ball. Landscape (4:3).", "4/3"),
     "coach-derek-2": ("Lessons + About, Meet your coach (second)", "Derek coaching players at the net. Landscape (4:3).", "4/3"),
@@ -195,8 +201,14 @@ def card(ic, title, text, extra="", tag="", anchor=""):
     i = f' id="{anchor}"' if anchor else ""
     return f'<article class="card"{i}>{t}{icon(ic)}<h3>{title}</h3><p>{text}</p>{extra}</article>'
 
-def photo_card(slot, alt, ic, title, text, extra="", theme=""):
+def photo_card(slot, alt, ic, title, text, extra="", theme="", link=None):
+    """link=(href, label): the title links there (the whole card is tappable) and a text link is added."""
     cls = f"card has-photo theme-{theme}" if theme else "card has-photo"
+    if link:
+        title = f'<a class="card-link" href="{link[0]}">{title}</a>'
+        more = f'<a class="text-link more-link" href="{link[0]}" tabindex="-1" aria-hidden="true">{link[1]}</a>'
+        i = extra.find('<a class="btn')  # after the date and venue, before any button
+        extra = extra + more if i < 0 else extra[:i] + more + extra[i:]
     return f'<article class="{cls}">{photo(slot, alt)}<div class="card-body">{icon(ic)}<h3>{title}</h3><p>{text}</p>{extra}</div></article>'
 
 def ticks(items):
@@ -230,7 +242,9 @@ def price(key):
 # "Last held <day>" instead (at build time, and in the browser via site.js).
 NOV21 = ("2026-11-21", "Saturday, November 21, 2026", "2&ndash;5 pm")
 EVENT_DATES = {"purple-rally": NOV21, "ramen-cup": NOV21}
-PURPLE_TITLE = 'Purple Rally: <span class="nowrap">K&#8209;Pop Pickleball Party</span>'
+PURPLE_TITLE = 'Purple Rally: K&#8209;Pop Pickleball Party'
+PURPLE_PAGE = "/events/purple-rally/"
+PURPLE_REEL = "https://www.instagram.com/reel/DgIY51kxANk/"  # the recap video on Instagram
 # The Lotus Championship Wall on the Events page (newest first). Each entry:
 #   {"event": "Ramen Cup", "when": "Fall 2026" or None, "photo": slot in SHOTS,
 #    "alt": "...", "players": [("Name", "Home club"), ...]}
@@ -604,7 +618,7 @@ next_up() + f'''<section class="hero">
       <p class="muted">Our signature events bring together players, music, food and culture. No experience needed.</p>
     </div>
     <div class="grid three">
-      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party with music, karaoke and culture.", when("purple-rally"), theme="purple")}
+      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party with music, karaoke and culture.", when("purple-rally"), theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
       {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.", when("ramen-cup"), theme="orange")}
       {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", theme="jade")}
     </div>
@@ -715,7 +729,7 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll be <em>t
   <div class="wrap">
     <h2 class="sr-only">Signature events</h2>
     <div class="grid three">
-      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Get notified</a>', theme="purple")}
+      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Get notified</a>', theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
       {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>', theme="orange")}
       {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>', theme="jade")}
     </div>
@@ -731,6 +745,56 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll be <em>t
   </div>
 </section>
 ''' + signup_form("events", "Be first to know", "Get an email as soon as dates for Purple Rally, Ramen Cup and other events are announced.", ("events",)), forms=True, seo_title="Pickleball Events in Toronto · Lotus Pickleball Academy")
+
+# ================================================================= Purple Rally
+PURPLE_ALTS = {}  # optional alt text per gallery photo, e.g. {1: "Players singing karaoke at Purple Rally"}
+def event_gallery(prefix, n, alts):
+    return '<div class="gallery">' + "".join(
+        photo(f"{prefix}-{i}", alts.get(i, "A moment from Purple Rally")) for i in range(1, n + 1)) + "</div>"
+PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
+_iso, _day, _time = EVENT_DATES["purple-rally"]
+PURPLE_LD = {"@context": "https://schema.org", "@type": "Event", "name": "Purple Rally: K-Pop Pickleball Party",
+    "startDate": _iso, "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "description": "A K-pop-inspired pickleball party with music, karaoke and culture in Toronto.",
+    "location": {"@type": "Place", "name": "Pickleplex Social Club - Downsview", "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"}},
+    "organizer": {"@type": "Organization", "name": "Lotus Pickleball Academy", "url": SITE}}
+page(PURPLE_PAGE, "Purple Rally: K-Pop Pickleball Party",
+     "Purple Rally, the Lotus K-pop pickleball party in Toronto: music, karaoke, culture and games. Watch the recap and see the photos.",
+head_block("Lotus Experiences &middot; Purple Rally", PURPLE_TITLE,
+           "Our K&#8209;pop&#8209;inspired pickleball party: games, music, karaoke and culture, all under one purple balloon arch. Here's how it went.",
+           "event-purple-rally", "A big group of smiling players with paddles under a purple balloon arch at Purple Rally",
+           ctas='<a class="btn" href="#recap">Watch the recap</a><a class="text-link" href="#notify">or hear about the next one</a>',
+           after=f'<div class="event-meta">{when("purple-rally")}</div>') + f'''
+<section class="pr-recap" id="recap">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">The recap</p><hr class="rule"><h2>Watch Purple Rally</h2>
+      <p class="muted">Relive the music, the rallies and the karaoke in our recap video.</p></div>
+    <a class="reel-card" href="{PURPLE_REEL}" target="_blank" rel="noopener">
+      <span class="reel-play">{PLAY_SVG}</span>
+      <span class="reel-text"><b>Watch the Purple Rally recap</b><span>{ICON["instagram"]}Opens on Instagram</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="pr-photos" id="photos">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Photos</p><hr class="rule"><h2>Purple Rally moments</h2>
+      <p class="muted">More from the day on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</p></div>
+    {event_gallery("purple-rally", 6, PURPLE_ALTS)}
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="grid two org">
+      <article class="card">{icon("star", "icon light")}<div><h3>Lucky Draw winners</h3><p>BTS concert screening tickets were won at Purple Rally.</p><a href="/lucky-draw/">See the winners</a></div></article>
+      <article class="card">{icon("music", "icon light")}<div><h3>More Lotus Experiences</h3><p>Ramen Cup, special events and what's coming next.</p><a href="/events/">See all events</a></div></article>
+    </div>
+  </div>
+</section>
+''' + signup_form("events", "Be at the next Purple Rally", "Get an email as soon as the next Purple Rally date is announced.", ("events",)),
+     extra_head=ld(PURPLE_LD), forms=True, seo_title="Purple Rally: K-Pop Pickleball Party in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Corporate
 page("/corporate/", "Corporate team building",
@@ -1208,7 +1272,7 @@ open(os.path.join(os.path.dirname(ROOT), "PHOTOS.md"), "w").write(
     "Style: warm natural light, real candid moments (laughing, high-fives, first serves), a mix of ages\n"
     "and backgrounds, edited with the same warm look. Leave some empty space in the wide shots.\n\n"
     "| Slot | Where | What to shoot | Shape |\n|---|---|---|---|\n" + shot_rows)
-PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", "/socials/", "/events/", "/lucky-draw/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
+PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", "/socials/", "/events/", PURPLE_PAGE, "/lucky-draw/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(
