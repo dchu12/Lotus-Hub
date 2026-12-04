@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "59"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "60"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -154,14 +154,14 @@ def moments():
 </section>
 '''
 
-def head_block(kicker, title, lede, slot=None, alt="", ctas="", after="", caption=""):
+def head_block(kicker, title, lede, slot=None, alt="", ctas="", after="", caption="", before_ctas=""):
     """ctas: optional buttons under the lede (above the photo on phones)."""
     buttons = f'\n    <div class="ctas hero-ctas head-ctas">{ctas}</div>' if ctas else ""
     text = f'''<div>
     <p class="kicker">{kicker}</p>
     <hr class="rule">
     <h1>{title}</h1>
-    <p class="lede">{lede}</p>{buttons}{after}
+    <p class="lede">{lede}</p>{before_ctas}{buttons}{after}
   </div>'''
     if slot and has_photo(slot):  # no photo yet: a clean text-only top instead of a placeholder
         return f'''<section class="page-head with-photo">
@@ -620,20 +620,16 @@ lesson_faq = [
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
 LW_TEASER = f'''
-    <aside class="lw-teaser" aria-label="The Lotus Way">
-      {icon("heart")}
-      <div>
-        <p class="kicker">The Lotus Way</p>
-        <p class="lw-t-quote">Kindness is costless but also priceless.</p>
-        <p class="lw-t-text">Every lesson is patient, encouraging and full of play. Every question is welcome, and every small win gets celebrated.</p>
-      </div>
-      <a class="text-link" href="/about/#lotus-way">How we coach</a>
-    </aside>'''
+    <figure class="lw-quote-mini">
+      <blockquote><p>&ldquo;Kindness is costless but also priceless.&rdquo;</p></blockquote>
+      <figcaption>The Lotus Way &middot; <a href="/about/#lotus-way">How we coach</a></figcaption>
+    </figure>'''
 page("/lessons/", "Lessons",
      "Pickleball lessons in Toronto for beginners and improving players: First Rally for first-timers, private and group lessons, Lotus Rise player development and drilling sessions.",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
            "Private, group and drilling sessions for beginners and improving players, from your first rally to your next level up.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
-           after=LW_TEASER + coach_byline()) + f'''
+           ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
+           before_ctas=LW_TEASER, after=coach_byline()) + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <article class="start-banner" id="first-rally">
@@ -647,7 +643,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
       <div class="ctas">{price("first-rally")}<a class="btn" href="/first-rally/">Try pickleball</a></div>
     </article>
     <h2 class="sr-only">Lessons</h2>
-    <div class="grid two lesson-grid">
+    <div class="grid two lesson-grid" id="lessons">
       {photo_card("lessons-private", "Derek and a student in Lotus shirts smiling with their paddles on an outdoor court", "private", "Private Lessons", "One-on-one coaching focused entirely on your game.", length("private") + best("beginner and low-intermediate players working on specific shots") + ticks(["Your coach's full attention", "Lessons built around your goals"]) + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
       {card("group", "Group Lessons", "Coaching for small groups of players at a similar level.", best("learning with friends or players at your level") + ticks(["Coaching plus lots of game play", "A fun, social way to improve"]) + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
       {card("develop", "Lotus Rise", "Our player development program: progressive training to build your technique, consistency and game strategy.", best("players ready for a structured plan") + ticks(["A plan that builds week to week", "Technique, consistency and strategy"]) + price("development") + cta("Book Lotus Rise", "lesson", "btn sm", "development"))}
