@@ -691,3 +691,15 @@ section { padding: 56px 0; }
   .page-head .lw-teaser { grid-template-columns: auto 1fr; padding: 22px 24px; }
   .page-head .lw-teaser .text-link { grid-column: 2; padding: 8px 0 0; }
 }
+
+/* Lessons intro: the Lotus Way as a light pull-quote (full section lives on About) */
+.lw-quote-mini { margin: 20px 0 0; padding: 2px 0 2px 16px; border-left: 3px solid var(--gold); }
+.lw-quote-mini blockquote { margin: 0; }
+.lw-quote-mini blockquote p { margin: 0; font: italic 600 clamp(1.15rem, 3.2vw, 1.35rem)/1.35 var(--serif); color: var(--burgundy); text-wrap: balance; }
+.lw-quote-mini figcaption { margin-top: 6px; font-size: .85rem; color: var(--muted); }
+.lw-quote-mini figcaption a { color: var(--brand); font-weight: 600; text-decoration: none; }
+.lw-quote-mini figcaption a::after { content: " \2192"; }
+.lw-quote-mini figcaption a:hover { text-decoration: underline; }
+.page-head .lw-quote-mini + .head-ctas { margin-top: 20px; }
+.page-head .coach-byline { margin-top: 16px; }
+#lessons { scroll-margin-top: 90px; }
