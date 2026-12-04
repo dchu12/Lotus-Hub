@@ -672,3 +672,9 @@ section { padding: 56px 0; }
 }
 .lotus-way .lw-intro em { color: var(--gold); font-style: italic; }
 .lotus-way .lw-close { margin: 12px 0 0; font-weight: 600; color: var(--ivory); }
+.prize-where { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--on-dark-muted); font-size: .93rem; }
+.prize-where b { color: var(--ivory); font-weight: 600; }
+.prize-where .pw-venue { display: inline-flex; align-items: flex-start; gap: 5px; }
+.prize-where .pw-venue svg { margin-top: .2em; }
+.prize-where svg { width: 1.05em; height: 1.05em; color: var(--gold); flex: none; }
+.event-draw .prize-where { margin: 4px 0 6px; }

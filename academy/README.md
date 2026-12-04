@@ -177,7 +177,8 @@ empty list) simply isn't shown, so the site never says "coming soon".
   put the photo in `site/assets/photos/` under a new slot in `SHOTS`.
 - **`LUCKY_PRIZES`**: the winners wall on `/lucky-draw/`. Add each prize at
   the top, e.g. `{"prize": "BTS concert movie screening tickets", "count": "4
-  tickets", "ball": "red", "grand": True, "winners": ["Hanny C", "Salomon
+  tickets", "ball": "red", "grand": True, "event": "Purple Rally", "venue":
+  "...", "winners": ["Hanny C", "Salomon
   P"]}`. A winner can be `{"name": "Hanny C", "slot": "lucky-hanny"}` to show
   their photo (add the slot to `SHOTS`; cover any ticket or booking codes
   first). Ball colours: red, yellow, blue, green. Use first name and last

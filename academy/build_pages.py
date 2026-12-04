@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "49"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "50"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -984,17 +984,27 @@ def ball(colour, size=56):
 # (first name + last initial; "slot" = an optional photo in SHOTS, e.g. holding the prize and the ball).
 LUCKY_PRIZES = [
     {"prize": "BTS concert movie screening tickets", "count": "4 tickets", "ball": "red", "grand": True,
+     "event": "Purple Rally: K&#8209;Pop Pickleball Party", "venue": "Pickleplex Social Club &ndash; Downsview",
      "winners": [{"name": "Hanny C", "slot": "lucky-hanny"}, {"name": "Salomon P", "slot": "lucky-salomon"}]},
 ]
 # Lucky Draw rounds at a single event: every winner's photo with the ball they pulled and their prize.
 #   {"event": "...", "winners": [{"slot": "lucky-...", "ball": "red", "prize": "...", "name": "optional"}]}
 LUCKY_EVENTS = [
-    {"event": "BTS ARMY Lessons", "winners": [
+    {"event": "BTS ARMY Lessons", "venue": "Pickleplex Social Club &ndash; Downsview", "winners": [
         {"slot": f"lucky-army-{i + 1}", "ball": b, "prize": pz} for i, (b, pz) in enumerate([
             ("yellow", "Goldfish crackers"), ("blue", "Jin ramen"), ("red", "Canada maple plush"), ("blue", "Jin ramen"),
             ("yellow", "Goldfish crackers"), ("red", "Canada maple plush"), ("red", "Canada maple plush"),
             ("red", "Canada maple plush"), ("blue", "Jin ramen"), ("red", "Canada maple plush")])]},
 ]
+def lucky_where(d):
+    """'Won at Purple Rally' / venue line with a pin, for prize and event cards."""
+    bits = []
+    if d.get("won_at"):
+        bits.append(f'<span class="pw-event">{d["won_at"]}</span>')
+    if d.get("venue"):
+        bits.append(f'<span class="pw-venue">{ICON["pin"]}<span>{d["venue"]}</span></span>')
+    return f'<p class="prize-where">{"".join(bits)}</p>' if bits else ""
+
 def lucky_event(ev):
     # Grouped by ball colour in the Lucky Draw box's order (red, yellow, blue, green).
     order = list(BALL)
@@ -1005,7 +1015,7 @@ def lucky_event(ev):
         f'''<figure class="winner-photo small">{photo(w["slot"], f'A {ev["event"]} Lucky Draw winner holding the {w["ball"]} ball and their prize: {w["prize"]}')}<figcaption class="ball-cap">{ball(w["ball"], 22)}<span>{(w["name"] + " &middot; ") if w.get("name") else ""}{w["prize"]}</span></figcaption></figure>'''
         for w in ws)
     return f"""<article class="prize-card event-draw">
-      <div class="prize-top"><div><p class="prize-tag">Lucky Draw at</p><h3>{ev["event"]}</h3><p class="prize-count">{len(ws)} winners</p></div></div>
+      <div class="prize-top"><div><p class="prize-tag">Lucky Draw at</p><h3>{ev["event"]}</h3>{lucky_where(ev)}<p class="prize-count">{len(ws)} winners</p></div></div>
       <div class="winner-photos many">{tiles}</div>
     </article>"""
 
@@ -1018,13 +1028,13 @@ def lucky_prize(pz):
         rest = [w for w in ws if w not in shots]
         extra = ('<ul class="winners">' + "".join(f'<li>{icon("star")}<span>{w["name"]}</span></li>' for w in rest) + "</ul>") if rest else ""
         return f"""<article class="prize-card">
-      <div class="prize-top">{ball(pz["ball"], 64)}<div><p class="prize-tag">{"Grand prize &middot; Red ball" if pz.get("grand") else pz["ball"].title() + " ball"}</p><h3>{pz["prize"]}</h3><p class="prize-count">{pz["count"]} given away</p></div></div>
+      <div class="prize-top">{ball(pz["ball"], 64)}<div><p class="prize-tag">{"Grand prize &middot; Red ball" if pz.get("grand") else pz["ball"].title() + " ball"}</p><h3>{pz["prize"]}</h3><p class="prize-count">{pz["count"]} given away</p>{lucky_where(dict(won_at=("Won at <b>" + pz["event"] + "</b>") if pz.get("event") else "", venue=pz.get("venue")))}</div></div>
       <p class="prize-won">Won by</p>
       <div class="winner-photos">{tiles}</div>{extra}
     </article>"""
     names = "".join(f'<li>{icon("star")}<span>{w["name"]}</span></li>' for w in ws)
     return f"""<article class="prize-card">
-      <div class="prize-top">{ball(pz["ball"], 64)}<div><p class="prize-tag">{tag}</p><h3>{pz["prize"]}</h3><p class="prize-count">{pz["count"]} given away</p></div></div>
+      <div class="prize-top">{ball(pz["ball"], 64)}<div><p class="prize-tag">{tag}</p><h3>{pz["prize"]}</h3><p class="prize-count">{pz["count"]} given away</p>{lucky_where(dict(won_at=("Won at <b>" + pz["event"] + "</b>") if pz.get("event") else "", venue=pz.get("venue")))}</div></div>
       <p class="prize-won">Won by</p>
       <ul class="winners">{names}</ul>
     </article>"""
