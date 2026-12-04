@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "74"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "75"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -650,8 +650,8 @@ next_up() + f'''<section class="hero">
     </div>
     <div class="grid three">
       {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K&#8209;pop&#8209;inspired pickleball gathering with music, karaoke and Korean&#8209;inspired snacks.", when("purple-rally"), theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
-      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A friendly, themed round robin with a competitive edge and a delicious twist.", when("ramen-cup"), theme="orange", link=(RAMEN_PAGE, "See photos &amp; video"))}
-      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", theme="jade", link=(SPECIAL_PAGE, "See our special events"))}
+      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A friendly, themed round robin with a competitive edge and a delicious twist.", when("ramen-cup"), theme="ink", link=(RAMEN_PAGE, "See photos &amp; video"))}
+      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", theme="gold", link=(SPECIAL_PAGE, "See our special events"))}
     </div>
     <div class="ctas" style="margin-top:28px"><a class="btn gold" href="/events/">Explore our events</a>{'<a class="btn ghost" href="/events/#champions">See the Championship Wall</a>' if CHAMPIONS else ""}</div>
   </div>
@@ -887,8 +887,8 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll be <em>t
     <h2 class="sr-only">Signature events</h2>
     <div class="grid three">
       {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K&#8209;pop&#8209;inspired pickleball gathering with music, karaoke and Korean&#8209;inspired snacks.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Get notified</a>', theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
-      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A friendly, themed round robin with a competitive edge and a delicious twist.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>', theme="orange", link=(RAMEN_PAGE, "See photos &amp; video"))}
-      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>', theme="jade", link=(SPECIAL_PAGE, "See our special events"))}
+      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A friendly, themed round robin with a competitive edge and a delicious twist.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>', theme="ink", link=(RAMEN_PAGE, "See photos &amp; video"))}
+      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>', theme="gold", link=(SPECIAL_PAGE, "See our special events"))}
     </div>
     <p class="note" style="margin-top:20px">New dates are announced by email and on Instagram first. <a href="#notify">Get notified</a> so you don't miss one.</p>
   </div>
@@ -997,9 +997,9 @@ head_block("Lotus Experiences &middot; Ramen Cup", "Ramen Cup",
            "Our friendly, themed round robin with a competitive edge and a delicious twist: real matches, ramen prizes and a title worth slurping for. Here's how it went.",
            "event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets",
            ctas='<a class="btn" href="#recap">Watch the recap</a><a class="text-link" href="#notify">or hear about the next one</a>',
-           after=ev_meta("orange", "ramen-cup"))
-+ ev_recap("orange", "Ramen Cup", RAMEN_REEL)
-+ ev_gallery("orange", "ramen-cup", "Ramen Cup moments", alt="A moment from Ramen Cup")
+           after=ev_meta("ink", "ramen-cup"))
++ ev_recap("ink", "Ramen Cup", RAMEN_REEL)
++ ev_gallery("ink", "ramen-cup", "Ramen Cup moments", alt="A moment from Ramen Cup")
 + ev_links([_champ_card, MORE_EVENTS])
 + signup_form("events", "Play in the next Ramen Cup", "Get an email as soon as the next Ramen Cup date is announced.", ("events",)),
      extra_head=ld(_ld) if _ld else "", forms=True, seo_title="Ramen Cup Pickleball Round Robin in Toronto · Lotus Pickleball Academy")
@@ -1015,12 +1015,12 @@ head_block("Lotus Experiences &middot; Special Events", "Special Events",
   <div class="wrap">
     <div class="section-head"><p class="kicker">Community collaboration</p><hr class="rule"><h2>{SPECIAL_EVENT}</h2>
       <p class="muted">We teamed up with the Malaysians in Toronto community for a First Rally: a relaxed introduction to pickleball for people who had never played, with coaching, real games and snacks between rounds.</p>
-      <div class="event-meta ev-jade">{when("malaysia-first-rally")}</div></div>
+      <div class="event-meta ev-gold">{when("malaysia-first-rally")}</div></div>
   </div>
 </section>
 """
-+ ev_recap("jade", "First Rally", SPECIAL_REEL, kicker="Malaysians in Toronto &middot; Recap", title="Watch the recap")
-+ ev_gallery("jade", "special-malaysia", "Malaysians in Toronto First Rally moments", alt="A moment from the Malaysians in Toronto Community First Rally")
++ ev_recap("gold", "First Rally", SPECIAL_REEL, kicker="Malaysians in Toronto &middot; Recap", title="Watch the recap")
++ ev_gallery("gold", "special-malaysia", "Malaysians in Toronto First Rally moments", alt="A moment from the Malaysians in Toronto Community First Rally")
 + ev_links([("partner", "Bring Lotus to your community", "Want a First Rally or special event for your group? Let's plan it together.", "/partnerships/", "Partner with Lotus"), MORE_EVENTS])
 + signup_form("events", "Be first to know", "Get an email when new special events are announced.", ("events",)),
      forms=True, seo_title="Special Events · Lotus Pickleball Academy")
