@@ -670,3 +670,5 @@ section { padding: 56px 0; }
   .involve { grid-template-columns: 1fr; }
   .involve li:has(.cm-photo) { grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; padding: 26px; }
 }
+.lotus-way .lw-intro em { color: var(--gold); font-style: italic; }
+.lotus-way .lw-close { margin: 12px 0 0; font-weight: 600; color: var(--ivory); }

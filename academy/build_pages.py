@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "48"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "49"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -841,7 +841,8 @@ head_block("About Lotus", "An academy built on community",
       <div class="lw-quote">
         <p class="kicker">The Lotus Way</p>
         <blockquote>{icon("heart")}<p>Kindness is costless but also priceless.</p></blockquote>
-        <p class="lw-intro">It's how we coach every lesson.</p>
+        <p class="lw-intro">Inspired by <em lang="ja">omotenashi</em>, the Japanese art of thoughtful hospitality, we care about the little details so everyone feels genuinely welcome.</p>
+        <p class="lw-close">At Lotus, how you feel matters just as much as how you play.</p>
       </div>
       <ul class="lw-points">
         <li><b>Patience first.</b> Every question is a good question, especially your first one.</li>
