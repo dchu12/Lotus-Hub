@@ -1315,23 +1315,23 @@ LUCKY_EVENTS = [
             ("yellow", "Goldfish crackers"), ("blue", "Jin ramen"), ("red", "Canada maple plush"), ("blue", "Jin ramen"),
             ("yellow", "Goldfish crackers"), ("red", "Canada maple plush"), ("red", "Canada maple plush"),
             ("red", "Canada maple plush"), ("blue", "Jin ramen"), ("red", "Canada maple plush")])]},
-    {"event": "Lotus Gachapon", "tag": "Lotus Lucky Draw &middot; Series 01", "sub": "Blindfold on, reach into the box and pull a keychain ball. Which colour will you get?", "winners": [
-        {"slot": "lucky-gacha-1", "ball": "blue", "prize": "Konjac jelly yogurt",
-         "alt": "A smiling player with her blindfold pushed up, holding a konjac jelly yogurt and a blue keychain ball beside the Lotus Gachapon box"},
+    {"event": "Lotus Gachapon", "tag": "Lotus Lucky Draw &middot; Series 01", "keep_order": True, "sub": "Blindfold on, reach into the box and pull a keychain ball. Which colour will you get?", "winners": [
+        {"slot": "lucky-gacha-8", "caption": "Ready to draw",
+         "alt": "A smiling player in a cap holding out the Lotus Gachapon box"},
+        {"slot": "lucky-gacha-7", "caption": "Which colour will you pull?",
+         "alt": "A smiling player holding the Lotus Gachapon box with its red, yellow, blue and green keychain balls"},
+        {"slot": "lucky-gacha-6", "caption": "No peeking!",
+         "alt": "A blindfolded, smiling player holding the Lotus Gachapon box"},
+        {"slot": "lucky-gacha-5", "ball": "blue", "caption": "The big reveal",
+         "alt": "A blindfolded player raising the blue keychain ball he just pulled while a friend holds the Gachapon box"},
         {"slot": "lucky-gacha-2", "ball": "yellow", "prize": "Matcha snacks",
          "alt": "A player holding a box of matcha snacks, a yellow keychain ball and the blindfold"},
         {"slot": "lucky-gacha-3", "ball": "yellow", "prize": "Hi-Chew",
          "alt": "Two smiling players, one holding a bag of Hi-Chew and a yellow keychain ball"},
+        {"slot": "lucky-gacha-1", "ball": "blue", "prize": "Konjac jelly yogurt",
+         "alt": "A smiling player with her blindfold pushed up, holding a konjac jelly yogurt and a blue keychain ball beside the Lotus Gachapon box"},
         {"slot": "lucky-gacha-4", "ball": "green", "prize": "Takoyaki snacks",
          "alt": "A smiling player holding a bag of takoyaki snacks he won with the green ball, beside the courts"},
-        {"slot": "lucky-gacha-5", "ball": "blue", "caption": "The big reveal",
-         "alt": "A blindfolded player raising the blue keychain ball he just pulled while a friend holds the Gachapon box"},
-        {"slot": "lucky-gacha-6", "caption": "No peeking!",
-         "alt": "A blindfolded, smiling player holding the Lotus Gachapon box"},
-        {"slot": "lucky-gacha-7", "caption": "Which colour will you pull?",
-         "alt": "A smiling player holding the Lotus Gachapon box with its red, yellow, blue and green keychain balls"},
-        {"slot": "lucky-gacha-8", "caption": "Ready to draw",
-         "alt": "A smiling player in a cap holding out the Lotus Gachapon box"},
     ]},
 ]
 def lucky_where(d):
@@ -1351,7 +1351,8 @@ def lucky_event(ev):
     ws = [w for w in ev["winners"] if has_photo(w["slot"])]
     if not ws:
         return ""
-    ws.sort(key=lambda w: (0, order.index(w["ball"])) if w.get("ball") and w.get("prize") else (1, 0))
+    if not ev.get("keep_order"):
+        ws.sort(key=lambda w: (0, order.index(w["ball"])) if w.get("ball") and w.get("prize") else (1, 0))
     def alt(w):
         if w.get("alt"):
             return w["alt"]
