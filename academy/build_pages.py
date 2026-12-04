@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "75"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "77"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -110,6 +110,15 @@ SHOTS = {
     "lucky-army-8": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
     "lucky-army-9": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
     "lucky-army-10": ("Lucky Draw, BTS ARMY Lessons", "Winner holding their prize and ball. Portrait (4:5).", "4/5"),
+    "lucky-gacha-1": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
+    "lucky-gacha-2": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
+    "lucky-gacha-3": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
+    "lucky-gacha-4": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
+    "lucky-gacha-5": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
+    "lucky-gacha-6": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
+    "lucky-gacha-7": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
+    "lucky-gacha-8": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
+
     "lucky-hanny": ("Lucky Draw, winners wall", "Winner holding their prize and the ball they drew. Portrait (4:5).", "4/5"),
     "lucky-salomon": ("Lucky Draw, winners wall", "Winner holding their prize and the ball they drew. Portrait (4:5).", "4/5"),
     "champ-ramen-cup": ("Events, Championship Wall", "Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5).", "4/5"),
@@ -1306,6 +1315,24 @@ LUCKY_EVENTS = [
             ("yellow", "Goldfish crackers"), ("blue", "Jin ramen"), ("red", "Canada maple plush"), ("blue", "Jin ramen"),
             ("yellow", "Goldfish crackers"), ("red", "Canada maple plush"), ("red", "Canada maple plush"),
             ("red", "Canada maple plush"), ("blue", "Jin ramen"), ("red", "Canada maple plush")])]},
+    {"event": "Lotus Gachapon", "tag": "Series 01", "sub": "Blindfold on, pull a keychain ball: which colour will you get?", "winners": [
+        {"slot": "lucky-gacha-1", "ball": "blue", "prize": "Konjac jelly yogurt",
+         "alt": "A smiling player with her blindfold pushed up, holding a konjac jelly yogurt and a blue keychain ball beside the Lotus Gachapon box"},
+        {"slot": "lucky-gacha-2", "ball": "yellow", "prize": "Matcha snacks",
+         "alt": "A player holding a box of matcha snacks, a yellow keychain ball and the blindfold"},
+        {"slot": "lucky-gacha-3", "ball": "yellow", "prize": "Hi-Chew",
+         "alt": "Two smiling players, one holding a bag of Hi-Chew and a yellow keychain ball"},
+        {"slot": "lucky-gacha-4", "prize": "Takoyaki snacks",
+         "alt": "A smiling player holding a bag of takoyaki snacks beside the courts"},
+        {"slot": "lucky-gacha-5", "ball": "blue", "caption": "The big reveal",
+         "alt": "A blindfolded player raising the blue keychain ball he just pulled while a friend holds the Gachapon box"},
+        {"slot": "lucky-gacha-6", "caption": "No peeking!",
+         "alt": "A blindfolded, smiling player holding the Lotus Gachapon box"},
+        {"slot": "lucky-gacha-7", "caption": "Which colour will you pull?",
+         "alt": "A smiling player holding the Lotus Gachapon box with its red, yellow, blue and green keychain balls"},
+        {"slot": "lucky-gacha-8", "caption": "Ready to draw",
+         "alt": "A smiling player in a cap holding out the Lotus Gachapon box"},
+    ]},
 ]
 def lucky_where(d):
     """'Won at Purple Rally' / venue line with a pin, for prize and event cards."""
@@ -1317,17 +1344,29 @@ def lucky_where(d):
     return f'<p class="prize-where">{"".join(bits)}</p>' if bits else ""
 
 def lucky_event(ev):
-    # Grouped by ball colour in the Lucky Draw box's order (red, yellow, blue, green).
+    """One Lucky Draw round. Each photo: slot, plus ball and prize for a winner, or a caption for a moment
+    from the draw (ball optional). Winners are grouped by ball colour (red, yellow, blue, green);
+    photos without a ball keep their order at the end."""
     order = list(BALL)
-    ws = sorted((w for w in ev["winners"] if has_photo(w["slot"])), key=lambda w: order.index(w["ball"]))
+    ws = [w for w in ev["winners"] if has_photo(w["slot"])]
     if not ws:
         return ""
-    tiles = "".join(
-        f'''<figure class="winner-photo small">{photo(w["slot"], f'A {ev["event"]} Lucky Draw winner holding the {w["ball"]} ball and their prize: {w["prize"]}')}<figcaption class="ball-cap">{ball(w["ball"], 22)}<span>{(w["name"] + " &middot; ") if w.get("name") else ""}{w["prize"]}</span></figcaption></figure>'''
-        for w in ws)
+    ws.sort(key=lambda w: (0, order.index(w["ball"])) if w.get("ball") and w.get("prize") else (1, 0))
+    def alt(w):
+        if w.get("alt"):
+            return w["alt"]
+        return f'A {ev["event"]} Lucky Draw winner holding the {w["ball"]} ball and their prize: {w["prize"]}'
+    def cap(w):
+        text = w.get("prize") or w.get("caption", "")
+        name = (w["name"] + " &middot; ") if w.get("name") else ""
+        return f'{ball(w["ball"], 22) if w.get("ball") else ""}<span>{name}{text}</span>'
+    tiles = "".join(f'''<figure class="winner-photo small">{photo(w["slot"], alt(w))}<figcaption class="ball-cap">{cap(w)}</figcaption></figure>''' for w in ws)
+    n = sum(1 for w in ws if w.get("prize"))
+    count = ev.get("count") or f"{n} winners"
+    sub = f'<p class="prize-sub">{ev["sub"]}</p>' if ev.get("sub") else ""
     return f"""<article class="prize-card event-draw">
-      <div class="prize-top"><div><p class="prize-tag">Lucky Draw at</p><h3>{ev["event"]}</h3>{lucky_where(ev)}<p class="prize-count">{len(ws)} winners</p></div></div>
-      <div class="winner-photos many">{tiles}</div>
+      <div class="prize-top"><div><p class="prize-tag">{ev.get("tag", "Lucky Draw at")}</p><h3>{ev["event"]}</h3>{sub}{lucky_where(ev)}<p class="prize-count">{count}</p></div></div>
+      <div class="winner-photos many{" four" if len(ws) % 4 == 0 and len(ws) % 5 else ""}">{tiles}</div>
     </article>"""
 
 def lucky_prize(pz):

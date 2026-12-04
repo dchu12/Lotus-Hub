@@ -54,6 +54,14 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `lucky-army-8` | Lucky Draw, BTS ARMY Lessons | Winner holding their prize and ball. Portrait (4:5). | 4:5 |
 | `lucky-army-9` | Lucky Draw, BTS ARMY Lessons | Winner holding their prize and ball. Portrait (4:5). | 4:5 |
 | `lucky-army-10` | Lucky Draw, BTS ARMY Lessons | Winner holding their prize and ball. Portrait (4:5). | 4:5 |
+| `lucky-gacha-1` | Lucky Draw, Lotus Gachapon | A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1). | 1:1 |
+| `lucky-gacha-2` | Lucky Draw, Lotus Gachapon | A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1). | 1:1 |
+| `lucky-gacha-3` | Lucky Draw, Lotus Gachapon | A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1). | 1:1 |
+| `lucky-gacha-4` | Lucky Draw, Lotus Gachapon | A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1). | 1:1 |
+| `lucky-gacha-5` | Lucky Draw, Lotus Gachapon | A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1). | 1:1 |
+| `lucky-gacha-6` | Lucky Draw, Lotus Gachapon | A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1). | 1:1 |
+| `lucky-gacha-7` | Lucky Draw, Lotus Gachapon | A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1). | 1:1 |
+| `lucky-gacha-8` | Lucky Draw, Lotus Gachapon | A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1). | 1:1 |
 | `lucky-hanny` | Lucky Draw, winners wall | Winner holding their prize and the ball they drew. Portrait (4:5). | 4:5 |
 | `lucky-salomon` | Lucky Draw, winners wall | Winner holding their prize and the ball they drew. Portrait (4:5). | 4:5 |
 | `champ-ramen-cup` | Events, Championship Wall | Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5). | 4:5 |
