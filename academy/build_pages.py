@@ -300,7 +300,7 @@ COACHES = [
      "alt": "Derek, Founder and Head Coach, in a ready position on court with a paddle and ball",
      "slot2": "coach-derek-2",
      "alt2": "A Lotus coaching session: Derek explains a shot at the net while players listen",
-     "byline": "NCCP-certified &middot; 75+ beginners taught",
+     "byline": "Certified coach &middot; 75+ beginners taught",
      "highlights": ["Introduced and taught 75+ brand&#8209;new beginner students how to play pickleball",
                     "Pickleball Canada NCCP Instructor 1: Instructing Beginners"],
      "bio": "Derek started Lotus Pickleball Academy to bring people together through pickleball. Whether it's your very first rally or a shot you've been working on, Derek's lessons are relaxed, encouraging and full of play. Expect simple tips you can use right away, lots of rallies and a warm welcome."},
@@ -534,7 +534,7 @@ next_up() + f'''<section class="hero">
         <li>Paddles provided</li>
         <li>Come solo or with friends</li>
       </ul>
-      <p class="hero-trust">{ICON["pin"]}<span><span class="nowrap"><b>Toronto</b> &middot; NCCP-certified</span><span class="ht-sep"> &middot; </span><span class="ht-3 nowrap">75+ beginners taught</span></span></p>
+      <p class="hero-trust">{ICON["pin"]}<span><span class="nowrap"><b>Toronto</b> &middot; Certified coach</span><span class="ht-sep"> &middot; </span><span class="ht-3 nowrap">75+ beginners taught</span></span></p>
     </div>
     {photo("home-hero", "Eleven smiling players with paddles lined up at the net during Social Play at Picktopia Racquet Sports in Scarborough", "hero-photo", eager=True, caption="Social Play at Picktopia Racquet Sports &ndash; Scarborough")}
   </div>
