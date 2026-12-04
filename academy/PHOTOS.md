@@ -62,7 +62,7 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `lucky-gacha-6` | Lucky Draw, Lotus Gachapon | A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1). | 1:1 |
 | `lucky-gacha-7` | Lucky Draw, Lotus Gachapon | A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1). | 1:1 |
 | `lucky-gacha-8` | Lucky Draw, Lotus Gachapon | A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1). | 1:1 |
-| `lucky-hero` | Lucky Draw, top | A blindfolded player holding the Lucky Draw box. Landscape (4:3). | 4:3 |
+| `lucky-hero` | Lucky Draw, top (poster frame for the video) | A still from the Lucky Draw video. Portrait (4:5). | 4:5 |
 | `lucky-hanny` | Lucky Draw, winners wall | Winner holding their prize and the ball they drew. Portrait (4:5). | 4:5 |
 | `lucky-salomon` | Lucky Draw, winners wall | Winner holding their prize and the ball they drew. Portrait (4:5). | 4:5 |
 | `champ-ramen-cup` | Events, Championship Wall | Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5). | 4:5 |

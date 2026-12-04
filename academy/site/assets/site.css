@@ -861,3 +861,17 @@ section { padding: 56px 0; }
 .recent-prizes ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .recent-prizes li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-weight: 600; font-size: .9rem; color: var(--ink); }
 .recent-prizes .ball { flex: none; }
+
+/* Page-top video (Lucky Draw) */
+.head-video { background: var(--burgundy-dark); }
+.head-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vid-toggle { position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; background: rgba(38, 38, 38, .62); color: var(--white); backdrop-filter: blur(4px); }
+.vid-toggle[hidden] { display: none; }
+.vid-toggle:hover { background: rgba(38, 38, 38, .8); }
+.vid-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.vid-toggle svg { width: 20px; height: 20px; }
+.vid-toggle .i-play { display: none; }
+.head-video.is-paused .vid-toggle .i-play { display: block; }
+.head-video.is-paused .vid-toggle .i-pause { display: none; }
+@media (min-width: 900px) { .head-split .head-video { max-height: 620px; max-width: 496px; justify-self: end; } }
