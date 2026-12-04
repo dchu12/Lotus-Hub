@@ -180,7 +180,7 @@ service cloud.firestore {
     match /academyBookings/{id} {
       allow create: if request.resource.data.keys().hasOnly(['kind', 'level', 'people', 'name', 'email', 'phone', 'times', 'message', 'page', 'createdAt'])
         && request.resource.data.keys().hasAll(['kind', 'name', 'email', 'createdAt'])
-        && request.resource.data.kind in ['first-rally', 'clinic', 'private', 'group', 'development', 'drilling', 'social', 'unsure']
+        && request.resource.data.kind in ['first-rally', 'clinic', 'road', 'private', 'group', 'development', 'drilling', 'social', 'unsure']
         && (!('level' in request.resource.data) || request.resource.data.level in ['new', 'beginner', 'intermediate', 'advanced'])
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
         && isEmail(request.resource.data.email)

@@ -799,3 +799,11 @@ section { padding: 56px 0; }
 /* Lotus Beginner Clinic */
 .page-head .clinic-facts { margin-top: 16px; }
 .page-head .clinic-facts .meta-line { margin: 0; }
+/* Road to Open Play: outcomes + goal */
+.road-goal { display: grid; gap: 20px; padding: 24px; border-radius: var(--radius); background: var(--soft); border: 1px solid var(--line); }
+.road-goal .ticks { margin: 8px 0 0; }
+.road-goal-end { display: flex; gap: 14px; align-items: center; padding-top: 18px; border-top: 1px solid var(--line); }
+.road-goal-end .icon { margin: 0; }
+.road-goal-end p { margin: 0; font-size: 1.05rem; color: var(--ink); }
+@media (min-width: 860px) { .road-goal { grid-template-columns: 1.2fr 1fr; align-items: center; padding: 28px 32px; }
+  .road-goal-end { padding: 0 0 0 28px; border-top: 0; border-left: 1px solid var(--line); flex-direction: column; align-items: flex-start; } }

@@ -181,6 +181,7 @@ empty list) simply isn't shown, so the site never says "coming soon".
 - **`DURATIONS`**: session lengths shown with a clock on Lessons, e.g.
   `"private": "1 hour"`; `None` hides it.
 - **Lotus Beginner Clinic** (`/lessons/beginner-clinic/`): weeks in `CLINIC_WEEKS`, questions in `CLINIC_FAQ`, price in `PRICES["clinic"]`, length in `DURATIONS["clinic"]`. Bookings use kind `clinic` (allowed in `firestore.rules`, labelled in admin).
+- **Lotus Road to Open Play** (`/lessons/road-to-open-play/`): topics in `ROAD_TOPICS`, outcomes in `ROAD_OUTCOMES`, questions in `ROAD_FAQ`, price `PRICES["road"]`. Booking kind `road`.
 - **Pickleball 101 video**: `PICKLEBALL_VIDEO` (a YouTube ID; None hides it). Click-to-play: only the preview image loads from YouTube until play is pressed, then the privacy-enhanced (youtube-nocookie) player.
 - **WhatsApp community**: `WA` in `build_pages.py` (shown on Socials, Contact, First Rally, Links and the footer). The header has an Instagram button (`IG`) beside the menu.
 - **Event pages**: `/events/purple-rally/`, `/events/ramen-cup/` and `/events/special-events/` (opened by the cards on Home and Events). Recap links: `PURPLE_REEL`, `RAMEN_REEL`, `SPECIAL_REEL` (None shows "Recap video coming soon"). Gallery photos go in `site/assets/photos/` as `purple-rally-1`…`6`, `ramen-cup-1`…`6`, `special-malaysia-1`…`6`; alt text in `EVENT_ALTS`. The Special Events page features `SPECIAL_EVENT` (Malaysians in Toronto Community – First Rally).
