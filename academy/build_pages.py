@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "53"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "54"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -551,7 +551,7 @@ next_up() + f'''<section class="hero">
       <p class="kicker">New to pickleball?</p>
       <hr class="rule">
       <h2>Start with First Rally</h2>
-      <p class="muted"><b>What's pickleball?</b> Think tennis meets ping‑pong, on a smaller court. It's easy to pick up, and most games are doubles, so it's social from your very first rally.</p>
+      <p class="muted"><b>What's pickleball?</b> Think tennis meets ping‑pong, on a smaller court. It's easy to pick up, and most games are doubles, so it's social from your very first rally. <a class="text-link inline-link" href="/pickleball/">Learn more about pickleball</a></p>
       <ol class="mini-steps">
         <li><b>Book your spot.</b> Pick a First Rally session that fits your schedule.</li>
         <li><b>Learn the basics.</b> Grip, serve, gameplay, scoring, and the rules of the "kitchen".</li>
@@ -1078,6 +1078,33 @@ head_block("Lotus Lucky Draw", "Pick a ball, <em>win a prize</em>",
            cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/events/">Explore our events</a>'),
      seo_title="Lotus Lucky Draw: Winners and Prizes · Lotus Pickleball Academy")
 
+# ================================================================= What is pickleball? (FAQ)
+# Edit, add or remove questions here; each is (question, answer). Answers can use simple HTML links.
+PICKLEBALL_FAQ = [
+ ("What is pickleball?", "A paddle sport that mixes elements of tennis, badminton and ping-pong. You play with a solid paddle and a light plastic ball with holes, over a low net, usually in doubles."),
+ ("Why is it so popular?", "It's easy to learn, quick to get playing and very social. Games are short, rallies are fun from day one, and people of all ages and fitness levels can play together."),
+ ("How big is the court?", "The same size as a badminton court: 20 by 44 feet. The net is 36 inches high at the sides and 34 inches in the middle."),
+ ("What is the &ldquo;kitchen&rdquo;?", "The 7-foot zone on each side of the net, officially the non-volley zone. You can't hit the ball out of the air (a volley) while standing in it, but you can step in to play a ball that has bounced."),
+ ("How do you serve?", "Underhand, from behind the baseline, diagonally across the court. The serve has to clear the kitchen and land in the opposite service box."),
+ ("What is the two-bounce rule?", "After the serve, the ball must bounce once on each side before anyone can volley it. So the serve bounces, the return bounces, and then the rally is open."),
+ ("How does scoring work?", "Games are usually played to 11, and you have to win by 2. In the most common format, only the serving team can score a point. In doubles the score is called as three numbers: your score, their score, and which partner is serving (1 or 2)."),
+ ("What do I need to play?", "Comfortable athletic clothing, sport shoes with good grip and a water bottle. At Lotus, paddles and balls are provided, so you don't need your own to start."),
+ ("I've never played any racket sport. Can I still learn?", "Absolutely. Pickleball is one of the easiest sports to pick up. Our <a href='/first-rally/'>First Rally</a> session is made for complete beginners."),
+]
+page("/pickleball/", "What is pickleball?",
+     "New to pickleball? Learn what it is, how the court and the kitchen work, how to serve and score, and what you need to start playing in Toronto.",
+head_block("Pickleball 101", "What is <em>pickleball</em>?",
+           "Everything you need to know before your first game: the basics, the rules and the questions every beginner asks.") + f"""
+<section style="padding-top:12px">
+  <div class="wrap">
+    <h2 class="sr-only">Pickleball questions</h2>
+    {faq(PICKLEBALL_FAQ)}
+  </div>
+</section>
+""" + band("Ready to try it?", "The best way to learn is to play. First Rally is a relaxed, beginner-friendly first session. Paddles provided.",
+           '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/lessons/">Explore lessons</a>'),
+     ld(faq_ld(PICKLEBALL_FAQ)), seo_title="What Is Pickleball? Rules, Scoring and FAQ · Lotus Pickleball Academy")
+
 # ================================================================= Privacy
 page("/privacy/", "Privacy notice",
      "How Lotus Pickleball Academy collects and uses the information you share through this website.",
@@ -1170,7 +1197,7 @@ open(os.path.join(os.path.dirname(ROOT), "PHOTOS.md"), "w").write(
     "Style: warm natural light, real candid moments (laughing, high-fives, first serves), a mix of ages\n"
     "and backgrounds, edited with the same warm look. Leave some empty space in the wide shots.\n\n"
     "| Slot | Where | What to shoot | Shape |\n|---|---|---|---|\n" + shot_rows)
-PAGES = ["/", "/book/", "/first-rally/", "/lessons/", "/socials/", "/events/", "/lucky-draw/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
+PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", "/socials/", "/events/", "/lucky-draw/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")

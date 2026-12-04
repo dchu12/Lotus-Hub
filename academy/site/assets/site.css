@@ -684,3 +684,4 @@ section { padding: 56px 0; }
 .photo-cap { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; color: var(--muted); font-size: .88rem; font-weight: 500; line-height: 1.4; }
 .photo-cap svg { width: 1.1em; height: 1.1em; flex: none; margin-top: .1em; color: var(--gold-ink); }
 @media (max-width: 620px) { .photo-cap { font-size: .8rem; margin-top: 8px; } }
+.inline-link { display: inline; padding: 0; white-space: nowrap; }
