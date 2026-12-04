@@ -11,9 +11,9 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "55"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "56"  # bump after changing site.css or site.js so browsers fetch the new files
 
-PRIMARY = [("/about/", "About Lotus"), ("/pickleball/", "Pickleball"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
+PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
 PLAY_LINKS = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
