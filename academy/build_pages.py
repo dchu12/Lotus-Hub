@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "57"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "58"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -69,6 +69,7 @@ SHOTS = {
     "home-moment-5": ("Home, Moments gallery", "Coach and player in Lotus shirts on court.", "1/1"),
     "home-moment-6": ("Home, Moments gallery", "Group shot on an outdoor court at night.", "1/1"),
     "first-rally-hero": ("First Rally, top", "Smiling beginners crossing paddles over the net. Landscape (4:3).", "4/3"),
+    "lessons-private": ("Lessons, Private Lessons card", "Coach and student together on court. Landscape (16:9).", "16/9"),
     "lessons-hero": ("Lessons, top", "A coach giving feedback to a player at the kitchen line.", "4/3"),
     "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
@@ -650,7 +651,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
     </article>
     <h2 class="sr-only">Lessons</h2>
     <div class="grid two lesson-grid">
-      {card("private", "Private Lessons", "One-on-one coaching focused entirely on your game.", length("private") + best("beginner and low-intermediate players working on specific shots") + ticks(["Your coach's full attention", "Lessons built around your goals"]) + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
+      {photo_card("lessons-private", "Derek and a student in Lotus shirts smiling with their paddles on an outdoor court", "private", "Private Lessons", "One-on-one coaching focused entirely on your game.", length("private") + best("beginner and low-intermediate players working on specific shots") + ticks(["Your coach's full attention", "Lessons built around your goals"]) + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
       {card("group", "Group Lessons", "Coaching for small groups of players at a similar level.", best("learning with friends or players at your level") + ticks(["Coaching plus lots of game play", "A fun, social way to improve"]) + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
       {card("develop", "Lotus Rise", "Our player development program: progressive training to build your technique, consistency and game strategy.", best("players ready for a structured plan") + ticks(["A plan that builds week to week", "Technique, consistency and strategy"]) + price("development") + cta("Book Lotus Rise", "lesson", "btn sm", "development"))}
       {card("drill", "Drilling Sessions", "Focused practice on one pickleball skill at a time.", best("sharpening a skill with lots of reps") + ticks(["Dinks, drives, drops, resets and more", "Turn practice into habits you use in games"]) + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
