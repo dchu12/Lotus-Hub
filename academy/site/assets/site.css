@@ -423,8 +423,8 @@ section { padding: 56px 0; }
 /* Event identities: each signature event has its own colour; champagne-gold
    icons and ivory text keep them on-brand (all pass WCAG AA). */
 .card.theme-purple { --ev: #6525A8; --ev-deep: #4a1b7c; --ev-line: #8452c0; --ev-text: #ecdff8; }
-.card.theme-orange { --ev: #A65316; --ev-deep: #7d3e10; --ev-line: #c87a3e; --ev-text: #fff5e1; } /* burnt orange #B85C18, deepened slightly so ivory text passes */
-.card.theme-jade   { --ev: #205B50; --ev-deep: #17443c; --ev-line: #3f7d70; --ev-text: #dcefe7; }
+.card.theme-ink    { --ev: #221C1A; --ev-deep: #120e0d; --ev-line: #4a3f3a; --ev-text: #eadfd2; } /* Ramen Cup: ink black, like the Lotus ramen cups */
+.card.theme-gold   { --ev: #E7CF94; --ev-deep: #d4b770; --ev-line: #cfb06a; --ev-text: #4a3a22; } /* Special Events: champagne gold, dark text */
 .card[class*="theme-"] { background: var(--ev); border-color: var(--ev-line); color: var(--ivory); }
 .card[class*="theme-"] h3 { color: var(--ivory); }
 .card[class*="theme-"] p { color: var(--ev-text); }
@@ -731,8 +731,8 @@ section { padding: 56px 0; }
 
 /* Event pages (Purple Rally, Ramen Cup, Special Events): each in its event colour */
 .ev-purple { --ev: #6525A8; --ev-deep: #4a1b7c; --ev-line: #8452c0; --ev-glow: #9463cf; --ev-text: #ecdff8; --ev-tint: #f1e9fa; }
-.ev-orange { --ev: #A65316; --ev-deep: #7d3e10; --ev-line: #c87a3e; --ev-glow: #c06a2a; --ev-text: #fff5e1; --ev-tint: #f8e6d6; }
-.ev-jade   { --ev: #205B50; --ev-deep: #17443c; --ev-line: #3f7d70; --ev-glow: #2f7567; --ev-text: #dcefe7; --ev-tint: #dcefe7; }
+.ev-ink    { --ev: #221C1A; --ev-deep: #120e0d; --ev-line: #4a3f3a; --ev-glow: #3a302c; --ev-text: #eadfd2; --ev-tint: #ece4d8; }
+.ev-gold   { --ev: #E7CF94; --ev-deep: #c9a95c; --ev-line: #cfb06a; --ev-glow: #f1dcaa; --ev-text: #4a3a22; --ev-tint: #f6ead0; }
 :is(.page-head, .ev-intro) .event-meta { margin-top: 18px; }
 :is(.page-head, .ev-intro) .event-meta .when { margin: 0 0 6px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 8px; }
 :is(.page-head, .ev-intro) .event-meta .when:first-child:not(.venue)::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ev); margin: 0 4px 0 3px; }
@@ -756,8 +756,23 @@ section { padding: 56px 0; }
 .reel-text span svg { width: 18px; height: 18px; }
 .ev-photos .ph { background-color: var(--ev-tint); }
 .ev-intro { padding-bottom: 8px; }
-/* Orange is lighter than purple and jade, so its accent links use ivory to stay readable */
-.card.theme-orange .more-link, .ev-orange.ev-recap .kicker { color: var(--ivory); }
+/* Champagne gold is a light colour: dark text, burgundy accents */
+.card.theme-gold h3, .card.theme-gold .when { color: #2b2014; }
+.card.theme-gold p { color: var(--ev-text); }
+.card.theme-gold .icon, .card.theme-gold .venue .pin, .card.theme-gold .more-link { color: var(--burgundy); }
+.card.theme-gold .btn.ghost { color: var(--burgundy); box-shadow: inset 0 0 0 1.5px var(--burgundy); }
+.card.theme-gold .btn.ghost:hover { background: rgba(113, 8, 17, .08); }
+.card.theme-gold .btn:not(.ghost) { background: var(--burgundy); color: var(--white); }
+.card.theme-gold :focus-visible { outline-color: var(--burgundy); }
+.ev-gold.ev-recap { color: #2b2014; }
+.ev-gold.ev-recap h2 { color: #2b2014; }
+.ev-gold.ev-recap .kicker { color: var(--burgundy); }
+.ev-gold.ev-recap .rule { border-color: var(--burgundy); }
+.ev-gold .reel-card { color: #2b2014; background: linear-gradient(135deg, #f3e2b6, #dcc07a); border-color: #c9a95c; }
+.ev-gold .reel-card:hover { background: linear-gradient(135deg, #f7e9c4, #e2c885); }
+.ev-gold .reel-card:focus-visible { outline-color: var(--burgundy); }
+.ev-gold .reel-play { background: var(--burgundy); color: var(--white); }
+.ev-gold .reel-card.soon .reel-play { background: transparent; color: var(--burgundy); box-shadow: inset 0 0 0 2px var(--burgundy); }
 
 /* Header: Instagram button (left of the menu button on phones, after "Try pickleball" on desktop) */
 .head-ig { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--card); color: var(--brand); }
