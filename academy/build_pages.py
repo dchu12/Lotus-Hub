@@ -647,8 +647,8 @@ next_up() + f'''<section class="hero">
       <p class="muted">Our signature events bring together players, music, food and culture. No experience needed.</p>
     </div>
     <div class="grid three">
-      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party with music, karaoke and culture.", when("purple-rally"), theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
-      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A themed competitive tournament with a delicious twist.", when("ramen-cup"), theme="orange", link=(RAMEN_PAGE, "See photos &amp; video"))}
+      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K&#8209;pop&#8209;inspired pickleball gathering with music, karaoke and Korean&#8209;inspired snacks.", when("purple-rally"), theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
+      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A friendly, themed round robin with a competitive edge and a delicious twist.", when("ramen-cup"), theme="orange", link=(RAMEN_PAGE, "See photos &amp; video"))}
       {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", theme="jade", link=(SPECIAL_PAGE, "See our special events"))}
     </div>
     <div class="ctas" style="margin-top:28px"><a class="btn gold" href="/events/">Explore our events</a>{'<a class="btn ghost" href="/events/#champions">See the Championship Wall</a>' if CHAMPIONS else ""}</div>
@@ -759,8 +759,8 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll be <em>t
   <div class="wrap">
     <h2 class="sr-only">Signature events</h2>
     <div class="grid three">
-      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K-pop-inspired pickleball party combining pickleball, music, karaoke and cultural experiences.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Get notified</a>', theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
-      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A themed competitive pickleball tournament.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>', theme="orange", link=(RAMEN_PAGE, "See photos &amp; video"))}
+      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K&#8209;pop&#8209;inspired pickleball gathering with music, karaoke and Korean&#8209;inspired snacks.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Get notified</a>', theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
+      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A friendly, themed round robin with a competitive edge and a delicious twist.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>', theme="orange", link=(RAMEN_PAGE, "See photos &amp; video"))}
       {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>', theme="jade", link=(SPECIAL_PAGE, "See our special events"))}
     </div>
     <p class="note" style="margin-top:20px">New dates are announced by email and on Instagram first. <a href="#notify">Get notified</a> so you don't miss one.</p>
@@ -844,11 +844,11 @@ def event_ld(key, name, desc):
 MORE_EVENTS = ("music", "More Lotus Experiences", "Purple Rally, Ramen Cup, special events and what's coming next.", "/events/", "See all events")
 
 # ---- Purple Rally
-_ld = event_ld("purple-rally", "Purple Rally: K-Pop Pickleball Party", "A K-pop-inspired pickleball party with music, karaoke and culture in Toronto.")
+_ld = event_ld("purple-rally", "Purple Rally: K-Pop Pickleball Party", "A K-pop-inspired pickleball gathering in Toronto with music, karaoke and Korean-inspired snacks.")
 page(PURPLE_PAGE, "Purple Rally: K-Pop Pickleball Party",
-     "Purple Rally, the Lotus K-pop pickleball party in Toronto: music, karaoke, culture and games. Watch the recap and see the photos.",
+     "Purple Rally, the Lotus K-pop pickleball gathering in Toronto: games, music, karaoke and Korean-inspired snacks. Watch the recap and see the photos.",
 head_block("Lotus Experiences &middot; Purple Rally", PURPLE_TITLE,
-           "Our K&#8209;pop&#8209;inspired pickleball party: games, music, karaoke and culture, all under one purple balloon arch. Here's how it went.",
+           "Our K&#8209;pop&#8209;inspired pickleball gathering: games, music, karaoke and Korean&#8209;inspired snacks, all under one purple balloon arch. Here's how it went.",
            "event-purple-rally", "A big group of smiling players with paddles under a purple balloon arch at Purple Rally",
            ctas='<a class="btn" href="#recap">Watch the recap</a><a class="text-link" href="#notify">or hear about the next one</a>',
            after=ev_meta("purple", "purple-rally"))
@@ -859,15 +859,15 @@ head_block("Lotus Experiences &middot; Purple Rally", PURPLE_TITLE,
      extra_head=ld(_ld) if _ld else "", forms=True, seo_title="Purple Rally: K-Pop Pickleball Party in Toronto · Lotus Pickleball Academy")
 
 # ---- Ramen Cup
-_ld = event_ld("ramen-cup", "Ramen Cup", "A themed competitive pickleball tournament in Toronto, with a delicious twist.")
+_ld = event_ld("ramen-cup", "Ramen Cup", "A friendly, themed pickleball round robin in Toronto with a competitive edge and a delicious twist.")
 _champs = next((c for c in CHAMPIONS if c["event"] == "Ramen Cup"), None)
 _champ_card = ("trophy", "Ramen Cup champions",
                (" and ".join(n for n, _ in _champs["players"]) + " took home the title.") if _champs else "See who took home the title.",
                "/events/#champions", "See the Championship Wall")
 page(RAMEN_PAGE, "Ramen Cup",
-     "Ramen Cup, the Lotus themed pickleball tournament in Toronto with a delicious twist. Meet the champions, watch the recap and see the photos.",
+     "Ramen Cup, the Lotus themed pickleball round robin in Toronto with a delicious twist. Meet the champions, watch the recap and see the photos.",
 head_block("Lotus Experiences &middot; Ramen Cup", "Ramen Cup",
-           "Our themed competitive pickleball tournament with a delicious twist: real matches, ramen prizes and a title worth slurping for. Here's how it went.",
+           "Our friendly, themed round robin with a competitive edge and a delicious twist: real matches, ramen prizes and a title worth slurping for. Here's how it went.",
            "event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets",
            ctas='<a class="btn" href="#recap">Watch the recap</a><a class="text-link" href="#notify">or hear about the next one</a>',
            after=ev_meta("orange", "ramen-cup"))
@@ -875,7 +875,7 @@ head_block("Lotus Experiences &middot; Ramen Cup", "Ramen Cup",
 + ev_gallery("orange", "ramen-cup", "Ramen Cup moments", alt="A moment from Ramen Cup")
 + ev_links([_champ_card, MORE_EVENTS])
 + signup_form("events", "Play in the next Ramen Cup", "Get an email as soon as the next Ramen Cup date is announced.", ("events",)),
-     extra_head=ld(_ld) if _ld else "", forms=True, seo_title="Ramen Cup Pickleball Tournament in Toronto · Lotus Pickleball Academy")
+     extra_head=ld(_ld) if _ld else "", forms=True, seo_title="Ramen Cup Pickleball Round Robin in Toronto · Lotus Pickleball Academy")
 
 # ---- Special Events (one section per event; newest first)
 page(SPECIAL_PAGE, "Special Events",
