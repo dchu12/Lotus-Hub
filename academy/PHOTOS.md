@@ -10,14 +10,14 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | Slot | Where | What to shoot | Shape |
 |---|---|---|---|
 | `home-hero` | Home, top | A big, smiling group with paddles at a Lotus session. Landscape (4:3). | 4:3 |
-| `home-first-rally` | Home, New to pickleball | Smiling beginners crossing paddles over the net. Landscape (4:3). | 4:3 |
+| `home-first-rally` | Home, New to pickleball | First Rally group on the podium. Landscape (4:3). | 4:3 |
 | `home-moment-1` | Home, Moments gallery | Night drill session, practice balls everywhere. | 1:1 |
 | `home-moment-2` | Home, Moments gallery | Two players on a winners' podium. | 1:1 |
 | `home-moment-3` | Home, Moments gallery | Night selfie after a game. | 1:1 |
 | `home-moment-4` | Home, Moments gallery | Group lineup on an outdoor court at dusk. | 1:1 |
 | `home-moment-5` | Home, Moments gallery | Coach and player in Lotus shirts on court. | 1:1 |
 | `home-moment-6` | Home, Moments gallery | Group shot on an outdoor court at night. | 1:1 |
-| `first-rally-hero` | First Rally, top | Smiling beginners crossing paddles over the net. Landscape (4:3). | 4:3 |
+| `first-rally-hero` | First Rally, top | First Rally group on the podium. Landscape (4:3). | 4:3 |
 | `lessons-private` | Lessons, Private Lessons card | Coach and student together on court. Landscape (16:9). | 16:9 |
 | `lessons-hero` | Lessons, top | A coach giving feedback to a player at the kitchen line. | 4:3 |
 | `socials-hero` | Socials, top | A friendly doubles game at a social, everyone smiling. | 4:3 |
