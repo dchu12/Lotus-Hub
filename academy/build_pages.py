@@ -11,9 +11,11 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "54"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "55"  # bump after changing site.css or site.js so browsers fetch the new files
 
-PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
+PRIMARY = [("/about/", "About Lotus"), ("/pickleball/", "Pickleball"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
+# Footer "Learn · Play · Experience" links
+PLAY_LINKS = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
 
 # Gold line-art icons (24×24, stroke = currentColor)
@@ -491,7 +493,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
       <div class="foot-links">
         <div>
           <h2>Learn&nbsp;· Play&nbsp;· Experience</h2>
-          <ul>{foot(PRIMARY[:4])}<li><a href="/first-rally/">First Rally</a></li><li><a href="/book/">Book a session</a></li></ul>
+          <ul>{foot(PLAY_LINKS)}<li><a href="/pickleball/">What is pickleball?</a></li><li><a href="/first-rally/">First Rally</a></li><li><a href="/book/">Book a session</a></li></ul>
         </div>
         <div>
           <h2>About</h2>
