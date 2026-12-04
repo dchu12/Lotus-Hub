@@ -795,3 +795,7 @@ section { padding: 56px 0; }
 .yt-lead { margin-top: 28px; max-width: 860px; }
 .yt-lead > p:first-child { margin: 0 0 12px; font-size: 1.05rem; color: var(--ink); }
 .yt-lead .yt-note { font-size: .85rem; color: var(--muted); line-height: 1.4; }
+
+/* Lotus Beginner Clinic */
+.page-head .clinic-facts { margin-top: 16px; }
+.page-head .clinic-facts .meta-line { margin: 0; }
