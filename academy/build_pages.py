@@ -12,9 +12,10 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 CLINIC_PAGE = "/lessons/beginner-clinic/"
+ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "70"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "71"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -249,9 +250,9 @@ def ld(obj):
 
 # ---- Things to fill in. Anything left as None simply isn't shown. ----------
 # Lesson prices, e.g. "$40 per person" or "from $80 / hour".
-PRICES = {"first-rally": None, "clinic": None, "private": None, "group": None, "development": None, "drilling": None}
+PRICES = {"first-rally": None, "clinic": None, "road": None, "private": None, "group": None, "development": None, "drilling": None}
 # Session lengths, shown with a clock on Lessons. None = not shown yet.
-DURATIONS = {"first-rally": "1 hour", "clinic": "4 weeks &middot; 1 hour a week", "private": "1 hour", "group": None, "development": None, "drilling": None}
+DURATIONS = {"first-rally": "1 hour", "clinic": "4 weeks &middot; 1 hour a week", "road": "One 2&#8209;hour session", "private": "1 hour", "group": None, "development": None, "drilling": None}
 def length(key):
     return f'<p class="meta-line">{ICON["clock"]}<span>{DURATIONS[key]}</span></p>' if DURATIONS.get(key) else ""
 def rates_note():
@@ -673,9 +674,9 @@ next_up() + f'''<section class="hero">
 # ================================================================= Lessons
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
- ("Which lesson is right for me?", "Played once and want to keep going? The Lotus Beginner Clinic builds the fundamentals over 4 weeks. Private lessons give you one-on-one attention. Group lessons are great with friends or players at a similar level. Lotus Rise (our player development program) and Drilling Sessions are for players who want to keep improving. Not sure? Send us a message and we'll recommend one."),
+ ("Which lesson is right for me?", "Played once and want to keep going? The Lotus Beginner Clinic builds the fundamentals over 4 weeks, and Lotus Road to Open Play gets you ready for public games in one session. Private lessons give you one-on-one attention. Group lessons are great with friends or players at a similar level. Lotus Rise (our player development program) and Drilling Sessions are for players who want to keep improving. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
- ("How long is a lesson?", "First Rally and private lessons are 1 hour. The Lotus Beginner Clinic is 4 weekly 1&#8209;hour sessions. For other programs, ask us when you book."),
+ ("How long is a lesson?", "First Rally and private lessons are 1 hour. The Lotus Beginner Clinic is 4 weekly 1&#8209;hour sessions, and Lotus Road to Open Play is one 2&#8209;hour session. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
 LW_TEASER = f'''
@@ -710,6 +711,16 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
         {length("clinic")}
       </div>
       <div class="ctas">{price("clinic")}<a class="btn" href="{CLINIC_PAGE}">See the 4 weeks</a></div>
+    </article>
+    <article class="start-banner" id="road-to-open-play">
+      {icon("social")}
+      <div class="start-text">
+        <p class="kicker">Ready for public games?</p>
+        <h2>Lotus Road to Open Play</h2>
+        <p>One coached session in a small group with everything you need for your first public game, so you walk into open play feeling ready, not nervous.</p>
+        {length("road")}
+      </div>
+      <div class="ctas">{price("road")}<a class="btn" href="{ROAD_PAGE}">See what you'll learn</a></div>
     </article>
     <h2 class="sr-only">Lessons</h2>
     <div class="grid two lesson-grid" id="lessons">
@@ -790,6 +801,62 @@ head_block("Lotus Academy &middot; Beginner Clinic", "Lotus Beginner Clinic",
 """ + band("Ready to build your game?", "Tell us when you're free and we'll save your spot in the next Lotus Beginner Clinic.",
            cta("Book the clinic", "lesson", "btn gold", "clinic") + '<a class="btn ghost" href="/first-rally/">Try First Rally first</a>'),
      ld(faq_ld(CLINIC_FAQ)), seo_title="Lotus Beginner Clinic: 4-Week Pickleball Program in Toronto · Lotus Pickleball Academy")
+
+# ================================================================= Lotus Road to Open Play
+ROAD_TOPICS = [
+    ("Paddle and position", "How to hold the paddle, a ready stance and where to stand on court."),
+    ("Forehands and backhands", "Clean strokes, quick feet and steady rallies with a partner."),
+    ("Serve and return", "A serve you can count on and a deep, reliable return."),
+    ("The kitchen", "Soft dinks, paddle control and where to stand at the net."),
+    ("Building a point", "Serve, return, third shot and moving as a pair in doubles."),
+    ("Coached games", "Real doubles games, with tips from your coach as you play."),
+]
+ROAD_OUTCOMES = ["Rally with forehands and backhands", "Serve and return with confidence", "Keep a soft dink rally going",
+                 "Know where to stand and when to move in doubles", "Join a friendly doubles game without feeling lost"]
+ROAD_FAQ = [
+    ("What is open play?", "Drop&#8209;in sessions where players rotate in and out of doubles games with whoever is there. Our <a href='/socials/'>Social Play</a> sessions are a friendly place to start."),
+    ("Is this for complete beginners?", "It's made for beginners who have played a little and want to join public games. Never played at all? Start with <a href='/first-rally/'>First Rally</a>."),
+    ("How is it different from the Beginner Clinic?", "Road to Open Play is one 2&#8209;hour session focused on getting you game&#8209;ready. The <a href='/lessons/beginner-clinic/'>Lotus Beginner Clinic</a> covers the fundamentals in more depth over 4 weeks."),
+    ("What should I bring?", "Sport shoes, comfortable athletic clothing and a water bottle. Paddles are provided, or bring your own."),
+    ("How much does it cost?", "Rates depend on the group size. Send us a booking request or a message and we'll share current pricing and the next date."),
+]
+page(ROAD_PAGE, "Lotus Road to Open Play",
+     "Lotus Road to Open Play: one coached 2-hour small-group session in Toronto with everything you need for your first public pickleball game.",
+head_block("Lotus Academy &middot; Road to Open Play", "Lotus Road to Open Play",
+           "Everything you need for your first public game. One coached 2&#8209;hour session in a small group, so you can walk into open play with confidence and enjoy it.",
+           ctas=cta("Book your spot", "lesson", "btn", "road") + '<a class="text-link" href="#cover">or see what we\'ll cover</a>',
+           after=f'<div class="clinic-facts">{length("road")}{price("road")}</div>' + coach_byline()) + f"""
+<section id="cover" style="padding-top:12px">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">The session</p><hr class="rule"><h2>What we'll cover</h2></div>
+    <ol class="steps grid two clinic-weeks">
+      {"".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in ROAD_TOPICS)}
+    </ol>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="road-goal">
+      <div>
+        <p class="kicker">You'll leave able to</p>
+        {ticks(ROAD_OUTCOMES)}
+      </div>
+      <div class="road-goal-end">
+        {icon("social", "icon light")}
+        <p><b>The goal:</b> walk into your first open play feeling ready, not nervous.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Road to Open Play FAQ</h2></div>
+    {faq(ROAD_FAQ)}
+  </div>
+</section>
+""" + band("Ready for your first public game?", "Tell us when you're free and we'll save your spot in the next Road to Open Play session.",
+           cta("Book your spot", "lesson", "btn gold", "road") + '<a class="btn ghost" href="/lessons/beginner-clinic/">See the 4&#8209;week clinic</a>'),
+     ld(faq_ld(ROAD_FAQ)), seo_title="Lotus Road to Open Play: Get Ready for Public Pickleball in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Socials
 page("/socials/", "Socials",
@@ -1388,7 +1455,7 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
 </section>''', sticky="")
 
 # ================================================================= Book a session
-BOOK_OPTIONS = [("first-rally", "First Rally (never played)"), ("clinic", "Lotus Beginner Clinic (4 weeks)"), ("private", "Private lesson"), ("group", "Group lesson"),
+BOOK_OPTIONS = [("first-rally", "First Rally (never played)"), ("clinic", "Lotus Beginner Clinic (4 weeks)"), ("road", "Lotus Road to Open Play (one session)"), ("private", "Private lesson"), ("group", "Group lesson"),
                 ("development", "Lotus Rise (player development)"), ("drilling", "Drilling session"), ("social", "Social Play"),
                 ("unsure", "Not sure yet")]
 LEVELS = [("", "Choose one (optional)"), ("new", "Never played"), ("beginner", "Beginner"), ("intermediate", "Intermediate"), ]
@@ -1454,7 +1521,7 @@ open(os.path.join(os.path.dirname(ROOT), "PHOTOS.md"), "w").write(
     "Style: warm natural light, real candid moments (laughing, high-fives, first serves), a mix of ages\n"
     "and backgrounds, edited with the same warm look. Leave some empty space in the wide shots.\n\n"
     "| Slot | Where | What to shoot | Shape |\n|---|---|---|---|\n" + shot_rows)
-PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", CLINIC_PAGE, "/socials/", "/events/", PURPLE_PAGE, RAMEN_PAGE, SPECIAL_PAGE, "/lucky-draw/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
+PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", CLINIC_PAGE, ROAD_PAGE, "/socials/", "/events/", PURPLE_PAGE, RAMEN_PAGE, SPECIAL_PAGE, "/lucky-draw/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(

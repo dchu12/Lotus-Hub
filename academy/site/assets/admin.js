@@ -25,7 +25,7 @@
   };
   var data = { bookings: [], signups: [], enquiries: [], stats: [] }, tab = "bookings", days = 30;
   var KIND = { corporate: "Corporate", partnership: "Partnership", general: "General" };
-  var BOOK = { "first-rally": "First Rally", "clinic": "Beginner Clinic", "private": "Private lesson", "group": "Group lesson", "development": "Lotus Rise",
+  var BOOK = { "first-rally": "First Rally", "clinic": "Beginner Clinic", "road": "Road to Open Play", "private": "Private lesson", "group": "Group lesson", "development": "Lotus Rise",
                "drilling": "Drilling", "social": "Social Play", "unsure": "Not sure yet" };
   var LEVEL = { "new": "Never played", "beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced" };
 
