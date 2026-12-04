@@ -703,3 +703,13 @@ section { padding: 56px 0; }
 .page-head .lw-quote-mini + .head-ctas { margin-top: 20px; }
 .page-head .coach-byline { margin-top: 16px; }
 #lessons { scroll-margin-top: 90px; }
+
+/* Preview password screen (removed at launch by setting GATE_SHA256 = None) */
+#lotus-gate { display: none; min-height: 100vh; min-height: 100dvh; align-items: center; justify-content: center; padding: 24px 16px; background: var(--ivory); }
+#lotus-gate .gate-card { width: 100%; max-width: 420px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 26px; text-align: center; box-shadow: 0 18px 40px rgba(38, 38, 38, .08); }
+#lotus-gate img { width: 96px; height: auto; margin: 0 auto 10px; display: block; }
+#lotus-gate h1 { font-size: 2rem; margin: 4px 0 8px; }
+#lotus-gate .gate-text { color: var(--muted); margin: 0 0 20px; }
+#lotus-gate .gate-form { text-align: left; display: grid; gap: 12px; }
+#lotus-gate .gate-form .btn { width: 100%; }
+#lotus-gate .gate-ig { margin: 18px 0 0; font-size: .9rem; color: var(--muted); }

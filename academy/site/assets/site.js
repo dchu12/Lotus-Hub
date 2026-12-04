@@ -64,6 +64,42 @@
   // ?photos=1: label every photo placeholder with its slot and the shot it wants
   if (/[?&]photos=1\b/.test(location.search)) document.documentElement.classList.add("show-shots");
 
+  // Preview password: while the site is in preview (window.LOTUS_GATE, set in
+  // each page's <head>), show a "Coming soon" screen until the right password
+  // is entered once in this browser.
+  var gateLocked = !!window.LOTUS_GATE && document.documentElement.classList.contains("gate-locked");
+  if (gateLocked) {
+    var g = document.createElement("div");
+    g.id = "lotus-gate";
+    g.innerHTML = '<div class="gate-card">' +
+      '<img src="/assets/logo-160.webp" alt="" width="160" height="124">' +
+      '<p class="kicker">Lotus Pickleball Academy</p>' +
+      '<h1>Coming soon</h1>' +
+      '<p class="gate-text">Our new website is in preview. Enter the password to take a look.</p>' +
+      '<form class="gate-form" novalidate><label class="field">Password<input type="password" name="pw" autocomplete="current-password" required></label>' +
+      '<button class="btn" type="submit">Enter</button><p class="form-status" role="status" aria-live="polite"></p></form>' +
+      '<p class="gate-ig">Follow along on <a href="https://www.instagram.com/lotuspickleballacademy_to/">Instagram</a></p></div>';
+    document.body.insertBefore(g, document.body.firstChild);
+    var gf = g.querySelector("form"), gi = gf.elements.pw, gs = gf.querySelector(".form-status");
+    gi.focus();
+    gf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!(window.crypto && crypto.subtle)) { gs.className = "form-status err"; gs.textContent = "Please open this page in an up-to-date browser."; return; }
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(gi.value.trim())).then(function (buf) {
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+        if (hex === window.LOTUS_GATE) {
+          try { localStorage.setItem("lpa-gate", hex); } catch (err) {}
+          document.documentElement.classList.remove("gate-locked");
+          g.remove();
+          window.scrollTo(0, 0);
+        } else {
+          gs.className = "form-status err"; gs.textContent = "That password isn't right. Please try again.";
+          gi.select();
+        }
+      });
+    });
+  }
+
   // Visitor counts: no cookies and nothing personal. Each page view (once per
   // page, per day, per browser) and each button click adds one to a daily
   // counter in Firestore, e.g. 2026-12-01_view_lessons_instagram. Add
@@ -75,6 +111,7 @@
   var pageSlug = slugify(document.body.getAttribute("data-page")) || "home";
   var tracking = /(^|\.)lotuspickleballacademy\.com$/.test(location.hostname) || window.LOTUS_TRACK === true;
   if (/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent) || pageSlug === "admin") tracking = false;
+  if (gateLocked) tracking = false; // don't count visits that stop at the password screen
   var today = function () {
     var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
