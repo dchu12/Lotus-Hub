@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "78"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "79"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -119,7 +119,7 @@ SHOTS = {
     "lucky-gacha-7": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
     "lucky-gacha-8": ("Lucky Draw, Lotus Gachapon", "A Gachapon winner with their prize and ball, or a moment from the draw. Square (1:1).", "1/1"),
 
-    "lucky-hero": ("Lucky Draw, top", "A blindfolded player holding the Lucky Draw box. Landscape (4:3).", "4/3"),
+    "lucky-hero": ("Lucky Draw, top (poster frame for the video)", "A still from the Lucky Draw video. Portrait (4:5).", "4/5"),
     "lucky-hanny": ("Lucky Draw, winners wall", "Winner holding their prize and the ball they drew. Portrait (4:5).", "4/5"),
     "lucky-salomon": ("Lucky Draw, winners wall", "Winner holding their prize and the ball they drew. Portrait (4:5).", "4/5"),
     "champ-ramen-cup": ("Events, Championship Wall", "Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5).", "4/5"),
@@ -194,7 +194,26 @@ def moments():
 </section>
 '''
 
-def head_block(kicker, title, lede, slot=None, alt="", ctas="", after="", caption="", before_ctas=""):
+def head_video(src, poster_slot, label):
+    """A short silent looping clip (with a pause button). The poster is a photo slot, shown
+    instead of the video when the visitor prefers reduced motion or before it loads."""
+    def ver(f):
+        return hashlib.sha1(open(os.path.join(ROOT, f.lstrip("/")), "rb").read()).hexdigest()[:8]
+    base = src.rsplit(".", 1)[0]
+    sources = "".join(f'<source src="{base}.{ext}?v={ver(base + "." + ext)}" type="video/{ext}">'
+                      for ext in ("mp4", "webm") if os.path.exists(os.path.join(ROOT, (base + "." + ext).lstrip("/"))))
+    poster = next(f"/assets/photos/{poster_slot}.{e}" for e in ("webp", "jpg", "jpeg", "png")
+                  if os.path.exists(os.path.join(PHOTO_DIR, f"{poster_slot}.{e}")))
+    pver = hashlib.sha1(open(os.path.join(ROOT, poster.lstrip("/")), "rb").read()).hexdigest()[:8]
+    ratio = SHOTS[poster_slot][2]
+    pause = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>'
+    play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
+    return (f'<figure class="photo head-video" style="aspect-ratio:{ratio}">'
+            f'<video poster="{poster}?v={pver}" muted loop playsinline preload="metadata" controls aria-label="{label}">{sources}</video>'
+            f'<button class="vid-toggle" type="button" aria-label="Pause video" hidden><span class="i-pause">{pause}</span><span class="i-play">{play}</span></button>'
+            f'</figure>')
+
+def head_block(kicker, title, lede, slot=None, alt="", ctas="", after="", caption="", before_ctas="", media=""):
     """ctas: optional buttons under the lede (above the photo on phones)."""
     buttons = f'\n    <div class="ctas hero-ctas head-ctas">{ctas}</div>' if ctas else ""
     text = f'''<div>
@@ -203,11 +222,11 @@ def head_block(kicker, title, lede, slot=None, alt="", ctas="", after="", captio
     <h1>{title}</h1>
     <p class="lede">{lede}</p>{before_ctas}{buttons}{after}
   </div>'''
-    if slot and has_photo(slot):  # no photo yet: a clean text-only top instead of a placeholder
+    if media or (slot and has_photo(slot)):  # no photo yet: a clean text-only top instead of a placeholder
         return f'''<section class="page-head with-photo">
   <div class="wrap head-split">
   {text}
-  {photo(slot, alt, eager=True, caption=caption)}
+  {media or photo(slot, alt, eager=True, caption=caption)}
   </div>
 </section>'''
     return f'''<section class="page-head">
@@ -1413,7 +1432,7 @@ page("/lucky-draw/", "Lotus Lucky Draw",
      "The Lotus Lucky Draw: a free mini game at Lotus socials and events in Toronto. Blindfold on, pull one ball from the box and win the prize for that colour. Red is always the grand prize.",
 head_block("Lotus Lucky Draw", "The Lotus Lucky Draw",
            "A free mini game at our socials and events. Select lucky participants put on a blindfold, pull one ball from the box and win the prize for that colour.",
-           "lucky-hero", "A blindfolded, smiling player holding the Lotus Lucky Draw box with its red, yellow, blue and green balls",
+           media=head_video("/assets/video/lucky-draw.mp4", "lucky-hero", "Video: a blindfolded player reaches into the Lucky Draw box, pulls out the red ball and celebrates winning the grand prize"),
            ctas='<a class="btn" href="#how">See how it works</a><a class="text-link" href="#winners">or meet the winners</a>',
            after='<ul class="reassure"><li>Free to play</li><li>At Lotus socials and events</li><li>Red is always the grand prize</li></ul>') + f"""
 <section style="padding-top:8px" id="how">

@@ -181,6 +181,24 @@
     });
   })();
 
+  // Page-top video: silent loop with a pause button; stays still for people who prefer reduced motion.
+  document.querySelectorAll(".head-video").forEach(function (fig) {
+    var v = fig.querySelector("video"), btn = fig.querySelector(".vid-toggle");
+    if (!v || !btn) return;
+    v.removeAttribute("controls");
+    btn.hidden = false;
+    function sync() {
+      var paused = v.paused;
+      fig.classList.toggle("is-paused", paused);
+      btn.setAttribute("aria-label", paused ? "Play video" : "Pause video");
+    }
+    v.addEventListener("play", sync); v.addEventListener("pause", sync);
+    btn.addEventListener("click", function () { if (v.paused) { v.play(); } else { v.pause(); } });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) { v.preload = "auto"; var pr = v.play(); if (pr && pr.catch) pr.catch(sync); }
+    sync();
+  });
+
   // YouTube: click-to-play. Nothing but the preview image loads from YouTube until play is pressed.
   document.querySelectorAll(".yt-play[data-yt]").forEach(function (a) {
     a.addEventListener("click", function (e) {
