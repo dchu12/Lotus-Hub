@@ -729,25 +729,32 @@ section { padding: 56px 0; }
 .card[class*="theme-"] .more-link { color: var(--gold); }
 .card:has(.card-link):hover .more-link { text-decoration: underline; text-underline-offset: 4px; }
 
-/* Purple Rally page */
+/* Event pages (Purple Rally, Ramen Cup, Special Events): each in its event colour */
+.ev-purple { --ev: #6525A8; --ev-deep: #4a1b7c; --ev-line: #8452c0; --ev-glow: #9463cf; --ev-text: #ecdff8; --ev-tint: #f1e9fa; }
+.ev-orange { --ev: #A65316; --ev-deep: #7d3e10; --ev-line: #c87a3e; --ev-glow: #c06a2a; --ev-text: #fff5e1; --ev-tint: #f8e6d6; }
+.ev-jade   { --ev: #205B50; --ev-deep: #17443c; --ev-line: #3f7d70; --ev-glow: #2f7567; --ev-text: #dcefe7; --ev-tint: #dcefe7; }
 .page-head .event-meta { margin-top: 18px; }
 .page-head .event-meta .when { margin: 0 0 6px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 8px; }
-.page-head .event-meta .when:first-child::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #6525A8; margin: 0 4px 0 3px; }
-.page-head .event-meta .pin { display: inline-flex; color: #6525A8; }
+.page-head .event-meta .when:first-child:not(.venue)::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ev); margin: 0 4px 0 3px; }
+.page-head .event-meta .pin { display: inline-flex; color: var(--ev); }
 .page-head .event-meta .pin svg { width: 18px; height: 18px; }
-.pr-recap { background: #6525A8; color: var(--ivory); }
-.pr-recap h2 { color: var(--ivory); }
-.pr-recap .kicker { color: var(--gold); }
-.pr-recap .rule { border-color: var(--gold); }
-.pr-recap .muted { color: #ecdff8; }
+.ev-recap { background: var(--ev); color: var(--ivory); }
+.ev-recap h2 { color: var(--ivory); }
+.ev-recap .kicker { color: var(--gold); }
+.ev-recap .rule { border-color: var(--gold); }
+.ev-recap .muted { color: var(--ev-text); }
 .reel-card { display: flex; align-items: center; gap: 18px; padding: 22px; border-radius: var(--radius); text-decoration: none; color: var(--ivory);
-  background: radial-gradient(circle at 20% 20%, #8452c0, #4a1b7c 70%); border: 1px solid #8452c0; max-width: 640px; }
-.reel-card:hover { background: radial-gradient(circle at 20% 20%, #9463cf, #4a1b7c 70%); }
+  background: radial-gradient(circle at 20% 20%, var(--ev-line), var(--ev-deep) 70%); border: 1px solid var(--ev-line); max-width: 640px; }
+.reel-card:hover { background: radial-gradient(circle at 20% 20%, var(--ev-glow), var(--ev-deep) 70%); }
 .reel-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.reel-play { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--gold); color: #4a1b7c; display: grid; place-items: center; }
+.reel-play { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--gold); color: var(--ev-deep); display: grid; place-items: center; }
+.reel-card.soon .reel-play { background: transparent; color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); }
 .reel-play svg { width: 28px; height: 28px; margin-left: 3px; }
 .reel-text { display: grid; gap: 6px; }
 .reel-text b { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1.15; }
-.reel-text span { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: #ecdff8; }
+.reel-text span { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--ev-text); }
 .reel-text span svg { width: 18px; height: 18px; }
-.pr-photos .ph { background-color: #f1e9fa; }
+.ev-photos .ph { background-color: var(--ev-tint); }
+.ev-intro { padding-bottom: 8px; }
+/* Orange is lighter than purple and jade, so its accent links use ivory to stay readable */
+.card.theme-orange .more-link, .ev-orange.ev-recap .kicker { color: var(--ivory); }

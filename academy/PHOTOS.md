@@ -29,6 +29,18 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `purple-rally-4` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
 | `purple-rally-5` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
 | `purple-rally-6` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
+| `ramen-cup-1` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
+| `ramen-cup-2` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
+| `ramen-cup-3` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
+| `ramen-cup-4` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
+| `ramen-cup-5` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
+| `ramen-cup-6` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
+| `special-malaysia-1` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Square (1:1). | 1:1 |
+| `special-malaysia-2` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Square (1:1). | 1:1 |
+| `special-malaysia-3` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Square (1:1). | 1:1 |
+| `special-malaysia-4` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Square (1:1). | 1:1 |
+| `special-malaysia-5` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Square (1:1). | 1:1 |
+| `special-malaysia-6` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Square (1:1). | 1:1 |
 | `event-ramen-cup` | Events + Home, Ramen Cup card | Ramen Cup poster art or tournament play. Landscape. | 16:9 |
 | `coach-derek` | Lessons + About, Meet your coach (main) | Derek on court in a ready position with paddle and ball. Landscape (4:3). | 4:3 |
 | `coach-derek-2` | Lessons + About, Meet your coach (second) | Derek coaching players at the net. Landscape (4:3). | 4:3 |
