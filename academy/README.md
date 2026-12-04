@@ -21,6 +21,7 @@ introduces the three customer experiences, **Learn. Play. Experience.**
 | `/about/` | `site/about/index.html` | Vision, mission, Sport · Culture · Community, Durian Danny & Lumpia Lou, coaches |
 | `/contact/` | `site/contact/index.html` | Ways to reach us, enquiry form, general FAQ |
 | `/book/` | `site/book/index.html` | Booking request form (every lesson, First Rally and social button leads here) |
+| `/pickleball/` | `site/pickleball/index.html` | What is pickleball? Beginner FAQ (edit `PICKLEBALL_FAQ` in `build_pages.py`); linked from the Home "What's pickleball?" line |
 | `/lucky-draw/` | `site/lucky-draw/index.html` | Lotus Lucky Draw: how the blindfold ball game works, and the winners wall |
 | `/first-rally/` | `site/first-rally/index.html` | Landing page for first-timers (for Instagram and ads) |
 | `/links/` | `site/links/index.html` | Link-in-bio page: put `lotuspickleballacademy.com/links` in the Instagram bio |
