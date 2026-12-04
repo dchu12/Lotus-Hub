@@ -13,7 +13,7 @@ DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "68"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "69"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1272,28 +1272,25 @@ PICKLEBALL_FAQ = [
 ]
 # The video on this page: a YouTube video ID (from youtu.be/<ID>). None hides the section.
 PICKLEBALL_VIDEO = "pDDwZgepQeE"
-def yt_embed(vid, label):
+PICKLEBALL_VIDEO_TITLE = "How to play pickleball in 5 minutes"
+PICKLEBALL_VIDEO_BY = "PlayPickleball.com"  # credit shown under the video
+def yt_embed(vid, label, by=""):
     """Click-to-play: only the preview image comes from YouTube until play is pressed;
     the video then loads in YouTube's privacy-enhanced (no-cookie) mode. Without JS it opens YouTube."""
     return (f'<div class="yt"><a class="yt-play" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" data-title="{label}" target="_blank" rel="noopener">'
             f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async">'
             f'<span class="yt-btn">{PLAY_SVG}</span><span class="sr-only">Play video: {label}</span></a></div>'
-            f'<p class="yt-note">Plays from YouTube</p>')
+            f'<p class="yt-note">{"Video by " + by + " &middot; " if by else ""}Plays on YouTube</p>')
 def pickleball_video():
     if not PICKLEBALL_VIDEO:
         return ""
-    return f"""<section class="yt-sec" style="padding-top:8px">
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Watch</p><hr class="rule"><h2>See pickleball in action</h2>
-      <p class="muted">Prefer to watch first? Press play, then read on for the rules.</p></div>
-    {yt_embed(PICKLEBALL_VIDEO, "See pickleball in action")}
-  </div>
-</section>
-"""
+    return (f'<div class="yt-lead"><p><b>New here?</b> Learn the basics in 5 minutes.</p>'
+            f'{yt_embed(PICKLEBALL_VIDEO, PICKLEBALL_VIDEO_TITLE, PICKLEBALL_VIDEO_BY)}</div>')
 page("/pickleball/", "What is pickleball?",
      "New to pickleball? Learn what it is, how the court and the kitchen work, how to serve and score, and what you need to start playing in Toronto.",
 head_block("Pickleball 101", "What is <em>pickleball</em>?",
-           "Everything you need to know before your first game: the basics, the rules and the questions every beginner asks.") + pickleball_video() + f"""
+           "Everything you need to know before your first game: the basics, the rules and the questions every beginner asks.",
+           after=pickleball_video()) + f"""
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Pickleball questions</h2>
