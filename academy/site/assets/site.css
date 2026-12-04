@@ -593,6 +593,7 @@ section { padding: 56px 0; }
 .prize-tag { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
 .prize-card h3 { color: var(--ivory); font-size: clamp(1.3rem, 3vw, 1.6rem); margin: 0 0 4px; }
 .prize-count { color: var(--on-dark-muted); margin: 0; }
+.prize-sub { color: var(--on-dark-muted); margin: -2px 0 6px; max-width: 46ch; }
 .prize-won { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-muted); margin: 0 0 8px; }
 .winners { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .winners li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; background: rgba(255, 245, 225, .1); border: 1px solid rgba(228, 196, 119, .4); font: 600 1.05rem var(--serif); color: var(--ivory); }
@@ -607,7 +608,7 @@ section { padding: 56px 0; }
 .winner-photo figcaption .icon svg { width: 100%; height: 100%; }
 .prizes { grid-template-columns: 1fr !important; }
 .winner-photos.many { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 760px) { .winner-photos.many { grid-template-columns: repeat(5, 1fr); gap: 16px; } }
+@media (min-width: 760px) { .winner-photos.many { grid-template-columns: repeat(5, 1fr); gap: 16px; } .winner-photos.many.four { grid-template-columns: repeat(4, 1fr); } }
 .winner-photo .ball-cap { font: 600 .92rem/1.3 var(--sans); align-items: center; }
 .winner-photo .ball-cap .ball { filter: none; }
 
