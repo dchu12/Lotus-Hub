@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "58"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "59"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -619,13 +619,7 @@ lesson_faq = [
  ("How long is a lesson?", "First Rally and private lessons are 1 hour. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
-page("/lessons/", "Lessons",
-     "Pickleball lessons in Toronto for beginners and improving players: First Rally for first-timers, private and group lessons, Lotus Rise player development and drilling sessions.",
-head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
-           "Private, group and drilling sessions for beginners and improving players, from your first rally to your next level up.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
-           after=coach_byline()) + f'''
-<section class="lw-teaser-sec">
-  <div class="wrap">
+LW_TEASER = f'''
     <aside class="lw-teaser" aria-label="The Lotus Way">
       {icon("heart")}
       <div>
@@ -634,9 +628,12 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
         <p class="lw-t-text">Every lesson is patient, encouraging and full of play. Every question is welcome, and every small win gets celebrated.</p>
       </div>
       <a class="text-link" href="/about/#lotus-way">How we coach</a>
-    </aside>
-  </div>
-</section>
+    </aside>'''
+page("/lessons/", "Lessons",
+     "Pickleball lessons in Toronto for beginners and improving players: First Rally for first-timers, private and group lessons, Lotus Rise player development and drilling sessions.",
+head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
+           "Private, group and drilling sessions for beginners and improving players, from your first rally to your next level up.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
+           after=LW_TEASER + coach_byline()) + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <article class="start-banner" id="first-rally">

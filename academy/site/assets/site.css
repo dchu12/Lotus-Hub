@@ -685,3 +685,9 @@ section { padding: 56px 0; }
 .photo-cap svg { width: 1.1em; height: 1.1em; flex: none; margin-top: .1em; color: var(--gold-ink); }
 @media (max-width: 620px) { .photo-cap { font-size: .8rem; margin-top: 8px; } }
 .inline-link { display: inline; padding: 0; white-space: nowrap; }
+/* Lotus Way teaser inside the Lessons intro (right under the headline) */
+.page-head .lw-teaser { margin-top: 22px; }
+@media (min-width: 860px) {
+  .page-head .lw-teaser { grid-template-columns: auto 1fr; padding: 22px 24px; }
+  .page-head .lw-teaser .text-link { grid-column: 2; padding: 8px 0 0; }
+}
