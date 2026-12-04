@@ -1315,15 +1315,15 @@ LUCKY_EVENTS = [
             ("yellow", "Goldfish crackers"), ("blue", "Jin ramen"), ("red", "Canada maple plush"), ("blue", "Jin ramen"),
             ("yellow", "Goldfish crackers"), ("red", "Canada maple plush"), ("red", "Canada maple plush"),
             ("red", "Canada maple plush"), ("blue", "Jin ramen"), ("red", "Canada maple plush")])]},
-    {"event": "Lotus Gachapon", "tag": "Series 01", "sub": "Blindfold on, pull a keychain ball: which colour will you get?", "winners": [
+    {"event": "Lotus Gachapon", "tag": "Lotus Lucky Draw &middot; Series 01", "sub": "Blindfold on, reach into the box and pull a keychain ball. Which colour will you get?", "winners": [
         {"slot": "lucky-gacha-1", "ball": "blue", "prize": "Konjac jelly yogurt",
          "alt": "A smiling player with her blindfold pushed up, holding a konjac jelly yogurt and a blue keychain ball beside the Lotus Gachapon box"},
         {"slot": "lucky-gacha-2", "ball": "yellow", "prize": "Matcha snacks",
          "alt": "A player holding a box of matcha snacks, a yellow keychain ball and the blindfold"},
         {"slot": "lucky-gacha-3", "ball": "yellow", "prize": "Hi-Chew",
          "alt": "Two smiling players, one holding a bag of Hi-Chew and a yellow keychain ball"},
-        {"slot": "lucky-gacha-4", "prize": "Takoyaki snacks",
-         "alt": "A smiling player holding a bag of takoyaki snacks beside the courts"},
+        {"slot": "lucky-gacha-4", "ball": "green", "prize": "Takoyaki snacks",
+         "alt": "A smiling player holding a bag of takoyaki snacks he won with the green ball, beside the courts"},
         {"slot": "lucky-gacha-5", "ball": "blue", "caption": "The big reveal",
          "alt": "A blindfolded player raising the blue keychain ball he just pulled while a friend holds the Gachapon box"},
         {"slot": "lucky-gacha-6", "caption": "No peeking!",
@@ -1391,7 +1391,7 @@ def lucky_prize(pz):
 page("/lucky-draw/", "Lotus Lucky Draw",
      "The Lotus Lucky Draw: a blindfolded pick of a pickleball at Lotus events, with a prize for every colour. See our past winners and prizes.",
 head_block("Lotus Lucky Draw", "Pick a ball, <em>win a prize</em>",
-           "Our favourite mini game at Lotus socials and events. Put on a blindfold, reach into the bucket and pull out a pickleball. Every colour wins something, and red is usually the grand prize.") + f"""
+           "Our favourite mini game at Lotus socials and events. Put on a blindfold, reach into the box and pull out a pickleball. Every colour wins something, and red is usually the grand prize.") + f"""
 <section style="padding-top:8px">
   <div class="wrap">
     <div class="lucky-how">
@@ -1401,7 +1401,7 @@ head_block("Lotus Lucky Draw", "Pick a ball, <em>win a prize</em>",
         <h2>Three steps to a prize</h2>
         <ol class="mini-steps">
           <li><b>Put on the blindfold.</b> No peeking!</li>
-          <li><b>Pick a pickleball</b> from the bucket.</li>
+          <li><b>Pick a pickleball</b> from the box.</li>
           <li><b>Win the prize</b> for that colour.</li>
         </ol>
       </div>
