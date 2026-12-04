@@ -7,10 +7,10 @@ CSS and a little JavaScript, with no build tools or frameworks. Every merge to
 
 ## Preview password (before launch)
 
-While `GATE_SHA256` in `build_pages.py` is set, every page shows a "Coming
-soon" screen and asks for a password first (remembered in that browser
-after one correct entry). Search engines are told not to list the site and
-`robots.txt` disallows everything. **At launch:** set `GATE_SHA256 = None`
+While `GATE_SHA256` in `build_pages.py` is set, the pages listed in
+`GATE_PAGES` (currently just the home page) show a "Coming soon" screen and
+ask for a password first (remembered in that browser after one correct
+entry); that page is also marked noindex. Every other page is open. **At launch:** set `GATE_SHA256 = None`
 and rebuild. This is a courtesy screen, not real security: the pages are
 still public files, so don't put anything secret behind it.
 

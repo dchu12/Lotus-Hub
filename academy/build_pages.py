@@ -422,15 +422,16 @@ def enquiry_form(kind, title, text, fields, button):
 
 
 # ---- Preview password ("Coming soon" screen) --------------------------------
-# While GATE_SHA256 is set, every page asks for a password first, remembers it in
+# While GATE_SHA256 is set, the pages in GATE_PAGES ask for a password first, remembers it in
 # that browser, and the site tells search engines not to list it. At launch, set
 # GATE_SHA256 = None and rebuild. To change the password, put the SHA-256 of the
 # new one here:  python3 -c "import hashlib;print(hashlib.sha256(b'NEW').hexdigest())"
 # It's a "please don't look yet" screen, not real security: it keeps casual
 # visitors and forwarded links out, but the pages themselves are still public.
 GATE_SHA256 = "be2f3e29835e7675fe4e2f067c77a37d9205ab90b0ece47a60313e3032fa9448"
-def gate_head():
-    if not GATE_SHA256:
+GATE_PAGES = ["/"]  # only the home page is password protected; every other page is open
+def gate_head(path):
+    if not GATE_SHA256 or path not in GATE_PAGES:
         return ""
     return ('\n<meta name="robots" content="noindex, nofollow">'
             '\n<style>html.gate-locked body > *{display:none !important}html.gate-locked body > #lotus-gate{display:flex !important}</style>'
@@ -467,7 +468,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{SITE}{path}">{robots}{gate_head()}
+<link rel="canonical" href="{SITE}{path}">{robots}{gate_head(path)}
 <meta name="theme-color" content="#fff5e1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lotus Pickleball Academy">
@@ -1212,5 +1213,5 @@ PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", "/socials/
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(
-    f"User-agent: *\nDisallow: {'/' if GATE_SHA256 else '/admin/'}\n\nSitemap: {SITE}/sitemap.xml\n")
+    f"User-agent: *\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
 print("ok")
