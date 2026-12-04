@@ -13,7 +13,7 @@ DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "67"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "68"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1270,10 +1270,30 @@ PICKLEBALL_FAQ = [
  ("What do I need to play?", "Comfortable athletic clothing, sport shoes with good grip and a water bottle. At Lotus, paddles and balls are provided, so you don't need your own to start."),
  ("I've never played any racket sport. Can I still learn?", "Absolutely. Pickleball is one of the easiest sports to pick up. Our <a href='/first-rally/'>First Rally</a> session is made for complete beginners."),
 ]
+# The video on this page: a YouTube video ID (from youtu.be/<ID>). None hides the section.
+PICKLEBALL_VIDEO = "pDDwZgepQeE"
+def yt_embed(vid, label):
+    """Click-to-play: only the preview image comes from YouTube until play is pressed;
+    the video then loads in YouTube's privacy-enhanced (no-cookie) mode. Without JS it opens YouTube."""
+    return (f'<div class="yt"><a class="yt-play" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" data-title="{label}" target="_blank" rel="noopener">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async">'
+            f'<span class="yt-btn">{PLAY_SVG}</span><span class="sr-only">Play video: {label}</span></a></div>'
+            f'<p class="yt-note">Plays from YouTube</p>')
+def pickleball_video():
+    if not PICKLEBALL_VIDEO:
+        return ""
+    return f"""<section class="yt-sec" style="padding-top:8px">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Watch</p><hr class="rule"><h2>See pickleball in action</h2>
+      <p class="muted">Prefer to watch first? Press play, then read on for the rules.</p></div>
+    {yt_embed(PICKLEBALL_VIDEO, "See pickleball in action")}
+  </div>
+</section>
+"""
 page("/pickleball/", "What is pickleball?",
      "New to pickleball? Learn what it is, how the court and the kitchen work, how to serve and score, and what you need to start playing in Toronto.",
 head_block("Pickleball 101", "What is <em>pickleball</em>?",
-           "Everything you need to know before your first game: the basics, the rules and the questions every beginner asks.") + f"""
+           "Everything you need to know before your first game: the basics, the rules and the questions every beginner asks.") + pickleball_video() + f"""
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Pickleball questions</h2>
@@ -1303,6 +1323,7 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
     <p>Form submissions are stored securely in Google Firebase, which we use to run this website. Only the Lotus Pickleball Academy team can read them.</p>
     <h2>Cookies and tracking</h2>
     <p>This website doesn't use cookies. To see which pages are useful, it keeps simple anonymous counts, like how many times a page was viewed each day, which website a visit came from, and which buttons were tapped. These counts contain nothing that identifies you. Your browser remembers which pages it has already counted that day so a visit isn't counted twice; that note stays on your device.</p>
+    <p>Our <a href="/pickleball/">Pickleball 101</a> page has a YouTube video. Its preview image comes from YouTube, and the video itself only loads when you press play, using YouTube's privacy-enhanced mode. Once it plays, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a> applies.</p>
     <h2>Unsubscribing and removal</h2>
     <p>Every email we send lets you unsubscribe. To have your details removed at any time, email <a href="mailto:{EMAIL}">{EMAIL}</a>, <a href="{DM}" target="_blank" rel="noopener">send us a message on Instagram</a> or reply to any of our emails, and we'll delete them.</p>
     <p class="muted">Last updated: December 2026.</p>
