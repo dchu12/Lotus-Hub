@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "52"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "53"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -47,6 +47,7 @@ ICON = {
     "pin": svg('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
     "heart": svg('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/>'),
     "chat": svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/>'),
+    "photo-cam": svg('<path d="M4 8.5A2 2 0 0 1 6 6.5h2l1.4-2h5.2l1.4 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.6" r="3.3"/>'),
     "camera": svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9"/>'),
 }
 # ---- Photo slots ------------------------------------------------------------
@@ -104,7 +105,7 @@ def photo(slot, alt, cls="", eager=False, caption=""):
             img = f'<img src="/assets/photos/{slot}.{ext}?v={ver}" alt="{alt}" {load} decoding="async">'
             if caption:  # caption sits under the photo
                 return (f'<figure class="photo-with-cap {cls}"><div class="photo" style="aspect-ratio:{ratio}">{img}</div>'
-                        f'<figcaption class="photo-cap">{ICON["pin"]}<span>{caption}</span></figcaption></figure>')
+                        f'<figcaption class="photo-cap">{ICON["photo-cam"]}<span>{caption}</span></figcaption></figure>')
             return f'<figure class="photo {cls}" style="aspect-ratio:{ratio}">{img}</figure>'
     return f'<figure class="photo ph {cls}" style="aspect-ratio:{ratio}" data-slot="{slot}" data-shot="{shot}" aria-hidden="true"></figure>'
 
