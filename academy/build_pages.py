@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "51"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "52"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -101,8 +101,11 @@ def photo(slot, alt, cls="", eager=False, caption=""):
             # ?v=<content hash>: a replaced photo gets a new address, so phones that
             # saved the old one (photos are cached for a week) fetch the new one.
             ver = hashlib.sha1(open(os.path.join(PHOTO_DIR, f"{slot}.{ext}"), "rb").read()).hexdigest()[:8]
-            cap = f'<figcaption class="photo-cap">{ICON["pin"]}<span>{caption}</span></figcaption>' if caption else ""
-            return f'<figure class="photo {cls}" style="aspect-ratio:{ratio}"><img src="/assets/photos/{slot}.{ext}?v={ver}" alt="{alt}" {load} decoding="async">{cap}</figure>'
+            img = f'<img src="/assets/photos/{slot}.{ext}?v={ver}" alt="{alt}" {load} decoding="async">'
+            if caption:  # caption sits under the photo
+                return (f'<figure class="photo-with-cap {cls}"><div class="photo" style="aspect-ratio:{ratio}">{img}</div>'
+                        f'<figcaption class="photo-cap">{ICON["pin"]}<span>{caption}</span></figcaption></figure>')
+            return f'<figure class="photo {cls}" style="aspect-ratio:{ratio}">{img}</figure>'
     return f'<figure class="photo ph {cls}" style="aspect-ratio:{ratio}" data-slot="{slot}" data-shot="{shot}" aria-hidden="true"></figure>'
 
 def icon(name, cls="icon"):
