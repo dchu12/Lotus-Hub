@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "47"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "48"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/about/", "About"), ("/contact/", "Contact")]
 ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
@@ -88,7 +88,8 @@ SHOTS = {
     "champ-ramen-cup": ("Events, Championship Wall", "Ramen Cup champions with their paddles by the Championship Wall board. Portrait (4:5).", "4/5"),
     "event-special": ("Events + Home, Special Events card", "Any seasonal or partner event.", "16/9"),
     "corporate-hero": ("Corporate, top", "A team of colleagues playing and laughing together.", "4/3"),
-    "partnerships-hero": ("Partnerships, top", "The Lotus booth (branded tablecloth, Lucky Draw board) at a partner event.", "4/3"),
+    "partnerships-hero": ("Partnerships, top", "A branded or co-hosted moment at a partner event.", "4/3"),
+    "community-crown-booth": ("Partnerships, Where you'll find Lotus", "The Lotus booth at The Crown (Apex Series). Landscape (4:3).", "4/3"),
     "about-story": ("About, top", "The founder or team on court; the face of Lotus.", "4/3"),
     "about-characters": ("About, Meet the crew", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
 }
@@ -748,12 +749,14 @@ head_block("Lotus Corporate · Team building", "Bring your team <em>together</em
 #   {"role": "Booth vendor", "event": "...", "host": "...", "text": "..."}
 COMMUNITY = [
     {"role": "Booth vendor", "event": "The Crown &middot; Apex Series", "host": "Apex Pickleball Club tournament, GTA",
+     "slot": "community-crown-booth", "alt": "The Lotus Pickleball Academy booth at The Crown, with a branded tablecloth, Lucky Draw board and treats",
      "text": "We brought a Lotus booth to the tournament, with our Lucky Draw, treats for players and easy ways to connect with the community."},
 ]
 def community_section():
     if not COMMUNITY:
         return ""
-    items = "".join(f'''<li>{icon("partner")}<div><p class="cm-role">{c["role"]}</p><h3>{c["event"]}</h3><p class="cm-host">{c["host"]}</p><p>{c["text"]}</p></div></li>''' for c in COMMUNITY)
+    pic = lambda c: photo(c["slot"], c["alt"], "cm-photo") if c.get("slot") and has_photo(c["slot"]) else ""
+    items = "".join(f'''<li><div class="cm-body">{icon("partner")}<div><p class="cm-role">{c["role"]}</p><h3>{c["event"]}</h3><p class="cm-host">{c["host"]}</p><p>{c["text"]}</p></div></div>{pic(c)}</li>''' for c in COMMUNITY)
     return f'''<section class="community-sec">
   <div class="wrap">
     <div class="section-head"><p class="kicker">In the community</p><hr class="rule"><h2>Where you'll find Lotus</h2>

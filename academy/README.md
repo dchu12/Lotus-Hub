@@ -188,7 +188,9 @@ empty list) simply isn't shown, so the site never says "coming soon".
 - **`COMMUNITY`**: "Where you'll find Lotus" on Partnerships: booths,
   volunteering and pop-ups at other organizations' events, e.g. `{"role":
   "Booth vendor", "event": "The Crown &middot; Apex Series", "host": "Apex
-  Pickleball Club tournament, GTA", "text": "..."}`. Name other
+  Pickleball Club tournament, GTA", "text": "...", "slot": "community-...",
+  "alt": "..."}` (photo optional; shows under the text on phones, beside it
+  on desktop). Name other
   organizations in text; only use their logos with written permission.
 - **`TESTIMONIALS`**: a "What players say" section appears on Home (and
   "What first-timers say" on First Rally) once there's at least one, e.g.
