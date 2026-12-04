@@ -758,3 +758,21 @@ section { padding: 56px 0; }
 .ev-intro { padding-bottom: 8px; }
 /* Orange is lighter than purple and jade, so its accent links use ivory to stay readable */
 .card.theme-orange .more-link, .ev-orange.ev-recap .kicker { color: var(--ivory); }
+
+/* Header: Instagram button (left of the menu button on phones, after "Try pickleball" on desktop) */
+.head-ig { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--card); color: var(--brand); }
+.head-ig svg { width: 22px; height: 22px; }
+.head-ig:hover { background: var(--soft); }
+.head-ig:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 1099px) { .head-in { gap: 10px; } }
+
+/* WhatsApp community callout (Socials) */
+.wa-callout { margin-top: 24px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; padding: 22px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line); }
+.wa-callout h3 { margin: 0 0 4px; }
+.wa-callout p { margin: 0; color: var(--muted); }
+.wa-callout .btn { grid-column: 1 / -1; justify-self: start; margin-top: 10px; }
+.wa-icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--brand); align-self: start; }
+.wa-icon svg { width: 28px; height: 28px; }
+@media (min-width: 760px) { .wa-callout { grid-template-columns: auto 1fr auto; padding: 24px 28px; } .wa-callout .btn { grid-column: auto; margin-top: 0; } }
+.site-foot .foot-ig[href*="whatsapp"] svg { color: var(--gold); }

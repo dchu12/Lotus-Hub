@@ -11,8 +11,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")  # what 
 SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
+WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "65"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "66"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -49,6 +50,7 @@ ICON = {
     "instagram": svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>'),
     "pin": svg('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
     "heart": svg('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/>'),
+    "whatsapp": svg('<path d="M4.2 19.8 5.3 16A8.2 8.2 0 1 1 8.2 18.8Z"/><path d="M9.2 8.6c-.2 2.7 3.4 6.3 6.2 6.2l.9-1.4-1.9-1-1 .8c-1-.4-2.3-1.7-2.7-2.7l.8-1-1-1.9Z"/>'),
     "chat": svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/>'),
     "photo-cam": svg('<path d="M4 8.5A2 2 0 0 1 6 6.5h2l1.4-2h5.2l1.4 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.6" r="3.3"/>'),
     "camera": svg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9"/>'),
@@ -130,6 +132,13 @@ def photo(slot, alt, cls="", eager=False, caption=""):
                         f'<figcaption class="photo-cap">{ICON["photo-cam"]}<span>{caption}</span></figcaption></figure>')
             return f'<figure class="photo {cls}" style="aspect-ratio:{ratio}">{img}</figure>'
     return f'<figure class="photo ph {cls}" style="aspect-ratio:{ratio}" data-slot="{slot}" data-shot="{shot}" aria-hidden="true"></figure>'
+
+def whatsapp_callout(text="Get the latest on socials, First Rallies and events, find people to play with and chat with the Lotus community."):
+    return f'''<div class="wa-callout">
+      <span class="wa-icon">{ICON["whatsapp"]}</span>
+      <div><h3>Join our WhatsApp community</h3><p>{text}</p></div>
+      <a class="btn sm" href="{WA}" target="_blank" rel="noopener">Join on WhatsApp</a>
+    </div>'''
 
 def icon(name, cls="icon"):
     return f'<span class="{cls}">{ICON[name]}</span>'
@@ -486,6 +495,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
     head_tools = "" if minimal else (
         f'<nav class="nav" id="site-nav" aria-label="Main">{links}{more}{head_btn.format(x="")}</nav>'
         + head_btn.format(x=" sm head-book")
+        + f'<a class="head-ig" href="{IG}" target="_blank" rel="noopener" aria-label="Follow Lotus on Instagram" title="Follow us on Instagram">{ICON["instagram"]}</a>'
         + f'<button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">{menu_icon}</button>')
     # Phones: a bar that slides up once the visitor scrolls past the top.
     sticky_bar = {
@@ -537,7 +547,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
         <p class="foot-motto">Bringing people together through pickleball.</p>
         <p class="foot-loc">{ICON["pin"]}Toronto, Ontario</p>
         <div class="ctas foot-ctas"><a class="btn sm gold" href="/first-rally/">Try pickleball</a><a class="btn sm ghost" href="/book/">Book a session</a></div>
-        <div class="foot-social"><a class="foot-ig" href="{IG}" target="_blank" rel="noopener">{ICON["instagram"]}@lotuspickleballacademy_to</a><a class="foot-ig foot-mail" href="mailto:{EMAIL}">{ICON["mail"]}<span>{EMAIL.replace("@", "@<wbr>")}</span></a><a class="foot-dm" href="{DM}" target="_blank" rel="noopener">Message us</a></div>
+        <div class="foot-social"><a class="foot-ig" href="{IG}" target="_blank" rel="noopener">{ICON["instagram"]}@lotuspickleballacademy_to</a><a class="foot-ig" href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}WhatsApp community</a><a class="foot-ig foot-mail" href="mailto:{EMAIL}">{ICON["mail"]}<span>{EMAIL.replace("@", "@<wbr>")}</span></a><a class="foot-dm" href="{DM}" target="_blank" rel="noopener">Message us</a></div>
       </div>
       <div class="foot-links">
         <div>
@@ -733,7 +743,8 @@ head_block("Lotus Community · Play &amp; connect", "Come for the game, <em>stay
       {card("challenge", "Community Challenges", "Participation-based challenges with rewards and friendly competition.", ticks(["Earn points for showing up and playing", "Rewards and prizes", "A fun reason to keep playing"]) + '<a class="btn sm" href="#notify">Get notified</a>')}
       {card("gather", "Community Gatherings", "Ways to connect with other players, on and off the court.", ticks(["Meet the Lotus community", "Food, drinks and good company", "Everyone's welcome"]) + '<a class="btn sm" href="#notify">Get notified</a>')}
     </div>
-    <p class="note" style="margin-top:20px">Upcoming socials are announced on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>. Follow along so you don't miss one.</p>
+    <p class="note" style="margin-top:20px">Upcoming socials are announced on <a href="{IG}" target="_blank" rel="noopener">Instagram</a> and in our <a href="{WA}" target="_blank" rel="noopener">WhatsApp community</a>. Follow along so you don't miss one.</p>
+    {whatsapp_callout()}
   </div>
 </section>
 ''' + signup_form("socials", "Hear about the next social", "We'll email you when new socials and challenges are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/first-rally/">Try pickleball</a>'), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
@@ -1044,9 +1055,10 @@ head_block("Contact", "We'd love to <em>hear from you</em>",
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to reach us</h2>
-    <div class="grid three">
+    <div class="grid two">
       {card("chat", "Send us a message", "Lessons, socials, events or anything else, on Instagram or by email.", cta("Message us", "message", "btn sm") + f'<p class="card-mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>')}
       {card("camera", "Follow along", "Upcoming socials, events and openings are posted on Instagram.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">@lotuspickleballacademy_to</a>')}
+      {card("whatsapp", "Join our WhatsApp community", "Session announcements, people to play with and community chat, all in one place.", f'<a class="btn sm ghost" href="{WA}" target="_blank" rel="noopener">Join on WhatsApp</a>')}
       {card("pin", "Where we are", "Toronto, Ontario. We confirm the court and time when you book.")}
     </div>
   </div>
@@ -1089,7 +1101,7 @@ head_block("First Rally · New to pickleball", "Never played? <em>Start here.</e
       <li><h3>Arrive and meet the group</h3><p>We'll greet you, hand you a paddle and introduce you to everyone. Just bring sport shoes and a water bottle.</p></li>
       <li><h3>Learn the basics</h3><p>Grip, serve, gameplay, scoring, and the rules of the "kitchen".</p></li>
       <li><h3>Play real games</h3><p>Less talking, more playing. You'll be in your first game before you know it.</p></li>
-      <li><h3>Keep playing</h3><p>Come back anytime for a social with the friends you've made.</p></li>
+      <li><h3>Keep playing</h3><p>Come back anytime for a social with the friends you've made, and join our <a href="{WA}" target="_blank" rel="noopener">WhatsApp community</a> to hear about the next one.</p></li>
     </ol>
   </div>
 </section>
@@ -1114,6 +1126,7 @@ LINK_ITEMS = [
     ('<a class="link-btn" href="/book/" data-cta="lesson">', "Book a session", "Lessons, drilling and socials"),
     ('<a class="link-btn" href="/socials/">', "Join a social", "Social Play and community challenges"),
     ('<a class="link-btn" href="/events/">', "Our events", "Purple Rally, Ramen Cup and more"),
+    (f'<a class="link-btn" href="{WA}" target="_blank" rel="noopener">', "Join our WhatsApp community", "Announcements, games and community chat"),
     ('<a class="link-btn" href="#notify">', "Get email updates", "Hear about new sessions first"),
     ('<a class="link-btn" href="/corporate/">', "Corporate team building", "Bring your team together"),
     ('<a class="link-btn" href="/">', "Visit our website", "lotuspickleballacademy.com"),
