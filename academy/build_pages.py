@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "60"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "61"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -421,6 +421,21 @@ def enquiry_form(kind, title, text, fields, button):
 </section>'''
 
 
+# ---- Preview password ("Coming soon" screen) --------------------------------
+# While GATE_SHA256 is set, every page asks for a password first, remembers it in
+# that browser, and the site tells search engines not to list it. At launch, set
+# GATE_SHA256 = None and rebuild. To change the password, put the SHA-256 of the
+# new one here:  python3 -c "import hashlib;print(hashlib.sha256(b'NEW').hexdigest())"
+# It's a "please don't look yet" screen, not real security: it keeps casual
+# visitors and forwarded links out, but the pages themselves are still public.
+GATE_SHA256 = "be2f3e29835e7675fe4e2f067c77a37d9205ab90b0ece47a60313e3032fa9448"
+def gate_head():
+    if not GATE_SHA256:
+        return ""
+    return ('\n<meta name="robots" content="noindex, nofollow">'
+            '\n<style>html.gate-locked body > *{display:none !important}html.gate-locked body > #lotus-gate{display:flex !important}</style>'
+            f'\n<script>(function(){{var h="{GATE_SHA256}";window.LOTUS_GATE=h;try{{if(localStorage.getItem("lpa-gate")===h)return}}catch(e){{}}document.documentElement.classList.add("gate-locked")}})();</script>')
+
 def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", minimal=False, robots="", seo_title=""):
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if h == path else ""}>{t}</a>' for h, t in PRIMARY)
@@ -452,7 +467,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{SITE}{path}">{robots}
+<link rel="canonical" href="{SITE}{path}">{robots}{gate_head()}
 <meta name="theme-color" content="#fff5e1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lotus Pickleball Academy">
@@ -1196,5 +1211,6 @@ open(os.path.join(os.path.dirname(ROOT), "PHOTOS.md"), "w").write(
 PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", "/socials/", "/events/", "/lucky-draw/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
-open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /admin/\n\nSitemap: {SITE}/sitemap.xml\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write(
+    f"User-agent: *\nDisallow: {'/' if GATE_SHA256 else '/admin/'}\n\nSitemap: {SITE}/sitemap.xml\n")
 print("ok")

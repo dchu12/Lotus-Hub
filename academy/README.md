@@ -5,6 +5,15 @@ CSS and a little JavaScript, with no build tools or frameworks. Every merge to
 `main` deploys it (Firebase Hosting site `lotuspickleballacademy`, target
 `academy` in `firebase.json`, which serves only `academy/site/`).
 
+## Preview password (before launch)
+
+While `GATE_SHA256` in `build_pages.py` is set, every page shows a "Coming
+soon" screen and asks for a password first (remembered in that browser
+after one correct entry). Search engines are told not to list the site and
+`robots.txt` disallows everything. **At launch:** set `GATE_SHA256 = None`
+and rebuild. This is a courtesy screen, not real security: the pages are
+still public files, so don't put anything secret behind it.
+
 ## Pages
 
 Motto: **Bringing people together through pickleball.** The home page
