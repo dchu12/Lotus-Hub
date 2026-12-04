@@ -807,3 +807,34 @@ section { padding: 56px 0; }
 .road-goal-end p { margin: 0; font-size: 1.05rem; color: var(--ink); }
 @media (min-width: 860px) { .road-goal { grid-template-columns: 1.2fr 1fr; align-items: center; padding: 28px 32px; }
   .road-goal-end { padding: 0 0 0 28px; border-top: 0; border-left: 1px solid var(--line); flex-direction: column; align-items: flex-start; } }
+
+/* Lessons: the beginner path (3 steps) */
+.path { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: path; }
+.path li { counter-increment: path; position: relative; display: flex; flex-direction: column; align-items: flex-start;
+  background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 22px 76px; }
+.path li::before { content: counter(path); position: absolute; left: 22px; top: 22px; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--brand); color: var(--white); display: grid; place-items: center; font: 600 1.1rem/1 var(--serif); }
+.path-step { margin: 0 0 4px; font: 600 .74rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+.path h3 { margin: 0 0 6px; font-size: 1.3rem; }
+.path li > p:not(.path-step) { margin: 0; color: var(--muted); }
+.path .meta-line { margin: 10px 0 0; color: var(--brand); }
+.path .btn { margin-top: 14px; }
+@media (min-width: 900px) {
+  .path { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .path li { padding: 72px 24px 24px; }
+  .path li::before { left: 24px; top: 24px; }
+  .path li .btn { margin-top: auto; }
+  .path li > .meta-line { margin-bottom: 16px; }
+  .path li:not(:last-child)::after { content: "\2192"; position: absolute; right: -15px; top: 30px; width: 26px; height: 26px; border-radius: 50%; z-index: 1;
+    background: var(--bg); border: 1px solid var(--line); color: var(--brand); display: grid; place-items: center; font-size: .9rem; }
+}
+/* Keep improving: Private Lessons as a wide featured card, the other three in a row */
+@media (min-width: 900px) {
+  .improve-sec .lesson-grid { grid-template-columns: repeat(3, 1fr); }
+  .improve-sec .lesson-grid .card.has-photo { grid-column: 1 / -1; flex-direction: row; }
+  .improve-sec .lesson-grid .card.has-photo .photo { flex: 0 0 50%; aspect-ratio: auto !important; align-self: stretch; min-height: 320px; }
+  .improve-sec .lesson-grid .card.has-photo .photo img { position: absolute; inset: 0; }
+  .improve-sec .lesson-grid .card.has-photo .card-body { padding: 32px 36px; justify-content: center; }
+  .improve-sec .lesson-grid .card .btn { margin-top: auto; align-self: flex-start; }
+  .improve-sec .lesson-grid .card.has-photo .btn { margin-top: 8px; }
+}
