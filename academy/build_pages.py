@@ -11,7 +11,7 @@ SITE = "https://lotuspickleballacademy.com"
 DM = "https://ig.me/m/lotuspickleballacademy_to"
 IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "62"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "63"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -555,7 +555,6 @@ next_up() + f'''<section class="hero">
       <ul class="reassure">
         <li>No experience needed</li>
         <li>Paddles provided</li>
-        <li>Come solo or with friends</li>
       </ul>
       <p class="hero-trust">{ICON["pin"]}<span><span class="nowrap"><b>Toronto</b> &middot; Certified coach</span><span class="ht-sep"> &middot; </span><span class="ht-3 nowrap">75+ beginners taught</span></span></p>
     </div>
