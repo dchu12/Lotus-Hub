@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "85"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "86"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -658,7 +658,7 @@ next_up() + f'''<section class="hero">
   <div class="wrap split">
     {photo("home-first-rally", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club", caption="First Rally at The Dill Pickleball Club")}
     <div>
-      <p class="kicker">New to pickleball?</p>
+      <p class="kicker">New to pickleball? &middot; Stage 1: Seed</p>
       <hr class="rule">
       <h2>Start with First Rally</h2>
       <p class="muted"><b>What's pickleball?</b> Think tennis meets ping‑pong on a smaller court: easy to learn and social from day one. <a class="text-link inline-link" href="/pickleball/">Learn more about pickleball</a></p>
@@ -720,9 +720,9 @@ next_up() + f'''<section class="hero">
 # ================================================================= Lessons
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
- ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Road to Open Play) to get ready for public games, and Bloom (player development) to keep improving. Omakase (private lessons), Nakama (private group lessons) and Dojo (drilling sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
+ ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Road to Open Play) to get ready for public games, and Bloom (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
- ("How long is a lesson?", "First Rally and private lessons are 1 hour. The Lotus Beginner Clinic is 4 weekly 1&#8209;hour sessions, and Lotus Road to Open Play is one 2&#8209;hour session. For other programs, ask us when you book."),
+ ("How long is a lesson?", "Seed (First Rally) and Omakase (Private Lessons) are 1 hour. Sprout (Beginner Clinic) is 4 weekly 1&#8209;hour sessions, and Bud (Road to Open Play) is one 2&#8209;hour session. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
 LW_TEASER = f'''
@@ -731,7 +731,7 @@ LW_TEASER = f'''
       <figcaption>The Lotus Way &middot; <a href="/about/#lotus-way">How we coach</a></figcaption>
     </figure>'''
 page("/lessons/", "Lessons",
-     "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: First Rally, the Lotus Beginner Clinic, Road to Open Play and Bloom player development, plus Omakase private lessons, Nakama private group lessons and Dojo drilling sessions.",
+     "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: Seed (First Rally), Sprout (Beginner Clinic), Bud (Road to Open Play) and Bloom (Player Development), plus Omakase private lessons, Nakama private group lessons and Dojo drilling sessions.",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
            "Grow from seed to bloom on the Lotus path, with private coaching along the way.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
@@ -752,7 +752,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
       <li id="beginner-clinic">
         {icon("sprout", "path-ico")}
         <p class="path-step">Stage 2 &middot; Build skills</p>
-        <h3>Sprout <span class="path-prog">Lotus Beginner Clinic</span></h3>
+        <h3>Sprout <span class="path-prog">Beginner Clinic</span></h3>
         <p>Four weekly small&#8209;group sessions that turn first rallies into real games.</p>
         {length("clinic")}{price("clinic")}
         <a class="btn sm" href="{CLINIC_PAGE}">See the 4 weeks</a>
@@ -768,7 +768,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
       <li id="bloom">
         {icon("bloom", "path-ico")}
         <p class="path-step">Stage 4 &middot; Keep rising</p>
-        <h3>Bloom <span class="path-prog">Player development</span></h3>
+        <h3>Bloom <span class="path-prog">Player Development</span></h3>
         <p>A week&#8209;by&#8209;week plan for technique, consistency and strategy, to reach your best.</p>
         {length("development")}{price("development")}
         {cta("Book Bloom", "lesson", "btn sm", "development")}
@@ -781,9 +781,9 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
     <div class="section-head"><p class="kicker">Beyond the path</p><hr class="rule"><h2>More ways to learn</h2>
       <p class="muted">One&#8209;on&#8209;one, with your own group, or focused drills.</p></div>
     <div class="grid two lesson-grid">
-      {photo_card("lessons-private", "Derek and a student in Lotus shirts smiling with their paddles on an outdoor court", "private", 'Omakase <span class="prog-name">Private lessons</span>', "&ldquo;Leave it to the coach.&rdquo; One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
-      {card("group", 'Nakama <span class="prog-name">Private group lessons</span>', "&ldquo;Your crew.&rdquo; A private session for your own friends, family or coworkers.", best("groups of 2&ndash;6") + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
-      {card("drill", 'Dojo <span class="prog-name">Drilling sessions</span>', "&ldquo;The practice hall.&rdquo; Lots of reps on one skill: dinks, drives, drops or resets.", best("sharpening a specific shot") + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
+      {photo_card("lessons-private", "Derek and a student in Lotus shirts smiling with their paddles on an outdoor court", "private", 'Omakase <span class="prog-name">Private Lessons</span>', "&ldquo;Leave it to the coach.&rdquo; One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
+      {card("group", 'Nakama <span class="prog-name">Private Group Lessons</span>', "&ldquo;Your crew.&rdquo; A private session for your own friends, family or coworkers.", best("groups of 2&ndash;6") + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
+      {card("drill", 'Dojo <span class="prog-name">Drilling Sessions</span>', "&ldquo;The practice hall.&rdquo; Lots of reps on one skill: dinks, drives, drops or resets.", best("sharpening a specific shot") + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
     </div>
   </div>
 </section>
@@ -818,14 +818,14 @@ CLINIC_WEEKS = [
      "Coached games where you use everything you've learned, plus simple doubles strategy: talking with your partner, choosing the right shot and building a point."),
 ]
 CLINIC_FAQ = [
-    ("Do I need to have played before?", "No. The clinic starts from the very beginning. If you'd like a taste first, <a href='/first-rally/'>First Rally</a> is a relaxed one&#8209;hour try."),
+    ("Do I need to have played before?", "No. The clinic starts from the very beginning. If you'd like a taste first, <a href='/first-rally/'>Seed &middot; First Rally</a> is a relaxed one&#8209;hour try."),
     ("Do I have to come to all four weeks?", "Yes, please. Each week builds on the one before, so the clinic works best when you join all four."),
     ("What should I bring?", "Sport shoes, comfortable athletic clothing and a water bottle. Paddles are provided, or bring your own."),
     ("How much does it cost?", "Rates depend on the group size. Send us a booking request or a message and we'll share current pricing and the next start date."),
 ]
-page(CLINIC_PAGE, "Lotus Beginner Clinic",
-     "The Lotus Beginner Clinic: a 4-week small-group pickleball program in Toronto. Learn the serve, the kitchen, doubles movement and strategy, one week at a time.",
-head_block("Stage 2 of 4 &middot; Sprout", "Lotus Beginner Clinic",
+page(CLINIC_PAGE, "Sprout · Beginner Clinic",
+     "Sprout · Beginner Clinic: a 4-week small-group pickleball program in Toronto, stage 2 of the Lotus path. Learn the serve, the kitchen, doubles movement and strategy, one week at a time.",
+head_block("Stage 2 of 4 &middot; Sprout", "Beginner Clinic",
            "A 4&#8209;week small&#8209;group program that takes you from first rallies to playing a full doubles game with confidence. Each week builds on the last, in a relaxed and supportive group.",
            ctas=cta("Book the clinic", "lesson", "btn", "clinic") + '<a class="text-link" href="#weeks">or see the 4 weeks</a>',
            after=f'<div class="clinic-facts">{length("clinic")}{price("clinic")}</div>' + coach_byline()) + f"""
@@ -851,9 +851,9 @@ head_block("Stage 2 of 4 &middot; Sprout", "Lotus Beginner Clinic",
     {faq(CLINIC_FAQ)}
   </div>
 </section>
-""" + band("Ready to build your game?", "Tell us when you're free and we'll save your spot in the next Lotus Beginner Clinic.",
+""" + band("Ready to build your game?", "Tell us when you're free and we'll save your spot in the next Beginner Clinic.",
            cta("Book the clinic", "lesson", "btn gold", "clinic") + '<a class="btn ghost" href="/first-rally/">Try First Rally first</a>'),
-     ld(faq_ld(CLINIC_FAQ)), seo_title="Lotus Beginner Clinic: 4-Week Pickleball Program in Toronto · Lotus Pickleball Academy")
+     ld(faq_ld(CLINIC_FAQ)), seo_title="Sprout · Beginner Clinic: 4-Week Pickleball Program in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Lotus Road to Open Play
 ROAD_TOPICS = [
@@ -868,14 +868,14 @@ ROAD_OUTCOMES = ["Rally with forehands and backhands", "Serve and return with co
                  "Know where to stand and when to move in doubles", "Join a friendly doubles game without feeling lost"]
 ROAD_FAQ = [
     ("What is open play?", "Drop&#8209;in sessions where players rotate in and out of doubles games with whoever is there. Our <a href='/socials/'>Social Play</a> sessions are a friendly place to start."),
-    ("Is this for complete beginners?", "It's made for beginners who have played a little and want to join public games. Never played at all? Start with <a href='/first-rally/'>First Rally</a>."),
-    ("How is it different from the Beginner Clinic?", "Road to Open Play is one 2&#8209;hour session focused on getting you game&#8209;ready. The <a href='/lessons/beginner-clinic/'>Lotus Beginner Clinic</a> covers the fundamentals in more depth over 4 weeks."),
+    ("Is this for complete beginners?", "It's made for beginners who have played a little and want to join public games. Never played at all? Start with <a href='/first-rally/'>Seed &middot; First Rally</a>."),
+    ("How is it different from the Beginner Clinic?", "Road to Open Play is one 2&#8209;hour session focused on getting you game&#8209;ready. <a href='/lessons/beginner-clinic/'>Sprout &middot; Beginner Clinic</a> covers the fundamentals in more depth over 4 weeks."),
     ("What should I bring?", "Sport shoes, comfortable athletic clothing and a water bottle. Paddles are provided, or bring your own."),
     ("How much does it cost?", "Rates depend on the group size. Send us a booking request or a message and we'll share current pricing and the next date."),
 ]
-page(ROAD_PAGE, "Lotus Road to Open Play",
-     "Lotus Road to Open Play: one coached 2-hour small-group session in Toronto with everything you need for your first public pickleball game.",
-head_block("Stage 3 of 4 &middot; Bud", "Lotus Road to Open Play",
+page(ROAD_PAGE, "Bud · Road to Open Play",
+     "Bud · Road to Open Play: one coached 2-hour small-group session in Toronto with everything you need for your first public pickleball game.",
+head_block("Stage 3 of 4 &middot; Bud", "Road to Open Play",
            "Everything you need for your first public game. One coached 2&#8209;hour session in a small group, so you can walk into open play with confidence and enjoy it.",
            ctas=cta("Book your spot", "lesson", "btn", "road") + '<a class="text-link" href="#cover">or see what we\'ll cover</a>',
            after=f'<div class="clinic-facts">{length("road")}{price("road")}</div>' + coach_byline()) + f"""
@@ -908,8 +908,8 @@ head_block("Stage 3 of 4 &middot; Bud", "Lotus Road to Open Play",
   </div>
 </section>
 """ + band("Ready for your first public game?", "Tell us when you're free and we'll save your spot in the next Road to Open Play session.",
-           cta("Book your spot", "lesson", "btn gold", "road") + '<a class="btn ghost" href="/lessons/beginner-clinic/">See the 4&#8209;week clinic</a>'),
-     ld(faq_ld(ROAD_FAQ)), seo_title="Lotus Road to Open Play: Get Ready for Public Pickleball in Toronto · Lotus Pickleball Academy")
+           cta("Book your spot", "lesson", "btn gold", "road") + '<a class="btn ghost" href="/lessons/beginner-clinic/">See the Beginner Clinic</a>'),
+     ld(faq_ld(ROAD_FAQ)), seo_title="Bud · Road to Open Play: Get Ready for Public Pickleball in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Socials
 page("/socials/", "Socials",
@@ -1274,12 +1274,12 @@ rally_faq = [
  ("Can I come on my own?", "Yes, and lots of people do. First Rally is a great way to meet other people who are new to the game."),
  ("Can I bring a friend?", "Of course. Tell us when you book so we can save you both a spot."),
  ("Do I need a paddle?", "No. Paddles are provided. Just bring sport shoes and a water bottle."),
- ("What happens after First Rally?", "Most people jump into our Social Play sessions with the friends they've made. If you'd like to build real skills, our 4&#8209;week <a href='/lessons/beginner-clinic/'>Lotus Beginner Clinic</a> is the natural next step."),
+ ("What happens after First Rally?", "Most people jump into our Social Play sessions with the friends they've made. If you'd like to build real skills, <a href='/lessons/beginner-clinic/'>Sprout &middot; Beginner Clinic</a>, our 4&#8209;week program, is the natural next step."),
  ("How much does it cost?", "Rates depend on the session and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
 page("/first-rally/", "First Rally: pickleball for first-timers",
      "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real games and meet other new players.",
-head_block("Stage 1 of 4 &middot; Seed &middot; First Rally", "Never played? <em>Start here.</em>",
+head_block("Stage 1 of 4 &middot; Seed", "Never played? <em>Start here.</em>",
            "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games, and meet people who are starting out just like you.", "first-rally-hero", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club",
            cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', caption="First Rally at The Dill Pickleball Club") + f'''
 <section>
@@ -1306,12 +1306,12 @@ head_block("Stage 1 of 4 &middot; Seed &middot; First Rally", "Never played? <em
   </div>
 </section>
 ''' + signup_form("first-rally", "Tell me about the next First Rally", "Leave your email and we'll let you know when the next First Rally is scheduled.", ("first-rally",)),
-ld(faq_ld(rally_faq)), forms=True, sticky="book", seo_title="Beginner Pickleball in Toronto: First Rally · Lotus Pickleball Academy")
+ld(faq_ld(rally_faq)), forms=True, sticky="book", seo_title="Seed · First Rally: Beginner Pickleball in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Link in bio (for Instagram)
 LINK_ITEMS = [
-    ('<a class="link-btn primary" href="/first-rally/">', "Try pickleball", "Start with First Rally, our beginner session"),
-    ('<a class="link-btn" href="/book/" data-cta="lesson">', "Book a session", "Lessons, drilling and socials"),
+    ('<a class="link-btn primary" href="/first-rally/">', "Try pickleball", "Seed &middot; First Rally, our beginner session"),
+    ('<a class="link-btn" href="/book/" data-cta="lesson">', "Book a session", "Lessons on the Lotus path, plus socials"),
     ('<a class="link-btn" href="/socials/">', "Join a social", "Social Play and community challenges"),
     ('<a class="link-btn" href="/events/">', "Our events", "Purple Rally, Ramen Cup and more"),
     (f'<a class="link-btn" href="{WA}" target="_blank" rel="noopener">', "Join our WhatsApp community", "Announcements, games and community chat"),
@@ -1508,7 +1508,7 @@ PICKLEBALL_FAQ = [
  ("What is the two-bounce rule?", "After the serve, the ball must bounce once on each side before anyone can volley it. So the serve bounces, the return bounces, and then the rally is open."),
  ("How does scoring work?", "Games are usually played to 11, and you have to win by 2. In the most common format, only the serving team can score a point. In doubles the score is called as three numbers: your score, their score, and which partner is serving (1 or 2)."),
  ("What do I need to play?", "Comfortable athletic clothing, sport shoes with good grip and a water bottle. At Lotus, paddles and balls are provided, so you don't need your own to start."),
- ("I've never played any racket sport. Can I still learn?", "Absolutely. Pickleball is one of the easiest sports to pick up. Our <a href='/first-rally/'>First Rally</a> session is made for complete beginners."),
+ ("I've never played any racket sport. Can I still learn?", "Absolutely. Pickleball is one of the easiest sports to pick up. <a href='/first-rally/'>Seed &middot; First Rally</a>, the first stage of our Lotus path, is made for complete beginners."),
 ]
 # The video on this page: a YouTube video ID (from youtu.be/<ID>). None hides the section.
 PICKLEBALL_VIDEO = "pDDwZgepQeE"
@@ -1568,14 +1568,14 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
 </section>''', sticky="")
 
 # ================================================================= Book a session
-BOOK_OPTIONS = [("first-rally", "Seed: First Rally (never played)"), ("clinic", "Sprout: Lotus Beginner Clinic (4 weeks)"), ("road", "Bud: Road to Open Play (one session)"), ("development", "Bloom: player development"), ("private", "Omakase: private lesson"), ("group", "Nakama: private group lesson"),
-                ("drilling", "Dojo: drilling session"), ("social", "Social Play"),
+BOOK_OPTIONS = [("first-rally", "Seed · First Rally (never played)"), ("clinic", "Sprout · Beginner Clinic (4 weeks)"), ("road", "Bud · Road to Open Play (one session)"), ("development", "Bloom · Player Development"), ("private", "Omakase · Private Lessons"), ("group", "Nakama · Private Group Lessons"),
+                ("drilling", "Dojo · Drilling Sessions"), ("social", "Social Play"),
                 ("unsure", "Not sure yet")]
 LEVELS = [("", "Choose one (optional)"), ("new", "Never played"), ("beginner", "Beginner"), ("intermediate", "Intermediate"), ]
 book_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in BOOK_OPTIONS)
 level_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in LEVELS)
 page("/book/", "Book a session",
-     "Book First Rally, a pickleball lesson, a drilling session or a social in Toronto. Tell us what you'd like and when you're free.",
+     "Book a Lotus pickleball lesson in Toronto, from Seed (First Rally) to Bloom, private and drilling sessions, or a social. Tell us what you'd like and when you're free.",
 head_block("Book a session", "Tell us what you'd like",
            "Pick a session, tell us when you're free, and we'll confirm your spot by email. It takes about a minute.") + f"""
 <section style="padding-top:8px">
