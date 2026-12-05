@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "80"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "81"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -620,10 +620,12 @@ org = {"@context": "https://schema.org", "@type": "SportsOrganization", "name": 
        "founder": {"@type": "Person", "name": "Derek"}}
 ORG_LD = org
 page("/", "Lotus Pickleball Academy · Pickleball in Toronto",
-     "Pickleball lessons, socials and cultural events in Toronto. Learn the game, find your people and embrace the Lotus culture. Everyone's welcome.",
+     "Asian-inspired pickleball in Toronto: beginner lessons, socials and cultural events like K-pop parties and ramen round robins, with warm hospitality. Everyone's welcome.",
 next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
+      <p class="kicker hero-kicker">Asian&#8209;inspired pickleball, warm hospitality</p>
+      <hr class="rule">
       <h1 class="keep-em">Bringing people <em>together</em> through pickleball.</h1>
       <p class="lede"><span class="nowrap">Learn the game.</span> <span class="nowrap">Find your people.</span> <span class="nowrap">Embrace the Lotus culture.</span> <span class="nowrap">Everyone's welcome!</span></p>
       <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a><a class="text-link" href="/lessons/">or explore lessons</a></div>
@@ -634,6 +636,17 @@ next_up() + f'''<section class="hero">
       <p class="hero-trust">{ICON["pin"]}<span><span class="nowrap"><b>Toronto</b> &middot; Certified coach</span><span class="ht-sep"> &middot; </span><span class="ht-3 nowrap">75+ beginners taught</span></span></p>
     </div>
     {photo("home-hero", "Eleven smiling players with paddles lined up at the net during Social Play at Picktopia Racquet Sports in Scarborough", "hero-photo", eager=True, caption="Social Play at Picktopia Racquet Sports &ndash; Scarborough")}
+  </div>
+</section>
+
+<section class="why-lotus" aria-labelledby="why-lotus-h">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Why Lotus is different</p><hr class="rule"><h2 id="why-lotus-h">More than a game</h2></div>
+    <div class="why-grid">
+      <a class="why-item" href="/about/#lotus-way">{icon("heart")}<span><b>The Lotus Way</b><span>Kindness and omotenashi, Japanese&#8209;style hospitality, in every session.</span></span></a>
+      <a class="why-item" href="/events/">{icon("music")}<span><b>Culture on court</b><span>K&#8209;pop parties, ramen round robins and community celebrations.</span></span></a>
+      <a class="why-item" href="/lucky-draw/">{icon("star")}<span><b>Little moments of joy</b><span>Lucky Draw prizes, snacks and our Championship Wall.</span></span></a>
+    </div>
   </div>
 </section>
 
