@@ -624,7 +624,7 @@ page("/", "Lotus Pickleball Academy · Pickleball in Toronto",
 next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker hero-kicker">Asian&#8209;inspired pickleball, warm hospitality</p>
+      <p class="kicker hero-kicker">Warm hospitality &middot; Asian&#8209;inspired culture</p>
       <hr class="rule">
       <h1 class="keep-em">Bringing people <em>together</em> through pickleball.</h1>
       <p class="lede"><span class="nowrap">Learn the game.</span> <span class="nowrap">Find your people.</span> <span class="nowrap">Embrace the Lotus culture.</span> <span class="nowrap">Everyone's welcome!</span></p>
