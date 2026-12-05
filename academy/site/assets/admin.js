@@ -25,8 +25,8 @@
   };
   var data = { bookings: [], signups: [], enquiries: [], stats: [] }, tab = "bookings", days = 30;
   var KIND = { corporate: "Corporate", partnership: "Partnership", general: "General" };
-  var BOOK = { "first-rally": "Seed · First Rally", "clinic": "Sprout · Beginner Clinic", "road": "Bud · Road to Open Play", "private": "Private lesson", "group": "Private group", "development": "Bloom · Development",
-               "drilling": "Drilling", "social": "Social Play", "unsure": "Not sure yet" };
+  var BOOK = { "first-rally": "Seed · First Rally", "clinic": "Sprout · Beginner Clinic", "road": "Bud · Road to Open Play", "private": "Omakase · Private", "group": "Nakama · Private group", "development": "Bloom · Development",
+               "drilling": "Dojo · Drilling", "social": "Social Play", "unsure": "Not sure yet" };
   var LEVEL = { "new": "Never played", "beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced" };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }

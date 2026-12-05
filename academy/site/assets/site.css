@@ -923,3 +923,6 @@ section { padding: 56px 0; }
   .path.four li:not(:last-child)::before { content: ""; position: absolute; left: 25px; top: 52px; bottom: 0; width: 2px; height: auto; border-radius: 2px; background: var(--gold); display: block; }
   .path.four .btn { margin-top: 12px; }
 }
+
+/* Coaching, your way: Japanese name with the plain program name beside it */
+.card h3 .prog-name { display: block; margin-top: 2px; font: 600 .92rem/1.3 var(--sans); letter-spacing: 0; color: var(--ink); }
