@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "84"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "85"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -720,7 +720,7 @@ next_up() + f'''<section class="hero">
 # ================================================================= Lessons
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
- ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Road to Open Play) to get ready for public games, and Bloom (player development) to keep improving. Omakase (private lessons), Nakama (private group lessons) and Dojo (drilling sessions) work at any stage. Not sure? Send us a message and we'll recommend one."),
+ ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Road to Open Play) to get ready for public games, and Bloom (player development) to keep improving. Omakase (private lessons), Nakama (private group lessons) and Dojo (drilling sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
  ("How long is a lesson?", "First Rally and private lessons are 1 hour. The Lotus Beginner Clinic is 4 weekly 1&#8209;hour sessions, and Lotus Road to Open Play is one 2&#8209;hour session. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
@@ -733,7 +733,7 @@ LW_TEASER = f'''
 page("/lessons/", "Lessons",
      "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: First Rally, the Lotus Beginner Clinic, Road to Open Play and Bloom player development, plus Omakase private lessons, Nakama private group lessons and Dojo drilling sessions.",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
-           "Grow from seed to bloom on the Lotus path, with private coaching at any stage.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
+           "Grow from seed to bloom on the Lotus path, with private coaching along the way.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
            before_ctas=LW_TEASER, after=coach_byline()) + f'''
 <section class="path-sec" id="lessons" style="padding-top:12px">
@@ -778,7 +778,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
 </section>
 <section class="improve-sec" id="keep-improving" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">At any stage</p><hr class="rule"><h2>Coaching, your way</h2>
+    <div class="section-head"><p class="kicker">Beyond the path</p><hr class="rule"><h2>More ways to learn</h2>
       <p class="muted">One&#8209;on&#8209;one, with your own group, or focused drills.</p></div>
     <div class="grid two lesson-grid">
       {photo_card("lessons-private", "Derek and a student in Lotus shirts smiling with their paddles on an outdoor court", "private", 'Omakase <span class="prog-name">Private lessons</span>', "&ldquo;Leave it to the coach.&rdquo; One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
@@ -788,7 +788,11 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
   </div>
 </section>
 {coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True)}<section>
-  <div class="wrap">
+  <div class="wrap faq-book">
+    <div class="faq-col">
+      <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Lesson FAQ</h2></div>
+      {faq(lesson_faq)}
+    </div>
     <div class="how-book">
       <h2>How booking works</h2>
       <ol class="mini-steps">
@@ -797,12 +801,6 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
         <li><b>Show up and play.</b> Paddles provided.</li>
       </ol>
     </div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Lesson FAQ</h2></div>
-    {faq(lesson_faq)}
   </div>
 </section>
 ''' + band("Not sure where to start?", "Tell us your level and what you'd like to work on. We'll point you to the right lesson.", cta("Book a lesson", "lesson", "btn gold") + '<a class="btn ghost" href="/socials/">Or join a social</a>'),

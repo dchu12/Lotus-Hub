@@ -926,3 +926,14 @@ section { padding: 56px 0; }
 
 /* Coaching, your way: Japanese name with the plain program name beside it */
 .card h3 .prog-name { display: block; margin-top: 2px; font: 600 .92rem/1.3 var(--sans); letter-spacing: 0; color: var(--ink); }
+
+/* Lessons: FAQ with "How booking works" beside it on wide screens */
+.faq-book { display: grid; gap: 28px; }
+.faq-book .how-book { margin-top: 0; }
+@media (max-width: 999px) { .faq-book .how-book { order: -1; } }
+@media (min-width: 1000px) {
+  .faq-book { grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+  .faq-book .faq-col .faq { max-width: none; }
+  .faq-book .how-book { position: sticky; top: 96px; margin-top: 74px; }
+  .faq-book .how-book .mini-steps { grid-template-columns: 1fr; gap: 14px; }
+}
