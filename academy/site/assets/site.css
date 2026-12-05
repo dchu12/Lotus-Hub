@@ -909,3 +909,17 @@ section { padding: 56px 0; }
   .path li:not(:last-child)::after { top: 36px; }
   .improve-sec .lesson-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Lotus path icons: larger and slightly bolder so each stage reads at a glance */
+.path-ico { width: 52px; height: 52px; border: 1.5px solid var(--gold); }
+.path-ico svg { width: 32px; height: 32px; stroke-width: 1.7; }
+
+/* Phones and tablets: the path becomes a timeline, icons joined by a gold stem from Seed to Bloom */
+@media (max-width: 899px) {
+  .path.four { gap: 0; }
+  .path.four li { background: none; border: 0; border-radius: 0; padding: 4px 0 30px 70px; }
+  .path.four li:last-child { padding-bottom: 0; }
+  .path.four .path-ico { position: absolute; left: 0; top: 0; margin: 0; z-index: 1; }
+  .path.four li:not(:last-child)::before { content: ""; position: absolute; left: 25px; top: 52px; bottom: 0; width: 2px; height: auto; border-radius: 2px; background: var(--gold); display: block; }
+  .path.four .btn { margin-top: 12px; }
+}
