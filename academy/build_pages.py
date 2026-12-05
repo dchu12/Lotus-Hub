@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "81"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "82"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -33,6 +33,10 @@ ICON = {
     "first": svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/><ellipse cx="12.00" cy="7.60" rx="0.95" ry="1.2" transform="rotate(-90.0 12.00 7.60)" fill="currentColor" stroke="none"/><ellipse cx="15.81" cy="9.80" rx="0.95" ry="1.2" transform="rotate(-30.0 15.81 9.80)" fill="currentColor" stroke="none"/><ellipse cx="15.81" cy="14.20" rx="0.95" ry="1.2" transform="rotate(30.0 15.81 14.20)" fill="currentColor" stroke="none"/><ellipse cx="12.00" cy="16.40" rx="0.95" ry="1.2" transform="rotate(90.0 12.00 16.40)" fill="currentColor" stroke="none"/><ellipse cx="8.19" cy="14.20" rx="0.95" ry="1.2" transform="rotate(150.0 8.19 14.20)" fill="currentColor" stroke="none"/><ellipse cx="8.19" cy="9.80" rx="0.95" ry="1.2" transform="rotate(210.0 8.19 9.80)" fill="currentColor" stroke="none"/><ellipse cx="15.55" cy="5.85" rx="0.55" ry="1.0" transform="rotate(-60.0 15.55 5.85)" fill="currentColor" stroke="none"/><ellipse cx="19.10" cy="12.00" rx="0.55" ry="1.0" transform="rotate(0.0 19.10 12.00)" fill="currentColor" stroke="none"/><ellipse cx="15.55" cy="18.15" rx="0.55" ry="1.0" transform="rotate(60.0 15.55 18.15)" fill="currentColor" stroke="none"/><ellipse cx="8.45" cy="18.15" rx="0.55" ry="1.0" transform="rotate(120.0 8.45 18.15)" fill="currentColor" stroke="none"/><ellipse cx="4.90" cy="12.00" rx="0.55" ry="1.0" transform="rotate(180.0 4.90 12.00)" fill="currentColor" stroke="none"/><ellipse cx="8.45" cy="5.85" rx="0.55" ry="1.0" transform="rotate(240.0 8.45 5.85)" fill="currentColor" stroke="none"/>'),
     "private": svg('<circle cx="12" cy="7" r="3.2"/><path d="M5.5 20.5c.8-3.7 3.4-6 6.5-6s5.7 2.3 6.5 6"/>'),
     "group": svg('<circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="6.5" r="2.8"/><path d="M3 19c.5-2.8 2-4.5 4-4.5M21 19c-.5-2.8-2-4.5-4-4.5"/><path d="M7.5 20c.6-3.3 2.4-5.3 4.5-5.3s3.9 2 4.5 5.3"/>'),
+    "seed": svg('<path d="M12 4.5c3.6 2.6 4.6 7.2 2.8 11-.7 1.5-1.6 2.7-2.8 3.8-1.2-1.1-2.1-2.3-2.8-3.8-1.8-3.8-.8-8.4 2.8-11Z"/><path d="M12 9v8"/>'),
+    "sprout": svg('<path d="M12 20.5V12"/><path d="M12 13c-.3-3.9-3-6.3-7-6.3.2 3.9 3 6.3 7 6.3Z"/><path d="M12 11c.3-3.3 2.6-5.3 6-5.3-.2 3.3-2.6 5.3-6 5.3Z"/><path d="M7.5 20.5h9"/>'),
+    "bud": svg('<path d="M12 21v-6"/><path d="M12 15c-3 0-5-2.6-5-6.2 1.8.2 3.3 1.2 5 3.2 1.7-2 3.2-3 5-3.2 0 3.6-2 6.2-5 6.2Z"/><path d="M12 12c-1.2-2.4-1.2-5.6 0-8.5 1.2 2.9 1.2 6.1 0 8.5Z"/>'),
+    "bloom": svg('<path d="M12 18.5c-2.2-2-3.2-4.7-3.2-7.6 0-2.3 1-4.4 3.2-6.4 2.2 2 3.2 4.1 3.2 6.4 0 2.9-1 5.6-3.2 7.6Z"/><path d="M12 18.5c-3.4 0-6.5-2.1-7.6-6.2 2.3-.5 4.5.1 6.3 1.6"/><path d="M12 18.5c3.4 0 6.5-2.1 7.6-6.2-2.3-.5-4.5.1-6.3 1.6"/><path d="M4.5 21h15"/>'),
     "develop": svg('<path d="M4 20h16"/><path d="M6 20v-5M11 20v-9M16 20V6"/><path d="m14 7 2-2.5L18 7"/>'),
     "drill": svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2"/>'),
     "social": svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/>'),
@@ -716,7 +720,7 @@ next_up() + f'''<section class="hero">
 # ================================================================= Lessons
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
- ("Which lesson is right for me?", "Played once and want to keep going? The Lotus Beginner Clinic builds the fundamentals over 4 weeks, and Lotus Road to Open Play gets you ready for public games in one session. Private lessons give you one-on-one attention. Private group lessons are great for learning with your own friends, family or coworkers. Lotus Rise (our player development program) and Drilling Sessions are for players who want to keep improving. Not sure? Send us a message and we'll recommend one."),
+ ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Road to Open Play) to get ready for public games, and Bloom (player development) to keep improving. Private, private group and drilling sessions work at any stage. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
  ("How long is a lesson?", "First Rally and private lessons are 1 hour. The Lotus Beginner Clinic is 4 weekly 1&#8209;hour sessions, and Lotus Road to Open Play is one 2&#8209;hour session. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
@@ -727,48 +731,58 @@ LW_TEASER = f'''
       <figcaption>The Lotus Way &middot; <a href="/about/#lotus-way">How we coach</a></figcaption>
     </figure>'''
 page("/lessons/", "Lessons",
-     "Pickleball lessons in Toronto: a beginner path from First Rally to the Lotus Beginner Clinic and Road to Open Play, plus private, private group, Lotus Rise and drilling sessions.",
+     "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: First Rally, the Lotus Beginner Clinic, Road to Open Play and Bloom player development, plus private and drilling sessions.",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
-           "A clear path for beginners, plus private and group coaching to keep improving.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
+           "Grow from seed to bloom on the Lotus path, with private coaching at any stage.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
            before_ctas=LW_TEASER, after=coach_byline()) + f'''
 <section class="path-sec" id="lessons" style="padding-top:12px">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">New to pickleball?</p><hr class="rule"><h2>Your beginner path</h2>
-      <p class="muted">Three steps from your first rally to your first public game. Start wherever fits you.</p></div>
-    <ol class="path">
+    <div class="section-head"><p class="kicker">The Lotus path</p><hr class="rule"><h2>From seed to bloom</h2>
+      <p class="muted">Every player starts as a seed. Start wherever fits you, and grow one stage at a time.</p></div>
+    <ol class="path four">
       <li id="first-rally">
-        <p class="path-step">Step 1 &middot; Try it</p>
-        <h3>First Rally</h3>
-        <p>Never played? A relaxed first hour: learn the basics, play real games and meet other new players.</p>
+        {icon("seed", "path-ico")}
+        <p class="path-step">Stage 1 &middot; Try it</p>
+        <h3>Seed <span class="path-prog">First Rally</span></h3>
+        <p>Never played? A relaxed first hour: learn the basics and play real games.</p>
         {length("first-rally")}{price("first-rally")}
         <a class="btn sm" href="/first-rally/">Try pickleball</a>
       </li>
       <li id="beginner-clinic">
-        <p class="path-step">Step 2 &middot; Build skills</p>
-        <h3>Lotus Beginner Clinic</h3>
+        {icon("sprout", "path-ico")}
+        <p class="path-step">Stage 2 &middot; Build skills</p>
+        <h3>Sprout <span class="path-prog">Lotus Beginner Clinic</span></h3>
         <p>Four weekly small&#8209;group sessions that turn first rallies into real games.</p>
         {length("clinic")}{price("clinic")}
         <a class="btn sm" href="{CLINIC_PAGE}">See the 4 weeks</a>
       </li>
       <li id="road-to-open-play">
-        <p class="path-step">Step 3 &middot; Get game&#8209;ready</p>
-        <h3>Lotus Road to Open Play</h3>
-        <p>One coached session that gets you ready for your first public game.</p>
+        {icon("bud", "path-ico")}
+        <p class="path-step">Stage 3 &middot; Get game&#8209;ready</p>
+        <h3>Bud <span class="path-prog">Road to Open Play</span></h3>
+        <p>One coached session that gets you ready to open up at public games.</p>
         {length("road")}{price("road")}
         <a class="btn sm" href="{ROAD_PAGE}">See what you'll learn</a>
+      </li>
+      <li id="bloom">
+        {icon("bloom", "path-ico")}
+        <p class="path-step">Stage 4 &middot; Keep rising</p>
+        <h3>Bloom <span class="path-prog">Player development</span></h3>
+        <p>A week&#8209;by&#8209;week plan for technique, consistency and strategy, to reach your best.</p>
+        {length("development")}{price("development")}
+        {cta("Book Bloom", "lesson", "btn sm", "development")}
       </li>
     </ol>
   </div>
 </section>
 <section class="improve-sec" id="keep-improving" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">Already playing?</p><hr class="rule"><h2>Keep improving</h2>
-      <p class="muted">One&#8209;on&#8209;one, with your own group, or in a structured program.</p></div>
+    <div class="section-head"><p class="kicker">At any stage</p><hr class="rule"><h2>Coaching your way</h2>
+      <p class="muted">One&#8209;on&#8209;one, with your own group, or focused drills.</p></div>
     <div class="grid two lesson-grid">
       {photo_card("lessons-private", "Derek and a student in Lotus shirts smiling with their paddles on an outdoor court", "private", "Private Lessons", "One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
       {card("group", "Private Group Lessons", "A private session for your own friends, family or coworkers.", best("groups of 2&ndash;6") + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
-      {card("develop", "Lotus Rise", "Our player development program: a week&#8209;by&#8209;week plan for technique, consistency and strategy.", best("players ready for a structured plan") + price("development") + cta("Book Lotus Rise", "lesson", "btn sm", "development"))}
       {card("drill", "Drilling Sessions", "Lots of reps on one skill: dinks, drives, drops or resets.", best("sharpening a specific shot") + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
     </div>
   </div>
@@ -813,7 +827,7 @@ CLINIC_FAQ = [
 ]
 page(CLINIC_PAGE, "Lotus Beginner Clinic",
      "The Lotus Beginner Clinic: a 4-week small-group pickleball program in Toronto. Learn the serve, the kitchen, doubles movement and strategy, one week at a time.",
-head_block("Lotus Academy &middot; Beginner Clinic", "Lotus Beginner Clinic",
+head_block("Stage 2 of 4 &middot; Sprout", "Lotus Beginner Clinic",
            "A 4&#8209;week small&#8209;group program that takes you from first rallies to playing a full doubles game with confidence. Each week builds on the last, in a relaxed and supportive group.",
            ctas=cta("Book the clinic", "lesson", "btn", "clinic") + '<a class="text-link" href="#weeks">or see the 4 weeks</a>',
            after=f'<div class="clinic-facts">{length("clinic")}{price("clinic")}</div>' + coach_byline()) + f"""
@@ -863,7 +877,7 @@ ROAD_FAQ = [
 ]
 page(ROAD_PAGE, "Lotus Road to Open Play",
      "Lotus Road to Open Play: one coached 2-hour small-group session in Toronto with everything you need for your first public pickleball game.",
-head_block("Lotus Academy &middot; Road to Open Play", "Lotus Road to Open Play",
+head_block("Stage 3 of 4 &middot; Bud", "Lotus Road to Open Play",
            "Everything you need for your first public game. One coached 2&#8209;hour session in a small group, so you can walk into open play with confidence and enjoy it.",
            ctas=cta("Book your spot", "lesson", "btn", "road") + '<a class="text-link" href="#cover">or see what we\'ll cover</a>',
            after=f'<div class="clinic-facts">{length("road")}{price("road")}</div>' + coach_byline()) + f"""
@@ -1267,7 +1281,7 @@ rally_faq = [
 ]
 page("/first-rally/", "First Rally: pickleball for first-timers",
      "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real games and meet other new players.",
-head_block("First Rally · New to pickleball", "Never played? <em>Start here.</em>",
+head_block("Stage 1 of 4 &middot; Seed &middot; First Rally", "Never played? <em>Start here.</em>",
            "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games, and meet people who are starting out just like you.", "first-rally-hero", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club",
            cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', caption="First Rally at The Dill Pickleball Club") + f'''
 <section>
@@ -1556,8 +1570,8 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
 </section>''', sticky="")
 
 # ================================================================= Book a session
-BOOK_OPTIONS = [("first-rally", "First Rally (never played)"), ("clinic", "Lotus Beginner Clinic (4 weeks)"), ("road", "Lotus Road to Open Play (one session)"), ("private", "Private lesson"), ("group", "Private group lesson"),
-                ("development", "Lotus Rise (player development)"), ("drilling", "Drilling session"), ("social", "Social Play"),
+BOOK_OPTIONS = [("first-rally", "Seed: First Rally (never played)"), ("clinic", "Sprout: Lotus Beginner Clinic (4 weeks)"), ("road", "Bud: Road to Open Play (one session)"), ("development", "Bloom: player development"), ("private", "Private lesson"), ("group", "Private group lesson"),
+                ("drilling", "Drilling session"), ("social", "Social Play"),
                 ("unsure", "Not sure yet")]
 LEVELS = [("", "Choose one (optional)"), ("new", "Never played"), ("beginner", "Beginner"), ("intermediate", "Intermediate"), ]
 book_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in BOOK_OPTIONS)

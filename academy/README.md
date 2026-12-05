@@ -22,7 +22,7 @@ introduces the three customer experiences, **Learn. Play. Experience.**
 | URL | File | Division |
 |-----|------|----------|
 | `/` | `site/index.html` | Home: Learn · Play · Experience |
-| `/lessons/` | `site/lessons/index.html` | Lotus Academy: First Rally (`#first-rally`), Private, Group, Lotus Rise (player development), Drilling |
+| `/lessons/` | `site/lessons/index.html` | Lotus Academy: the Lotus path (Seed `#first-rally`, Sprout `#beginner-clinic`, Bud `#road-to-open-play`, Bloom `#bloom` = player development, booking kind `development`), plus Private, Private Group, Drilling |
 | `/socials/` | `site/socials/index.html` | Lotus Community: Social Play, Challenges, Gatherings |
 | `/events/` | `site/events/index.html` | Lotus Experiences: Purple Rally, Ramen Cup, Special Events |
 | `/corporate/` | `site/corporate/index.html` | Lotus Corporate: team building |
