@@ -875,3 +875,22 @@ section { padding: 56px 0; }
 .head-video.is-paused .vid-toggle .i-play { display: block; }
 .head-video.is-paused .vid-toggle .i-pause { display: none; }
 @media (min-width: 900px) { .head-split .head-video { max-height: 620px; max-width: 496px; justify-self: end; } }
+
+/* Home: signature line above the motto */
+.hero-kicker { margin-bottom: 8px; }
+.hero-copy .hero-kicker + .rule { margin: 0 0 18px; }
+
+/* Home: Why Lotus is different */
+.why-lotus { padding-top: 24px; }
+.why-grid { display: grid; gap: 12px; }
+.why-item { display: flex; gap: 16px; align-items: flex-start; padding: 20px; border-radius: var(--radius); background: var(--soft); border: 1px solid var(--line);
+  color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s; }
+.why-item:hover { border-color: var(--gold); transform: translateY(-2px); }
+.why-item:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.why-item .icon { margin: 0; width: 44px; height: 44px; color: var(--brand); }
+.why-item .icon svg { width: 34px; height: 34px; }
+.why-item > span { display: grid; gap: 4px; }
+.why-item b { font: 600 1.2rem/1.2 var(--serif); color: var(--ink); }
+.why-item b::after { content: " \2192"; font-family: var(--sans); font-size: .95rem; color: var(--brand); }
+.why-item > span > span { color: var(--muted); }
+@media (min-width: 860px) { .why-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } .why-item { flex-direction: column; padding: 26px; } }
