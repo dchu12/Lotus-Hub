@@ -937,3 +937,23 @@ section { padding: 56px 0; }
   .faq-book .how-book { position: sticky; top: 96px; margin-top: 74px; }
   .faq-book .how-book .mini-steps { grid-template-columns: 1fr; gap: 14px; }
 }
+
+/* Program pages: "You're here" strip for the Lotus path */
+.path-track { display: inline-grid; gap: 6px; margin-top: 18px; padding: 12px 16px; border-radius: 16px; background: var(--soft); border: 1px solid var(--line);
+  text-decoration: none; color: var(--muted); max-width: 100%; }
+.path-track:hover { border-color: var(--gold); }
+.path-track:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.pt-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .92rem; }
+.pt-step { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); }
+.pt-step svg { width: 18px; height: 18px; stroke-width: 1.7; }
+.pt-step.on { color: var(--brand); font-weight: 700; }
+.pt-sep { color: var(--gold-ink); }
+.pt-note { font-size: .86rem; font-weight: 600; color: var(--brand); }
+.pt-note::after { content: " \2192"; }
+.page-head .path-track + .coach-byline { margin-top: 14px; }
+@media (max-width: 420px) {
+  .path-track { padding: 10px 12px; }
+  .pt-steps { flex-wrap: nowrap; gap: 4px 5px; font-size: .84rem; }
+  .pt-step { gap: 3px; }
+  .pt-step svg { width: 15px; height: 15px; }
+}

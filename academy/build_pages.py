@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "86"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "87"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -658,7 +658,7 @@ next_up() + f'''<section class="hero">
   <div class="wrap split">
     {photo("home-first-rally", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club", caption="First Rally at The Dill Pickleball Club")}
     <div>
-      <p class="kicker">New to pickleball? &middot; Stage 1: Seed</p>
+      <p class="kicker">New to pickleball?</p>
       <hr class="rule">
       <h2>Start with First Rally</h2>
       <p class="muted"><b>What's pickleball?</b> Think tennis meets ping‑pong on a smaller court: easy to learn and social from day one. <a class="text-link inline-link" href="/pickleball/">Learn more about pickleball</a></p>
@@ -725,6 +725,15 @@ lesson_faq = [
  ("How long is a lesson?", "Seed (First Rally) and Omakase (Private Lessons) are 1 hour. Sprout (Beginner Clinic) is 4 weekly 1&#8209;hour sessions, and Bud (Road to Open Play) is one 2&#8209;hour session. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
+PATH_STAGES = [("seed", "Seed"), ("sprout", "Sprout"), ("bud", "Bud"), ("bloom", "Bloom")]
+def path_tracker(i):
+    """Small 'You're here' strip for a program page: the four Lotus path stages, the current one highlighted."""
+    steps = '<span class="pt-sep" aria-hidden="true">&rsaquo;</span>'.join(
+        f'<span class="pt-step{" on" if n == i else ""}">{ICON[k]}<span>{name}</span></span>' for n, (k, name) in enumerate(PATH_STAGES))
+    return (f'\n    <a class="path-track" href="/lessons/#lessons">'
+            f'<span class="pt-steps" aria-hidden="true">{steps}</span>'
+            f'<span class="pt-note">You&rsquo;re here: stage {i + 1} of the Lotus path <span class="sr-only">({PATH_STAGES[i][1]}). See the full path</span></span></a>')
+
 LW_TEASER = f'''
     <figure class="lw-quote-mini">
       <blockquote><p>&ldquo;Kindness is costless but also priceless.&rdquo;</p></blockquote>
@@ -825,10 +834,10 @@ CLINIC_FAQ = [
 ]
 page(CLINIC_PAGE, "Sprout · Beginner Clinic",
      "Sprout · Beginner Clinic: a 4-week small-group pickleball program in Toronto, stage 2 of the Lotus path. Learn the serve, the kitchen, doubles movement and strategy, one week at a time.",
-head_block("Stage 2 of 4 &middot; Sprout", "Beginner Clinic",
+head_block("Beginner Clinic &middot; 4 weeks", "Beginner Clinic",
            "A 4&#8209;week small&#8209;group program that takes you from first rallies to playing a full doubles game with confidence. Each week builds on the last, in a relaxed and supportive group.",
            ctas=cta("Book the clinic", "lesson", "btn", "clinic") + '<a class="text-link" href="#weeks">or see the 4 weeks</a>',
-           after=f'<div class="clinic-facts">{length("clinic")}{price("clinic")}</div>' + coach_byline()) + f"""
+           after=f'<div class="clinic-facts">{length("clinic")}{price("clinic")}</div>' + path_tracker(1) + coach_byline()) + f"""
 <section id="weeks" style="padding-top:12px">
   <div class="wrap">
     <div class="section-head"><p class="kicker">The program</p><hr class="rule"><h2>What you'll learn, week by week</h2></div>
@@ -875,10 +884,10 @@ ROAD_FAQ = [
 ]
 page(ROAD_PAGE, "Bud · Road to Open Play",
      "Bud · Road to Open Play: one coached 2-hour small-group session in Toronto with everything you need for your first public pickleball game.",
-head_block("Stage 3 of 4 &middot; Bud", "Road to Open Play",
+head_block("Road to Open Play &middot; Get game&#8209;ready", "Road to Open Play",
            "Everything you need for your first public game. One coached 2&#8209;hour session in a small group, so you can walk into open play with confidence and enjoy it.",
            ctas=cta("Book your spot", "lesson", "btn", "road") + '<a class="text-link" href="#cover">or see what we\'ll cover</a>',
-           after=f'<div class="clinic-facts">{length("road")}{price("road")}</div>' + coach_byline()) + f"""
+           after=f'<div class="clinic-facts">{length("road")}{price("road")}</div>' + path_tracker(2) + coach_byline()) + f"""
 <section id="cover" style="padding-top:12px">
   <div class="wrap">
     <div class="section-head"><p class="kicker">The session</p><hr class="rule"><h2>What we'll cover</h2></div>
@@ -1279,9 +1288,9 @@ rally_faq = [
 ]
 page("/first-rally/", "First Rally: pickleball for first-timers",
      "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real games and meet other new players.",
-head_block("Stage 1 of 4 &middot; Seed", "Never played? <em>Start here.</em>",
+head_block("First Rally &middot; New to pickleball", "Never played? <em>Start here.</em>",
            "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games, and meet people who are starting out just like you.", "first-rally-hero", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club",
-           cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', caption="First Rally at The Dill Pickleball Club") + f'''
+           cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', caption="First Rally at The Dill Pickleball Club", after=path_tracker(0)) + f'''
 <section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">How it works</p><hr class="rule"><h2>What to expect at First Rally</h2></div>
