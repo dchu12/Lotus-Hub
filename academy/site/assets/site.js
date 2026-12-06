@@ -72,10 +72,9 @@
     var g = document.createElement("div");
     g.id = "lotus-gate";
     g.innerHTML = '<div class="gate-card">' +
-      '<img src="/assets/logo-160.webp" alt="" width="160" height="124">' +
-      '<p class="kicker">Lotus Pickleball Academy</p>' +
+      '<img class="gate-art" src="/assets/gate-danny.webp?v=1" alt="Lotus Pickleball Academy: Durian Danny in a hard hat and safety vest, giving a thumbs up beside an Under Construction sign" width="720" height="788">' +
       '<h1>Coming soon</h1>' +
-      '<p class="gate-text">Our new website is in preview. Enter the password to take a look.</p>' +
+      '<p class="gate-text">We&rsquo;re putting the finishing touches on our new website. Enter the password to take a peek.</p>' +
       '<form class="gate-form" novalidate><label class="field">Password<input type="password" name="pw" autocomplete="current-password" required></label>' +
       '<button class="btn" type="submit">Enter</button><p class="form-status" role="status" aria-live="polite"></p></form>' +
       '<p class="gate-ig">Follow along on <a href="https://www.instagram.com/lotuspickleballacademy_to/">Instagram</a></p></div>';
