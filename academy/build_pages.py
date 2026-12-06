@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "90"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "91"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -363,11 +363,24 @@ def next_up():
             f'<a class="nu-link" href="{n["href"]}">{n.get("cta", "Learn more")}</a></div></div>')
 # Testimonials for Home and First Rally; the section appears once there's at least one.
 #   {"quote": "Came to First Rally knowing nobody, now I play every week.", "name": "Mia", "detail": "Started in 2026"}
-TESTIMONIALS = []
-def testimonials(title="What players say"):
-    if not TESTIMONIALS:
+#   "stars": 5 (optional) shows a star rating; "featured": True also shows it under the First Rally photo on Home.
+TESTIMONIALS = [
+    {"quote": "Derek was awesome! He&rsquo;s super patient and really takes the time to listen. He&rsquo;s pretty funny too, especially with his jokes about durian and lumpia! Had a lot of fun at my First Rally session!",
+     "name": "Kiran", "detail": "First Rally participant", "stars": 5, "featured": True},
+]
+def stars(n):
+    return f'<p class="stars" aria-label="{n} out of 5 stars">' + "&#9733;" * n + "</p>" if n else ""
+def quote_html(t, cls="quote"):
+    return (f'<figure class="{cls}">{stars(t.get("stars"))}<blockquote>&ldquo;{t["quote"]}&rdquo;</blockquote>'
+            f'<figcaption><b>{t["name"]}</b>{(" &middot; " + t["detail"]) if t.get("detail") else ""}</figcaption></figure>')
+def featured_quote():
+    t = next((t for t in TESTIMONIALS if t.get("featured")), None)
+    return quote_html(t, "quote featured-quote") if t else ""
+def testimonials(title="What players say", skip_featured=False):
+    shown = [t for t in TESTIMONIALS if not (skip_featured and t.get("featured"))]
+    if not shown:
         return ""
-    items = "".join(f'<figure class="quote"><blockquote>{t["quote"]}</blockquote><figcaption><b>{t["name"]}</b>{(" · " + t["detail"]) if t.get("detail") else ""}</figcaption></figure>' for t in TESTIMONIALS)
+    items = "".join(quote_html(t) for t in shown)
     return f'''<section class="testimonials">
   <div class="wrap">
     <div class="section-head"><p class="kicker">In their words</p><hr class="rule"><h2>{title}</h2></div>
@@ -656,7 +669,10 @@ next_up() + f'''<section class="hero">
 
 <section class="newbie">
   <div class="wrap split">
-    {photo("home-first-rally", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club", caption="First Rally at The Dill Pickleball Club")}
+    <div class="newbie-media">
+      {photo("home-first-rally", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club", caption="First Rally at The Dill Pickleball Club")}
+      {featured_quote()}
+    </div>
     <div>
       <p class="kicker">New to pickleball?</p>
       <hr class="rule">
@@ -707,7 +723,7 @@ next_up() + f'''<section class="hero">
 
 {moments()}
 
-{testimonials()}<section class="orgs-row">
+{testimonials(skip_featured=True)}<section class="orgs-row">
   <div class="wrap">
     <p class="kicker">For organizations</p>
     <div class="org-links">
