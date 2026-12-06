@@ -648,8 +648,8 @@ next_up() + f'''<section class="hero">
     <div class="section-head"><p class="kicker">Why Lotus is different</p><hr class="rule"><h2 id="why-lotus-h">More than a game</h2></div>
     <div class="why-grid">
       <a class="why-item" href="/about/#lotus-way">{icon("heart")}<span><b>The Lotus Way</b><span>Kindness and omotenashi, Japanese&#8209;style hospitality, in every session.</span></span></a>
-      <a class="why-item" href="/events/">{icon("music")}<span><b>Culture on court</b><span>K&#8209;pop parties, ramen round robins and community celebrations.</span></span></a>
-      <a class="why-item" href="/lucky-draw/">{icon("star")}<span><b>Little moments of joy</b><span>Lucky Draw prizes, snacks and our Championship Wall.</span></span></a>
+      <a class="why-item" href="/events/">{icon("music")}<span><b>Culture on and off court</b><span>K&#8209;pop parties, karaoke, Ramen Cup, picnic demonstrations, Korean muscat grapes, curry puffs and chrysanthemum tea.</span></span></a>
+      <a class="why-item" href="/lucky-draw/">{icon("star")}<span><b>Little moments of joy</b><span>Lucky Draw prizes, Asian&#8209;inspired snacks and our Championship Wall.</span></span></a>
     </div>
   </div>
 </section>
