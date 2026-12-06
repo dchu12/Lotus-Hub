@@ -630,7 +630,7 @@ next_up() + f'''<section class="hero">
     <div class="hero-copy">
       <p class="kicker hero-kicker">Warm hospitality &middot; Asian&#8209;inspired culture</p>
       <hr class="rule">
-      <h1 class="keep-em">Your pickleball journey <span class="nowrap"><em>starts here</em>.</span></h1>
+      <h1 class="keep-em">Your <em>pickleball</em> journey <span class="nowrap">starts here.</span></h1>
       <p class="lede">Welcome to Lotus. Learn the game, find your people and embrace the Lotus Way. Everyone's welcome!</p>
       <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a><a class="text-link" href="/lessons/">or explore lessons</a></div>
       <ul class="reassure">
