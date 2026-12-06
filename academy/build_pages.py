@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "89"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "90"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -662,12 +662,14 @@ next_up() + f'''<section class="hero">
       <hr class="rule">
       <h2>Start with First Rally</h2>
       <p class="muted"><b>What's pickleball?</b> Think tennis meets ping‑pong on a smaller court: easy to learn and social from day one. <a class="text-link inline-link" href="/pickleball/">Learn more about pickleball</a></p>
-      <ol class="mini-steps">
-        <li><b>Book your spot.</b> Pick a session that suits you.</li>
-        <li><b>Learn the basics.</b> Grip, serve, scoring and the "kitchen".</li>
-        <li><b>Play real games</b> with other beginners.</li>
+      <p class="mini-path-label">Your Lotus path</p>
+      <ol class="mini-path">
+        <li class="on"><a href="/first-rally/">{icon("seed", "mp-ico")}<span><b>Seed</b> &middot; First Rally</span><span class="mp-tag">You start here</span></a></li>
+        <li><a href="{CLINIC_PAGE}">{icon("sprout", "mp-ico")}<span><b>Sprout</b> &middot; Beginner Clinic</span></a></li>
+        <li><a href="{ROAD_PAGE}">{icon("bud", "mp-ico")}<span><b>Bud</b> &middot; Road to Open Play</span></a></li>
+        <li><a href="/lessons/#bloom">{icon("bloom", "mp-ico")}<span><b>Bloom</b> &middot; Player Development</span></a></li>
       </ol>
-      <div class="ctas"><a class="btn" href="/first-rally/">See how First Rally works</a></div>
+      <div class="ctas"><a class="btn" href="/first-rally/">See how First Rally works</a><a class="text-link" href="/lessons/#lessons">See the full Lotus path</a></div>
     </div>
   </div>
 </section>
