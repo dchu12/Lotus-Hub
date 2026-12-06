@@ -387,8 +387,8 @@ COACHES = [
      "byline": "Certified coach &middot; 100+ beginners taught",
      "highlights": ["Introduced and taught 100+ brand&#8209;new beginner students how to play pickleball",
                     "Pickleball Canada NCCP Instructor 1: Instructing Beginners"],
-     "short": "Derek loves pickleball and cares deeply about his students. His goal: help every beginner feel confident joining open play on their own, even against the hardest hitters.",
-     "bio": "Derek lives and breathes pickleball, and nothing makes him happier than seeing his students improve and succeed. His goal is simple: help brand&#8209;new players feel confident joining open play on their own, and even hold their ground against the hardest hitters, the &ldquo;bangers&rdquo;. Expect relaxed, encouraging lessons, simple tips you can use right away and lots of rallies."},
+     "short": "Derek is very passionate about pickleball and cares deeply about his students improving. His goal: help every beginner feel confident joining open play on their own, even against the hardest hitters.",
+     "bio": "Derek is very passionate about pickleball and cares deeply about his students improving. His goal is simple: help brand&#8209;new players feel confident joining open play on their own, and even hold their ground against the hardest hitters, the &ldquo;bangers&rdquo;. Expect relaxed, encouraging lessons, simple tips you can use right away and lots of rallies."},
 ]
 def coach_feature(c, button="", short=False):
     second = photo(c["slot2"], c["alt2"], "coach-photo-2") if c.get("slot2") and has_photo(c["slot2"]) else ""
