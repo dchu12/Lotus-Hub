@@ -72,5 +72,5 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `corporate-hero` | Corporate, top | A team of colleagues playing and laughing together. | 4:3 |
 | `partnerships-hero` | Partnerships, top | A branded or co-hosted moment at a partner event. | 4:3 |
 | `community-crown-booth` | Partnerships, Where you'll find Lotus | The Lotus booth at The Crown (Apex Series). Landscape (4:3). | 4:3 |
-| `about-story` | About, top | The founder or team on court; the face of Lotus. | 4:3 |
+| `about-story` | About, top | A group shot that shows the Lotus community. Landscape (4:3). | 4:3 |
 | `about-characters` | About, Meet the crew | Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9). | 16:9 |

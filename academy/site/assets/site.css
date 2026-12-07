@@ -1052,3 +1052,5 @@ section { padding: 56px 0; }
 .mini-path a { flex-wrap: nowrap; }
 .mini-path .mp-tag { display: inline-block; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
 .testimonials .grid.one { max-width: 640px; }
+/* About heading: on phones, slightly smaller so it reads "Bringing people / together through / pickleball." */
+@media (max-width: 520px) { .page-head h1.keep-em { font-size: clamp(1.9rem, 8.6vw, 2.25rem); text-wrap: wrap; } }
