@@ -1236,7 +1236,7 @@ head_block("Lotus for Teams &middot; Team building", "Bring your team <em>togeth
 #   {"role": "Booth vendor", "event": "...", "host": "...", "text": "..."}
 COMMUNITY = [
     {"role": "Booth vendor", "event": "The Crown &middot; Apex Series", "host": "Apex Pickleball Club tournament, GTA",
-     "slot": "community-crown-booth", "alt": "The Lotus Pickleball Academy booth at The Crown, with a branded tablecloth, Lucky Draw board and treats",
+     "slot": "community-crown-booth", "alt": "The Lotus Pickleball Academy booth: a branded tablecloth, a Purple Rally K-pop board with the Lucky Draw prizes and photos, and Korean snacks and drinks",
      "text": "We brought a Lotus booth to the tournament, with our Lucky Draw, treats for players and easy ways to connect with the community."},
 ]
 def community_section():
