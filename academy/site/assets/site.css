@@ -1165,3 +1165,4 @@ section { padding: 56px 0; }
 @media (min-width: 900px) { .hero { padding-top: 28px; } }
 .hero .kicker.hero-kicker { margin-bottom: 12px; }
 @media (min-width: 900px) { .hero-grid { align-items: start; } }
+@media (min-width: 760px) { .gallery.n4 { grid-template-columns: repeat(4, 1fr); } }

@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "112"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "113"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -95,6 +95,9 @@ SHOTS = {
     "socials-1": ("Socials, Moments", "A group shot with Lotus shirts or the flag. Landscape (16:9).", "16/9"),
     "socials-2": ("Socials, Moments", "Everyone together after a social. Landscape (16:9).", "16/9"),
     "socials-3": ("Socials, Moments", "Friends between games. Landscape (16:9).", "16/9"),
+    "socials-4": ("Socials, Moments", "A night selfie after games. Landscape (16:9).", "16/9"),
+    "socials-5": ("Socials, Moments", "A group under the lights. Landscape (16:9).", "16/9"),
+    "socials-6": ("Socials, Moments", "Friends at an indoor social. Landscape (16:9).", "16/9"),
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
     "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally group shot under the purple balloon arch. Landscape.", "16/9"),
     "purple-rally-1": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
@@ -191,10 +194,8 @@ def has_photo(slot):
 MOMENT_ALTS = {
     1: "Four players laughing at a night drill session, with practice balls all over the court",
     2: "Two players with paddles sitting on a winners' podium in front of a colourful mural",
-    3: "A night selfie of smiling players with their paddles after a game",
     4: "Eight players with paddles lined up on an outdoor court at dusk",
     5: "Derek and a smiling player in Lotus shirts holding paddles on an outdoor court",
-    6: "Smiling players with paddles posing together on an outdoor court at night",
 }
 # Home "Life at Lotus" gallery: shows the moment photos that exist, once there are at least 3.
 def moments():
@@ -209,7 +210,7 @@ def moments():
       <h2>Life at Lotus</h2>
       <p class="muted">Rallies, high-fives and new friends. See more on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
-    <div class="gallery">
+    <div class="gallery n{len(have)}">
       {"".join(photo(f"home-moment-{n}", MOMENT_ALTS.get(n, "A moment from a Lotus session")) for n in have)}
     </div>
   </div>
@@ -1021,6 +1022,9 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
       {photo("socials-1", "Five players behind the net holding up Lotus Pickleball Academy shirts and a big Lotus flag")}
       {photo("socials-2", "Eleven smiling players with their paddles after a Lotus social, beside a table of snacks and water bottles")}
       {photo("socials-3", "Four friends grinning for a selfie between games at a Lotus social, one making a peace sign")}
+      {photo("socials-4", "A night selfie of six smiling players with their paddles on an outdoor court, one making a peace sign")}
+      {photo("socials-5", "Nine players with paddles smiling together on an outdoor court under the night lights")}
+      {photo("socials-6", "Four friends smiling for a selfie at an indoor pickleball club, one holding up a paddle")}
     </div>
   </div>
 </section>
