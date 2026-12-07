@@ -787,7 +787,7 @@ LW_TEASER = f'''
     </figure>'''
 page("/lessons/", "Lessons",
      "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: Seed (First Rally), Sprout (Beginner Clinic), Bud (Prepare for Open Play), Bloom (Ready for Open Play) and Grow (Player Development), plus Omakase private lessons, Nakama private group lessons and Dojo drilling sessions.",
-head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
+head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
            "Grow from seed to bloom on the Lotus path, with private coaching along the way.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
            after=coach_byline()) + f'''
@@ -1001,7 +1001,7 @@ def reel_link(href, label):
             f'<span><b>{label}</b><span>{ICON["instagram"]}Opens on Instagram</span></span></a>')
 page("/socials/", "Socials",
      "Social Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
-head_block("Lotus Community · Play &amp; connect", "Come for the game, <em>stay for the people</em>",
+head_block("Play with Lotus Community", "Come for the game, <em>stay for the people</em>",
            "Friendly games, new friends and a place to belong, whatever your level.", "socials-hero", "Six smiling players tapping paddles together over the net at a Lotus social") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
@@ -1030,7 +1030,7 @@ head_block("Lotus Community · Play &amp; connect", "Come for the game, <em>stay
 # ================================================================= Events
 page("/events/", "Lotus Events & Experiences",
      "Lotus Experiences: Purple Rally, Ramen Cup and more. Signature Toronto pickleball events that mix sport, music, food and culture.",
-next_up() + head_block("Experience &middot; Celebrate with us", "Lotus Events &amp; Experiences",
+next_up() + head_block("Experience with Lotus Events", "Lotus Events &amp; Experiences",
            "Our signature events combine pickleball with culture, music, food and entertainment. Bring friends who've never played, because everyone's welcome.", "events-hero", "A big group of smiling players with paddles and a pickle mascot at a Lotus night event") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
