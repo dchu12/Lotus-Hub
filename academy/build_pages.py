@@ -1631,6 +1631,30 @@ PHRASES = [
      "alt": "Durian Danny, the Lotus mascot, on a golden dragon throne in red royal robes and sunglasses, raising a paddle beside a banner that reads King of the Dink",
      "card": "phrase-2026-12-dink-card",
      "tag": "Durian Danny, King of the Dink"},
+    {"id": "2026-11", "month": "November 2026", "phrase": "Reset",
+     "desc": "Regain your control, refocus, and give yourself another chance.",
+     "more": "On court, a reset is a soft shot that takes the speed out of a fast rally, usually dropping the ball low into the kitchen so you can get back into position. "
+             "Off court it's the same idea: pause, breathe and start the next point fresh.",
+     "img": "phrase-reset",
+     "alt": "Split illustration: a stressed Durian Danny at a laptop surrounded by flames and sticky notes reading Work, Expectations and Overthinking, a big red Reset button, then a calm Danny sipping tea under red maple leaves",
+     "card": "phrase-reset-card",
+     "tag": "Durian Danny hits reset"},
+    {"id": "2026-10", "month": "October 2026", "phrase": "Flow State",
+     "desc": "When your brain activates auto-pilot mode on the pickleball court.",
+     "more": "Flow state is when you're so absorbed in the rally that you stop overthinking: your feet move, your shots land and the game feels easy. "
+             "It comes from lots of practice and a calm, focused mind.",
+     "img": "phrase-flow-state",
+     "alt": "Lumpia Lou in a red hoodie and headband, asleep with feet up in a self-driving car showing Auto Pilot Mode On, passing a highway sign that reads Keep Calm and Dink On",
+     "card": "phrase-flow-state-card",
+     "tag": "Lumpia Lou on auto-pilot"},
+    {"id": "2026-09", "month": "September 2026", "phrase": "Kitchen",
+     "desc": "Where things get heated, and someone's always cooking.",
+     "more": "The kitchen is the non-volley zone: the 7-foot area on each side of the net. You can step into it any time, "
+             "but you can't volley (hit the ball before it bounces) while you're standing in it. It's where the soft dinks and fast hand battles happen.",
+     "img": "phrase-kitchen",
+     "alt": "Durian Danny in a chef's hat and whites, stirring a steaming pot of Malaysian laksa with prawns and noodles beside a chalkboard listing the day's special",
+     "card": "phrase-kitchen-card",
+     "tag": "Chef Durian Danny cooks up laksa"},
 ]
 
 def phrase_img(slot, alt, eager=False):
@@ -1681,6 +1705,7 @@ def phrase_past(p):
       <h3>{p["phrase"]}</h3>
       <p>{p["desc"]}</p>
       {f'<details><summary>Read more</summary><p class="muted">{p["more"]}</p></details>' if p.get("more") else ""}
+      {f'<a class="potm-card-mini" href="/assets/photos/{p["card"]}.webp" target="_blank" rel="noopener">Phrase card<span class="sr-only"> for {p["phrase"]} (opens the image)</span></a>' if p.get("card") else ""}
     </article>'''
 
 past = PHRASES[1:]
