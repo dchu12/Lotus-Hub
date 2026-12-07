@@ -1016,8 +1016,9 @@ def ev_recap(theme, name, reel, kicker="The recap", title=None, text=None):
 </section>
 """
 
-def ev_gallery(theme, prefix, title, n=6, alt="A moment from a Lotus event"):
-    tiles = "".join(photo(f"{prefix}-{i}", EVENT_ALTS.get(f"{prefix}-{i}", alt)) for i in range(1, n + 1))
+def ev_gallery(theme, prefix, title, n=6, alt="A moment from a Lotus event", order=None):
+    """order: the photo numbers in the order to show them, e.g. [2, 4, 3, 5, 6, 1]."""
+    tiles = "".join(photo(f"{prefix}-{i}", EVENT_ALTS.get(f"{prefix}-{i}", alt)) for i in (order or range(1, n + 1)))
     return f"""<section class="ev-photos ev-{theme}" id="photos">
   <div class="wrap">
     <div class="section-head"><p class="kicker">Photos</p><hr class="rule"><h2>{title}</h2>
@@ -1124,7 +1125,8 @@ head_block("Lotus Experiences &middot; Special Events", "Special Events",
 </section>
 """
 + ev_recap("gold", "First Rally", SPECIAL_REEL, kicker="Malaysians in Toronto &middot; Recap", title="Watch the recap")
-+ ev_gallery("gold", "special-malaysia", "Malaysians in Toronto First Rally moments", alt="A moment from the Malaysians in Toronto Community First Rally")
++ ev_gallery("gold", "special-malaysia", "Malaysians in Toronto First Rally moments", alt="A moment from the Malaysians in Toronto Community First Rally",
+             order=[2, 4, 3, 5, 6, 1])  # coaching, then action, then the toddler and the group shot
 + ev_links([("partner", "Bring Lotus to your community", "Want a First Rally or special event for your group? Let's plan it together.", "/partnerships/", "Partner with Lotus"), MORE_EVENTS])
 + signup_form("events", "Be first to know", "Get an email when new special events are announced.", ("events",)),
      forms=True, seo_title="Special Events · Lotus Pickleball Academy")
