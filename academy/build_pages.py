@@ -16,18 +16,19 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "107"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "108"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
 PLAY_LINKS = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
 ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 # Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
-NAV_HINTS = {"/about/": "Our story &amp; coaches", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", "/lessons/": "From First Rally to Grow", "/socials/": "Socials &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
-NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/"}
+PHRASE_PAGE = "/phrase-of-the-month/"
+NAV_HINTS = {"/about/": "Our story &amp; coaches", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/lessons/": "From First Rally to Grow", "/socials/": "Socials &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
+NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/", PHRASE_PAGE}
 # Phone menu: a group heading shown before an item, and different link text on phones.
 # "Learn" opens a dropdown on desktop and is a small heading in the phone menu.
-NAV_DROP = ("/lessons/", "Learn", [("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons &amp; the Lotus path")])
+NAV_DROP = ("/lessons/", "Learn", [("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons &amp; the Lotus path"), (PHRASE_PAGE, "Phrase of the Month")])
 
 # Gold line-art icons (24×24, stroke = currentColor)
 def svg(paths):
@@ -635,7 +636,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
       <div class="foot-links">
         <div>
           <h2>Learn&nbsp;· Play&nbsp;· Experience</h2>
-          <ul>{foot(PLAY_LINKS)}<li><a href="/pickleball/">What is pickleball?</a></li><li><a href="/first-rally/">First Rally</a></li><li><a href="/book/">Book a session</a></li></ul>
+          <ul>{foot(PLAY_LINKS)}<li><a href="/pickleball/">What is pickleball?</a></li><li><a href="{PHRASE_PAGE}">Phrase of the Month</a></li><li><a href="/first-rally/">First Rally</a></li><li><a href="/book/">Book a session</a></li></ul>
         </div>
         <div>
           <h2>About</h2>
@@ -1617,11 +1618,98 @@ def yt_embed(vid, label, by=""):
             f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async">'
             f'<span class="yt-btn">{PLAY_SVG}</span><span class="sr-only">Play video: {label}</span></a></div>'
             f'<p class="yt-note">{"Video by " + by + " &middot; " if by else ""}Plays on YouTube</p>')
+# ================================================================= Phrase of the Month
+# Newest first: add each new month at the TOP and the previous one moves into "Past phrases".
+# Images go in site/assets/photos/ as phrase-YYYY-MM-<word>.webp (illustration, square)
+# and phrase-YYYY-MM-<word>-card.webp (the phrase card, square). "card" is optional.
+PHRASES = [
+    {"id": "2026-12", "month": "December 2026", "phrase": "Dink",
+     "desc": "A soft shot that rewards patience, touch, and control.",
+     "more": "A dink is a gentle shot, usually hit from near the net, that drops into the kitchen (the no‑volley zone) on the other side. "
+             "It's hard to attack, so dink rallies become a test of patience: keep it low, stay calm, and wait for the right ball.",
+     "img": "phrase-2026-12-dink",
+     "alt": "Durian Danny, the Lotus mascot, on a golden dragon throne in red royal robes and sunglasses, raising a paddle beside a banner that reads King of the Dink",
+     "card": "phrase-2026-12-dink-card",
+     "tag": "Durian Danny, King of the Dink"},
+]
+
+def phrase_img(slot, alt, eager=False):
+    for ext in ("webp", "jpg", "jpeg", "png"):
+        f = os.path.join(PHOTO_DIR, f"{slot}.{ext}")
+        if os.path.exists(f):
+            ver = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
+            load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+            return f'<img src="/assets/photos/{slot}.{ext}?v={ver}" alt="{alt}" width="1254" height="1254" {load} decoding="async">'
+    return '<span class="potm-ph" aria-hidden="true"></span>'
+
+def phrase_teaser():
+    """Small 'this month' card linking to the Phrase of the Month page."""
+    if not PHRASES:
+        return ""
+    p = PHRASES[0]
+    return f'''<a class="potm-teaser" href="{PHRASE_PAGE}">
+      <span class="potm-teaser-img">{phrase_img(p["img"], "")}</span>
+      <span class="potm-teaser-t"><span class="potm-kicker">Phrase of the Month &middot; {p["month"]}</span>
+        <b>{p["phrase"]}</b><span>{p["desc"]}</span><span class="text-link">See all phrases</span></span>
+    </a>'''
+
 def pickleball_video():
     if not PICKLEBALL_VIDEO:
         return ""
     return (f'<div class="yt-lead"><p><b>New here?</b> Learn the basics in 5 minutes.</p>'
             f'{yt_embed(PICKLEBALL_VIDEO, PICKLEBALL_VIDEO_TITLE, PICKLEBALL_VIDEO_BY)}</div>')
+def phrase_feature(p):
+    card = ""
+    if p.get("card"):
+        card = (f'<a class="potm-card-link" href="/assets/photos/{p["card"]}.webp" target="_blank" rel="noopener">'
+                f'{phrase_img(p["card"], "")}<span>See the phrase card<span class="sr-only"> for {p["phrase"]} (opens the image)</span></span></a>')
+    return f'''<article class="potm-feature" id="{p["id"]}">
+      <figure class="potm-art">{phrase_img(p["img"], p["alt"], eager=True)}<figcaption>{p.get("tag", "")}</figcaption></figure>
+      <div class="potm-text">
+        <p class="potm-kicker">This month &middot; {p["month"]}</p>
+        <h2 class="potm-word">{p["phrase"]}</h2>
+        <p class="potm-desc">{p["desc"]}</p>
+        {f'<p class="muted">{p["more"]}</p>' if p.get("more") else ""}
+        {card}
+      </div>
+    </article>'''
+
+def phrase_past(p):
+    return f'''<article class="potm-past" id="{p["id"]}">
+      <figure class="potm-thumb">{phrase_img(p["img"], p["alt"])}</figure>
+      <p class="potm-kicker">{p["month"]}</p>
+      <h3>{p["phrase"]}</h3>
+      <p>{p["desc"]}</p>
+      {f'<details><summary>Read more</summary><p class="muted">{p["more"]}</p></details>' if p.get("more") else ""}
+    </article>'''
+
+past = PHRASES[1:]
+past_html = (f'<div class="grid three potm-grid">{"".join(phrase_past(p) for p in past)}</div>' if past else
+    f'<p class="potm-empty">This is our very first phrase! Each month, the previous phrase moves down here so you can look back on them all. '
+    f'New phrases are posted on <a href="{IG}" target="_blank" rel="noopener">Instagram</a> first.</p>')
+PHRASE_LD = {"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "Lotus Phrase of the Month",
+             "url": SITE + PHRASE_PAGE,
+             "hasDefinedTerm": [{"@type": "DefinedTerm", "name": p["phrase"], "description": p["desc"]} for p in PHRASES]}
+
+page(PHRASE_PAGE, "Phrase of the Month",
+     "One pickleball word a month, explained simply and brought to life by Durian Danny. Look back at every past Lotus Phrase of the Month.",
+head_block("Learn &middot; Phrase of the Month", "Phrase of the <em>Month</em>",
+           "One pickleball word a month, explained simply and brought to life by Durian Danny. Learn the lingo one phrase at a time.") + f"""
+<section style="padding-top:12px">
+  <div class="wrap">
+    {phrase_feature(PHRASES[0])}
+  </div>
+</section>
+<section class="potm-archive">
+  <div class="wrap">
+    <h2>Past phrases</h2>
+    {past_html}
+  </div>
+</section>
+""" + band("Hear the words on court", "The fastest way to learn the lingo is to play. First Rally is a relaxed first session for complete beginners. Paddles provided.",
+           '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/pickleball/">Pickleball 101</a>'),
+     ld(PHRASE_LD))
+
 page("/pickleball/", "What is pickleball?",
      "New to pickleball? Learn what it is, how the court and the kitchen work, how to serve and score, and what you need to start playing in Toronto.",
 head_block("Pickleball 101", "What is <em>pickleball</em>?",
@@ -1631,6 +1719,7 @@ head_block("Pickleball 101", "What is <em>pickleball</em>?",
   <div class="wrap">
     <h2 class="sr-only">Pickleball questions</h2>
     {faq(PICKLEBALL_FAQ)}
+    {phrase_teaser()}
   </div>
 </section>
 """ + band("Ready to try it?", "The best way to learn is to play. First Rally is a relaxed, beginner-friendly first session. Paddles provided.",
@@ -1730,7 +1819,7 @@ open(os.path.join(os.path.dirname(ROOT), "PHOTOS.md"), "w").write(
     "Style: warm natural light, real candid moments (laughing, high-fives, first serves), a mix of ages\n"
     "and backgrounds, edited with the same warm look. Leave some empty space in the wide shots.\n\n"
     "| Slot | Where | What to shoot | Shape |\n|---|---|---|---|\n" + shot_rows)
-PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", CLINIC_PAGE, ROAD_PAGE, "/socials/", "/events/", PURPLE_PAGE, RAMEN_PAGE, SPECIAL_PAGE, "/lucky-draw/", "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
+PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", CLINIC_PAGE, ROAD_PAGE, "/socials/", "/events/", PURPLE_PAGE, RAMEN_PAGE, SPECIAL_PAGE, "/lucky-draw/", PHRASE_PAGE, "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(
