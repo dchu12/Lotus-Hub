@@ -180,9 +180,9 @@ empty list) simply isn't shown, so the site never says "coming soon".
   linking to the profile (`#coach`).
 - **`DURATIONS`**: session lengths shown with a clock on Lessons, e.g.
   `"private": "1 hour"`; `None` hides it.
-- **Program names** (use these everywhere): Seed · First Rally, Sprout · Beginner Clinic, Bud · Road to Open Play, Bloom · Ready for Open Play, Grow · Player Development, Omakase · Private Lessons, Nakama · Private Group Lessons, Dojo · Drilling Sessions. In running text: "Sprout (Beginner Clinic)".
+- **Program names** (use these everywhere): Seed · First Rally, Sprout · Beginner Clinic, Bud · Prepare for Open Play, Bloom · Ready for Open Play, Grow · Player Development, Omakase · Private Lessons, Nakama · Private Group Lessons, Dojo · Drilling Sessions. In running text: "Sprout (Beginner Clinic)".
 - **Sprout · Beginner Clinic** (`/lessons/beginner-clinic/`): weeks in `CLINIC_WEEKS`, questions in `CLINIC_FAQ`, price in `PRICES["clinic"]`, length in `DURATIONS["clinic"]`. Bookings use kind `clinic` (allowed in `firestore.rules`, labelled in admin).
-- **Bud · Road to Open Play** (`/lessons/road-to-open-play/`): topics in `ROAD_TOPICS`, outcomes in `ROAD_OUTCOMES`, questions in `ROAD_FAQ`, price `PRICES["road"]`. Booking kind `road`.
+- **Bud · Prepare for Open Play** (`/lessons/road-to-open-play/`): topics in `ROAD_TOPICS`, outcomes in `ROAD_OUTCOMES`, questions in `ROAD_FAQ`, price `PRICES["road"]`. Booking kind `road`.
 - **Testimonials**: `TESTIMONIALS` in `build_pages.py` (`stars`, `featured`). The featured one shows under the First Rally photo on Home; all show on First Rally ("What first-timers say"); the Home section lists the non-featured ones.
 - **Pickleball 101 video**: `PICKLEBALL_VIDEO` (a YouTube ID; None hides it). Click-to-play: only the preview image loads from YouTube until play is pressed, then the privacy-enhanced (youtube-nocookie) player.
 - **WhatsApp community**: `WA` in `build_pages.py` (shown on Socials, Contact, First Rally, Links and the footer). The header has an Instagram button (`IG`) beside the menu.
