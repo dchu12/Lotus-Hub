@@ -21,9 +21,9 @@ V = "103"  # bump after changing site.css or site.js so browsers fetch the new f
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
 PLAY_LINKS = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
-ORGS = [("/corporate/", "Team building"), ("/partnerships/", "Partnerships")]
+ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 # Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
-NAV_HINTS = {"/lessons/": "Lessons &amp; the Lotus path", "/socials/": "Socials &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
+NAV_HINTS = {"/corporate/": "Team building &amp; company events", "/lessons/": "Lessons &amp; the Lotus path", "/socials/": "Socials &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
 NAV_SUB = {"/lucky-draw/"}
 
 # Gold line-art icons (24×24, stroke = currentColor)
@@ -491,7 +491,7 @@ def enquiry_form(kind, title, text, fields, button):
     """kind: corporate | partnership | general (general shows a topic picker)."""
     rows = []
     if kind == "general":
-        rows.append('<label class="field">What is it about?<select name="kind"><option value="general">General question</option><option value="corporate">Corporate team building</option><option value="partnership">Partnership or sponsorship</option></select></label>')
+        rows.append('<label class="field">What is it about?<select name="kind"><option value="general">General question</option><option value="corporate">Lotus for Teams (team building)</option><option value="partnership">Partnership or sponsorship</option></select></label>')
     else:
         rows.append(f'<input type="hidden" name="kind" value="{kind}">')
     rows.append('<div class="field-row"><label class="field">Your name<input type="text" name="name" autocomplete="name" required maxlength="80"></label><label class="field">Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label></div>')
@@ -547,7 +547,9 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
         cls = ' class="nav-sub"' if h in NAV_SUB else ""
         return f'<a href="{h}"{cls}{cur if h == path else ""}><span class="nav-t">{t}</span>{hint}</a>'
     links = "".join(nav_link(h, t) for h, t in PRIMARY)
-    more = '<span class="nav-label">For organizations</span>' + "".join(f'<a class="nav-more" href="{h}"{cur if h == path else ""}>{t}</a>' for h, t in ORGS)
+    more = '<span class="nav-label">For organizations</span>' + "".join(
+        f'<a class="nav-more" href="{h}"{cur if h == path else ""}><span class="nav-t">{t}</span>'
+        + (f'<span class="nav-hint">{NAV_HINTS[h]}</span>' if h in NAV_HINTS else "") + '</a>' for h, t in ORGS)
     full_title = seo_title or (title if path == "/" else f"{title} · Lotus Pickleball Academy")
     # Business details for Google on every page (Home already passes them in extra_head).
     if path != "/" and "ORG_LD" in globals() and '"SportsOrganization"' not in extra_head:
@@ -622,7 +624,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
         </div>
         <div>
           <h2>About</h2>
-          <ul>{foot([("/about/", "About Lotus"), ("/corporate/", "Team building"), ("/partnerships/", "Partnerships"), ("/contact/", "Contact")])}</ul>
+          <ul>{foot([("/about/", "About Lotus"), ("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships"), ("/contact/", "Contact")])}</ul>
         </div>
       </div>
     </div>
@@ -730,7 +732,7 @@ next_up() + f'''<section class="hero">
   <div class="wrap">
     <p class="kicker">For organizations</p>
     <div class="org-links">
-      <a href="/corporate/">{icon("corporate")}<span><b>Corporate team building</b>Pickleball experiences that bring colleagues together</span></a>
+      <a href="/corporate/">{icon("corporate")}<span><b>Lotus for Teams</b>Team building and company events on the court</span></a>
       <a href="/partnerships/">{icon("partner")}<span><b>Partnerships</b>Sponsorships, activations and co-branded experiences</span></a>
     </div>
   </div>
@@ -1151,9 +1153,9 @@ head_block("Lotus Experiences &middot; Special Events", "Special Events",
      forms=True, seo_title="Special Events · Lotus Pickleball Academy")
 
 # ================================================================= Corporate
-page("/corporate/", "Corporate team building",
+page("/corporate/", "Lotus for Teams",
      "Pickleball team-building, employee wellness and private group experiences in Toronto, customized for your organization.",
-head_block("Lotus Corporate · Team building", "Bring your team <em>together</em>",
+head_block("Lotus for Teams &middot; Team building", "Bring your team <em>together</em>",
            "Pickleball is easy to learn, fun to play and naturally social. That makes it a great way to bring colleagues together. We plan the experience, you enjoy it.", "corporate-hero", "A group of adults with paddles smiling together at an indoor pickleball venue") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
@@ -1177,7 +1179,7 @@ head_block("Lotus Corporate · Team building", "Bring your team <em>together</em
     </ol>
   </div>
 </section>
-''' + enquiry_form("corporate", "Plan a corporate event", "Tell us about your group, your goals and when you'd like to play. We'll come back with ideas.", ["organisation", "groupSize", "dates"], "Send inquiry"), forms=True, seo_title="Pickleball Team Building in Toronto · Lotus Pickleball Academy")
+''' + enquiry_form("corporate", "Plan a corporate event", "Tell us about your group, your goals and when you'd like to play. We'll come back with ideas.", ["organisation", "groupSize", "dates"], "Send inquiry"), forms=True, seo_title="Lotus for Teams: Pickleball Team Building in Toronto · Lotus Pickleball Academy")
 
 # Where Lotus has shown up in the wider pickleball community (Partnerships page), newest first.
 #   {"role": "Booth vendor", "event": "...", "host": "...", "text": "..."}
@@ -1307,7 +1309,7 @@ general_faq = [
  ("Where do you play?", "At pickleball clubs across Toronto. We confirm the court and time when you book or sign up."),
  ("How do I book or sign up?", "Use our <a href=\"/book/\">booking form</a>, or message us on Instagram or by email with what you're interested in."),
  ("I don't have a paddle. Can I still come?", "Yes. Paddles are provided, so just bring sport shoes and a water bottle."),
- ("Do you run private or corporate events?", "Yes. See Corporate team building, or send us a message with your group size and dates."),
+ ("Do you run private or corporate events?", "Yes. See <a href='/corporate/'>Lotus for Teams</a>, or send us a message with your group size and dates."),
 ]
 page("/contact/", "Contact",
      "Get in touch with Lotus Pickleball Academy in Toronto: lessons, socials, events, corporate team building and partnerships.",
@@ -1327,7 +1329,7 @@ head_block("Contact", "We'd love to <em>hear from you</em>",
 <section style="padding-top:0">
   <div class="wrap">
     <div class="grid two org">
-      <article class="card">{icon("corporate", "icon light")}<div><h3>Corporate team building</h3><p>Group size, dates and goals: tell us and we'll plan it.</p><a class="btn sm" href="/corporate/#enquire">Plan a corporate event</a></div></article>
+      <article class="card">{icon("corporate", "icon light")}<div><h3>Lotus for Teams</h3><p>Team building and company events. Group size, dates and goals: tell us and we'll plan it.</p><a class="btn sm" href="/corporate/#enquire">Plan a corporate event</a></div></article>
       <article class="card">{icon("partner", "icon light")}<div><h3>Partnerships &amp; sponsorships</h3><p>Brands, venues and community groups.</p><a class="btn sm" href="/partnerships/#enquire">Partner with Lotus</a></div></article>
     </div>
   </div>
@@ -1393,7 +1395,7 @@ LINK_ITEMS = [
     ('<a class="link-btn" href="/events/">', "Our events", "Purple Rally, Ramen Cup and more"),
     (f'<a class="link-btn" href="{WA}" target="_blank" rel="noopener">', "Join our WhatsApp community", "Announcements, games and community chat"),
     ('<a class="link-btn" href="#notify">', "Get email updates", "Hear about new sessions first"),
-    ('<a class="link-btn" href="/corporate/">', "Corporate team building", "Bring your team together"),
+    ('<a class="link-btn" href="/corporate/">', "Lotus for Teams", "Team building and company events"),
     ('<a class="link-btn" href="/">', "Visit our website", "lotuspickleballacademy.com"),
 ]
 links_html = "".join(f'{a}<b>{t}</b><span>{d}</span></a>' for a, t, d in LINK_ITEMS)
