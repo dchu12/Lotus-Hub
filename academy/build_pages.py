@@ -1428,7 +1428,7 @@ LUCKY_EVENTS = [
             ("yellow", "Goldfish crackers"), ("blue", "Jin ramen"), ("red", "Canada maple plush"), ("blue", "Jin ramen"),
             ("yellow", "Goldfish crackers"), ("red", "Canada maple plush"), ("red", "Canada maple plush"),
             ("red", "Canada maple plush"), ("blue", "Jin ramen"), ("red", "Canada maple plush")])]},
-    {"event": "Lotus Gachapon", "tag": "Lotus Lucky Draw &middot; Series 01", "keep_order": True, "sub": "Blindfold on, reach into the box and pull a keychain ball. Which colour will you get?", "winners": [
+    {"event": "Lotus Gachapon", "tag": "Lucky Draw &middot; Series 01", "keep_order": True, "sub": "Blindfold on, reach into the box and pull a keychain ball. Which colour will you get?", "winners": [
         {"slot": "lucky-gacha-8", "caption": "Ready to draw",
          "alt": "A smiling player in a cap holding out the Lotus Gachapon box"},
         {"slot": "lucky-gacha-7", "caption": "Which colour will you pull?",
@@ -1521,9 +1521,9 @@ def recent_prizes():
     seen.sort(key=lambda x: order.index(x[1]) if x[1] in order else 9)
     chips = "".join(f'<li>{ball(b, 18) if b else ""}<span>{t}</span></li>' for t, b in seen)
     return f'<div class="recent-prizes"><p class="kicker">Recent prizes</p><ul>{chips}</ul></div>'
-page("/lucky-draw/", "Lotus Lucky Draw",
-     "The Lotus Lucky Draw: a free mini game at Lotus socials and events in Toronto. Blindfold on, pull one ball from the box and win the prize for that colour. Red is always the grand prize.",
-head_block("Lotus Experiences &middot; Just for fun", "The Lotus Lucky Draw",
+page("/lucky-draw/", "Lucky Draw",
+     "The Lucky Draw: a free mini game at Lotus socials and events in Toronto. Blindfold on, pull one ball from the box and win the prize for that colour. Red is always the grand prize.",
+head_block("Lotus Experiences &middot; Just for fun", "Lucky Draw",
            "A free mini game at our socials and events. Select lucky participants put on a blindfold, pull one ball from the box and win the prize for that colour.",
            media=head_video("/assets/video/lucky-draw.mp4", "lucky-hero", "Video: a blindfolded player reaches into the Lucky Draw box, pulls out the red ball and celebrates winning the grand prize"),
            ctas='<a class="btn" href="#how">See how it works</a><a class="text-link" href="#winners">or meet the winners</a>',
@@ -1565,7 +1565,7 @@ head_block("Lotus Experiences &middot; Just for fun", "The Lotus Lucky Draw",
 </section>
 """ + band("Want your turn?", "The Lucky Draw happens at Lotus socials and events. Come play, and you could be picked.",
            cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/events/">Explore our events</a>'),
-     ld(faq_ld(LUCKY_FAQ)), seo_title="Lotus Lucky Draw: Free Prize Game and Winners · Lotus Pickleball Academy")
+     ld(faq_ld(LUCKY_FAQ)), seo_title="Lucky Draw: Free Prize Game and Winners · Lotus Pickleball Academy")
 
 # ================================================================= What is pickleball? (FAQ)
 # Edit, add or remove questions here; each is (question, answer). Answers can use simple HTML links.
