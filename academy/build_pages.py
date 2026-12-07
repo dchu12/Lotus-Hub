@@ -1523,7 +1523,7 @@ def recent_prizes():
     return f'<div class="recent-prizes"><p class="kicker">Recent prizes</p><ul>{chips}</ul></div>'
 page("/lucky-draw/", "Lotus Lucky Draw",
      "The Lotus Lucky Draw: a free mini game at Lotus socials and events in Toronto. Blindfold on, pull one ball from the box and win the prize for that colour. Red is always the grand prize.",
-head_block("Lotus Lucky Draw", "The Lotus Lucky Draw",
+head_block("Lotus Experiences &middot; Just for fun", "The Lotus Lucky Draw",
            "A free mini game at our socials and events. Select lucky participants put on a blindfold, pull one ball from the box and win the prize for that colour.",
            media=head_video("/assets/video/lucky-draw.mp4", "lucky-hero", "Video: a blindfolded player reaches into the Lucky Draw box, pulls out the red ball and celebrates winning the grand prize"),
            ctas='<a class="btn" href="#how">See how it works</a><a class="text-link" href="#winners">or meet the winners</a>',
