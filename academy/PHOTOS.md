@@ -29,7 +29,7 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `purple-rally-4` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
 | `purple-rally-5` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
 | `purple-rally-poster` | Purple Rally page, Inside the party | The event poster. | 800:1055 |
-| `purple-rally-missions` | Purple Rally page, Inside the party | The mission stamp card. | 720:1279 |
+| `purple-rally-missions` | Purple Rally page, Inside the party | The mission stamp card, cropped to the poster's shape. | 800:1055 |
 | `ramen-cup-1` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
 | `ramen-cup-2` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
 | `ramen-cup-3` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |

@@ -89,7 +89,7 @@ SHOTS = {
     "purple-rally-4": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
     "purple-rally-5": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
     "purple-rally-poster": ("Purple Rally page, Inside the party", "The event poster.", "800/1055"),
-    "purple-rally-missions": ("Purple Rally page, Inside the party", "The mission stamp card.", "720/1279"),
+    "purple-rally-missions": ("Purple Rally page, Inside the party", "The mission stamp card, cropped to the poster's shape.", "800/1055"),
     "ramen-cup-1": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
     "ramen-cup-2": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
     "ramen-cup-3": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
@@ -1065,7 +1065,7 @@ head_block("Lotus Experiences &middot; Purple Rally", PURPLE_TITLE,
       <p class="muted">Everyone got a mission stamp card. Complete 3 of 4 missions to earn a Lucky Draw ticket for BTS concert screening tickets.</p></div>
     <div class="pr-designs">
       {photo("purple-rally-poster", "Purple Rally poster: a K-pop pickleball party with K-pop karaoke, snacks and a Lucky Draw, Saturday November 21, 2 to 5 pm at Pickleplex Downsview. Beginner-friendly, paddles provided, K-pop inspired outfits encouraged", caption="The poster")}
-      {photo("purple-rally-missions", "Purple Rally mission stamp card: meet a new friend, play pickleball, sing a karaoke song and post a photo on social media. Complete 3 of 4 missions to receive a raffle ticket for 2 BTS concert movie screening tickets", caption="The mission stamp card")}
+      {photo("purple-rally-missions", "Purple Rally mission stamp card: meet a new friend, play pickleball, sing a karaoke song and post a photo on social media. Complete 3 of 4 missions to receive a raffle ticket", caption="The mission stamp card")}
     </div>
   </div>
 </section>
