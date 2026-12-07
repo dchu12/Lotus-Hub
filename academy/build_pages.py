@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "99"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "101"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -135,7 +135,7 @@ SHOTS = {
     "corporate-hero": ("Corporate, top", "A team of colleagues playing and laughing together.", "4/3"),
     "partnerships-hero": ("Partnerships, top", "A branded or co-hosted moment at a partner event.", "4/3"),
     "community-crown-booth": ("Partnerships, Where you'll find Lotus", "The Lotus booth at The Crown (Apex Series). Landscape (4:3).", "4/3"),
-    "about-story": ("About, top", "The founder or team on court; the face of Lotus.", "4/3"),
+    "about-story": ("About, top", "A group shot that shows the Lotus community. Landscape (4:3).", "4/3"),
     "about-characters": ("About, Meet the crew", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
 }
 def photo(slot, alt, cls="", eager=False, caption=""):
@@ -1234,7 +1234,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
 page("/about/", "About Lotus",
      "Lotus Pickleball Academy is a Toronto pickleball community where sport, culture and community meet. Our vision, mission and story.",
 head_block("About Lotus", "Bringing people <em>together</em> through pickleball.",
-           "Lotus started as a pickleball academy in Toronto and grew into something bigger: a community where you learn the game, make real friends and celebrate Asian&#8209;inspired culture, from K&#8209;pop parties to the Ramen Cup. Come for the game, stay for the people.", "about-story", "Two smiling players in Lotus Pickleball Academy shirts holding paddles on an outdoor court", keep_em=True) + f'''
+           "Lotus started as a pickleball academy in Toronto and grew into a community: learn the game, make real friends and enjoy culture on and off the court, from K&#8209;pop parties to the Ramen Cup. Come for the game, stay for the people.", "about-story", "Four smiling players touching paddles over the net at a Lotus community First Rally", keep_em=True) + f'''
 <section style="padding-top:12px">
   <h2 class="sr-only">Vision and mission</h2>
   <div class="wrap grid two">
