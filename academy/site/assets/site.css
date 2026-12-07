@@ -1051,3 +1051,4 @@ section { padding: 56px 0; }
 .lw-after-coach .lw-quote-mini { margin: 0; }
 .mini-path a { flex-wrap: nowrap; }
 .mini-path .mp-tag { display: inline-block; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.testimonials .grid.one { max-width: 640px; }
