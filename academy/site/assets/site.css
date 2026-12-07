@@ -1054,3 +1054,16 @@ section { padding: 56px 0; }
 .testimonials .grid.one { max-width: 640px; }
 /* About heading: on phones, slightly smaller so it reads "Bringing people / together through / pickleball." */
 @media (max-width: 520px) { .page-head h1.keep-em { font-size: clamp(1.9rem, 8.6vw, 2.25rem); text-wrap: wrap; } }
+
+/* Lucky Draw: what each colour wins (replaces the ball key + recent prizes strip) */
+.colour-prizes { background: var(--soft); border-radius: 18px; padding: 20px 20px 16px; }
+.colour-prizes .kicker { margin: 0 0 12px; }
+.colour-prizes ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.colour-prizes li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(113, 8, 17, .1); }
+.colour-prizes li:first-child { border-top: 0; padding-top: 0; }
+.colour-prizes .ball { justify-self: center; }
+.cp-name { margin: 0; font: 600 1.1rem/1.2 var(--serif); color: var(--ink); }
+.cp-red .cp-name b { color: var(--burgundy); }
+.cp-grand { display: inline-block; margin-left: 6px; padding: 3px 8px; border-radius: 999px; background: var(--brand); color: var(--white); font: 600 .68rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; vertical-align: 2px; }
+.cp-list { margin: 2px 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+.cp-note { margin: 10px 0 0; font-size: .82rem; color: var(--muted); }

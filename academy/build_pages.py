@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "101"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "102"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1509,18 +1509,24 @@ LUCKY_FAQ = [
     ("What can I win?", "Red is always the grand prize, like BTS concert screening tickets. Every other colour wins a prize too, from Japanese snacks to Canada maple plushies."),
     ("How do I get a chance?", "Come to a Lotus <a href='/socials/'>social</a> or <a href='/events/'>event</a>. That's where the Lucky Draw happens."),
 ]
-def recent_prizes():
-    seen = []
+def colour_prizes():
+    """'What each colour wins': prizes from the winners lists, grouped under each ball colour."""
+    by = {c: [] for c in BALL}
     for pz in LUCKY_PRIZES:
-        seen.append((pz["prize"], pz["ball"]))
+        if pz["prize"] not in by[pz["ball"]]:
+            by[pz["ball"]].append(pz["prize"])
     for ev in LUCKY_EVENTS:
         for w in ev["winners"]:
-            if w.get("prize") and w["prize"] not in [x for x, _ in seen]:
-                seen.append((w["prize"], w.get("ball")))
-    order = list(BALL)
-    seen.sort(key=lambda x: order.index(x[1]) if x[1] in order else 9)
-    chips = "".join(f'<li>{ball(b, 18) if b else ""}<span>{t}</span></li>' for t, b in seen)
-    return f'<div class="recent-prizes"><p class="kicker">Recent prizes</p><ul>{chips}</ul></div>'
+            if w.get("prize") and w.get("ball") in by and w["prize"] not in by[w["ball"]]:
+                by[w["ball"]].append(w["prize"])
+    rows = ""
+    for c in BALL:
+        if not by[c] and c != "red":
+            continue
+        label = f'<b>{c.title()}</b>' + (' <span class="cp-grand">Grand prize</span>' if c == "red" else "")
+        prizes = ", ".join(by[c]) if by[c] else "A prize every time"
+        rows += f'<li class="cp-{c}">{ball(c, 40 if c == "red" else 32)}<div><p class="cp-name">{label}</p><p class="cp-list">{prizes}</p></div></li>'
+    return f'<div class="colour-prizes"><p class="kicker">What each colour wins</p><ul>{rows}</ul><p class="cp-note">Past prizes. Every colour wins something.</p></div>'
 page("/lucky-draw/", "Lucky Draw",
      "The Lucky Draw: a free mini game at Lotus socials and events in Toronto. Blindfold on, pull one ball from the box and win the prize for that colour. Red is always the grand prize.",
 head_block("Lotus Experiences &middot; Just for fun", "Lucky Draw",
@@ -1536,18 +1542,14 @@ head_block("Lotus Experiences &middot; Just for fun", "Lucky Draw",
         <hr class="rule">
         <h2>Four steps to a prize</h2>
         <ol class="mini-steps">
-          <li><b>Get picked.</b> At each social or event, we choose select lucky participants.</li>
+          <li><b>Get picked.</b> At each social or event, a few lucky players are chosen.</li>
           <li><b>Put on the blindfold.</b> No peeking!</li>
           <li><b>Pull one ball</b> from the box.</li>
           <li><b>Win the prize</b> for that colour.</li>
         </ol>
       </div>
-      <div class="ball-key">
-        <div class="ball-grand">{ball("red", 88)}<div><b>Red ball</b><span>Always the grand prize</span></div></div>
-        <div class="ball-rest"><span class="balls">{ball("yellow", 44)}{ball("blue", 44)}{ball("green", 44)}</span><span>Every other colour wins a prize too.</span></div>
-      </div>
+      {colour_prizes()}
     </div>
-    {recent_prizes()}
   </div>
 </section>
 <section class="deep lucky-winners" id="winners">
