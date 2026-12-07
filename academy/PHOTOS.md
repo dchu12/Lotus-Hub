@@ -23,12 +23,13 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `socials-hero` | Socials, top | A friendly doubles game at a social, everyone smiling. | 4:3 |
 | `events-hero` | Events, top | A crowd at a Lotus event, music and energy. | 4:3 |
 | `event-purple-rally` | Events + Home, Purple Rally card | Purple Rally group shot under the purple balloon arch. Landscape. | 16:9 |
-| `purple-rally-1` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
-| `purple-rally-2` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
-| `purple-rally-3` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
-| `purple-rally-4` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
-| `purple-rally-5` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
-| `purple-rally-6` | Purple Rally page, photo gallery | A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1). | 1:1 |
+| `purple-rally-1` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
+| `purple-rally-2` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
+| `purple-rally-3` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
+| `purple-rally-4` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
+| `purple-rally-5` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
+| `purple-rally-poster` | Purple Rally page, Inside the party | The event poster. | 800:1055 |
+| `purple-rally-missions` | Purple Rally page, Inside the party | The mission stamp card. | 720:1279 |
 | `ramen-cup-1` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
 | `ramen-cup-2` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
 | `ramen-cup-3` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |

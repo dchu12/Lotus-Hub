@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "91"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "92"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -83,12 +83,13 @@ SHOTS = {
     "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
     "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally group shot under the purple balloon arch. Landscape.", "16/9"),
-    "purple-rally-1": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
-    "purple-rally-2": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
-    "purple-rally-3": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
-    "purple-rally-4": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
-    "purple-rally-5": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
-    "purple-rally-6": ("Purple Rally page, photo gallery", "A Purple Rally moment: games, karaoke, the balloon arch, prizes. Square (1:1).", "1/1"),
+    "purple-rally-1": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
+    "purple-rally-2": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
+    "purple-rally-3": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
+    "purple-rally-4": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
+    "purple-rally-5": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
+    "purple-rally-poster": ("Purple Rally page, Inside the party", "The event poster.", "800/1055"),
+    "purple-rally-missions": ("Purple Rally page, Inside the party", "The mission stamp card.", "720/1279"),
     "ramen-cup-1": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
     "ramen-cup-2": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
     "ramen-cup-3": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
@@ -1058,8 +1059,32 @@ head_block("Lotus Experiences &middot; Purple Rally", PURPLE_TITLE,
            "event-purple-rally", "A big group of smiling players with paddles under a purple balloon arch at Purple Rally",
            ctas='<a class="btn" href="#recap">Watch the recap</a><a class="text-link" href="#notify">or hear about the next one</a>',
            after=ev_meta("purple", "purple-rally"))
++ f"""<section class="pr-inside">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Inside the party</p><hr class="rule"><h2>Karaoke, snacks and missions</h2>
+      <p class="muted">Everyone got a mission stamp card. Complete 3 of 4 missions to earn a Lucky Draw ticket for BTS concert screening tickets.</p></div>
+    <div class="pr-designs">
+      {photo("purple-rally-poster", "Purple Rally poster: a K-pop pickleball party with K-pop karaoke, snacks and a Lucky Draw, Saturday November 21, 2 to 5 pm at Pickleplex Downsview. Beginner-friendly, paddles provided, K-pop inspired outfits encouraged", caption="The poster")}
+      {photo("purple-rally-missions", "Purple Rally mission stamp card: meet a new friend, play pickleball, sing a karaoke song and post a photo on social media. Complete 3 of 4 missions to receive a raffle ticket for 2 BTS concert movie screening tickets", caption="The mission stamp card")}
+    </div>
+  </div>
+</section>
+"""
 + ev_recap("purple", "Purple Rally", PURPLE_REEL, text="Relive the music, the rallies and the karaoke in our recap video.")
-+ ev_gallery("purple", "purple-rally", "Purple Rally moments", alt="A moment from Purple Rally")
++ f"""<section class="ev-photos ev-purple" id="photos">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Photos</p><hr class="rule"><h2>Purple Rally moments</h2>
+      <p class="muted">More on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</p></div>
+    <div class="pr-moments">
+      {photo("purple-rally-1", "The Purple Rally prize table in front of a Lotus Pickleball Academy banner: BTS concert screening tickets, Canada plushies, Jin ramen, K-pop drinks and the Lotus Lucky Draw box", caption="All the prizes")}
+      {photo("purple-rally-2", "A snack table covered in BT21 stickers with Pepero, Choco Pie, BTS Oreos and more", caption="Korean snacks and BTS Oreos")}
+      {photo("purple-rally-3", "A chocolate party cake topped with purple, blue and white icing flowers", caption="Party cake in Purple Rally colours")}
+      {photo("purple-rally-4", "The Pickleball Debut Studio photo board with Durian Danny and Lumpia Lou, beside a purple balloon column", caption="The Pickleball Debut Studio")}
+      {photo("purple-rally-5", "The Lotus Community World Map, where players added a sticker to show where home is", caption="Lotus Community World Map")}
+    </div>
+  </div>
+</section>
+"""
 + ev_links([("star", "Lucky Draw winners", "BTS concert screening tickets were won at Purple Rally.", "/lucky-draw/", "See the winners"), MORE_EVENTS])
 + signup_form("events", "Be at the next Purple Rally", "Get an email as soon as the next Purple Rally date is announced.", ("events",)),
      extra_head=ld(_ld) if _ld else "", forms=True, seo_title="Purple Rally: K-Pop Pickleball Party in Toronto · Lotus Pickleball Academy")
