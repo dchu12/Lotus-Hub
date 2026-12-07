@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "96"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "97"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -660,17 +660,6 @@ next_up() + f'''<section class="hero">
   </div>
 </section>
 
-<section class="why-lotus" aria-labelledby="why-lotus-h">
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Why Lotus is different</p><hr class="rule"><h2 id="why-lotus-h">More than a game</h2></div>
-    <div class="why-grid">
-      <a class="why-item" href="/about/#lotus-way">{icon("heart")}<span><b>The Lotus Way</b><span>Kindness and omotenashi, Japanese&#8209;style hospitality, in every session.</span></span></a>
-      <a class="why-item" href="/events/">{icon("music")}<span><b>Culture on and off court</b><span>K&#8209;pop parties, karaoke, the Ramen Cup and picnic pickleball demos.</span></span></a>
-      <a class="why-item" href="/lucky-draw/">{icon("star")}<span><b>Little moments of joy</b><span>Lucky Draw prizes, curry puffs, Korean muscat grapes, chrysanthemum tea and our Championship Wall.</span></span></a>
-    </div>
-  </div>
-</section>
-
 <section class="newbie">
   <div class="wrap split">
     <div class="newbie-media">
@@ -691,21 +680,18 @@ next_up() + f'''<section class="hero">
         <li><a href="/lessons/#grow">{icon("grow", "mp-ico")}<span><b>Grow</b> &middot; Player Development</span></a></li>
       </ol>
       <div class="ctas"><a class="btn" href="/first-rally/">See how First Rally works</a><a class="text-link" href="/lessons/#lessons">See the full Lotus path</a></div>
+      <p class="already">Already playing? <a href="/socials/">Join a social</a> or <a href="/lessons/#keep-improving">book a lesson</a>.</p>
     </div>
   </div>
 </section>
 
-<section>
+<section class="why-lotus" aria-labelledby="why-lotus-h">
   <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">How to get involved</p>
-      <hr class="rule">
-      <h2>Learn. Play. Experience.</h2>
-    </div>
-    <div class="pillars">
-      <article>{icon("learn")}<h3><span class="verb">Learn</span> with Lotus Academy</h3><p>Lessons for every stage of your game.</p><a class="text-link" href="/lessons/">Explore lessons</a></article>
-      <article>{icon("play")}<h3><span class="verb">Play</span> with Lotus Community</h3><p>Friendly games and new friends. Come solo.</p><a class="text-link" href="/socials/">Join a social</a></article>
-      <article>{icon("experience")}<h3><span class="verb">Experience</span> Lotus Events</h3><p>Pickleball with music, food and culture.</p><a class="text-link" href="/events/">See upcoming events</a></article>
+    <div class="section-head"><p class="kicker">Why Lotus is different</p><hr class="rule"><h2 id="why-lotus-h">More than a game</h2></div>
+    <div class="why-grid">
+      <a class="why-item" href="/about/#lotus-way">{icon("heart")}<span><b>The Lotus Way</b><span>Kindness and omotenashi, Japanese&#8209;style hospitality, in every session.</span></span></a>
+      <a class="why-item" href="/events/">{icon("music")}<span><b>Culture on and off court</b><span>K&#8209;pop parties, karaoke, the Ramen Cup and picnic pickleball demos.</span></span></a>
+      <a class="why-item" href="/lucky-draw/">{icon("star")}<span><b>Little moments of joy</b><span>Lucky Draw prizes, curry puffs, Korean muscat grapes, chrysanthemum tea and our Championship Wall.</span></span></a>
     </div>
   </div>
 </section>
@@ -767,10 +753,10 @@ page("/lessons/", "Lessons",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
            "Grow from seed to bloom on the Lotus path, with private coaching along the way.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
-           before_ctas=LW_TEASER, after=coach_byline()) + f'''
+           after=coach_byline()) + f'''
 <section class="path-sec" id="lessons" style="padding-top:12px">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">The Lotus path</p><hr class="rule"><h2>From seed to bloom</h2>
+    <div class="section-head"><p class="kicker">The Lotus path</p><hr class="rule"><h2>From seed to bloom, and beyond</h2>
       <p class="muted">Every player starts as a seed. Start wherever fits you, and grow one stage at a time.</p></div>
     <ol class="path four five">
       <li id="first-rally">
@@ -793,7 +779,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
         {icon("bud", "path-ico")}
         <p class="path-step">Stage 3 &middot; Get game&#8209;ready</p>
         <h3>Bud <span class="path-prog">Road to Open Play</span></h3>
-        <p>One coached session that gets you ready to open up at public games.</p>
+        <p>One coached session that gets you ready for open play: drop&#8209;in games where you rotate in with other players.</p>
         {length("road")}{price("road")}
         <a class="btn sm" href="{ROAD_PAGE}">See what you'll learn</a>
       </li>
@@ -801,14 +787,14 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
         {icon("bloom", "path-ico")}
         <p class="path-step">Stage 4 &middot; Play on your own</p>
         <h3>Bloom <span class="path-prog">Ready for Open Play</span></h3>
-        <p>You&rsquo;re ready! Join open play anywhere in Toronto, or play with friends at a Lotus social.</p>
+        <p>No class needed: you&rsquo;re ready to play on your own. Join open play anywhere in Toronto, or play with friends at a Lotus social.</p>
         <a class="btn sm" href="{OPEN_PLAY_TO}" target="_blank" rel="noopener">Find open play in Toronto</a>
       </li>
       <li id="grow">
         {icon("grow", "path-ico")}
         <p class="path-step">Stage 5 &middot; Keep rising</p>
         <h3>Grow <span class="path-prog">Player Development</span></h3>
-        <p>A week&#8209;by&#8209;week plan for technique, consistency and strategy, to reach your best.</p>
+        <p>Structured pickleball plans tailored to you, to help you grow and get to the next level.</p>
         {length("development")}{price("development")}
         {cta("Book Grow", "lesson", "btn sm", "development")}
       </li>
@@ -826,7 +812,8 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
     </div>
   </div>
 </section>
-{coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True)}<section>
+{coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True)}<div class="wrap lw-after-coach">{LW_TEASER}</div>
+<section>
   <div class="wrap faq-book">
     <div class="faq-col">
       <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Lesson FAQ</h2></div>
@@ -858,6 +845,7 @@ CLINIC_WEEKS = [
 ]
 CLINIC_FAQ = [
     ("Do I need to have played before?", "No. The clinic starts from the very beginning. If you'd like a taste first, <a href='/first-rally/'>Seed &middot; First Rally</a> is a relaxed one&#8209;hour try."),
+    ("Is there an age limit?", "The Beginner Clinic is for ages 15 and up."),
     ("Do I have to come to all four weeks?", "Yes, please. Each week builds on the one before, so the clinic works best when you join all four."),
     ("What should I bring?", "Sport shoes, comfortable athletic clothing and a water bottle. Paddles are provided, or bring your own."),
     ("How much does it cost?", "Rates depend on the group size. Send us a booking request or a message and we'll share current pricing and the next start date."),
@@ -879,8 +867,8 @@ head_block("Beginner Clinic &middot; 4 weeks", "Beginner Clinic",
 <section style="padding-top:0">
   <div class="wrap">
     <div class="grid two org">
-      <article class="card">{icon("first", "icon light")}<div><h3>Who it's for</h3><p>New players and anyone who has played a few times and wants a solid foundation. All ages and backgrounds.</p></div></article>
-      <article class="card">{icon("group", "icon light")}<div><h3>How it works</h3><p>Small group, one coached hour a week for 4 weeks, with lots of rallies and games. Paddles provided.</p></div></article>
+      <article class="card">{icon("first", "icon light")}<div><h3>Who it's for</h3><p>New players and anyone who has played a few times and wants a solid foundation. Ages 15+, all backgrounds.</p></div></article>
+      <article class="card">{icon("group", "icon light")}<div><h3>How it works</h3><p>No more than 6 players per court, one coached hour a week for 4 weeks, with lots of rallies and games. Paddles provided.</p></div></article>
     </div>
   </div>
 </section>
@@ -907,6 +895,8 @@ ROAD_OUTCOMES = ["Rally with forehands and backhands", "Serve and return with co
                  "Know where to stand and when to move in doubles", "Join a friendly doubles game without feeling lost"]
 ROAD_FAQ = [
     ("What is open play?", "Drop&#8209;in sessions where players rotate in and out of doubles games with whoever is there. Our <a href='/socials/'>Social Play</a> sessions are a friendly place to start."),
+    ("Is there an age limit?", "Road to Open Play is for ages 15 and up."),
+    ("How big is the group?", "No more than 6 players per court, so you get plenty of coaching and game time."),
     ("Is this for complete beginners?", "It's made for beginners who have played a little and want to join public games. Never played at all? Start with <a href='/first-rally/'>Seed &middot; First Rally</a>."),
     ("How is it different from the Beginner Clinic?", "Road to Open Play is one 2&#8209;hour session focused on getting you game&#8209;ready. <a href='/lessons/beginner-clinic/'>Sprout &middot; Beginner Clinic</a> covers the fundamentals in more depth over 4 weeks."),
     ("What should I bring?", "Sport shoes, comfortable athletic clothing and a water bottle. Paddles are provided, or bring your own."),
@@ -1341,6 +1331,9 @@ head_block("Contact", "We'd love to <em>hear from you</em>",
 rally_faq = [
  ("I've never played any racket sport. Is that OK?", "Absolutely. First Rally is made for complete beginners. Pickleball is one of the easiest sports to pick up, and you'll be playing real games on your very first day."),
  ("How long is First Rally?", "One hour: a short welcome, the basics, then lots of real games."),
+ ("Is there an age limit?", "First Rally and our lessons are for ages 15 and up."),
+ ("Do I need to be fit or sporty?", "No. Pickleball is easy on the body and easy to pick up. Play at your own pace and take a break whenever you like."),
+ ("How big is the group?", "Small: no more than 6 players per court, so everyone gets plenty of time with the coach and lots of games."),
  ("Can I come on my own?", "Yes, and lots of people do. First Rally is a great way to meet other people who are new to the game."),
  ("Can I bring a friend?", "Of course. Tell us when you book so we can save you both a spot."),
  ("Do I need a paddle?", "No. Paddles are provided. Just bring sport shoes and a water bottle."),
@@ -1366,7 +1359,7 @@ head_block("First Rally &middot; New to pickleball", "Never played? <em>Start he
 </section>
 <section style="padding-top:0">
   <div class="wrap grid two">
-    <article class="card">{icon("first")}<h3>Who it's for</h3>{ticks(["People who have never played", "Anyone curious about pickleball", "People looking to meet new friends", "All ages and backgrounds"])}</article>
+    <article class="card">{icon("first")}<h3>Who it's for</h3>{ticks(["People who have never played", "Anyone curious about pickleball", "People looking to meet new friends", "Ages 15+, all backgrounds"])}</article>
     <article class="card">{icon("gather")}<h3>What to bring</h3>{ticks(["Sport shoes", "Water bottle", "Comfortable athletic clothing"])}{price("first-rally")}</article>
   </div>
 </section>

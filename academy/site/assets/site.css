@@ -1042,3 +1042,10 @@ section { padding: 56px 0; }
   .path.five .btn { font-size: .82rem; padding: 9px 13px; white-space: nowrap; }
   .path.five li > p:not(.path-step) { font-size: .95rem; }
 }
+
+/* Home: "Already playing?" line under the Lotus path */
+.newbie .already { margin: 14px 0 0; font-size: .95rem; color: var(--muted); }
+.newbie .already a { color: var(--brand); font-weight: 600; }
+/* Lessons: the Lotus Way quote, now under "Meet your coach" */
+.lw-after-coach { margin-top: -8px; }
+.lw-after-coach .lw-quote-mini { margin: 0; }
