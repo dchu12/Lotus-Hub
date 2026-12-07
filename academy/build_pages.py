@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "106"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "107"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -26,8 +26,8 @@ ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 NAV_HINTS = {"/about/": "Our story &amp; coaches", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", "/lessons/": "From First Rally to Grow", "/socials/": "Socials &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
 NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/"}
 # Phone menu: a group heading shown before an item, and different link text on phones.
-NAV_GROUP_BEFORE = {"/pickleball/": "Learn"}
-NAV_PHONE_TEXT = {"/lessons/": "Lessons &amp; the Lotus path"}
+# "Learn" opens a dropdown on desktop and is a small heading in the phone menu.
+NAV_DROP = ("/lessons/", "Learn", [("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons &amp; the Lotus path")])
 
 # Gold line-art icons (24×24, stroke = currentColor)
 def svg(paths):
@@ -548,11 +548,17 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
     def nav_link(h, t):
         hint = f'<span class="nav-hint">{NAV_HINTS[h]}</span>' if h in NAV_HINTS else ""
         cls = ' class="nav-sub"' if h in NAV_SUB else ""
-        group = f'<span class="nav-group" aria-hidden="true">{NAV_GROUP_BEFORE[h]}</span>' if h in NAV_GROUP_BEFORE else ""
-        text = (f'<span class="nav-t nav-desk">{t}</span><span class="nav-t nav-phone">{NAV_PHONE_TEXT[h]}</span>'
-                if h in NAV_PHONE_TEXT else f'<span class="nav-t">{t}</span>')
-        return f'{group}<a href="{h}"{cls}{cur if h == path else ""}>{text}{hint}</a>'
-    links = "".join(nav_link(h, t) for h, t in PRIMARY)
+        return f'<a href="{h}"{cls}{cur if h == path else ""}><span class="nav-t">{t}</span>{hint}</a>'
+    chev = '<svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+    def nav_drop():
+        top, label, items = NAV_DROP
+        on = " is-current" if path in [h for h, _ in items] else ""
+        return (f'<div class="nav-drop{on}"><a class="nav-drop-t" href="{top}">{label}{chev}</a>'
+                f'<span class="nav-group" aria-hidden="true">{label}{chev}</span>'
+                f'<div class="nav-drop-menu" role="group" aria-label="{label}">'
+                + "".join(nav_link(h, t) for h, t in items) + '</div></div>')
+    in_drop = {h for h, _ in NAV_DROP[2]}
+    links = "".join(nav_drop() if h == NAV_DROP[0] else ("" if h in in_drop else nav_link(h, t)) for h, t in PRIMARY)
     more = '<span class="nav-label">For organizations</span>' + "".join(
         f'<a class="nav-more" href="{h}"{cur if h == path else ""}><span class="nav-t">{t}</span>'
         + (f'<span class="nav-hint">{NAV_HINTS[h]}</span>' if h in NAV_HINTS else "") + '</a>' for h, t in ORGS)
@@ -566,8 +572,11 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
                 else '<a class="btn{x}" href="/first-rally/">Try pickleball</a>')
     foot = lambda items: "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
     menu_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+    # The phone menu's button also names the session it leads to.
+    menu_btn = (head_btn if path == "/first-rally/"
+                else '<a class="btn{x}" href="/first-rally/">Try pickleball <span class="btn-sub">&middot; First Rally</span></a>')
     head_tools = "" if minimal else (
-        f'<nav class="nav" id="site-nav" aria-label="Main">{links}{more}{head_btn.format(x="")}</nav>'
+        f'<nav class="nav" id="site-nav" aria-label="Main">{links}{more}{menu_btn.format(x="")}</nav>'
         + head_btn.format(x=" sm head-book")
         + f'<a class="head-ig" href="{IG}" target="_blank" rel="noopener" aria-label="Follow Lotus on Instagram" title="Follow us on Instagram">{ICON["instagram"]}</a>'
         + f'<button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">{menu_icon}</button>')
