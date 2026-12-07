@@ -16,12 +16,15 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "102"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "103"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
 PLAY_LINKS = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
-ORGS = [("/corporate/", "Corporate team building"), ("/partnerships/", "Partnerships")]
+ORGS = [("/corporate/", "Team building"), ("/partnerships/", "Partnerships")]
+# Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
+NAV_HINTS = {"/lessons/": "Lessons &amp; the Lotus path", "/socials/": "Socials &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
+NAV_SUB = {"/lucky-draw/"}
 
 # Gold line-art icons (24×24, stroke = currentColor)
 def svg(paths):
@@ -539,7 +542,11 @@ def gate_head(path):
 
 def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", minimal=False, robots="", seo_title=""):
     cur = ' aria-current="page"'
-    links = "".join(f'<a href="{h}"{cur if h == path else ""}>{t}</a>' for h, t in PRIMARY)
+    def nav_link(h, t):
+        hint = f'<span class="nav-hint">{NAV_HINTS[h]}</span>' if h in NAV_HINTS else ""
+        cls = ' class="nav-sub"' if h in NAV_SUB else ""
+        return f'<a href="{h}"{cls}{cur if h == path else ""}><span class="nav-t">{t}</span>{hint}</a>'
+    links = "".join(nav_link(h, t) for h, t in PRIMARY)
     more = '<span class="nav-label">For organizations</span>' + "".join(f'<a class="nav-more" href="{h}"{cur if h == path else ""}>{t}</a>' for h, t in ORGS)
     full_title = seo_title or (title if path == "/" else f"{title} · Lotus Pickleball Academy")
     # Business details for Google on every page (Home already passes them in extra_head).
