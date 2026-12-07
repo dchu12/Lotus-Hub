@@ -1049,3 +1049,5 @@ section { padding: 56px 0; }
 /* Lessons: the Lotus Way quote, now under "Meet your coach" */
 .lw-after-coach { margin-top: -8px; }
 .lw-after-coach .lw-quote-mini { margin: 0; }
+.mini-path a { flex-wrap: nowrap; }
+.mini-path .mp-tag { display: inline-block; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }

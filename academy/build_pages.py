@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "97"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "98"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -673,7 +673,7 @@ next_up() + f'''<section class="hero">
       <p class="muted"><b>What's pickleball?</b> Think tennis meets ping‑pong on a smaller court: easy to learn and social from day one. <a class="text-link inline-link" href="/pickleball/">Learn more about pickleball</a></p>
       <p class="mini-path-label">Your journey &middot; The Lotus path</p>
       <ol class="mini-path">
-        <li class="on"><a href="/first-rally/">{icon("seed", "mp-ico")}<span><b>Seed</b> &middot; First Rally</span><span class="mp-tag">You start here</span></a></li>
+        <li class="on"><a href="/first-rally/">{icon("seed", "mp-ico")}<span><b>Seed</b> &middot; First Rally <span class="mp-tag">You start here</span></span></a></li>
         <li><a href="{CLINIC_PAGE}">{icon("sprout", "mp-ico")}<span><b>Sprout</b> &middot; Beginner Clinic</span></a></li>
         <li><a href="{ROAD_PAGE}">{icon("bud", "mp-ico")}<span><b>Bud</b> &middot; Prepare for Open Play</span></a></li>
         <li><a href="/lessons/#bloom">{icon("bloom", "mp-ico")}<span><b>Bloom</b> &middot; Ready for Open Play</span></a></li>
