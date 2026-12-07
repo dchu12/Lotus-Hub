@@ -34,6 +34,14 @@
     });
   }
 
+  // Desktop "Learn" dropdown: Escape closes it until the pointer or focus leaves
+  document.querySelectorAll(".nav-drop").forEach(function (d) {
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape") d.classList.add("esc"); });
+    var reset = function () { d.classList.remove("esc"); };
+    d.addEventListener("mouseleave", reset);
+    d.addEventListener("focusout", function (e) { if (!d.contains(e.relatedTarget)) reset(); });
+  });
+
   // Header border once the page scrolls
   var head = document.querySelector(".site-head");
   if (head) {
