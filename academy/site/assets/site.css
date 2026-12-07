@@ -1026,3 +1026,5 @@ section { padding: 56px 0; }
 .reel-link span span { display: inline-flex; align-items: center; gap: 5px; font-size: .84rem; color: var(--muted); }
 .reel-link span span svg { width: 14px; height: 14px; }
 .card .reel-link + .btn { margin-top: auto; }
+.rally-reel { margin-top: 26px; max-width: 420px; }
+.rally-reel .reel-link { margin: 0; background: var(--white); }
