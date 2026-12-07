@@ -1156,3 +1156,7 @@ section { padding: 56px 0; }
   .grow-media > .photo:last-child { grid-column: auto; }
 }
 .grow-ctas { margin-top: 20px; }
+
+/* Socials: Moments */
+.social-gallery { display: grid; gap: 12px; }
+@media (min-width: 760px) { .social-gallery { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
