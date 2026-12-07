@@ -943,6 +943,7 @@ head_block("Road to Open Play &middot; Get game&#8209;ready", "Road to Open Play
 # ================================================================= Socials
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
 CHALLENGE_REEL = "https://www.instagram.com/reel/DfNBjyCRFiT/"  # Community Challenges video on Instagram
+RALLY_REEL = "https://www.instagram.com/reel/Dfqedr0xCGV/"  # First Rally video on Instagram
 def reel_link(href, label):
     return (f'<a class="reel-link" href="{href}" target="_blank" rel="noopener"><span class="rl-play">{PLAY_SVG}</span>'
             f'<span><b>{label}</b><span>{ICON["instagram"]}Opens on Instagram</span></span></a>')
@@ -1350,6 +1351,7 @@ head_block("First Rally &middot; New to pickleball", "Never played? <em>Start he
       <li><h3>Play real games</h3><p>Less talking, more playing. You'll be in your first game before you know it.</p></li>
       <li><h3>Keep playing</h3><p>Come back anytime for a social with the friends you've made, and join our <a href="{WA}" target="_blank" rel="noopener">WhatsApp community</a> to hear about the next one.</p></li>
     </ol>
+    <div class="rally-reel">{reel_link(RALLY_REEL, "See a First Rally in action")}</div>
   </div>
 </section>
 <section style="padding-top:0">
