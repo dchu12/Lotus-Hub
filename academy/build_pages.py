@@ -980,9 +980,9 @@ head_block("Lotus Community · Play &amp; connect", "Come for the game, <em>stay
 ''' + signup_form("socials", "Hear about the next social", "Get an email when new socials are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/first-rally/">Try pickleball</a>'), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Events
-page("/events/", "Events",
+page("/events/", "Lotus Events & Experiences",
      "Lotus Experiences: Purple Rally, Ramen Cup and more. Signature Toronto pickleball events that mix sport, music, food and culture.",
-next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll be <em>talking about for weeks</em>",
+next_up() + head_block("Experience &middot; Celebrate with us", "Lotus Events &amp; Experiences",
            "Our signature events combine pickleball with culture, music, food and entertainment. Bring friends who've never played, because everyone's welcome.", "events-hero", "A big group of smiling players with paddles and a pickle mascot at a Lotus night event") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
@@ -1003,7 +1003,7 @@ next_up() + head_block("Lotus Experiences · Celebrate", "Events you'll be <em>t
     </div>
   </div>
 </section>
-''' + signup_form("events", "Be first to know", "Get an email as soon as dates for Purple Rally, Ramen Cup and other events are announced.", ("events",)), forms=True, seo_title="Pickleball Events in Toronto · Lotus Pickleball Academy")
+''' + signup_form("events", "Be first to know", "Get an email as soon as dates for Purple Rally, Ramen Cup and other events are announced.", ("events",)), forms=True, seo_title="Lotus Events & Experiences: Pickleball Events in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Event pages
 # Purple Rally, Ramen Cup and Special Events each have a page with a recap
