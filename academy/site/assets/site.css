@@ -1089,7 +1089,7 @@ section { padding: 56px 0; }
 /* Phone menu: "Learn" group with Pickleball 101 and Lessons & the Lotus path under it */
 .nav .nav-group, .nav .nav-phone { display: none; }
 @media (max-width: 1099px) {
-  .nav .nav-group { display: flex; align-items: center; min-height: 40px; padding: 6px 14px 0; font-size: 1rem; font-weight: 500; color: var(--ink); }
+  .nav .nav-group { display: flex; align-items: center; min-height: 34px; padding: 2px 14px 0; font-size: 1rem; font-weight: 500; color: var(--ink); }
   .nav .nav-desk { display: none; }
   .nav .nav-phone { display: block; }
   .nav a.nav-sub + a.nav-sub { margin-top: 0; }
