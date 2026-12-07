@@ -19,6 +19,7 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `home-moment-6` | Home, Moments gallery | Group shot on an outdoor court at night. | 1:1 |
 | `first-rally-hero` | First Rally, top | First Rally group on the podium. Landscape (4:3). | 4:3 |
 | `lessons-private` | Lessons, Omakase (Private Lessons) card | Derek on court with the Lotus flag. Landscape (3:2). | 3:2 |
+| `lessons-drilling` | Lessons, Dojo (Drilling Sessions) card | Coach and player with a full bag of practice balls. Landscape (16:9). | 16:9 |
 | `lessons-group` | Lessons, Nakama (Private Group Lessons) card | Two players together on court. Landscape (16:9). | 16:9 |
 | `lessons-hero` | Lessons, top | A coach giving feedback to a player at the kitchen line. | 4:3 |
 | `socials-hero` | Socials, top | A friendly doubles game at a social, everyone smiling. | 4:3 |
@@ -77,7 +78,6 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `community-crown-booth` | Partnerships, Where you'll find Lotus | The Lotus booth at The Crown (Apex Series). Landscape (4:3). | 4:3 |
 | `about-story` | About, top | A group shot that shows the Lotus community. Landscape (4:3). | 4:3 |
 | `grow-video` | Lessons, Grow in action (video poster) | A still from the Player Development drill clip. Landscape (16:9). | 16:9 |
-| `grow-1` | Lessons, Grow in action | Coach and player after a session. Landscape (4:3). | 4:3 |
 | `grow-2` | Lessons, Grow in action | A Player Development group. Landscape (4:3). | 4:3 |
 | `grow-3` | Lessons, Grow in action | Coach and player outdoors. Landscape (4:3). | 4:3 |
 | `about-characters` | About, Meet the crew | Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9). | 16:9 |
