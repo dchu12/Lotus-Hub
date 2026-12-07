@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "114"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "115"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -107,12 +107,13 @@ SHOTS = {
     "purple-rally-5": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
     "purple-rally-poster": ("Purple Rally page, Inside the party", "The event poster.", "800/1055"),
     "purple-rally-missions": ("Purple Rally page, Inside the party", "The mission stamp card, cropped to the poster's shape.", "800/1055"),
-    "ramen-cup-1": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
-    "ramen-cup-2": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
-    "ramen-cup-3": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
-    "ramen-cup-4": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
-    "ramen-cup-5": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
-    "ramen-cup-6": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1).", "1/1"),
+    "ramen-cup-1": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
+    "ramen-cup-2": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
+    "ramen-cup-3": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
+    "ramen-cup-4": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
+    "ramen-cup-5": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
+    "ramen-cup-6": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
+    "ramen-cup-card": ("Ramen Cup page, Champion card", "The Ramen Cup Champion Edition card artwork. Portrait (5:7).", "5/7"),
     "special-malaysia-1": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
     "special-malaysia-2": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
     "special-malaysia-3": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
@@ -1061,6 +1062,12 @@ next_up() + head_block("Experience with Lotus Events", "Lotus Events &amp; Exper
 # video link and a photo gallery. Gallery photos: <prefix>-1 ... <prefix>-6 in
 # site/assets/photos/ (placeholders until added). Alt text per photo: EVENT_ALTS.
 EVENT_ALTS = {  # e.g. "purple-rally-1": "Players singing karaoke at Purple Rally"
+    "ramen-cup-1": "A player in a purple shirt lunging for a low forehand while his partner watches at Ramen Cup",
+    "ramen-cup-2": "A player in glasses following through on a forehand at Ramen Cup",
+    "ramen-cup-3": "The Ramen Cup official player guide: event timeline, qualifying rules, round robin schedule and championship final",
+    "ramen-cup-4": "The Ramen Cup whiteboard with each round's matchups and scores",
+    "ramen-cup-5": "A player crouching low to hit a soft shot as his partner waits at the baseline at Ramen Cup",
+    "ramen-cup-6": "A player in purple shorts watching a ball come in at Ramen Cup",
     "special-malaysia-1": "Four smiling players touching paddles over the net at the Malaysians in Toronto First Rally",
     "special-malaysia-2": "A coach showing two new players how to serve, with Malaysian flag bunting behind them",
     "special-malaysia-3": "A player hitting a forehand as his partner gets ready behind him",
@@ -1096,6 +1103,17 @@ def ev_gallery(theme, prefix, title, n=6, alt="A moment from a Lotus event", ord
     <div class="section-head"><p class="kicker">Photos</p><hr class="rule"><h2>{title}</h2>
       <p class="muted">More on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</p></div>
     <div class="gallery">{tiles}</div>
+  </div>
+</section>
+"""
+
+def ev_feature(theme, slot, alt, kicker, title, text):
+    """A single standout image (like a champion card) on the event's dark band, with a few lines beside it."""
+    return f"""<section class="ev-recap ev-feature ev-{theme}" id="feature">
+  <div class="wrap ev-feature-grid">
+    {photo(slot, alt, "ev-feature-img")}
+    <div class="section-head"><p class="kicker">{kicker}</p><hr class="rule"><h2>{title}</h2>
+      <p class="muted">{text}</p></div>
   </div>
 </section>
 """
@@ -1169,13 +1187,16 @@ _champ_card = ("trophy", "Ramen Cup champions",
                (" and ".join(n for n, _ in _champs["players"]) + " took home the title.") if _champs else "See who took home the title.",
                "/events/#champions", "See the Championship Wall")
 page(RAMEN_PAGE, "Ramen Cup",
-     "Ramen Cup, the Lotus themed pickleball round robin in Toronto with a delicious twist. Meet the champions, watch the recap and see the photos.",
+     "Ramen Cup, the Lotus themed pickleball round robin in Toronto with a delicious twist. Meet the champions and see the photos.",
 head_block("Lotus Experiences &middot; Ramen Cup", "Ramen Cup",
            "Our friendly, themed round robin with a competitive edge and a delicious twist: real matches, ramen prizes and a title worth slurping for. Here's how it went.",
            "event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets",
-           ctas='<a class="btn" href="#recap">Watch the recap</a><a class="text-link" href="#notify">or hear about the next one</a>',
+           ctas='<a class="btn" href="#photos">See the photos</a><a class="text-link" href="#notify">or hear about the next one</a>',
            after=ev_meta("ink", "ramen-cup"))
-+ ev_recap("ink", "Ramen Cup", RAMEN_REEL)
++ ev_feature("ink", "ramen-cup-card", "The Ramen Cup Champions card: Lumpia Lou and Durian Danny in purple Team Downsview jerseys raising a Lotus ramen bowl, marked K-pop Pickleball Party, November 21, 2026, RC-001 Champion Edition",
+             "Champion Edition &middot; RC&#8209;001", "Ramen Cup Champions",
+             "Our first Ramen Cup was served on November 21, 2026 at the K&#8209;pop Pickleball Party. Nine players, five qualifying rounds and one championship final, celebrated with a Champion Edition card starring Lumpia Lou and Durian Danny.")
++ (ev_recap("ink", "Ramen Cup", RAMEN_REEL) if RAMEN_REEL else "")
 + ev_gallery("ink", "ramen-cup", "Ramen Cup moments", alt="A moment from Ramen Cup")
 + ev_links([_champ_card, MORE_EVENTS])
 + signup_form("events", "Play in the next Ramen Cup", "Get an email as soon as the next Ramen Cup date is announced.", ("events",)),
