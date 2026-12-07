@@ -1008,3 +1008,10 @@ section { padding: 56px 0; }
   .pr-moments > figure:first-child { grid-column: span 2; grid-row: span 2; }
   .pr-moments > figure:first-child .photo { aspect-ratio: auto !important; flex: 1; min-height: 0; }
 }
+/* More ways to learn (desktop): one card per row, photos alternating sides */
+@media (min-width: 900px) {
+  .improve-sec .lesson-grid { grid-template-columns: 1fr; }
+  .improve-sec .lesson-grid .card.has-photo:nth-child(even) { flex-direction: row-reverse; }
+  .improve-sec .lesson-grid .card:not(.has-photo) { padding: 32px 36px; }
+  .improve-sec .lesson-grid .card:not(.has-photo) .btn { margin-top: 8px; }
+}
