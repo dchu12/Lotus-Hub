@@ -38,12 +38,13 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `purple-rally-5` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
 | `purple-rally-poster` | Purple Rally page, Inside the party | The event poster. | 800:1055 |
 | `purple-rally-missions` | Purple Rally page, Inside the party | The mission stamp card, cropped to the poster's shape. | 800:1055 |
-| `ramen-cup-1` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
-| `ramen-cup-2` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
-| `ramen-cup-3` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
-| `ramen-cup-4` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
-| `ramen-cup-5` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
-| `ramen-cup-6` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Square (1:1). | 1:1 |
+| `ramen-cup-1` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4). | 3:4 |
+| `ramen-cup-2` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4). | 3:4 |
+| `ramen-cup-3` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4). | 3:4 |
+| `ramen-cup-4` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4). | 3:4 |
+| `ramen-cup-5` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4). | 3:4 |
+| `ramen-cup-6` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4). | 3:4 |
+| `ramen-cup-card` | Ramen Cup page, Champion card | The Ramen Cup Champion Edition card artwork. Portrait (5:7). | 5:7 |
 | `special-malaysia-1` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Landscape (4:3). | 4:3 |
 | `special-malaysia-2` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Landscape (4:3). | 4:3 |
 | `special-malaysia-3` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Landscape (4:3). | 4:3 |
