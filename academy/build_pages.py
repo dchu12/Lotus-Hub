@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "115"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "116"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -113,6 +113,7 @@ SHOTS = {
     "ramen-cup-4": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
     "ramen-cup-5": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
     "ramen-cup-6": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
+    "ramen-cup-video": ("Ramen Cup page, highlight video (poster)", "A still from the Ramen Cup highlight clip. Square (1:1).", "1/1"),
     "ramen-cup-card": ("Ramen Cup page, Champion card", "The Ramen Cup Champion Edition card artwork. Portrait (5:7).", "5/7"),
     "special-malaysia-1": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
     "special-malaysia-2": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
@@ -1107,6 +1108,15 @@ def ev_gallery(theme, prefix, title, n=6, alt="A moment from a Lotus event", ord
 </section>
 """
 
+def ev_clip(src, poster_slot, label, caption=""):
+    """A silent looping highlight clip in its own band. Shows nothing until the video file and its poster exist."""
+    if not (os.path.exists(os.path.join(ROOT, src.lstrip("/"))) and has_photo(poster_slot)):
+        return ""
+    return f'''<section class="ev-clip" style="padding-top:0">
+  <div class="wrap ev-clip-wrap">{head_video(src, poster_slot, label)}{f'<p class="ev-clip-cap">{caption}</p>' if caption else ""}</div>
+</section>
+'''
+
 def ev_feature(theme, slot, alt, kicker, title, text):
     """A single standout image (like a champion card) on the event's dark band, with a few lines beside it."""
     return f"""<section class="ev-recap ev-feature ev-{theme}" id="feature">
@@ -1193,6 +1203,8 @@ head_block("Lotus Experiences &middot; Ramen Cup", "Ramen Cup",
            "event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets",
            ctas='<a class="btn" href="#photos">See the photos</a><a class="text-link" href="#notify">or hear about the next one</a>',
            after=ev_meta("ink", "ramen-cup"))
++ ev_clip("/assets/video/ramen-cup.mp4", "ramen-cup-video", "Ramen Cup highlight: a player in purple shorts lunges wide to hit an around-the-post shot",
+          "Around the post! An ATP at Ramen Cup.")
 + ev_feature("ink", "ramen-cup-card", "The Ramen Cup Champions card: Lumpia Lou and Durian Danny in purple Team Downsview jerseys raising a Lotus ramen bowl, marked K-pop Pickleball Party, November 21, 2026, RC-001 Champion Edition",
              "Champion Edition &middot; RC&#8209;001", "Ramen Cup Champions",
              "Our first Ramen Cup was served on November 21, 2026 at the K&#8209;pop Pickleball Party. Nine players, five qualifying rounds and one championship final, celebrated with a Champion Edition card starring Lumpia Lou and Durian Danny.")
