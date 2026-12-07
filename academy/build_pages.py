@@ -1239,7 +1239,7 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
   <h2 class="sr-only">Vision and mission</h2>
   <div class="wrap grid two">
     <article class="card"><p class="kicker">Our vision</p><p class="statement">A world where pickleball brings people and cultures together, and everyone feels a sense of belonging.</p></article>
-    <article class="card"><p class="kicker">Our mission</p><p class="statement">To welcome every player like a guest: teaching the game with patience and care, celebrating Asian&#8209;inspired culture, and helping them grow from their first rally to their next level.</p></article>
+    <article class="card"><p class="kicker">Our mission</p><p class="statement">To make pickleball welcoming and accessible to everyone through quality coaching, meaningful connections, and experiences that celebrate Asian cultures.</p></article>
   </div>
 </section>
 <section class="deep">
