@@ -221,13 +221,13 @@ def head_video(src, poster_slot, label):
             f'<button class="vid-toggle" type="button" aria-label="Pause video" hidden><span class="i-pause">{pause}</span><span class="i-play">{play}</span></button>'
             f'</figure>')
 
-def head_block(kicker, title, lede, slot=None, alt="", ctas="", after="", caption="", before_ctas="", media=""):
+def head_block(kicker, title, lede, slot=None, alt="", ctas="", after="", caption="", before_ctas="", media="", keep_em=False):
     """ctas: optional buttons under the lede (above the photo on phones)."""
     buttons = f'\n    <div class="ctas hero-ctas head-ctas">{ctas}</div>' if ctas else ""
     text = f'''<div>
     <p class="kicker">{kicker}</p>
     <hr class="rule">
-    <h1>{title}</h1>
+    <h1{' class="keep-em"' if keep_em else ""}>{title}</h1>
     <p class="lede">{lede}</p>{before_ctas}{buttons}{after}
   </div>'''
     if media or (slot and has_photo(slot)):  # no photo yet: a clean text-only top instead of a placeholder
@@ -1227,8 +1227,8 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
 # ================================================================= About
 page("/about/", "About Lotus",
      "Lotus Pickleball Academy is a Toronto pickleball community where sport, culture and community meet. Our vision, mission and story.",
-head_block("About Lotus", "An academy built on community",
-           "Based in Toronto, Canada, Lotus Pickleball Academy brings people together through pickleball, culture and community. Come for the game, stay for the people. Everyone's welcome.", "about-story", "Two smiling players in Lotus Pickleball Academy shirts holding paddles on an outdoor court") + f'''
+head_block("About Lotus", "Bringing people <em>together</em> through pickleball.",
+           "Lotus started as a pickleball academy in Toronto and grew into something bigger: a community where you learn the game, make real friends and celebrate Asian&#8209;inspired culture, from K&#8209;pop parties to the Ramen Cup. Come for the game, stay for the people.", "about-story", "Two smiling players in Lotus Pickleball Academy shirts holding paddles on an outdoor court", keep_em=True) + f'''
 <section style="padding-top:12px">
   <h2 class="sr-only">Vision and mission</h2>
   <div class="wrap grid two">
