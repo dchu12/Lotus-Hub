@@ -14,8 +14,9 @@ IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
+OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "95"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "96"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -37,6 +38,7 @@ ICON = {
     "sprout": svg('<path d="M12 20.5V12"/><path d="M12 13c-.3-3.9-3-6.3-7-6.3.2 3.9 3 6.3 7 6.3Z"/><path d="M12 11c.3-3.3 2.6-5.3 6-5.3-.2 3.3-2.6 5.3-6 5.3Z"/><path d="M7.5 20.5h9"/>'),
     "bud": svg('<path d="M12 3.2c2.4 2.3 3.5 4.6 3.5 6.7 0 2.2-1.5 3.7-3.5 3.7s-3.5-1.5-3.5-3.7c0-2.1 1.1-4.4 3.5-6.7Z"/><path d="M12 13.6c-2.6 0-4.7-1.6-5.3-4.4 1.8-.2 3.2.3 4.2 1.2"/><path d="M12 13.6c2.6 0 4.7-1.6 5.3-4.4-1.8-.2-3.2.3-4.2 1.2"/><path d="M12 13.6v6.9"/><path d="M7.5 20.5h9"/>'),
     "bloom": svg('<path d="M12 16c-1.8-1.7-2.7-3.8-2.7-6 0-2 .9-4 2.7-5.9 1.8 1.9 2.7 3.9 2.7 5.9 0 2.2-.9 4.3-2.7 6Z"/><path d="M10.2 15.5c-2.2-1-3.5-3.2-3.6-6.1 1.3.1 2.3.6 3 1.3"/><path d="M13.8 15.5c2.2-1 3.5-3.2 3.6-6.1-1.3.1-2.3.6-3 1.3"/><path d="M12 16c-4 .2-7.4-1.4-9-4.4 1.2-.3 2.4-.4 3.6-.2"/><path d="M12 16c4 .2 7.4-1.4 9-4.4-1.2-.3-2.4-.4-3.6-.2"/><path d="M6.5 19.5h11"/>'),
+    "grow": svg('<path d="M12 3v7"/><path d="m9 5.8 3-2.8 3 2.8"/><path d="M12 19c-1.5-1.3-2.3-3-2.3-4.8 0-1.4.8-2.9 2.3-4.2 1.5 1.3 2.3 2.8 2.3 4.2 0 1.8-.8 3.5-2.3 4.8Z"/><path d="M10.6 18.6c-2.6-.4-4.3-2-4.8-4.7 1.4-.2 2.6.1 3.6.8"/><path d="M13.4 18.6c2.6-.4 4.3-2 4.8-4.7-1.4-.2-2.6.1-3.6.8"/><path d="M6.5 21h11"/>'),
     "develop": svg('<path d="M4 20h16"/><path d="M6 20v-5M11 20v-9M16 20V6"/><path d="m14 7 2-2.5L18 7"/>'),
     "drill": svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2"/>'),
     "social": svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/><path d="M8.5 10h.01M12 10h.01M15.5 10h.01"/>'),
@@ -685,7 +687,8 @@ next_up() + f'''<section class="hero">
         <li class="on"><a href="/first-rally/">{icon("seed", "mp-ico")}<span><b>Seed</b> &middot; First Rally</span><span class="mp-tag">You start here</span></a></li>
         <li><a href="{CLINIC_PAGE}">{icon("sprout", "mp-ico")}<span><b>Sprout</b> &middot; Beginner Clinic</span></a></li>
         <li><a href="{ROAD_PAGE}">{icon("bud", "mp-ico")}<span><b>Bud</b> &middot; Road to Open Play</span></a></li>
-        <li><a href="/lessons/#bloom">{icon("bloom", "mp-ico")}<span><b>Bloom</b> &middot; Player Development</span></a></li>
+        <li><a href="/lessons/#bloom">{icon("bloom", "mp-ico")}<span><b>Bloom</b> &middot; Ready for Open Play</span></a></li>
+        <li><a href="/lessons/#grow">{icon("grow", "mp-ico")}<span><b>Grow</b> &middot; Player Development</span></a></li>
       </ol>
       <div class="ctas"><a class="btn" href="/first-rally/">See how First Rally works</a><a class="text-link" href="/lessons/#lessons">See the full Lotus path</a></div>
     </div>
@@ -740,12 +743,12 @@ next_up() + f'''<section class="hero">
 # ================================================================= Lessons
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
- ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Road to Open Play) to get ready for public games, and Bloom (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
+ ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Road to Open Play) to get ready for public games, Bloom when you're ready to join open play on your own, and Grow (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
  ("How long is a lesson?", "Seed (First Rally) and Omakase (Private Lessons) are 1 hour. Sprout (Beginner Clinic) is 4 weekly 1&#8209;hour sessions, and Bud (Road to Open Play) is one 2&#8209;hour session. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
-PATH_STAGES = [("seed", "Seed"), ("sprout", "Sprout"), ("bud", "Bud"), ("bloom", "Bloom")]
+PATH_STAGES = [("seed", "Seed"), ("sprout", "Sprout"), ("bud", "Bud"), ("bloom", "Bloom"), ("grow", "Grow")]
 def path_tracker(i):
     """Small 'You're here' strip for a program page: the four Lotus path stages, the current one highlighted."""
     steps = '<span class="pt-sep" aria-hidden="true">&rsaquo;</span>'.join(
@@ -760,7 +763,7 @@ LW_TEASER = f'''
       <figcaption>The Lotus Way &middot; <a href="/about/#lotus-way">How we coach</a></figcaption>
     </figure>'''
 page("/lessons/", "Lessons",
-     "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: Seed (First Rally), Sprout (Beginner Clinic), Bud (Road to Open Play) and Bloom (Player Development), plus Omakase private lessons, Nakama private group lessons and Dojo drilling sessions.",
+     "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: Seed (First Rally), Sprout (Beginner Clinic), Bud (Road to Open Play), Bloom (Ready for Open Play) and Grow (Player Development), plus Omakase private lessons, Nakama private group lessons and Dojo drilling sessions.",
 head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
            "Grow from seed to bloom on the Lotus path, with private coaching along the way.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
@@ -769,7 +772,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
   <div class="wrap">
     <div class="section-head"><p class="kicker">The Lotus path</p><hr class="rule"><h2>From seed to bloom</h2>
       <p class="muted">Every player starts as a seed. Start wherever fits you, and grow one stage at a time.</p></div>
-    <ol class="path four">
+    <ol class="path four five">
       <li id="first-rally">
         {icon("seed", "path-ico")}
         <p class="path-step">Stage 1 &middot; Try it</p>
@@ -796,11 +799,18 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
       </li>
       <li id="bloom">
         {icon("bloom", "path-ico")}
-        <p class="path-step">Stage 4 &middot; Keep rising</p>
-        <h3>Bloom <span class="path-prog">Player Development</span></h3>
+        <p class="path-step">Stage 4 &middot; Play on your own</p>
+        <h3>Bloom <span class="path-prog">Ready for Open Play</span></h3>
+        <p>You&rsquo;re ready! Join open play anywhere in Toronto, or play with friends at a Lotus social.</p>
+        <a class="btn sm" href="{OPEN_PLAY_TO}" target="_blank" rel="noopener">Find open play in Toronto</a>
+      </li>
+      <li id="grow">
+        {icon("grow", "path-ico")}
+        <p class="path-step">Stage 5 &middot; Keep rising</p>
+        <h3>Grow <span class="path-prog">Player Development</span></h3>
         <p>A week&#8209;by&#8209;week plan for technique, consistency and strategy, to reach your best.</p>
         {length("development")}{price("development")}
-        {cta("Book Bloom", "lesson", "btn sm", "development")}
+        {cta("Book Grow", "lesson", "btn sm", "development")}
       </li>
     </ol>
   </div>
@@ -1629,14 +1639,14 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
 </section>''', sticky="")
 
 # ================================================================= Book a session
-BOOK_OPTIONS = [("first-rally", "Seed · First Rally (never played)"), ("clinic", "Sprout · Beginner Clinic (4 weeks)"), ("road", "Bud · Road to Open Play (one session)"), ("development", "Bloom · Player Development"), ("private", "Omakase · Private Lessons"), ("group", "Nakama · Private Group Lessons"),
+BOOK_OPTIONS = [("first-rally", "Seed · First Rally (never played)"), ("clinic", "Sprout · Beginner Clinic (4 weeks)"), ("road", "Bud · Road to Open Play (one session)"), ("development", "Grow · Player Development"), ("private", "Omakase · Private Lessons"), ("group", "Nakama · Private Group Lessons"),
                 ("drilling", "Dojo · Drilling Sessions"), ("social", "Social Play"),
                 ("unsure", "Not sure yet")]
 LEVELS = [("", "Choose one (optional)"), ("new", "Never played"), ("beginner", "Beginner"), ("intermediate", "Intermediate"), ]
 book_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in BOOK_OPTIONS)
 level_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in LEVELS)
 page("/book/", "Book a session",
-     "Book a Lotus pickleball lesson in Toronto, from Seed (First Rally) to Bloom, private and drilling sessions, or a social. Tell us what you'd like and when you're free.",
+     "Book a Lotus pickleball lesson in Toronto, from Seed (First Rally) to Grow, private and drilling sessions, or a social. Tell us what you'd like and when you're free.",
 head_block("Book a session", "Tell us what you'd like",
            "Pick a session, tell us when you're free, and we'll confirm your spot by email. It takes about a minute.") + f"""
 <section style="padding-top:8px">

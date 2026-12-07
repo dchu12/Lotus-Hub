@@ -22,7 +22,7 @@ introduces the three customer experiences, **Learn. Play. Experience.**
 | URL | File | Division |
 |-----|------|----------|
 | `/` | `site/index.html` | Home: Learn · Play · Experience |
-| `/lessons/` | `site/lessons/index.html` | Lotus Academy: the Lotus path (Seed `#first-rally`, Sprout `#beginner-clinic`, Bud `#road-to-open-play`, Bloom `#bloom` = player development, booking kind `development`), plus Omakase (private), Nakama (private group), Dojo (drilling) |
+| `/lessons/` | `site/lessons/index.html` | Lotus Academy: the Lotus path (Seed `#first-rally`, Sprout `#beginner-clinic`, Bud `#road-to-open-play`, Bloom `#bloom` = Ready for Open Play (links to `OPEN_PLAY_TO`), Grow `#grow` = player development, booking kind `development`), plus Omakase (private), Nakama (private group), Dojo (drilling) |
 | `/socials/` | `site/socials/index.html` | Lotus Community: Social Play, Challenges, Gatherings |
 | `/events/` | `site/events/index.html` | Lotus Experiences: Purple Rally, Ramen Cup, Special Events |
 | `/corporate/` | `site/corporate/index.html` | Lotus Corporate: team building |
@@ -180,7 +180,7 @@ empty list) simply isn't shown, so the site never says "coming soon".
   linking to the profile (`#coach`).
 - **`DURATIONS`**: session lengths shown with a clock on Lessons, e.g.
   `"private": "1 hour"`; `None` hides it.
-- **Program names** (use these everywhere): Seed · First Rally, Sprout · Beginner Clinic, Bud · Road to Open Play, Bloom · Player Development, Omakase · Private Lessons, Nakama · Private Group Lessons, Dojo · Drilling Sessions. In running text: "Sprout (Beginner Clinic)".
+- **Program names** (use these everywhere): Seed · First Rally, Sprout · Beginner Clinic, Bud · Road to Open Play, Bloom · Ready for Open Play, Grow · Player Development, Omakase · Private Lessons, Nakama · Private Group Lessons, Dojo · Drilling Sessions. In running text: "Sprout (Beginner Clinic)".
 - **Sprout · Beginner Clinic** (`/lessons/beginner-clinic/`): weeks in `CLINIC_WEEKS`, questions in `CLINIC_FAQ`, price in `PRICES["clinic"]`, length in `DURATIONS["clinic"]`. Bookings use kind `clinic` (allowed in `firestore.rules`, labelled in admin).
 - **Bud · Road to Open Play** (`/lessons/road-to-open-play/`): topics in `ROAD_TOPICS`, outcomes in `ROAD_OUTCOMES`, questions in `ROAD_FAQ`, price `PRICES["road"]`. Booking kind `road`.
 - **Testimonials**: `TESTIMONIALS` in `build_pages.py` (`stars`, `featured`). The featured one shows under the First Rally photo on Home; all show on First Rally ("What first-timers say"); the Home section lists the non-featured ones.

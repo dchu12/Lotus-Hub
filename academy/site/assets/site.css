@@ -1028,3 +1028,17 @@ section { padding: 56px 0; }
 .card .reel-link + .btn { margin-top: auto; }
 .rally-reel { margin-top: 26px; max-width: 420px; }
 .rally-reel .reel-link { margin: 0; background: var(--white); }
+
+/* Lotus path with five stages (Seed, Sprout, Bud, Bloom, Grow) */
+@media (min-width: 900px) {
+  .path.five { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .path.five li { padding: 22px 18px; }
+  .path.five h3 { font-size: 1.4rem; }
+  .path.five li:not(:last-child)::after { right: -13px; }
+}
+@media (max-width: 420px) { .pt-step:not(.on) svg { display: none; } .pt-steps { gap: 4px 4px; } }
+@media (min-width: 900px) {
+  .path.five .path-step { font-size: .66rem; letter-spacing: .06em; }
+  .path.five .btn { font-size: .82rem; padding: 9px 13px; white-space: nowrap; }
+  .path.five li > p:not(.path-step) { font-size: .95rem; }
+}
