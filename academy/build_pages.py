@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "111"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "112"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -88,6 +88,7 @@ SHOTS = {
     "home-moment-6": ("Home, Moments gallery", "Group shot on an outdoor court at night.", "1/1"),
     "first-rally-hero": ("First Rally, top", "First Rally group on the podium. Landscape (4:3).", "4/3"),
     "lessons-private": ("Lessons, Omakase (Private Lessons) card", "Derek on court with the Lotus flag. Landscape (3:2).", "3/2"),
+    "lessons-drilling": ("Lessons, Dojo (Drilling Sessions) card", "Coach and player with a full bag of practice balls. Landscape (16:9).", "16/9"),
     "lessons-group": ("Lessons, Nakama (Private Group Lessons) card", "Two players together on court. Landscape (16:9).", "16/9"),
     "lessons-hero": ("Lessons, top", "A coach giving feedback to a player at the kitchen line.", "4/3"),
     "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
@@ -147,7 +148,6 @@ SHOTS = {
     "community-crown-booth": ("Partnerships, Where you'll find Lotus", "The Lotus booth at The Crown (Apex Series). Landscape (4:3).", "4/3"),
     "about-story": ("About, top", "A group shot that shows the Lotus community. Landscape (4:3).", "4/3"),
     "grow-video": ("Lessons, Grow in action (video poster)", "A still from the Player Development drill clip. Landscape (16:9).", "16/9"),
-    "grow-1": ("Lessons, Grow in action", "Coach and player after a session. Landscape (4:3).", "4/3"),
     "grow-2": ("Lessons, Grow in action", "A Player Development group. Landscape (4:3).", "4/3"),
     "grow-3": ("Lessons, Grow in action", "Coach and player outdoors. Landscape (4:3).", "4/3"),
     "about-characters": ("About, Meet the crew", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
@@ -845,7 +845,6 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
       <p class="muted">A look inside Player Development: focused drills, real feedback and lots of reps.</p></div>
     <div class="grow-media">
       {head_video("/assets/video/grow-drill.mp4", "grow-video", "Player Development drill: a player returns balls fed by the coach on an indoor court")}
-      {photo("grow-1", "A coach and a player smiling on an indoor court, with paddles and a full bag of practice balls")}
       {photo("grow-2", "A coach and three players smiling on an indoor court, two of them holding up pickleballs")}
       {photo("grow-3", "A coach and a player smiling on an outdoor court, with paddles and a bag of balls in front of a portable net")}
     </div>
@@ -859,7 +858,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
     <div class="grid two lesson-grid">
       {photo_card("lessons-private", "Derek holding up a Lotus Pickleball Academy flag on an indoor pickleball court", "private", 'Omakase <span class="prog-name">Private Lessons</span>', "&ldquo;Leave it to the coach.&rdquo; One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
       {photo_card("lessons-group", "Two smiling players in Lotus shirts holding their paddles on an outdoor court", "group", 'Nakama <span class="prog-name">Private Group Lessons</span>', "&ldquo;Your crew.&rdquo; A private session for your own friends, family or coworkers.", best("groups of 2&ndash;6") + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
-      {card("drill", 'Dojo <span class="prog-name">Drilling Sessions</span>', "&ldquo;The practice hall.&rdquo; Lots of reps on one skill: dinks, drives, drops or resets.", best("sharpening a specific shot") + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
+      {photo_card("lessons-drilling", "A coach and a player smiling on an indoor court, with paddles and a full bag of practice balls", "drill", 'Dojo <span class="prog-name">Drilling Sessions</span>', "&ldquo;The practice hall.&rdquo; Lots of reps on one skill: dinks, drives, drops or resets.", best("sharpening a specific shot") + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
     </div>
   </div>
 </section>

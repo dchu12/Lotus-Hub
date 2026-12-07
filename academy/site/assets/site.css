@@ -1150,11 +1150,7 @@ section { padding: 56px 0; }
 .path .path-more { display: inline-block; margin-top: 10px; font-size: .92rem; }
 .grow-media { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
 .grow-media > .head-video { grid-column: 1 / -1; }
-.grow-media > .photo:last-child { grid-column: 1 / -1; }
-@media (min-width: 760px) {
-  .grow-media { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .grow-media > .photo:last-child { grid-column: auto; }
-}
+@media (min-width: 760px) { .grow-media { gap: 16px; } }
 .grow-ctas { margin-top: 20px; }
 
 /* Socials: Moments */
