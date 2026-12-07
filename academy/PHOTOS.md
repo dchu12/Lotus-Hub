@@ -26,6 +26,9 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `socials-1` | Socials, Moments | A group shot with Lotus shirts or the flag. Landscape (16:9). | 16:9 |
 | `socials-2` | Socials, Moments | Everyone together after a social. Landscape (16:9). | 16:9 |
 | `socials-3` | Socials, Moments | Friends between games. Landscape (16:9). | 16:9 |
+| `socials-4` | Socials, Moments | A night selfie after games. Landscape (16:9). | 16:9 |
+| `socials-5` | Socials, Moments | A group under the lights. Landscape (16:9). | 16:9 |
+| `socials-6` | Socials, Moments | Friends at an indoor social. Landscape (16:9). | 16:9 |
 | `events-hero` | Events, top | A crowd at a Lotus event, music and energy. | 4:3 |
 | `event-purple-rally` | Events + Home, Purple Rally card | Purple Rally group shot under the purple balloon arch. Landscape. | 16:9 |
 | `purple-rally-1` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
