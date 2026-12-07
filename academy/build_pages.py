@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "94"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "95"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -941,6 +941,11 @@ head_block("Road to Open Play &middot; Get game&#8209;ready", "Road to Open Play
      ld(faq_ld(ROAD_FAQ)), seo_title="Bud · Road to Open Play: Get Ready for Public Pickleball in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Socials
+PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
+CHALLENGE_REEL = "https://www.instagram.com/reel/DfNBjyCRFiT/"  # Community Challenges video on Instagram
+def reel_link(href, label):
+    return (f'<a class="reel-link" href="{href}" target="_blank" rel="noopener"><span class="rl-play">{PLAY_SVG}</span>'
+            f'<span><b>{label}</b><span>{ICON["instagram"]}Opens on Instagram</span></span></a>')
 page("/socials/", "Socials",
      "Social Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Lotus Community · Play &amp; connect", "Come for the game, <em>stay for the people</em>",
@@ -950,7 +955,7 @@ head_block("Lotus Community · Play &amp; connect", "Come for the game, <em>stay
     <h2 class="sr-only">Ways to play</h2>
     <div class="grid three">
       {card("social", "Social Play", "Relaxed games where you rotate partners and meet new people. Come solo or with friends.", cta("Join a social", "social", "btn sm", "social"))}
-      {card("challenge", "Community Challenges", "Earn points and prizes just for showing up and playing.", '<a class="btn sm" href="#notify">Get notified</a>')}
+      {card("challenge", "Community Challenges", "Earn points and prizes just for showing up and playing.", reel_link(CHALLENGE_REEL, "Watch a challenge") + '<a class="btn sm" href="#notify">Get notified</a>')}
       {card("gather", "Community Gatherings", "Food, drinks and good company, on and off the court.", '<a class="btn sm" href="#notify">Get notified</a>')}
     </div>
     {whatsapp_callout()}
@@ -996,7 +1001,6 @@ EVENT_ALTS = {  # e.g. "purple-rally-1": "Players singing karaoke at Purple Rall
     "special-malaysia-5": "Players sharing fruit and juice around a table between games",
     "special-malaysia-6": "A toddler in a pink tennis shirt holding a pickleball",
 }
-PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
 
 def ev_recap(theme, name, reel, kicker="The recap", title=None, text=None):
     title = title or f"Watch {name}"
