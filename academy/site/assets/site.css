@@ -1160,3 +1160,12 @@ section { padding: 56px 0; }
 /* Socials: Moments */
 .social-gallery { display: grid; gap: 12px; }
 @media (min-width: 760px) { .social-gallery { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+
+/* Page tops: the kicker and title start at the same height on every page, whatever the photo beside them */
+@media (min-width: 900px) { .head-split { align-items: start; } }
+/* Home hero starts at the same height as every other page's heading */
+.hero { padding-top: 28px; }
+@media (max-width: 899px) { .hero { padding-top: 28px; } }
+@media (min-width: 900px) { .hero { padding-top: 28px; } }
+.hero .kicker.hero-kicker { margin-bottom: 12px; }
+@media (min-width: 900px) { .hero-grid { align-items: start; } }
