@@ -44,7 +44,7 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `ramen-cup-4` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4). | 3:4 |
 | `ramen-cup-5` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4). | 3:4 |
 | `ramen-cup-6` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4). | 3:4 |
-| `ramen-cup-video` | Ramen Cup page, highlight video (poster) | A still from the Ramen Cup highlight clip. Landscape (16:9). | 16:9 |
+| `ramen-cup-video` | Ramen Cup page, highlight video (poster) | A still from the Ramen Cup highlight clip. Square (1:1). | 1:1 |
 | `ramen-cup-card` | Ramen Cup page, Champion card | The Ramen Cup Champion Edition card artwork. Portrait (5:7). | 5:7 |
 | `special-malaysia-1` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Landscape (4:3). | 4:3 |
 | `special-malaysia-2` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Landscape (4:3). | 4:3 |

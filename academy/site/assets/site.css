@@ -1177,3 +1177,8 @@ section { padding: 56px 0; }
   .ev-feature-grid { grid-template-columns: minmax(0, 380px) 1fr; gap: 56px; }
   .ev-feature .ev-feature-img { max-width: none; }
 }
+
+/* Event highlight clip (e.g. Ramen Cup ATP) */
+.ev-clip-wrap { max-width: 560px; }
+.ev-clip .head-video { border-radius: 22px; overflow: hidden; }
+.ev-clip-cap { margin: 10px 0 0; text-align: center; color: var(--muted); font-size: .92rem; }
