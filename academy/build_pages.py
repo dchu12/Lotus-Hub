@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "113"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "114"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1235,15 +1235,20 @@ head_block("Lotus for Teams &middot; Team building", "Bring your team <em>togeth
 # Where Lotus has shown up in the wider pickleball community (Partnerships page), newest first.
 #   {"role": "Booth vendor", "event": "...", "host": "...", "text": "..."}
 COMMUNITY = [
-    {"role": "Booth vendor", "event": "The Crown &middot; Apex Series", "host": "Apex Pickleball Club tournament, GTA",
+    {"role": "Booth vendor &amp; volunteer photographer", "event": "The Crown &middot; Apex Series", "host": "Apex Pickleball Club tournament, GTA",
      "slot": "community-crown-booth", "alt": "The Lotus Pickleball Academy booth: a branded tablecloth, a Purple Rally K-pop board with the Lucky Draw prizes and photos, and Korean snacks and drinks",
-     "text": "We brought a Lotus booth to the tournament, with our Lucky Draw, treats for players and easy ways to connect with the community."},
+     "text": "We brought a Lotus booth to the tournament, with our Lucky Draw, treats for players and easy ways to connect with the community. "
+             "We also volunteered as one of the event's photographers."},
+    {"role": "Volunteer", "event": "Pickleball Canada National Championships", "host": "August 2026",
+     "icon": "heart", "reel": ("https://www.instagram.com/reel/DcpvH7kIUca/", "Watch the reel"),
+     "text": "We volunteered at the national championships, helping the event run smoothly and cheering on players from across the country."},
 ]
 def community_section():
     if not COMMUNITY:
         return ""
     pic = lambda c: photo(c["slot"], c["alt"], "cm-photo") if c.get("slot") and has_photo(c["slot"]) else ""
-    items = "".join(f'''<li><div class="cm-body">{icon("partner")}<div><p class="cm-role">{c["role"]}</p><h3>{c["event"]}</h3><p class="cm-host">{c["host"]}</p><p>{c["text"]}</p></div></div>{pic(c)}</li>''' for c in COMMUNITY)
+    reel = lambda c: reel_link(*c["reel"]) if c.get("reel") else ""
+    items = "".join(f'''<li><div class="cm-body">{icon(c.get("icon", "partner"))}<div><p class="cm-role">{c["role"]}</p><h3>{c["event"]}</h3><p class="cm-host">{c["host"]}</p><p class="cm-text">{c["text"]}</p>{reel(c)}</div></div>{pic(c)}</li>''' for c in COMMUNITY)
     return f'''<section class="community-sec">
   <div class="wrap">
     <div class="section-head"><p class="kicker">In the community</p><hr class="rule"><h2>Where you'll find Lotus</h2>
