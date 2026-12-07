@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "98"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "99"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -370,7 +370,9 @@ def next_up():
 #   "stars": 5 (optional) shows a star rating; "featured": True also shows it under the First Rally photo on Home.
 TESTIMONIALS = [
     {"quote": "Derek was awesome! He&rsquo;s super patient and really takes the time to listen. He&rsquo;s pretty funny too, especially with his jokes about durian and lumpia! Had a lot of fun at my First Rally session!",
-     "name": "Kiran", "detail": "First Rally participant", "stars": 5, "featured": True},
+     "name": "Kiran", "detail": "First Rally participant", "stars": 5, "featured": True, "program": "first-rally"},
+    {"quote": "Did a couple of Grow sessions with Lotus and noticed a difference in my game. My dinks are more consistent, my speed&#8209;ups are better and I&rsquo;m getting more comfortable moving up to the kitchen. Definitely worth it if you&rsquo;ve been playing for a while and want to get better.",
+     "name": "Ralph", "detail": "Player Development participant", "stars": 5, "program": "grow"},
 ]
 def stars(n):
     return f'<p class="stars" aria-label="{n} out of 5 stars">' + "&#9733;" * n + "</p>" if n else ""
@@ -380,15 +382,18 @@ def quote_html(t, cls="quote"):
 def featured_quote():
     t = next((t for t in TESTIMONIALS if t.get("featured")), None)
     return quote_html(t, "quote featured-quote") if t else ""
-def testimonials(title="What players say", skip_featured=False):
-    shown = [t for t in TESTIMONIALS if not (skip_featured and t.get("featured"))]
+def testimonials(title="What players say", skip_featured=False, program=None):
+    """program: only show reviews for that program (e.g. "first-rally")."""
+    shown = [t for t in TESTIMONIALS if not (skip_featured and t.get("featured"))
+             and (program is None or t.get("program") == program)]
     if not shown:
         return ""
     items = "".join(quote_html(t) for t in shown)
+    cols = "three" if len(shown) >= 3 else ("two" if len(shown) == 2 else "one")
     return f'''<section class="testimonials">
   <div class="wrap">
     <div class="section-head"><p class="kicker">In their words</p><hr class="rule"><h2>{title}</h2></div>
-    <div class="grid three">{items}</div>
+    <div class="grid {cols}">{items}</div>
   </div>
 </section>
 '''
@@ -813,6 +818,7 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
   </div>
 </section>
 {coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True)}<div class="wrap lw-after-coach">{LW_TEASER}</div>
+{testimonials()}
 <section>
   <div class="wrap faq-book">
     <div class="faq-col">
@@ -1363,7 +1369,7 @@ head_block("First Rally &middot; New to pickleball", "Never played? <em>Start he
     <article class="card">{icon("gather")}<h3>What to bring</h3>{ticks(["Sport shoes", "Water bottle", "Comfortable athletic clothing"])}{price("first-rally")}</article>
   </div>
 </section>
-{testimonials("What first-timers say")}<section>
+{testimonials("What first-timers say", program="first-rally")}<section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>First Rally FAQ</h2></div>
     {faq(rally_faq)}
