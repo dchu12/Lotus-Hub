@@ -18,7 +18,8 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `home-moment-5` | Home, Moments gallery | Coach and player in Lotus shirts on court. | 1:1 |
 | `home-moment-6` | Home, Moments gallery | Group shot on an outdoor court at night. | 1:1 |
 | `first-rally-hero` | First Rally, top | First Rally group on the podium. Landscape (4:3). | 4:3 |
-| `lessons-private` | Lessons, Private Lessons card | Coach and student together on court. Landscape (16:9). | 16:9 |
+| `lessons-private` | Lessons, Omakase (Private Lessons) card | Derek on court with the Lotus flag. Landscape (3:2). | 3:2 |
+| `lessons-group` | Lessons, Nakama (Private Group Lessons) card | Two players together on court. Landscape (16:9). | 16:9 |
 | `lessons-hero` | Lessons, top | A coach giving feedback to a player at the kitchen line. | 4:3 |
 | `socials-hero` | Socials, top | A friendly doubles game at a social, everyone smiling. | 4:3 |
 | `events-hero` | Events, top | A crowd at a Lotus event, music and energy. | 4:3 |

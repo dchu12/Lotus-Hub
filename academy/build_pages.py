@@ -15,7 +15,7 @@ CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "92"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "94"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -78,7 +78,8 @@ SHOTS = {
     "home-moment-5": ("Home, Moments gallery", "Coach and player in Lotus shirts on court.", "1/1"),
     "home-moment-6": ("Home, Moments gallery", "Group shot on an outdoor court at night.", "1/1"),
     "first-rally-hero": ("First Rally, top", "First Rally group on the podium. Landscape (4:3).", "4/3"),
-    "lessons-private": ("Lessons, Private Lessons card", "Coach and student together on court. Landscape (16:9).", "16/9"),
+    "lessons-private": ("Lessons, Omakase (Private Lessons) card", "Derek on court with the Lotus flag. Landscape (3:2).", "3/2"),
+    "lessons-group": ("Lessons, Nakama (Private Group Lessons) card", "Two players together on court. Landscape (16:9).", "16/9"),
     "lessons-hero": ("Lessons, top", "A coach giving feedback to a player at the kitchen line.", "4/3"),
     "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
@@ -809,8 +810,8 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
     <div class="section-head"><p class="kicker">Beyond the path</p><hr class="rule"><h2>More ways to learn</h2>
       <p class="muted">One&#8209;on&#8209;one, with your own group, or focused drills.</p></div>
     <div class="grid two lesson-grid">
-      {photo_card("lessons-private", "Derek and a student in Lotus shirts smiling with their paddles on an outdoor court", "private", 'Omakase <span class="prog-name">Private Lessons</span>', "&ldquo;Leave it to the coach.&rdquo; One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
-      {card("group", 'Nakama <span class="prog-name">Private Group Lessons</span>', "&ldquo;Your crew.&rdquo; A private session for your own friends, family or coworkers.", best("groups of 2&ndash;6") + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
+      {photo_card("lessons-private", "Derek holding up a Lotus Pickleball Academy flag on an indoor pickleball court", "private", 'Omakase <span class="prog-name">Private Lessons</span>', "&ldquo;Leave it to the coach.&rdquo; One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
+      {photo_card("lessons-group", "Two smiling players in Lotus shirts holding their paddles on an outdoor court", "group", 'Nakama <span class="prog-name">Private Group Lessons</span>', "&ldquo;Your crew.&rdquo; A private session for your own friends, family or coworkers.", best("groups of 2&ndash;6") + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
       {card("drill", 'Dojo <span class="prog-name">Drilling Sessions</span>', "&ldquo;The practice hall.&rdquo; Lots of reps on one skill: dinks, drives, drops or resets.", best("sharpening a specific shot") + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
     </div>
   </div>
