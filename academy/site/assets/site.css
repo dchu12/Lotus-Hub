@@ -1145,3 +1145,14 @@ section { padding: 56px 0; }
 .potm-past details { margin-bottom: 8px; }
 .potm-card-mini { margin: auto 6px 0; padding-top: 6px; font-size: .9rem; font-weight: 500; color: var(--brand); }
 .potm-past .potm-thumb figcaption { display: none; }
+
+/* Lessons: Grow in action */
+.path .path-more { display: inline-block; margin-top: 10px; font-size: .92rem; }
+.grow-media { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+.grow-media > .head-video { grid-column: 1 / -1; }
+.grow-media > .photo:last-child { grid-column: 1 / -1; }
+@media (min-width: 760px) {
+  .grow-media { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grow-media > .photo:last-child { grid-column: auto; }
+}
+.grow-ctas { margin-top: 20px; }

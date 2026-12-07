@@ -73,4 +73,8 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `partnerships-hero` | Partnerships, top | A branded or co-hosted moment at a partner event. | 4:3 |
 | `community-crown-booth` | Partnerships, Where you'll find Lotus | The Lotus booth at The Crown (Apex Series). Landscape (4:3). | 4:3 |
 | `about-story` | About, top | A group shot that shows the Lotus community. Landscape (4:3). | 4:3 |
+| `grow-video` | Lessons, Grow in action (video poster) | A still from the Player Development drill clip. Landscape (16:9). | 16:9 |
+| `grow-1` | Lessons, Grow in action | Coach and player after a session. Landscape (4:3). | 4:3 |
+| `grow-2` | Lessons, Grow in action | A Player Development group. Landscape (4:3). | 4:3 |
+| `grow-3` | Lessons, Grow in action | Coach and player outdoors. Landscape (4:3). | 4:3 |
 | `about-characters` | About, Meet the crew | Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9). | 16:9 |

@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "108"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "109"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -143,6 +143,10 @@ SHOTS = {
     "partnerships-hero": ("Partnerships, top", "A branded or co-hosted moment at a partner event.", "4/3"),
     "community-crown-booth": ("Partnerships, Where you'll find Lotus", "The Lotus booth at The Crown (Apex Series). Landscape (4:3).", "4/3"),
     "about-story": ("About, top", "A group shot that shows the Lotus community. Landscape (4:3).", "4/3"),
+    "grow-video": ("Lessons, Grow in action (video poster)", "A still from the Player Development drill clip. Landscape (16:9).", "16/9"),
+    "grow-1": ("Lessons, Grow in action", "Coach and player after a session. Landscape (4:3).", "4/3"),
+    "grow-2": ("Lessons, Grow in action", "A Player Development group. Landscape (4:3).", "4/3"),
+    "grow-3": ("Lessons, Grow in action", "Coach and player outdoors. Landscape (4:3).", "4/3"),
     "about-characters": ("About, Meet the crew", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
 }
 def photo(slot, alt, cls="", eager=False, caption=""):
@@ -827,8 +831,22 @@ head_block("Lotus Academy · Learn", "Learn pickleball,<br>The Lotus Way.",
         <p>Structured pickleball plans tailored to you, to help you grow and get to the next level.</p>
         {length("development")}{price("development")}
         {cta("Book Grow", "lesson", "btn sm", "development")}
+        <a class="text-link path-more" href="#grow-in-action">See Grow in action</a>
       </li>
     </ol>
+  </div>
+</section>
+<section class="grow-sec" id="grow-in-action" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Stage 5 &middot; Grow</p><hr class="rule"><h2>Grow in action</h2>
+      <p class="muted">A look inside Player Development: focused drills, real feedback and lots of reps.</p></div>
+    <div class="grow-media">
+      {head_video("/assets/video/grow-drill.mp4", "grow-video", "Player Development drill: a player returns balls fed by the coach on an indoor court")}
+      {photo("grow-1", "A coach and a player smiling on an indoor court, with paddles and a full bag of practice balls")}
+      {photo("grow-2", "A coach and three players smiling on an indoor court, two of them holding up pickleballs")}
+      {photo("grow-3", "A coach and a player smiling on an outdoor court, with paddles and a bag of balls in front of a portable net")}
+    </div>
+    <div class="ctas grow-ctas">{cta("Book Grow", "lesson", "btn", "development")}</div>
   </div>
 </section>
 <section class="improve-sec" id="keep-improving" style="padding-top:0">
