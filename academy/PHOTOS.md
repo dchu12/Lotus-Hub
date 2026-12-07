@@ -22,6 +22,9 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `lessons-group` | Lessons, Nakama (Private Group Lessons) card | Two players together on court. Landscape (16:9). | 16:9 |
 | `lessons-hero` | Lessons, top | A coach giving feedback to a player at the kitchen line. | 4:3 |
 | `socials-hero` | Socials, top | A friendly doubles game at a social, everyone smiling. | 4:3 |
+| `socials-1` | Socials, Moments | A group shot with Lotus shirts or the flag. Landscape (16:9). | 16:9 |
+| `socials-2` | Socials, Moments | Everyone together after a social. Landscape (16:9). | 16:9 |
+| `socials-3` | Socials, Moments | Friends between games. Landscape (16:9). | 16:9 |
 | `events-hero` | Events, top | A crowd at a Lotus event, music and energy. | 4:3 |
 | `event-purple-rally` | Events + Home, Purple Rally card | Purple Rally group shot under the purple balloon arch. Landscape. | 16:9 |
 | `purple-rally-1` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |

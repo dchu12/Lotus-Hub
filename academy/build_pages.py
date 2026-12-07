@@ -16,7 +16,7 @@ ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "109"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "110"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -91,6 +91,9 @@ SHOTS = {
     "lessons-group": ("Lessons, Nakama (Private Group Lessons) card", "Two players together on court. Landscape (16:9).", "16/9"),
     "lessons-hero": ("Lessons, top", "A coach giving feedback to a player at the kitchen line.", "4/3"),
     "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
+    "socials-1": ("Socials, Moments", "A group shot with Lotus shirts or the flag. Landscape (16:9).", "16/9"),
+    "socials-2": ("Socials, Moments", "Everyone together after a social. Landscape (16:9).", "16/9"),
+    "socials-3": ("Socials, Moments", "Friends between games. Landscape (16:9).", "16/9"),
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
     "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally group shot under the purple balloon arch. Landscape.", "16/9"),
     "purple-rally-1": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
@@ -1009,6 +1012,17 @@ head_block("Lotus Community · Play &amp; connect", "Come for the game, <em>stay
       {card("gather", "Community Gatherings", "Food, drinks and good company, on and off the court.", '<a class="btn sm" href="#notify">Get notified</a>')}
     </div>
     {whatsapp_callout()}
+  </div>
+</section>
+<section class="social-moments" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Lotus Community</p><hr class="rule"><h2>Moments from our socials</h2>
+      <p class="muted">New faces, rotating partners and plenty of laughs.</p></div>
+    <div class="social-gallery">
+      {photo("socials-1", "Five players behind the net holding up Lotus Pickleball Academy shirts and a big Lotus flag")}
+      {photo("socials-2", "Eleven smiling players with their paddles after a Lotus social, beside a table of snacks and water bottles")}
+      {photo("socials-3", "Four friends grinning for a selfie between games at a Lotus social, one making a peace sign")}
+    </div>
   </div>
 </section>
 ''' + signup_form("socials", "Hear about the next social", "Get an email when new socials are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/first-rally/">Try pickleball</a>'), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
