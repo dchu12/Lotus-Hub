@@ -1717,9 +1717,9 @@ PHRASE_LD = {"@context": "https://schema.org", "@type": "DefinedTermSet", "name"
              "hasDefinedTerm": [{"@type": "DefinedTerm", "name": p["phrase"], "description": p["desc"]} for p in PHRASES]}
 
 page(PHRASE_PAGE, "Phrase of the Month",
-     "One pickleball word a month, explained simply and brought to life by Durian Danny. Look back at every past Lotus Phrase of the Month.",
+     "One pickleball word a month, explained simply and brought to life by Durian Danny &amp; Lumpia Lou. Look back at every past Lotus Phrase of the Month.",
 head_block("Learn &middot; Phrase of the Month", "Phrase of the <em>Month</em>",
-           "One pickleball word a month, explained simply and brought to life by Durian Danny. Learn the lingo one phrase at a time.") + f"""
+           "One pickleball word a month, explained simply and brought to life by Durian Danny &amp; Lumpia Lou. Learn the lingo one phrase at a time.") + f"""
 <section style="padding-top:12px">
   <div class="wrap">
     {phrase_feature(PHRASES[0])}
