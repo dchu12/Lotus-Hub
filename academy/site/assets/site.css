@@ -1076,3 +1076,12 @@ section { padding: 56px 0; }
   .nav a[aria-current="page"] .nav-hint { color: var(--brand); opacity: .8; }
   .nav a.nav-sub { margin-left: 18px; padding-left: 14px; border-left: 2px solid var(--gold); border-radius: 0 12px 12px 0; }
 }
+/* Phone menu: tighter rows so the whole menu, "Try pickleball" included, fits on one screen */
+@media (max-width: 1099px) {
+  .nav { padding: 8px; max-height: calc(100dvh - 76px); overflow-y: auto; }
+  .nav a { padding: 8px 14px; line-height: 1.25; }
+  .nav .nav-hint { font-size: .78rem; }
+  .nav .nav-label { padding: 10px 14px 2px; margin-top: 4px; }
+  .nav .btn { margin-top: 6px; padding-top: 12px; padding-bottom: 12px; }
+}
+@media (max-width: 1099px) { .nav a { min-height: 46px; align-content: center; } }
