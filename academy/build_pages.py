@@ -827,7 +827,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
         {icon("bloom", "path-ico")}
         <p class="path-step">Stage 4 &middot; Play on your own</p>
         <h3>Bloom <span class="path-prog">Ready for Open Play</span></h3>
-        <p>Congratulations! You&rsquo;re ready to take on open play. Join drop&#8209;in games anywhere in Toronto, or play with friends at a Lotus social.</p>
+        <p>Congratulations! You&rsquo;re ready to take on open play. Join drop&#8209;in open play games at one of our recommended pickleball clubs, or play with friends at a Lotus social.</p>
         <a class="btn sm" href="{OPEN_PLAY_TO}" target="_blank" rel="noopener">Find an open play near me</a>
       </li>
       <li id="grow">
