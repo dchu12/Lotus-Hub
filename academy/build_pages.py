@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "120"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "121"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -184,7 +184,7 @@ SHOTS = {
     "about-story": ("About, top", "A group shot that shows the Lotus community. Landscape (4:3).", "4/3"),
     "grow-video": ("Lessons, Grow in action (video poster)", "A still from the Player Development drill clip. Landscape (16:9).", "16/9"),
     "grow-2": ("Lessons, Grow in action", "A Player Development group. Landscape (4:3).", "4/3"),
-    "about-characters": ("About, Meet the crew", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
+    "about-characters": ("About, Our mascots", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
 }
 def photo(slot, alt, cls="", eager=False, caption=""):
     where, shot, ratio = SHOTS[slot]
@@ -1418,15 +1418,32 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
   </div>
 </section>
 ''' + coaches_section("Coaching") + f'''
-<section>
-  <div class="wrap split">
-    <div>
-      <p class="kicker">Meet the crew</p>
-      <hr class="rule">
-      <h2>Say hi to <em>Durian Danny</em> &amp; <em>Lumpia Lou</em></h2>
-      <p class="muted">Every community needs its characters. Durian Danny and Lumpia Lou bring the playful side of Lotus to life. Keep an eye out for them at our events and on our Instagram.</p>
+<section class="mascots" id="mascots">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Our mascots</p><hr class="rule"><h2>Meet <em>Durian Danny</em> &amp; <em>Lumpia Lou</em></h2>
+      <p class="muted">Every community needs its characters. Inspired by two favourite foods from Southeast Asia, our mascots bring the playful side of Lotus to life. Spot them at our events, on our prize cards and in every Phrase of the Month.</p></div>
+    {photo("about-characters", "Durian Danny and Lumpia Lou, the Lotus mascots, in purple Team Downsview shirts with paddles")}
+    <div class="grid two mascot-grid">
+      <article class="mascot">
+        <img class="mascot-img" src="/assets/photos/phrase-2026-12-dink.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254">
+        <div>
+          <p class="mascot-tag">The King of the Dink</p>
+          <h3>Durian Danny</h3>
+          <p>The durian is the king of fruits: spiky on the outside, sweet on the inside. Danny is just the same: fierce&#8209;looking, but always the first to welcome a new player, and never one to turn down a soft, patient dink rally.</p>
+          <p class="mascot-facts"><b>Inspired by:</b> the durian, Malaysia&rsquo;s king of fruits</p>
+        </div>
+      </article>
+      <article class="mascot">
+        <img class="mascot-img" src="/assets/photos/phrase-flow-state.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254">
+        <div>
+          <p class="mascot-tag">Cool under pressure</p>
+          <h3>Lumpia Lou</h3>
+          <p>Crispy on the outside, calm on the inside. Lou never panics, even in the fastest hand battle at the kitchen line. When the rally heats up, Lou slips into flow state and lets the game come naturally.</p>
+          <p class="mascot-facts"><b>Inspired by:</b> lumpia, the crispy spring roll loved across the Philippines</p>
+        </div>
+      </article>
     </div>
-    {photo("about-characters", "Durian Danny and Lumpia Lou, the Lotus characters, in Team Downsview shirts with paddles")}
+    <p class="mascot-more">See them in action in our <a href="/phrase-of-the-month/">Phrase of the Month</a> and on the <a href="/events/ramen-cup/">Ramen Cup Champions card</a>.</p>
   </div>
 </section>
 ''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore our events</a>'))
