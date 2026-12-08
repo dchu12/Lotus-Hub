@@ -1728,7 +1728,7 @@ head_block("About &middot; Our mascots", "Meet <em>Durian Danny</em> &amp; <em>L
       <p class="kicker">Meet the mascot</p>
       <hr class="rule">
       <h2>Who is Durian Danny?</h2>
-      <p class="lede-sm">Durian Danny is from Malaysia, where all his friends back home play pickleball and have such fun communities. Danny wanted to try pickleball too, so he joined Lotus Pickleball Academy.</p>
+      <p class="lede-sm">Back home in Malaysia, pickleball is everywhere. Durian Danny&rsquo;s friends play it every week, and their communities are full of laughter, food and friendship. Danny wanted in on the fun, so he picked up a paddle and joined Lotus Pickleball Academy.</p>
       <p class="muted">Like every new player, he started with his very first day on court. Now you&rsquo;ll find him at our events, cheering on beginners and starring in our Phrase of the Month.</p>
       <a class="btn" href="/first-rally/">Start your first day too</a>
     </div>
