@@ -1718,14 +1718,14 @@ head_block("Lotus Experiences &middot; Just for fun", "Lucky Draw",
 # ================================================================= Our mascots
 page(MASCOTS_PAGE, "Our mascots",
      "Meet Durian Danny and Lumpia Lou, the Lotus Pickleball Academy mascots, inspired by two favourite foods from Southeast Asia.",
-head_block("About &middot; Our mascots", "Meet <em>Durian Danny</em> &amp; <em>Lumpia Lou</em>",
-           "Every community needs its characters. Inspired by two favourite foods from Southeast Asia, our mascots bring the playful side of Lotus to life. Spot them at our events, on our prize cards and in every Phrase of the Month.",
-           "about-characters", "Durian Danny and Lumpia Lou, the Lotus mascots, in purple Team Downsview shirts with paddles", keep_em=True) + f'''
+head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
+           "Durian Danny and Lumpia Lou bring the playful side of Lotus to life. Inspired by two favourite foods from Southeast Asia, they pop up at our events, on our prize cards and in every Phrase of the Month.",
+           keep_em=True) + f'''
 <section class="danny-intro" style="padding-top:12px">
   <div class="wrap split">
     {photo("mascot-danny-intro", "Durian Danny in a yellow cap and explorer outfit with a Malaysian flag badge, giving a thumbs up and holding a paddle beside a sign that reads My First Day at Lotus Pickleball Academy")}
     <div>
-      <p class="kicker">Meet the mascot</p>
+      <p class="kicker">His story</p>
       <hr class="rule">
       <h2>Who is Durian Danny?</h2>
       <p class="lede-sm">Back home in Malaysia, pickleball is everywhere. Durian Danny&rsquo;s friends play it every week, and their communities are full of laughter, food and friendship. Danny wanted in on the fun, so he picked up a paddle and joined Lotus Pickleball Academy.</p>
