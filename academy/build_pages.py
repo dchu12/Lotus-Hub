@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "118"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "119"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -116,7 +116,8 @@ SHOTS = {
     "home-moment-4": ("Home, Moments gallery", "Group lineup on an outdoor court at dusk.", "1/1"),
     "home-moment-5": ("Home, Moments gallery", "Coach and player in Lotus shirts on court.", "1/1"),
     "home-moment-6": ("Home, Moments gallery", "Group shot on an outdoor court at night.", "1/1"),
-    "first-rally-hero": ("First Rally, top", "Players tapping paddles over the net. Landscape (4:3).", "4/3"),
+    "first-rally-hero": ("First Rally, top", "First Rally group on the podium. Landscape (4:3).", "4/3"),
+    "first-rally-play": ("First Rally, What to expect", "Players tapping paddles over the net. Landscape (4:3).", "4/3"),
     "lessons-private": ("Lessons, Omakase (Private Lessons) card", "Coach and player on court. Landscape (3:2).", "3/2"),
     "lessons-drilling": ("Lessons, Dojo (Drilling Sessions) card", "Coach and player with a full bag of practice balls. Landscape (16:9).", "16/9"),
     "lessons-group": ("Lessons, Nakama (Private Group Lessons) card", "Two players together on court. Landscape (16:9).", "16/9"),
@@ -1473,17 +1474,20 @@ rally_faq = [
 page("/first-rally/", "First Rally: pickleball for first-timers",
      "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real games and meet other new players.",
 head_block("First Rally &middot; New to pickleball", "Never played? <em>Start here.</em>",
-           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games, and meet people who are starting out just like you.", "first-rally-hero", "Six smiling players tapping their paddles together over the net",
-           cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', after=path_tracker(0)) + f'''
+           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games, and meet people who are starting out just like you.", "first-rally-hero", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club",
+           cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', caption="First Rally at The Dill Pickleball Club", after=path_tracker(0)) + f'''
 <section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">How it works</p><hr class="rule"><h2>What to expect at First Rally</h2></div>
-    <ol class="steps grid two">
+    <div class="split rally-expect">
+    <ol class="steps grid">
       <li><h3>Arrive and meet the group</h3><p>We'll greet you, hand you a paddle and introduce you to everyone. Just bring sport shoes and a water bottle.</p></li>
       <li><h3>Learn the basics</h3><p>Grip, serve, gameplay, scoring, and the rules of the "kitchen".</p></li>
       <li><h3>Play real games</h3><p>Less talking, more playing. You'll be in your first game before you know it.</p></li>
       <li><h3>Keep playing</h3><p>Come back anytime for a social with the friends you've made, and join our <a href="{WA}" target="_blank" rel="noopener">WhatsApp community</a> to hear about the next one.</p></li>
     </ol>
+    {photo("first-rally-play", "Six smiling players tapping their paddles together over the net")}
+    </div>
     <div class="rally-reel">{reel_link(RALLY_REEL, "See a First Rally in action")}</div>
   </div>
 </section>
