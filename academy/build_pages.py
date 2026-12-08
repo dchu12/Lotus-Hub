@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "117"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "118"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -116,14 +116,13 @@ SHOTS = {
     "home-moment-4": ("Home, Moments gallery", "Group lineup on an outdoor court at dusk.", "1/1"),
     "home-moment-5": ("Home, Moments gallery", "Coach and player in Lotus shirts on court.", "1/1"),
     "home-moment-6": ("Home, Moments gallery", "Group shot on an outdoor court at night.", "1/1"),
-    "first-rally-hero": ("First Rally, top", "First Rally group on the podium. Landscape (4:3).", "4/3"),
-    "lessons-private": ("Lessons, Omakase (Private Lessons) card", "Derek on court with the Lotus flag. Landscape (3:2).", "3/2"),
+    "first-rally-hero": ("First Rally, top", "Players tapping paddles over the net. Landscape (4:3).", "4/3"),
+    "lessons-private": ("Lessons, Omakase (Private Lessons) card", "Coach and player on court. Landscape (3:2).", "3/2"),
     "lessons-drilling": ("Lessons, Dojo (Drilling Sessions) card", "Coach and player with a full bag of practice balls. Landscape (16:9).", "16/9"),
     "lessons-group": ("Lessons, Nakama (Private Group Lessons) card", "Two players together on court. Landscape (16:9).", "16/9"),
     "lessons-hero": ("Lessons, top", "A coach giving feedback to a player at the kitchen line.", "4/3"),
     "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
     "socials-1": ("Socials, Moments", "A group shot with Lotus shirts or the flag. Landscape (16:9).", "16/9"),
-    "socials-2": ("Socials, Moments", "Everyone together after a social. Landscape (16:9).", "16/9"),
     "socials-3": ("Socials, Moments", "Friends between games. Landscape (16:9).", "16/9"),
     "socials-4": ("Socials, Moments", "A night selfie after games. Landscape (16:9).", "16/9"),
     "socials-5": ("Socials, Moments", "A group under the lights. Landscape (16:9).", "16/9"),
@@ -184,7 +183,6 @@ SHOTS = {
     "about-story": ("About, top", "A group shot that shows the Lotus community. Landscape (4:3).", "4/3"),
     "grow-video": ("Lessons, Grow in action (video poster)", "A still from the Player Development drill clip. Landscape (16:9).", "16/9"),
     "grow-2": ("Lessons, Grow in action", "A Player Development group. Landscape (4:3).", "4/3"),
-    "grow-3": ("Lessons, Grow in action", "Coach and player outdoors. Landscape (4:3).", "4/3"),
     "about-characters": ("About, Meet the crew", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
 }
 def photo(slot, alt, cls="", eager=False, caption=""):
@@ -879,7 +877,6 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
     <div class="grow-media">
       {head_video("/assets/video/grow-drill.mp4", "grow-video", "Player Development drill: a player returns balls fed by the coach on an indoor court")}
       {photo("grow-2", "A coach and three players smiling on an indoor court, two of them holding up pickleballs")}
-      {photo("grow-3", "A coach and a player smiling on an outdoor court, with paddles and a bag of balls in front of a portable net")}
     </div>
     <div class="ctas grow-ctas">{cta("Book Grow", "lesson", "btn", "development")}</div>
   </div>
@@ -889,7 +886,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
     <div class="section-head"><p class="kicker">Beyond the path</p><hr class="rule"><h2>More ways to learn</h2>
       <p class="muted">One&#8209;on&#8209;one, with your own group, or focused drills.</p></div>
     <div class="grid two lesson-grid">
-      {photo_card("lessons-private", "Derek holding up a Lotus Pickleball Academy flag on an indoor pickleball court", "private", 'Omakase <span class="prog-name">Private Lessons</span>', "&ldquo;Leave it to the coach.&rdquo; One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
+      {photo_card("lessons-private", "A coach and a player smiling for a selfie on an outdoor court, with paddles and a bag of practice balls", "private", 'Omakase <span class="prog-name">Private Lessons</span>', "&ldquo;Leave it to the coach.&rdquo; One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
       {photo_card("lessons-group", "Two smiling players in Lotus shirts holding their paddles on an outdoor court", "group", 'Nakama <span class="prog-name">Private Group Lessons</span>', "&ldquo;Your crew.&rdquo; A private session for your own friends, family or coworkers.", best("groups of 2&ndash;6") + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
       {photo_card("lessons-drilling", "A coach and a player smiling on an indoor court, with paddles and a full bag of practice balls", "drill", 'Dojo <span class="prog-name">Drilling Sessions</span>', "&ldquo;The practice hall.&rdquo; Lots of reps on one skill: dinks, drives, drops or resets.", best("sharpening a specific shot") + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
     </div>
@@ -1034,7 +1031,7 @@ def reel_link(href, label):
 page("/socials/", "Socials",
      "Social Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Play with Lotus Community", "Come for the game, <em>stay for the people</em>",
-           "Friendly games, new friends and a place to belong, whatever your level.", "socials-hero", "Six smiling players tapping paddles together over the net at a Lotus social") + f'''
+           "Friendly games, new friends and a place to belong, whatever your level.", "socials-hero", "Eleven smiling players with their paddles after a Lotus social, beside a table of snacks and water bottles") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>
@@ -1052,7 +1049,6 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
       <p class="muted">New faces, rotating partners and plenty of laughs.</p></div>
     <div class="social-gallery">
       {photo("socials-1", "Five players behind the net holding up Lotus Pickleball Academy shirts and a big Lotus flag")}
-      {photo("socials-2", "Eleven smiling players with their paddles after a Lotus social, beside a table of snacks and water bottles")}
       {photo("socials-3", "Four friends grinning for a selfie between games at a Lotus social, one making a peace sign")}
       {photo("socials-4", "A night selfie of six smiling players with their paddles on an outdoor court, one making a peace sign")}
       {photo("socials-5", "Nine players with paddles smiling together on an outdoor court under the night lights")}
@@ -1477,8 +1473,8 @@ rally_faq = [
 page("/first-rally/", "First Rally: pickleball for first-timers",
      "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real games and meet other new players.",
 head_block("First Rally &middot; New to pickleball", "Never played? <em>Start here.</em>",
-           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games, and meet people who are starting out just like you.", "first-rally-hero", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club",
-           cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', caption="First Rally at The Dill Pickleball Club", after=path_tracker(0)) + f'''
+           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games, and meet people who are starting out just like you.", "first-rally-hero", "Six smiling players tapping their paddles together over the net",
+           cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', after=path_tracker(0)) + f'''
 <section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">How it works</p><hr class="rule"><h2>What to expect at First Rally</h2></div>

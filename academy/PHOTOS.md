@@ -17,14 +17,13 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `home-moment-4` | Home, Moments gallery | Group lineup on an outdoor court at dusk. | 1:1 |
 | `home-moment-5` | Home, Moments gallery | Coach and player in Lotus shirts on court. | 1:1 |
 | `home-moment-6` | Home, Moments gallery | Group shot on an outdoor court at night. | 1:1 |
-| `first-rally-hero` | First Rally, top | First Rally group on the podium. Landscape (4:3). | 4:3 |
-| `lessons-private` | Lessons, Omakase (Private Lessons) card | Derek on court with the Lotus flag. Landscape (3:2). | 3:2 |
+| `first-rally-hero` | First Rally, top | Players tapping paddles over the net. Landscape (4:3). | 4:3 |
+| `lessons-private` | Lessons, Omakase (Private Lessons) card | Coach and player on court. Landscape (3:2). | 3:2 |
 | `lessons-drilling` | Lessons, Dojo (Drilling Sessions) card | Coach and player with a full bag of practice balls. Landscape (16:9). | 16:9 |
 | `lessons-group` | Lessons, Nakama (Private Group Lessons) card | Two players together on court. Landscape (16:9). | 16:9 |
 | `lessons-hero` | Lessons, top | A coach giving feedback to a player at the kitchen line. | 4:3 |
 | `socials-hero` | Socials, top | A friendly doubles game at a social, everyone smiling. | 4:3 |
 | `socials-1` | Socials, Moments | A group shot with Lotus shirts or the flag. Landscape (16:9). | 16:9 |
-| `socials-2` | Socials, Moments | Everyone together after a social. Landscape (16:9). | 16:9 |
 | `socials-3` | Socials, Moments | Friends between games. Landscape (16:9). | 16:9 |
 | `socials-4` | Socials, Moments | A night selfie after games. Landscape (16:9). | 16:9 |
 | `socials-5` | Socials, Moments | A group under the lights. Landscape (16:9). | 16:9 |
@@ -84,5 +83,4 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `about-story` | About, top | A group shot that shows the Lotus community. Landscape (4:3). | 4:3 |
 | `grow-video` | Lessons, Grow in action (video poster) | A still from the Player Development drill clip. Landscape (16:9). | 16:9 |
 | `grow-2` | Lessons, Grow in action | A Player Development group. Landscape (4:3). | 4:3 |
-| `grow-3` | Lessons, Grow in action | Coach and player outdoors. Landscape (4:3). | 4:3 |
 | `about-characters` | About, Meet the crew | Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9). | 16:9 |
