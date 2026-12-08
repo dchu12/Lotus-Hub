@@ -93,7 +93,7 @@
       var what = kind === "booking" ? data.kind : kind;
       form.reset();
       if (window.lotusStat) window.lotusStat("click", "submit-" + what);
-      var done = form.getAttribute("data-done") || "Thanks! We'll be in touch.";
+      var done = form.getAttribute("data-done") || "Thanks! We’ll be in touch.";
       status(form, done, "ok");
     }).catch(function () {
       status(form, 'Sorry, that didn’t go through. Please try again, or <a href="' + DM + '" target="_blank" rel="noopener">message us on Instagram</a>.', "err");

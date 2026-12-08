@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "119"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "120"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -583,6 +583,17 @@ def gate_head(path):
             '\n<style>html.gate-locked body > *{display:none !important}html.gate-locked body > #lotus-gate{display:flex !important}</style>'
             f'\n<script>(function(){{var h="{GATE_SHA256}";window.LOTUS_GATE=h;try{{if(localStorage.getItem("lpa-gate")===h)return}}catch(e){{}}document.documentElement.classList.add("gate-locked")}})();</script>')
 
+def smart_quotes(html):
+    """Typographic apostrophes and quotes in visible text only (tags, scripts and styles are left alone)."""
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)", html, flags=re.S)
+    for i in range(0, len(parts), 2):
+        t = re.sub(r"(?<=\w)'(?=\w)", "\u2019", parts[i])
+        t = re.sub(r'"([^"<>]+)"', "\u201c\\1\u201d", t)
+        parts[i] = t
+    html = "".join(parts)
+    # Form thank-you messages live in an attribute but are shown as text.
+    return re.sub(r'data-done="([^"]*)"', lambda m: 'data-done="' + re.sub(r"(?<=\w)'(?=\w)", "\u2019", m.group(1)) + '"', html)
+
 def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", minimal=False, robots="", seo_title=""):
     cur = ' aria-current="page"'
     def nav_link(h, t):
@@ -698,6 +709,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
     os.makedirs(os.path.dirname(out), exist_ok=True)
     # A field label with an "(optional)" note keeps both on one line (labels are grids).
     html = re.sub(r'(<label class="field">)([^<]+ <span class="opt">[^<]*</span>)', r'\1<span>\2</span>', html)
+    html = smart_quotes(html)
     open(out, "w").write(html)
 
 # ================================================================= Home
@@ -798,7 +810,7 @@ next_up() + f'''<section class="hero">
 # ================================================================= Lessons
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
- ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Prepare for Open Play) to get ready for public games, Bloom when you're ready to join open play on your own, and Grow (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
+ ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Prepare for Open Play) to get ready for public games, Bloom when you're ready to join open play on your own and Grow (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
  ("How long is a lesson?", "Seed (First Rally) and Omakase (Private Lessons) are 1 hour. Sprout (Beginner Clinic) is 4 weekly 1&#8209;hour sessions, and Bud (Prepare for Open Play) is one 2&#8209;hour session. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
@@ -917,11 +929,11 @@ ld(faq_ld(lesson_faq)), seo_title="Pickleball Lessons in Toronto · Lotus Pickle
 # ================================================================= Lotus Beginner Clinic
 CLINIC_WEEKS = [
     ("Week 1", "Grip, serve and your first rallies",
-     "Rules and scoring made simple, how to hold the paddle, a ready position that sets you up, and serves and returns that land. We finish with forehand and backhand rallies."),
+     "Rules and scoring made simple, how to hold the paddle, a ready position that sets you up and serves and returns that land. We finish with forehand and backhand rallies."),
     ("Week 2", "Life at the kitchen line",
      "Why the kitchen matters and how to play near it: soft dinks, simple volleys, and what to do in the space between the baseline and the net."),
     ("Week 3", "Moving as a team",
-     "Footwork, where to stand in doubles, moving up to the net together, and your first drop shots and resets to slow the game down."),
+     "Footwork, where to stand in doubles, moving up to the net together and your first drop shots and resets to slow the game down."),
     ("Week 4", "Putting it all together",
      "Coached games where you use everything you've learned, plus simple doubles strategy: talking with your partner, choosing the right shot and building a point."),
 ]
@@ -1068,8 +1080,8 @@ next_up() + head_block("Experience with Lotus Events", "Lotus Events &amp; Exper
   <div class="wrap">
     <h2 class="sr-only">Signature events</h2>
     <div class="grid three">
-      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K&#8209;pop&#8209;inspired pickleball gathering with music, karaoke and Korean&#8209;inspired snacks.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Get notified</a>', theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
-      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A friendly, themed round robin with a competitive edge and a delicious twist.", when("ramen-cup") + '<a class="btn sm" href="#notify">Get notified</a>', theme="ink", link=(RAMEN_PAGE, "See photos &amp; video"))}
+      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K&#8209;pop&#8209;inspired pickleball gathering with music, karaoke and Korean&#8209;inspired snacks.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Hear about the next one</a>', theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
+      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A friendly, themed round robin with a competitive edge and a delicious twist.", when("ramen-cup") + '<a class="btn sm" href="#notify">Hear about the next one</a>', theme="ink", link=(RAMEN_PAGE, "See photos &amp; video"))}
       {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>', theme="gold", link=(SPECIAL_PAGE, "See our special events"))}
     </div>
     <p class="note" style="margin-top:20px">New dates are announced by email and on Instagram first. <a href="#notify">Get notified</a> so you don't miss one.</p>
@@ -1190,7 +1202,7 @@ head_block("Lotus Experiences &middot; Purple Rally", PURPLE_TITLE,
 + f"""<section class="pr-inside">
   <div class="wrap">
     <div class="section-head"><p class="kicker">Inside the party</p><hr class="rule"><h2>Karaoke, snacks and missions</h2>
-      <p class="muted">Everyone got a mission stamp card. Complete 3 of 4 missions to earn a Lucky Draw ticket for BTS concert screening tickets.</p></div>
+      <p class="muted">Everyone got a mission stamp card. Complete 3 of 4 missions to earn a Lucky Draw entry, with BTS concert screening tickets as the grand prize.</p></div>
     <div class="pr-designs">
       {photo("purple-rally-poster", "Purple Rally poster: a K-pop pickleball party with K-pop karaoke, snacks and a Lucky Draw, Saturday November 21, 2 to 5 pm at Pickleplex Downsview. Beginner-friendly, paddles provided, K-pop inspired outfits encouraged", caption="The poster")}
       {photo("purple-rally-missions", "Purple Rally mission stamp card: meet a new friend, play pickleball, sing a karaoke song and post a photo on social media. Complete 3 of 4 missions to receive a raffle ticket", caption="The mission stamp card")}
@@ -1234,7 +1246,7 @@ head_block("Lotus Experiences &middot; Ramen Cup", "Ramen Cup",
           "Around the post! An ATP at Ramen Cup.")
 + ev_feature("ink", "ramen-cup-card", "The Ramen Cup Champions card: Lumpia Lou and Durian Danny in purple Team Downsview jerseys raising a Lotus ramen bowl, marked K-pop Pickleball Party, November 21, 2026, RC-001 Champion Edition",
              "Champion Edition &middot; RC&#8209;001", "Ramen Cup Champions",
-             "Our first Ramen Cup was served on November 21, 2026 at the K&#8209;pop Pickleball Party. Nine players, five qualifying rounds and one championship final, celebrated with a Champion Edition card starring Lumpia Lou and Durian Danny.")
+             "Our first Ramen Cup was served on November 21, 2026 at the K&#8209;pop Pickleball Party. Nine players, five qualifying rounds and one championship final, won by Carl X and Adrian L. We celebrated with a Champion Edition card starring Lumpia Lou and Durian Danny.")
 + (ev_recap("ink", "Ramen Cup", RAMEN_REEL) if RAMEN_REEL else "")
 + ev_gallery("ink", "ramen-cup", "Ramen Cup moments", alt="A moment from Ramen Cup")
 + ev_links([_champ_card, MORE_EVENTS])
@@ -1265,7 +1277,7 @@ head_block("Lotus Experiences &middot; Special Events", "Special Events",
 
 # ================================================================= Corporate
 page("/corporate/", "Lotus for Teams",
-     "Pickleball team-building, employee wellness and private group experiences in Toronto, customized for your organization.",
+     "Pickleball team building, employee wellness and private group experiences in Toronto, customized for your organization.",
 head_block("Lotus for Teams &middot; Team building", "Bring your team <em>together</em>",
            "Pickleball is easy to learn, fun to play and naturally social. That makes it a great way to bring colleagues together. We plan the experience, you enjoy it.", "corporate-hero", "A group of adults with paddles smiling together at an indoor pickleball venue") + f'''
 <section style="padding-top:12px">
@@ -1364,7 +1376,7 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
   <h2 class="sr-only">Vision and mission</h2>
   <div class="wrap grid two">
     <article class="card"><p class="kicker">Our vision</p><p class="statement">A world where pickleball brings people and cultures together, and everyone feels a sense of belonging.</p></article>
-    <article class="card"><p class="kicker">Our mission</p><p class="statement">To make pickleball welcoming and accessible to everyone through quality coaching, meaningful connections, and experiences that celebrate Asian&#8209;inspired culture.</p></article>
+    <article class="card"><p class="kicker">Our mission</p><p class="statement">To make pickleball welcoming and accessible to everyone through quality coaching, meaningful connections and experiences that celebrate Asian&#8209;inspired culture.</p></article>
   </div>
 </section>
 <section class="deep">
@@ -1372,7 +1384,7 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
     <div class="section-head"><p class="kicker">What we stand for</p><hr class="rule"><h2>Play well. Celebrate together. Belong.</h2></div>
     <div class="grid three stand-for">
       {card("learn", "Sport", "Coaching that has helped 100+ beginners find their game, plus friendly competition to keep you growing.")}
-      {card("lantern", "Culture", "From K&#8209;pop parties to the Ramen Cup, we celebrate Asian culture through food, music and fun.")}
+      {card("lantern", "Culture", "From K&#8209;pop parties to the Ramen Cup, we celebrate Asian&#8209;inspired culture through food, music and fun.")}
       {card("play", "Community", "A welcoming crew where strangers become friends and no one plays alone.")}
     </div>
   </div>
@@ -1421,7 +1433,7 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
 
 # ================================================================= Contact
 general_faq = [
- ("Who is Lotus for?", "Everyone. People who have never played, recreational players at every level, people looking to make new friends, and anyone interested in culture and community. Lotus draws inspiration from Asian culture and welcomes everyone."),
+ ("Who is Lotus for?", "Everyone. People who have never played, recreational players at every level, people looking to make new friends and anyone interested in culture and community. Lotus draws inspiration from Asian culture and welcomes everyone."),
  ("Where do you play?", "At pickleball clubs across Toronto. We confirm the court and time when you book or sign up."),
  ("How do I book or sign up?", "Use our <a href=\"/book/\">booking form</a>, or message us on Instagram or by email with what you're interested in."),
  ("I don't have a paddle. Can I still come?", "Yes. Paddles are provided, so just bring sport shoes and a water bottle."),
@@ -1474,7 +1486,7 @@ rally_faq = [
 page("/first-rally/", "First Rally: pickleball for first-timers",
      "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real games and meet other new players.",
 head_block("First Rally &middot; New to pickleball", "Never played? <em>Start here.</em>",
-           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games, and meet people who are starting out just like you.", "first-rally-hero", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club",
+           "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games and meet people who are starting out just like you.", "first-rally-hero", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club",
            cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', caption="First Rally at The Dill Pickleball Club", after=path_tracker(0)) + f'''
 <section>
   <div class="wrap">
@@ -1482,7 +1494,7 @@ head_block("First Rally &middot; New to pickleball", "Never played? <em>Start he
     <div class="split rally-expect">
     <ol class="steps grid">
       <li><h3>Arrive and meet the group</h3><p>We'll greet you, hand you a paddle and introduce you to everyone. Just bring sport shoes and a water bottle.</p></li>
-      <li><h3>Learn the basics</h3><p>Grip, serve, gameplay, scoring, and the rules of the "kitchen".</p></li>
+      <li><h3>Learn the basics</h3><p>Grip, serve, gameplay, scoring and the rules of the &ldquo;kitchen&rdquo;, the zone right next to the net.</p></li>
       <li><h3>Play real games</h3><p>Less talking, more playing. You'll be in your first game before you know it.</p></li>
       <li><h3>Keep playing</h3><p>Come back anytime for a social with the friends you've made, and join our <a href="{WA}" target="_blank" rel="noopener">WhatsApp community</a> to hear about the next one.</p></li>
     </ol>
@@ -1544,7 +1556,7 @@ def ball(colour, size=56):
 # Lucky Draw prizes given out, newest first. Each: prize, how many, the ball colour, and winners
 # (first name + last initial; "slot" = an optional photo in SHOTS, e.g. holding the prize and the ball).
 LUCKY_PRIZES = [
-    {"prize": "BTS concert movie screening tickets", "count": "4 tickets", "ball": "red", "grand": True,
+    {"prize": "BTS concert screening tickets", "count": "4 tickets", "ball": "red", "grand": True,
      "event": "Purple Rally: K&#8209;Pop Pickleball Party", "venue": "Pickleplex Social Club &ndash; Downsview",
      "winners": [{"name": "Hanny C", "slot": "lucky-hanny"}, {"name": "Salomon P", "slot": "lucky-salomon"}]},
 ]
@@ -1632,9 +1644,9 @@ def lucky_prize(pz):
     </article>"""
 LUCKY_FAQ = [
     ("Is it free?", "Yes. The Lucky Draw is always free."),
-    ("Who gets to play?", "At each Lotus social or event, we pick select lucky participants to take a turn. Come along and it could be you."),
+    ("Who gets to play?", "At each Lotus social or event, we pick a few lucky players to take a turn. Come along and it could be you."),
     ("How many pulls do I get?", "One. Put on the blindfold, reach into the box and pull out a single ball."),
-    ("What can I win?", "Red is always the grand prize, like BTS concert screening tickets. Every other colour wins a prize too, from Japanese snacks to Canada maple plushies."),
+    ("What can I win?", "Red is always the grand prize, like BTS concert screening tickets. Every other colour wins a prize too, from Goldfish crackers to Jin ramen."),
     ("How do I get a chance?", "Come to a Lotus <a href='/socials/'>social</a> or <a href='/events/'>event</a>. That's where the Lucky Draw happens."),
 ]
 def colour_prizes():
@@ -1652,13 +1664,15 @@ def colour_prizes():
         if not by[c] and c != "red":
             continue
         label = f'<b>{c.title()}</b>' + (' <span class="cp-grand">Grand prize</span>' if c == "red" else "")
-        prizes = ", ".join(by[c]) if by[c] else "A prize every time"
+        # Mid-list, everyday words start lower case (brand names keep their capitals).
+        mid = lambda i, x: x[0].lower() + x[1:] if i and x.split()[0] in ("Matcha", "Konjac", "Takoyaki") else x
+        prizes = ", ".join(mid(i, x) for i, x in enumerate(by[c])) if by[c] else "A prize every time"
         rows += f'<li class="cp-{c}">{ball(c, 40 if c == "red" else 32)}<div><p class="cp-name">{label}</p><p class="cp-list">{prizes}</p></div></li>'
     return f'<div class="colour-prizes"><p class="kicker">What each colour wins</p><ul>{rows}</ul><p class="cp-note">Past prizes. Every colour wins something.</p></div>'
 page("/lucky-draw/", "Lucky Draw",
      "The Lucky Draw: a free mini game at Lotus socials and events in Toronto. Blindfold on, pull one ball from the box and win the prize for that colour. Red is always the grand prize.",
 head_block("Lotus Experiences &middot; Just for fun", "Lucky Draw",
-           "A free mini game at our socials and events. Select lucky participants put on a blindfold, pull one ball from the box and win the prize for that colour.",
+           "A free mini game at our socials and events. A few lucky players are picked to put on a blindfold, pull one ball from the box and win the prize for that colour.",
            media=head_video("/assets/video/lucky-draw.mp4", "lucky-hero", "Video: a blindfolded player reaches into the Lucky Draw box, pulls out the red ball and celebrates winning the grand prize"),
            ctas='<a class="btn" href="#how">See how it works</a><a class="text-link" href="#winners">or meet the winners</a>',
            after='<ul class="reassure"><li>Free to play</li><li>At Lotus socials and events</li><li>Red is always the grand prize</li></ul>') + f"""
@@ -1706,7 +1720,7 @@ PICKLEBALL_FAQ = [
  ("What is the &ldquo;kitchen&rdquo;?", "The 7-foot zone on each side of the net, officially the non-volley zone. You can't hit the ball out of the air (a volley) while standing in it, but you can step in to play a ball that has bounced."),
  ("How do you serve?", "Underhand, from behind the baseline, diagonally across the court. The serve has to clear the kitchen and land in the opposite service box."),
  ("What is the two-bounce rule?", "After the serve, the ball must bounce once on each side before anyone can volley it. So the serve bounces, the return bounces, and then the rally is open."),
- ("How does scoring work?", "Games are usually played to 11, and you have to win by 2. In the most common format, only the serving team can score a point. In doubles the score is called as three numbers: your score, their score, and which partner is serving (1 or 2)."),
+ ("How does scoring work?", "Games are usually played to 11, and you have to win by 2. In the most common format, only the serving team can score a point. In doubles the score is called as three numbers: your score, their score and which partner is serving (1 or 2)."),
  ("What do I need to play?", "Comfortable athletic clothing, sport shoes with good grip and a water bottle. At Lotus, paddles and balls are provided, so you don't need your own to start."),
  ("I've never played any racket sport. Can I still learn?", "Absolutely. Pickleball is one of the easiest sports to pick up. <a href='/first-rally/'>Seed &middot; First Rally</a>, the first stage of our Lotus path, is made for complete beginners."),
 ]
@@ -1728,8 +1742,8 @@ def yt_embed(vid, label, by=""):
 PHRASES = [
     {"id": "2026-12", "month": "December 2026", "phrase": "Dink",
      "desc": "A soft shot that rewards patience, touch, and control.",
-     "more": "A dink is a gentle shot, usually hit from near the net, that drops into the kitchen (the no‑volley zone) on the other side. "
-             "It's hard to attack, so dink rallies become a test of patience: keep it low, stay calm, and wait for the right ball.",
+     "more": "A dink is a gentle shot, usually hit from near the net, that drops into the kitchen (the non‑volley zone) on the other side. "
+             "It's hard to attack, so dink rallies become a test of patience: keep it low, stay calm and wait for the right ball.",
      "img": "phrase-2026-12-dink",
      "alt": "Durian Danny, the Lotus mascot, on a golden dragon throne in red royal robes and sunglasses, raising a paddle beside a banner that reads King of the Dink",
      "card": "phrase-2026-12-dink-card",
@@ -1839,7 +1853,7 @@ head_block("Learn &middot; Phrase of the Month", "Phrase of the <em>Month</em>",
      ld(PHRASE_LD))
 
 page("/pickleball/", "What is pickleball?",
-     "New to pickleball? Learn what it is, how the court and the kitchen work, how to serve and score, and what you need to start playing in Toronto.",
+     "New to pickleball? Learn what it is, how the court and the kitchen work, how to serve and score and what you need to start playing in Toronto.",
 head_block("Pickleball 101", "What is <em>pickleball</em>?",
            "Everything you need to know before your first game: the basics, the rules and the questions every beginner asks.",
            after=pickleball_video()) + f"""
@@ -1857,7 +1871,7 @@ head_block("Pickleball 101", "What is <em>pickleball</em>?",
 # ================================================================= Privacy
 page("/privacy/", "Privacy notice",
      "How Lotus Pickleball Academy collects and uses the information you share through this website.",
-head_block("Privacy", "Privacy notice", "Plain and simple: what we collect through this website, why, and how to have it removed.") + f'''
+head_block("Privacy", "Privacy notice", "Plain and simple: what we collect through this website, why and how to have it removed.") + f'''
 <section class="prose" style="padding-top:8px">
   <div class="wrap">
     <h2>What we collect</h2>
@@ -1872,7 +1886,7 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
     <h2>Where it's stored</h2>
     <p>Form submissions are stored securely in Google Firebase, which we use to run this website. Only the Lotus Pickleball Academy team can read them.</p>
     <h2>Cookies and tracking</h2>
-    <p>This website doesn't use cookies. To see which pages are useful, it keeps simple anonymous counts, like how many times a page was viewed each day, which website a visit came from, and which buttons were tapped. These counts contain nothing that identifies you. Your browser remembers which pages it has already counted that day so a visit isn't counted twice; that note stays on your device.</p>
+    <p>This website doesn't use cookies. To see which pages are useful, it keeps simple anonymous counts, like how many times a page was viewed each day, which website a visit came from and which buttons were tapped. These counts contain nothing that identifies you. Your browser remembers which pages it has already counted that day so a visit isn't counted twice; that note stays on your device.</p>
     <p>Our <a href="/pickleball/">Pickleball 101</a> page has a YouTube video. Its preview image comes from YouTube, and the video itself only loads when you press play, using YouTube's privacy-enhanced mode. Once it plays, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a> applies.</p>
     <p>Our <a href="/lessons/#open-play">Lessons</a> page shows a Google Map of the clubs we recommend for open play. The map loads from Google when you scroll to it, and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a> applies to it.</p>
     <h2>Unsubscribing and removal</h2>
@@ -1891,7 +1905,7 @@ level_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in LEVELS)
 page("/book/", "Book a session",
      "Book a Lotus pickleball lesson in Toronto, from Seed (First Rally) to Grow, private and drilling sessions, or a social. Tell us what you'd like and when you're free.",
 head_block("Book a session", "Tell us what you'd like",
-           "Pick a session, tell us when you're free, and we'll confirm your spot by email. It takes about a minute.") + f"""
+           "Pick a session, tell us when you're free and we'll confirm your spot by email. It takes about a minute.") + f"""
 <section style="padding-top:8px">
   <div class="wrap">
     <div class="form-card">
@@ -1900,7 +1914,7 @@ head_block("Book a session", "Tell us what you'd like",
         <hr class="rule">
         <ol class="mini-steps">
           <li><b>Send your request.</b> No payment needed now.</li>
-          <li><b>We confirm by email</b> with a time, place and price.</li>
+          <li><b>We confirm by email</b> with the time, place and price.</li>
           <li><b>Show up and play.</b> Paddles provided.</li>
         </ol>
         <p class="muted">Prefer Instagram? <a href="{DM}" target="_blank" rel="noopener">Send us a message</a>.</p>
