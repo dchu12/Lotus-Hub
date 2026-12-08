@@ -1205,3 +1205,16 @@ section { padding: 56px 0; }
 .op-show[aria-pressed="true"] { text-decoration: none; color: var(--ink); }
 .op-more { margin: 14px 0 0; color: var(--muted); font-size: .95rem; }
 @media (min-width: 860px) { .rally-expect { align-items: start; } }
+
+/* About: Our mascots */
+.mascots .photo { border-radius: var(--radius); max-width: 900px; }
+.mascot-grid { margin-top: 20px; }
+.mascot { display: grid; grid-template-columns: 112px 1fr; gap: 18px; align-items: start; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.mascot-img { width: 112px; height: 112px; object-fit: cover; border-radius: 16px; }
+.mascot h3 { margin: 0 0 8px; font-size: 1.4rem; color: var(--brand); }
+.mascot p { margin: 0 0 10px; color: var(--muted); }
+.mascot .mascot-tag { margin: 0 0 2px; font: 600 .74rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.mascot .mascot-facts { margin: 0; font-size: .92rem; }
+.mascot .mascot-facts b { color: var(--ink); }
+.mascot-more { margin: 18px 0 0; color: var(--muted); }
+@media (max-width: 480px) { .mascot { grid-template-columns: 1fr; } .mascot-img { width: 100%; height: auto; aspect-ratio: 1; } }
