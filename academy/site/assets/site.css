@@ -1148,14 +1148,19 @@ section { padding: 56px 0; }
 
 /* Lessons: Grow in action */
 .path .path-more { display: inline-block; margin-top: 10px; font-size: .92rem; }
-.grow-media { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
-.grow-media > .head-video { grid-column: 1 / -1; }
-@media (min-width: 760px) { .grow-media { gap: 16px; } }
+.grow-media { display: grid; gap: 12px; }
+/* Video (16:9) and photo (4:3) side by side at the same height: widths in a 4:3 ratio */
+@media (min-width: 760px) { .grow-media { grid-template-columns: 4fr 3fr; gap: 16px; } }
 .grow-ctas { margin-top: 20px; }
 
 /* Socials: Moments */
 .social-gallery { display: grid; gap: 12px; }
-@media (min-width: 760px) { .social-gallery { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+@media (min-width: 760px) {
+  .social-gallery { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .social-gallery > * { grid-column: span 2; }
+  /* 5 photos: two larger on top, three below */
+  .social-gallery > :first-child:nth-last-child(5), .social-gallery > :first-child:nth-last-child(5) + * { grid-column: span 3; }
+}
 
 /* Page tops: the kicker and title start at the same height on every page, whatever the photo beside them */
 @media (min-width: 900px) { .head-split { align-items: start; } }
