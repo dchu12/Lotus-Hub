@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "123"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "124"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -188,7 +188,7 @@ SHOTS = {
     "community-crown-booth": ("Partnerships, Where you'll find Lotus", "The Lotus booth at The Crown (Apex Series). Landscape (4:3).", "4/3"),
     "about-story": ("About, top", "A group shot that shows the Lotus community. Landscape (4:3).", "4/3"),
     "grow-video": ("Lessons, Grow in action (video poster)", "A still from the Player Development drill clip. Landscape (16:9).", "16/9"),
-    "grow-2": ("Lessons, Grow in action", "A Player Development group. Landscape (4:3).", "4/3"),
+    "grow-2": ("Lessons, Grow in action", "A Player Development group. Landscape (16:9).", "16/9"),
     "mascot-danny-intro": ("Our mascots, Who is Durian Danny?", "Durian Danny on his first day at Lotus. Portrait (about 11:12).", "1000/1094"),
     "about-characters": ("About, Our mascots", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
 }

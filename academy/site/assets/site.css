@@ -1149,8 +1149,8 @@ section { padding: 56px 0; }
 /* Lessons: Grow in action */
 .path .path-more { display: inline-block; margin-top: 10px; font-size: .92rem; }
 .grow-media { display: grid; gap: 12px; }
-/* Video (16:9) and photo (4:3) side by side at the same height: widths in a 4:3 ratio */
-@media (min-width: 760px) { .grow-media { grid-template-columns: 4fr 3fr; gap: 16px; } }
+/* Video and photo are both 16:9, side by side at equal width (whole photo shown, nothing cropped) */
+@media (min-width: 760px) { .grow-media { grid-template-columns: 1fr 1fr; gap: 16px; } }
 .grow-ctas { margin-top: 20px; }
 
 /* Socials: Moments */
