@@ -201,7 +201,7 @@ def photo(slot, alt, cls="", eager=False, caption=""):
             return f'<figure class="photo {cls}" style="aspect-ratio:{ratio}">{img}</figure>'
     return f'<figure class="photo ph {cls}" style="aspect-ratio:{ratio}" data-slot="{slot}" data-shot="{shot}" aria-hidden="true"></figure>'
 
-def whatsapp_callout(text="New socials are announced here first. Find people to play with and chat with the community."):
+def whatsapp_callout(text="Be the first to hear about new socials, find people to play with and chat with fellow players."):
     return f'''<div class="wa-callout">
       <span class="wa-icon">{ICON["whatsapp"]}</span>
       <div><h3>Join our WhatsApp community</h3><p>{text}</p></div>
@@ -1038,8 +1038,8 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
     <h2 class="sr-only">Ways to play</h2>
     <div class="grid three">
       {card("social", "Social Play", "Relaxed games where you rotate partners and meet new people. Come solo or with friends.", cta("Join a social", "social", "btn sm", "social"))}
-      {card("challenge", "Community Challenges", "Earn points and prizes just for showing up and playing.", reel_link(CHALLENGE_REEL, "Watch a challenge") + '<a class="btn sm" href="#notify">Get notified</a>')}
-      {card("gather", "Community Gatherings", "Food, drinks and good company, on and off the court.", '<a class="btn sm" href="#notify">Get notified</a>')}
+      {card("challenge", "Community Challenges", "Earn points and prizes for showing up and playing.", reel_link(CHALLENGE_REEL, "Watch the Award Ceremony of the October Challenge") + '<a class="btn sm" href="#notify">Hear about the next one</a>')}
+      {card("gather", "Community Gatherings", "Shared food, drinks and good company. Get to know the Lotus crew off the court, too.", '<a class="btn sm" href="#notify">Hear about the next one</a>')}
     </div>
     {whatsapp_callout()}
   </div>
