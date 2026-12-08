@@ -17,7 +17,8 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `home-moment-4` | Home, Moments gallery | Group lineup on an outdoor court at dusk. | 1:1 |
 | `home-moment-5` | Home, Moments gallery | Coach and player in Lotus shirts on court. | 1:1 |
 | `home-moment-6` | Home, Moments gallery | Group shot on an outdoor court at night. | 1:1 |
-| `first-rally-hero` | First Rally, top | Players tapping paddles over the net. Landscape (4:3). | 4:3 |
+| `first-rally-hero` | First Rally, top | First Rally group on the podium. Landscape (4:3). | 4:3 |
+| `first-rally-play` | First Rally, What to expect | Players tapping paddles over the net. Landscape (4:3). | 4:3 |
 | `lessons-private` | Lessons, Omakase (Private Lessons) card | Coach and player on court. Landscape (3:2). | 3:2 |
 | `lessons-drilling` | Lessons, Dojo (Drilling Sessions) card | Coach and player with a full bag of practice balls. Landscape (16:9). | 16:9 |
 | `lessons-group` | Lessons, Nakama (Private Group Lessons) card | Two players together on court. Landscape (16:9). | 16:9 |
