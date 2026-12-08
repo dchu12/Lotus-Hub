@@ -1371,9 +1371,9 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
   <div class="wrap">
     <div class="section-head"><p class="kicker">What we stand for</p><hr class="rule"><h2>Sport, culture and community</h2></div>
     <div class="grid three stand-for">
-      {card("learn", "Sport", "Coaching, player development and friendly competition.")}
-      {card("lantern", "Culture", "Cultural celebrations, creative storytelling and entertainment.")}
-      {card("play", "Community", "Friendships, meaningful connections and a place to belong.")}
+      {card("learn", "Sport", "Expert coaching and friendly competition that help every player grow.")}
+      {card("lantern", "Culture", "Asian&#8209;inspired celebrations, food and music that make every game an experience.")}
+      {card("play", "Community", "A welcoming crew where strangers become friends and everyone belongs.")}
     </div>
   </div>
 </section>
