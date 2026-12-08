@@ -1049,11 +1049,11 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
     <div class="section-head"><p class="kicker">Lotus Community</p><hr class="rule"><h2>Moments from our socials</h2>
       <p class="muted">New faces, rotating partners and plenty of laughs.</p></div>
     <div class="social-gallery">
-      {photo("socials-1", "Five players behind the net holding up Lotus Pickleball Academy shirts and a big Lotus flag")}
-      {photo("socials-3", "Four friends grinning for a selfie between games at a Lotus social, one making a peace sign")}
-      {photo("socials-4", "A night selfie of six smiling players with their paddles on an outdoor court, one making a peace sign")}
-      {photo("socials-5", "Nine players with paddles smiling together on an outdoor court under the night lights")}
       {photo("socials-6", "Four friends smiling for a selfie at an indoor pickleball club, one holding up a paddle")}
+      {photo("socials-5", "Nine players with paddles smiling together on an outdoor court under the night lights")}
+      {photo("socials-4", "A night selfie of six smiling players with their paddles on an outdoor court, one making a peace sign")}
+      {photo("socials-3", "Four friends grinning for a selfie between games at a Lotus social, one making a peace sign")}
+      {photo("socials-1", "Five players behind the net holding up Lotus Pickleball Academy shirts and a big Lotus flag")}
     </div>
   </div>
 </section>
