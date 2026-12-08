@@ -1182,3 +1182,20 @@ section { padding: 56px 0; }
 .ev-clip-wrap { max-width: 560px; }
 .ev-clip .head-video { border-radius: 22px; overflow: hidden; }
 .ev-clip-cap { margin: 10px 0 0; text-align: center; color: var(--muted); font-size: .92rem; }
+
+/* Lessons: Where to play open play (map + recommended clubs) */
+.op-map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--soft); aspect-ratio: 4 / 3; }
+@media (min-width: 760px) { .op-map { aspect-ratio: 21 / 9; } }
+.op-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+.op-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+@media (min-width: 760px) { .op-list { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); } }
+.op-club { display: flex; gap: 14px; align-items: flex-start; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.op-club .icon { flex: none; }
+.op-club h3 { margin: 0 0 2px; font-size: 1.15rem; }
+.op-club p { margin: 0 0 6px; color: var(--muted); }
+.op-club .op-area { font-weight: 600; font-size: .92rem; }
+.op-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0 !important; }
+.op-links a, .op-show { color: var(--brand); font-weight: 600; font-size: .95rem; }
+.op-show { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; font: inherit; font-weight: 600; }
+.op-show[aria-pressed="true"] { text-decoration: none; color: var(--ink); }
+.op-more { margin: 14px 0 0; color: var(--muted); font-size: .95rem; }

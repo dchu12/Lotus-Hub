@@ -14,9 +14,39 @@ IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
+# Bloom: clubs we recommend for drop-in open play (Lessons page map + list). "q" is what the map searches for.
+OPEN_PLAY_CLUBS = [
+    {"name": "Pickleplex Social Club &ndash; Downsview", "area": "Downsview, Toronto &middot; Indoor courts",
+     "note": "Our home for Purple Rally and Ramen Cup.", "q": "Pickleplex Social Club Downsview, Toronto, ON",
+     "site": "https://pickleplexclub.ca"},
+]
 OPEN_PLAY_TO = "https://www.toronto.ca/explore-enjoy/parks-recreation/program-activities/sports/drop-in-sports-map/"  # City of Toronto drop-in sports map (filter: pickleball)
+
+def open_play_section():
+    from urllib.parse import quote_plus
+    if not OPEN_PLAY_CLUBS:
+        return ""
+    embed = lambda q: f"https://maps.google.com/maps?q={quote_plus(q)}&z=14&output=embed"
+    def club(c, i):
+        show = (f'<button class="op-show" type="button" data-map="{embed(c["q"])}" aria-pressed="{"true" if i == 0 else "false"}">Show on map</button>'
+                if len(OPEN_PLAY_CLUBS) > 1 else "")
+        site = f'<a href="{c["site"]}" target="_blank" rel="noopener">Website</a>' if c.get("site") else ""
+        note = f'<p>{c["note"]}</p>' if c.get("note") else ""
+        return (f'<li class="op-club">{icon("pin")}<div><h3>{c["name"]}</h3><p class="op-area">{c["area"]}</p>{note}'
+                f'<p class="op-links"><a href="https://www.google.com/maps/search/?api=1&amp;query={quote_plus(c["q"])}" target="_blank" rel="noopener">Directions</a>{site}{show}</p></div></li>')
+    return f'''<section class="open-play-sec" id="open-play" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Stage 4 &middot; Bloom</p><hr class="rule"><h2>Where to play open play</h2>
+      <p class="muted">Our recommended clubs for drop&#8209;in open play. Check each club for its open play times, and bring a friend from your class.</p></div>
+    <div class="op-map"><iframe src="{embed(OPEN_PLAY_CLUBS[0]["q"])}" title="Map of our recommended open play clubs" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <ul class="op-list">{"".join(club(c, i) for i, c in enumerate(OPEN_PLAY_CLUBS))}</ul>
+    <p class="op-more">Looking for more? See <a href="{OPEN_PLAY_TO}" target="_blank" rel="noopener">City of Toronto drop&#8209;in pickleball</a>.</p>
+  </div>
+</section>
+'''
+
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "116"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "117"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -828,7 +858,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
         <p class="path-step">Stage 4 &middot; Play on your own</p>
         <h3>Bloom <span class="path-prog">Ready for Open Play</span></h3>
         <p>Congratulations! You&rsquo;re ready to take on open play. Join drop&#8209;in open play games at one of our recommended pickleball clubs, or play with friends at a Lotus social.</p>
-        <a class="btn sm" href="{OPEN_PLAY_TO}" target="_blank" rel="noopener">Find an open play near me</a>
+        <a class="btn sm" href="#open-play">Find an open play near me</a>
       </li>
       <li id="grow">
         {icon("grow", "path-ico")}
@@ -842,7 +872,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
     </ol>
   </div>
 </section>
-<section class="grow-sec" id="grow-in-action" style="padding-top:0">
+{open_play_section()}<section class="grow-sec" id="grow-in-action" style="padding-top:0">
   <div class="wrap">
     <div class="section-head"><p class="kicker">Stage 5 &middot; Grow</p><hr class="rule"><h2>Grow in action</h2>
       <p class="muted">A look inside Player Development: focused drills, real feedback and lots of reps.</p></div>
@@ -1844,6 +1874,7 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
     <h2>Cookies and tracking</h2>
     <p>This website doesn't use cookies. To see which pages are useful, it keeps simple anonymous counts, like how many times a page was viewed each day, which website a visit came from, and which buttons were tapped. These counts contain nothing that identifies you. Your browser remembers which pages it has already counted that day so a visit isn't counted twice; that note stays on your device.</p>
     <p>Our <a href="/pickleball/">Pickleball 101</a> page has a YouTube video. Its preview image comes from YouTube, and the video itself only loads when you press play, using YouTube's privacy-enhanced mode. Once it plays, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a> applies.</p>
+    <p>Our <a href="/lessons/#open-play">Lessons</a> page shows a Google Map of the clubs we recommend for open play. The map loads from Google when you scroll to it, and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a> applies to it.</p>
     <h2>Unsubscribing and removal</h2>
     <p>Every email we send lets you unsubscribe. To have your details removed at any time, email <a href="mailto:{EMAIL}">{EMAIL}</a>, <a href="{DM}" target="_blank" rel="noopener">send us a message on Instagram</a> or reply to any of our emails, and we'll delete them.</p>
     <p class="muted">Last updated: December 2026.</p>

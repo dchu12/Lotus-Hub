@@ -42,6 +42,15 @@
     d.addEventListener("focusout", function (e) { if (!d.contains(e.relatedTarget)) reset(); });
   });
 
+  // Open play map: "Show on map" swaps which club the map shows
+  document.querySelectorAll(".op-show").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.querySelector(".op-map iframe");
+      if (f) f.src = b.getAttribute("data-map");
+      document.querySelectorAll(".op-show").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+    });
+  });
+
   // Header border once the page scrolls
   var head = document.querySelector(".site-head");
   if (head) {
