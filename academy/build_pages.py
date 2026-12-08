@@ -818,7 +818,7 @@ next_up() + f'''<section class="hero">
 # ================================================================= Lessons
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
- ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Prepare for Open Play) to get ready for public games, Bloom when you're ready to join open play on your own and Grow (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
+ ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Prepare for Open Play) to learn how open play works, Bloom when you're ready to join open play on your own and Grow (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
  ("How long is a lesson?", "Seed (First Rally) and Omakase (Private Lessons) are 1 hour. Sprout (Beginner Clinic) is 4 weekly 1&#8209;hour sessions, and Bud (Prepare for Open Play) is one 2&#8209;hour session. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
@@ -868,7 +868,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
         {icon("bud", "path-ico")}
         <p class="path-step">Stage 3 &middot; Get game&#8209;ready</p>
         <h3>Bud <span class="path-prog">Prepare for Open Play</span></h3>
-        <p>One coached session that gets you ready for open play: drop&#8209;in games where you rotate in with other players.</p>
+        <p>One coached session on how open play works: rotations, calling the score, etiquette and playing with new partners.</p>
         {length("road")}{price("road")}
         <a class="btn sm" href="{ROAD_PAGE}">See what you'll learn</a>
       </li>
@@ -986,28 +986,29 @@ head_block("Beginner Clinic &middot; 4 weeks", "Beginner Clinic",
 
 # ================================================================= Lotus Prepare for Open Play
 ROAD_TOPICS = [
-    ("Paddle and position", "How to hold the paddle, a ready stance and where to stand on court."),
-    ("Forehands and backhands", "Clean strokes, quick feet and steady rallies with a partner."),
-    ("Serve and return", "A serve you can count on and a deep, reliable return."),
-    ("The kitchen", "Soft dinks, paddle control and where to stand at the net."),
-    ("Building a point", "Serve, return, third shot and moving as a pair in doubles."),
-    ("Coached games", "Real doubles games, with tips from your coach as you play."),
+    ("How open play works", "Paddle queues, rotations, how long games last and how to join a court full of strangers."),
+    ("Calling the score", "Say the three numbers out loud with confidence and always know whose serve it is."),
+    ("Court etiquette", "Line calls, calling &ldquo;ball on!&rdquo;, fetching stray balls and the paddle tap at the end of a game."),
+    ("Playing with new partners", "Quick on&#8209;court talk like &ldquo;mine&rdquo;, &ldquo;yours&rdquo; and &ldquo;switch&rdquo;, and how to team up with someone you just met."),
+    ("Handling harder hitters", "Blocks, resets and staying calm when the ball comes at you fast."),
+    ("Practice open play", "Real rotating games with your coach watching, so your first drop&#8209;in isn&rsquo;t your first time."),
 ]
-ROAD_OUTCOMES = ["Rally with forehands and backhands", "Serve and return with confidence", "Keep a soft dink rally going",
-                 "Know where to stand and when to move in doubles", "Join a friendly doubles game without feeling lost"]
+ROAD_OUTCOMES = ["Join a drop&#8209;in game and know how the rotation works", "Call the score and keep track of whose serve it is",
+                 "Follow the etiquette regular players expect", "Talk with a new partner on court", "Stay calm against harder hitters"]
 ROAD_FAQ = [
     ("What is open play?", "Drop&#8209;in sessions where players rotate in and out of doubles games with whoever is there. Our <a href='/socials/'>Social Play</a> sessions are a friendly place to start."),
     ("Is there an age limit?", "Prepare for Open Play is for ages 15 and up."),
     ("How big is the group?", "No more than 6 players per court, so you get plenty of coaching and game time."),
-    ("Is this for complete beginners?", "It's made for beginners who have played a little and want to join public games. Never played at all? Start with <a href='/first-rally/'>Seed &middot; First Rally</a>."),
-    ("How is it different from the Beginner Clinic?", "Prepare for Open Play is one 2&#8209;hour session focused on getting you game&#8209;ready. <a href='/lessons/beginner-clinic/'>Sprout &middot; Beginner Clinic</a> covers the fundamentals in more depth over 4 weeks."),
+    ("Is this for complete beginners?", "It's for players who know the basics: you can serve, return and keep a rally going. The <a href='/lessons/beginner-clinic/'>Beginner Clinic</a> or a few social games will get you there. Never played at all? Start with <a href='/first-rally/'>Seed &middot; First Rally</a>."),
+    ("Do I have to take the Beginner Clinic first?", "It's the natural order on the Lotus path, but it isn't required. If you're already comfortable rallying, you can book this session directly."),
+    ("How is it different from the Beginner Clinic?", "The <a href='/lessons/beginner-clinic/'>Beginner Clinic</a> teaches the skills: strokes, the kitchen and doubles movement over 4 weeks. Prepare for Open Play teaches you how to use them at a real drop&#8209;in: rotations, calling the score, etiquette and playing with strangers. That's why it comes next on the Lotus path."),
     ("What should I bring?", "Sport shoes, comfortable athletic clothing and a water bottle. Paddles are provided, or bring your own."),
     ("How much does it cost?", "Rates depend on the group size. Send us a booking request or a message and we'll share current pricing and the next date."),
 ]
 page(ROAD_PAGE, "Bud · Prepare for Open Play",
-     "Bud · Prepare for Open Play: one coached 2-hour small-group session in Toronto with everything you need for your first public pickleball game.",
+     "Bud · Prepare for Open Play: one coached 2-hour small-group session in Toronto on how open play works: rotations, calling the score, etiquette and playing with new partners.",
 head_block("Prepare for Open Play &middot; Get game&#8209;ready", "Prepare for Open Play",
-           "Everything you need for your first public game. One coached 2&#8209;hour session in a small group, so you can walk into open play with confidence and enjoy it.",
+           "The bridge from lessons to real open play. One coached 2&#8209;hour session on what happens at a drop&#8209;in: how games rotate, calling the score, the unwritten rules and holding your own with new partners.",
            ctas=cta("Book your spot", "lesson", "btn", "road") + '<a class="text-link" href="#cover">or see what we\'ll cover</a>',
            after=f'<div class="clinic-facts">{length("road")}{price("road")}</div>' + path_tracker(2) + coach_byline()) + f"""
 <section id="cover" style="padding-top:12px">
