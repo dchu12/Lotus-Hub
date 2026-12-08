@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "121"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "123"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -54,11 +54,16 @@ PLAY_LINKS = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "
 ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 # Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
 PHRASE_PAGE = "/phrase-of-the-month/"
-NAV_HINTS = {"/about/": "Our story &amp; coaches", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/lessons/": "From First Rally to Grow", "/socials/": "Socials &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
-NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/", PHRASE_PAGE}
+NAV_HINTS = {"/about/": "Our story &amp; coaches", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/mascots/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "From First Rally to Grow", "/socials/": "Socials &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
+NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/", PHRASE_PAGE, "/about/", "/about/mascots/"}
 # Phone menu: a group heading shown before an item, and different link text on phones.
 # "Learn" opens a dropdown on desktop and is a small heading in the phone menu.
-NAV_DROP = ("/lessons/", "Learn", [("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons &amp; the Lotus path"), (PHRASE_PAGE, "Phrase of the Month")])
+MASCOTS_PAGE = "/about/mascots/"
+# Menu groups: a dropdown on desktop, a small heading with its pages under it on phones.
+NAV_DROPS = [
+    ("/about/", "About", [("/about/", "About Lotus"), (MASCOTS_PAGE, "Our mascots")]),
+    ("/lessons/", "Learn", [("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons &amp; the Lotus path"), (PHRASE_PAGE, "Phrase of the Month")]),
+]
 
 # Gold line-art icons (24×24, stroke = currentColor)
 def svg(paths):
@@ -184,6 +189,7 @@ SHOTS = {
     "about-story": ("About, top", "A group shot that shows the Lotus community. Landscape (4:3).", "4/3"),
     "grow-video": ("Lessons, Grow in action (video poster)", "A still from the Player Development drill clip. Landscape (16:9).", "16/9"),
     "grow-2": ("Lessons, Grow in action", "A Player Development group. Landscape (4:3).", "4/3"),
+    "mascot-danny-intro": ("Our mascots, Who is Durian Danny?", "Durian Danny on his first day at Lotus. Portrait (about 11:12).", "1000/1094"),
     "about-characters": ("About, Our mascots", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
 }
 def photo(slot, alt, cls="", eager=False, caption=""):
@@ -601,15 +607,16 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
         cls = ' class="nav-sub"' if h in NAV_SUB else ""
         return f'<a href="{h}"{cls}{cur if h == path else ""}><span class="nav-t">{t}</span>{hint}</a>'
     chev = '<svg class="nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
-    def nav_drop():
-        top, label, items = NAV_DROP
+    def nav_drop(drop):
+        top, label, items = drop
         on = " is-current" if path in [h for h, _ in items] else ""
         return (f'<div class="nav-drop{on}"><a class="nav-drop-t" href="{top}">{label}{chev}</a>'
                 f'<span class="nav-group" aria-hidden="true">{label}{chev}</span>'
                 f'<div class="nav-drop-menu" role="group" aria-label="{label}">'
                 + "".join(nav_link(h, t) for h, t in items) + '</div></div>')
-    in_drop = {h for h, _ in NAV_DROP[2]}
-    links = "".join(nav_drop() if h == NAV_DROP[0] else ("" if h in in_drop else nav_link(h, t)) for h, t in PRIMARY)
+    drops = {d[0]: d for d in NAV_DROPS}
+    in_drop = {h for d in NAV_DROPS for h, _ in d[2]}
+    links = "".join(nav_drop(drops[h]) if h in drops else ("" if h in in_drop else nav_link(h, t)) for h, t in PRIMARY)
     more = '<span class="nav-label">For organizations</span>' + "".join(
         f'<a class="nav-more" href="{h}"{cur if h == path else ""}><span class="nav-t">{t}</span>'
         + (f'<span class="nav-hint">{NAV_HINTS[h]}</span>' if h in NAV_HINTS else "") + '</a>' for h, t in ORGS)
@@ -690,7 +697,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
         </div>
         <div>
           <h2>About</h2>
-          <ul>{foot([("/about/", "About Lotus"), ("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships"), ("/contact/", "Contact")])}</ul>
+          <ul>{foot([("/about/", "About Lotus"), (MASCOTS_PAGE, "Our mascots"), ("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships"), ("/contact/", "Contact")])}</ul>
         </div>
       </div>
     </div>
@@ -1418,32 +1425,12 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
   </div>
 </section>
 ''' + coaches_section("Coaching") + f'''
-<section class="mascots" id="mascots">
+<section class="mascot-teaser-sec" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">Our mascots</p><hr class="rule"><h2>Meet <em>Durian Danny</em> &amp; <em>Lumpia Lou</em></h2>
-      <p class="muted">Every community needs its characters. Inspired by two favourite foods from Southeast Asia, our mascots bring the playful side of Lotus to life. Spot them at our events, on our prize cards and in every Phrase of the Month.</p></div>
-    {photo("about-characters", "Durian Danny and Lumpia Lou, the Lotus mascots, in purple Team Downsview shirts with paddles")}
-    <div class="grid two mascot-grid">
-      <article class="mascot">
-        <img class="mascot-img" src="/assets/photos/phrase-2026-12-dink.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254">
-        <div>
-          <p class="mascot-tag">The King of the Dink</p>
-          <h3>Durian Danny</h3>
-          <p>The durian is the king of fruits: spiky on the outside, sweet on the inside. Danny is just the same: fierce&#8209;looking, but always the first to welcome a new player, and never one to turn down a soft, patient dink rally.</p>
-          <p class="mascot-facts"><b>Inspired by:</b> the durian, Malaysia&rsquo;s king of fruits</p>
-        </div>
-      </article>
-      <article class="mascot">
-        <img class="mascot-img" src="/assets/photos/phrase-flow-state.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254">
-        <div>
-          <p class="mascot-tag">Cool under pressure</p>
-          <h3>Lumpia Lou</h3>
-          <p>Crispy on the outside, calm on the inside. Lou never panics, even in the fastest hand battle at the kitchen line. When the rally heats up, Lou slips into flow state and lets the game come naturally.</p>
-          <p class="mascot-facts"><b>Inspired by:</b> lumpia, the crispy spring roll loved across the Philippines</p>
-        </div>
-      </article>
-    </div>
-    <p class="mascot-more">See them in action in our <a href="/phrase-of-the-month/">Phrase of the Month</a> and on the <a href="/events/ramen-cup/">Ramen Cup Champions card</a>.</p>
+    <a class="mascot-teaser" href="{MASCOTS_PAGE}">
+      <img src="/assets/photos/about-characters.webp" alt="" loading="lazy" decoding="async" width="1600" height="900">
+      <span><span class="potm-kicker">Our mascots</span><b>Meet Durian Danny &amp; Lumpia Lou</b><span>The playful side of Lotus, inspired by two favourite foods from Southeast Asia.</span><span class="text-link">Meet the mascots</span></span>
+    </a>
   </div>
 </section>
 ''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore our events</a>'))
@@ -1728,6 +1715,63 @@ head_block("Lotus Experiences &middot; Just for fun", "Lucky Draw",
            cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/events/">Explore our events</a>'),
      ld(faq_ld(LUCKY_FAQ)), seo_title="Lucky Draw: Free Prize Game and Winners · Lotus Pickleball Academy")
 
+# ================================================================= Our mascots
+page(MASCOTS_PAGE, "Our mascots",
+     "Meet Durian Danny and Lumpia Lou, the Lotus Pickleball Academy mascots, inspired by two favourite foods from Southeast Asia.",
+head_block("About &middot; Our mascots", "Meet <em>Durian Danny</em> &amp; <em>Lumpia Lou</em>",
+           "Every community needs its characters. Inspired by two favourite foods from Southeast Asia, our mascots bring the playful side of Lotus to life. Spot them at our events, on our prize cards and in every Phrase of the Month.",
+           "about-characters", "Durian Danny and Lumpia Lou, the Lotus mascots, in purple Team Downsview shirts with paddles", keep_em=True) + f'''
+<section class="danny-intro" style="padding-top:12px">
+  <div class="wrap split">
+    {photo("mascot-danny-intro", "Durian Danny in a yellow cap and explorer outfit with a Malaysian flag badge, giving a thumbs up and holding a paddle beside a sign that reads My First Day at Lotus Pickleball Academy")}
+    <div>
+      <p class="kicker">Meet the mascot</p>
+      <hr class="rule">
+      <h2>Who is Durian Danny?</h2>
+      <p class="lede-sm">Durian Danny is from Malaysia, where all his friends back home play pickleball and have such fun communities. Danny wanted to try pickleball too, so he joined Lotus Pickleball Academy.</p>
+      <p class="muted">Like every new player, he started with his very first day on court. Now you&rsquo;ll find him at our events, cheering on beginners and starring in our Phrase of the Month.</p>
+      <a class="btn" href="/first-rally/">Start your first day too</a>
+    </div>
+  </div>
+</section>
+<section class="mascots" id="mascots" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="sr-only">Mascot profiles</h2>
+    <div class="grid two mascot-grid" style="margin-top:0">
+      <article class="mascot">
+        <img class="mascot-img" src="/assets/photos/phrase-2026-12-dink.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254">
+        <div>
+          <p class="mascot-tag">The King of the Dink</p>
+          <h3>Durian Danny</h3>
+          <p>The durian is the king of fruits: spiky on the outside, sweet on the inside. Danny is just the same. He looks fierce, but he&rsquo;s always the first to welcome a new player, and he never turns down a soft, patient dink rally.</p>
+          <p class="mascot-facts"><b>Inspired by:</b> the durian, Malaysia&rsquo;s king of fruits</p>
+        </div>
+      </article>
+      <article class="mascot">
+        <img class="mascot-img" src="/assets/photos/phrase-flow-state.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254">
+        <div>
+          <p class="mascot-tag">Cool under pressure</p>
+          <h3>Lumpia Lou</h3>
+          <p>Crispy on the outside, calm on the inside. Lou never panics, even in the fastest hand battle at the kitchen line. When the rally heats up, Lou slips into flow state and lets the game come naturally.</p>
+          <p class="mascot-facts"><b>Inspired by:</b> lumpia, the crispy spring roll loved across the Philippines</p>
+        </div>
+      </article>
+    </div>
+    <p class="mascot-more">See them in action in our <a href="/phrase-of-the-month/">Phrase of the Month</a> and on the <a href="/events/ramen-cup/">Ramen Cup Champions card</a>.</p>
+  </div>
+</section>
+<section class="mascot-spot" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Spot them</p><hr class="rule"><h2>Where you&rsquo;ll find them</h2></div>
+    <div class="grid three spot-grid">
+      <a class="spot" href="{PHRASE_PAGE}"><img src="/assets/photos/phrase-kitchen.webp" alt="" loading="lazy" decoding="async"><b>Phrase of the Month</b><span>A new illustrated pickleball word every month.</span></a>
+      <a class="spot" href="{RAMEN_PAGE}"><img src="/assets/photos/ramen-cup-card.webp" alt="" loading="lazy" decoding="async"><b>Ramen Cup Champions card</b><span>Champion Edition RC&#8209;001.</span></a>
+      <a class="spot" href="{PURPLE_PAGE}"><img src="/assets/photos/purple-rally-4.webp" alt="" loading="lazy" decoding="async"><b>Purple Rally photo board</b><span>The Pickleball Debut Studio.</span></a>
+    </div>
+  </div>
+</section>
+''' + band("Come play with the crew", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/about/">About Lotus</a>'))
+
 # ================================================================= What is pickleball? (FAQ)
 # Edit, add or remove questions here; each is (question, answer). Answers can use simple HTML links.
 PICKLEBALL_FAQ = [
@@ -1979,7 +2023,7 @@ open(os.path.join(os.path.dirname(ROOT), "PHOTOS.md"), "w").write(
     "Style: warm natural light, real candid moments (laughing, high-fives, first serves), a mix of ages\n"
     "and backgrounds, edited with the same warm look. Leave some empty space in the wide shots.\n\n"
     "| Slot | Where | What to shoot | Shape |\n|---|---|---|---|\n" + shot_rows)
-PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", CLINIC_PAGE, ROAD_PAGE, "/socials/", "/events/", PURPLE_PAGE, RAMEN_PAGE, SPECIAL_PAGE, "/lucky-draw/", PHRASE_PAGE, "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
+PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", CLINIC_PAGE, ROAD_PAGE, "/socials/", "/events/", PURPLE_PAGE, RAMEN_PAGE, SPECIAL_PAGE, "/lucky-draw/", PHRASE_PAGE, MASCOTS_PAGE, "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(
