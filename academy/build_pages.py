@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "126"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "127"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1717,10 +1717,13 @@ head_block("Lotus Experiences &middot; Just for fun", "Lucky Draw",
      ld(faq_ld(LUCKY_FAQ)), seo_title="Lucky Draw: Free Prize Game and Winners · Lotus Pickleball Academy")
 
 # ================================================================= Our mascots
+def mascot_facts(items):
+    return '<ul class="mascot-facts-list">' + "".join(f'<li><span>{k}</span><b>{v}</b></li>' for k, v in items) + '</ul>'
+
 page(MASCOTS_PAGE, "Our mascots",
      "Meet Durian Danny and Lumpia Lou, the Lotus Pickleball Academy mascots, inspired by two favourite foods from Southeast Asia.",
 head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
-           "Durian Danny and Lumpia Lou bring the playful side of Lotus to life. Inspired by two favourite foods from Southeast Asia, they pop up at our events, on our prize cards and in every Phrase of the Month.",
+           "Durian Danny and Lumpia Lou bring the playful side of Lotus to life. Inspired by two favourite foods from Southeast Asia, they cheer on our players at every event.",
            keep_em=True) + f'''
 <section class="danny-intro mascot-intro" style="padding-top:12px">
   <div class="wrap split">
@@ -1730,7 +1733,8 @@ head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
       <hr class="rule">
       <h2>Who is Durian Danny?</h2>
       <p class="lede-sm">Back home in Malaysia, pickleball is everywhere. Durian Danny&rsquo;s friends play it every week, and their communities are full of laughter, food and friendship. Danny wanted in on the fun, so he picked up a paddle and joined Lotus Pickleball Academy.</p>
-      <p class="muted">Like every new player, he started with his very first day on court. Now you&rsquo;ll find him at our events, cheering on beginners and starring in our Phrase of the Month.</p>
+      <p class="muted">Like the durian, Malaysia&rsquo;s king of fruits, Danny is spiky on the outside and sweet on the inside. He looks fierce, but he&rsquo;s always the first to welcome a new player, and he never turns down a soft, patient dink rally.</p>
+      {mascot_facts([("From", "Malaysia"), ("Known as", "King of the Dink"), ("Signature shot", "The dink"), ("Favourite snack", "Durian, obviously")])}
       <a class="btn" href="/first-rally/">Start your first day too</a>
     </div>
   </div>
@@ -1743,35 +1747,10 @@ head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
       <hr class="rule">
       <h2>Who is Lumpia Lou?</h2>
       <p class="lede-sm">With roots in the Philippines and a heart in Toronto (go Raptors!), Lumpia Lou is always up for something new. When Lou heard about a pickleball community where everyone is welcome, grabbing a paddle and joining Lotus Pickleball Academy was an easy call.</p>
-      <p class="muted">These days you&rsquo;ll find Lou keeping cool in the kitchen, cheering on friends and starring alongside Danny in our Phrase of the Month.</p>
-      <a class="btn" href="/first-rally/">Start your first day too</a>
+      <p class="muted">Like lumpia, the crispy Filipino spring roll, Lou is crispy on the outside and calm on the inside. Even in the fastest hand battle at the kitchen line, Lou never panics, slipping into flow state and letting the game come naturally.</p>
+      {mascot_facts([("From", "The Philippines, now Toronto"), ("Known as", "Cool under pressure"), ("Superpower", "Flow state"), ("Favourite snack", "Lumpia, of course")])}
+      <a class="btn" href="/socials/">Find your people at a social</a>
     </div>
-  </div>
-</section>
-<section class="mascots" id="mascots" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="sr-only">Mascot profiles</h2>
-    <div class="grid two mascot-grid" style="margin-top:0">
-      <article class="mascot">
-        <img class="mascot-img" src="/assets/photos/phrase-2026-12-dink.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254">
-        <div>
-          <p class="mascot-tag">The King of the Dink</p>
-          <h3>Durian Danny</h3>
-          <p>The durian is the king of fruits: spiky on the outside, sweet on the inside. Danny is just the same. He looks fierce, but he&rsquo;s always the first to welcome a new player, and he never turns down a soft, patient dink rally.</p>
-          <p class="mascot-facts"><b>Inspired by:</b> the durian, Malaysia&rsquo;s king of fruits</p>
-        </div>
-      </article>
-      <article class="mascot">
-        <img class="mascot-img" src="/assets/photos/phrase-flow-state.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254">
-        <div>
-          <p class="mascot-tag">Cool under pressure</p>
-          <h3>Lumpia Lou</h3>
-          <p>Crispy on the outside, calm on the inside. Lou never panics, even in the fastest hand battle at the kitchen line. When the rally heats up, Lou slips into flow state and lets the game come naturally.</p>
-          <p class="mascot-facts"><b>Inspired by:</b> lumpia, the crispy spring roll loved across the Philippines</p>
-        </div>
-      </article>
-    </div>
-    <p class="mascot-more">See them in action in our <a href="/phrase-of-the-month/">Phrase of the Month</a> and on the <a href="/events/ramen-cup/">Ramen Cup Champions card</a>.</p>
   </div>
 </section>
 <section class="mascot-spot" style="padding-top:0">
@@ -1784,7 +1763,7 @@ head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
     </div>
   </div>
 </section>
-''' + band("Come play with the crew", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/about/">About Lotus</a>'))
+''' + band("Are you a Danny or a Lou?", "Patient dinker or calm in the chaos? Come to First Rally and find out.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/about/">About Lotus</a>'))
 
 # ================================================================= What is pickleball? (FAQ)
 # Edit, add or remove questions here; each is (question, answer). Answers can use simple HTML links.
