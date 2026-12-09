@@ -1248,3 +1248,5 @@ section { padding: 56px 0; }
 .danny-intro .photo img { object-fit: contain; }
 .danny-intro .lede-sm { font-size: 1.15rem; line-height: 1.55; color: var(--ink); margin: 0 0 12px; }
 .danny-intro .btn { margin-top: 8px; }
+/* Mascots page: second intro flips sides on desktop (photo first on phones) */
+@media (min-width: 860px) { .mascot-intro.flip .photo { order: 2; } }

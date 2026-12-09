@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "124"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "125"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -190,6 +190,7 @@ SHOTS = {
     "grow-video": ("Lessons, Grow in action (video poster)", "A still from the Player Development drill clip. Landscape (16:9).", "16/9"),
     "grow-2": ("Lessons, Grow in action", "A Player Development group. Landscape (16:9).", "16/9"),
     "mascot-danny-intro": ("Our mascots, Who is Durian Danny?", "Durian Danny on his first day at Lotus. Portrait (about 11:12).", "1000/1094"),
+    "mascot-lou-intro": ("Our mascots, Who is Lumpia Lou?", "Lumpia Lou on a first day at Lotus. Portrait (about 11:12).", "1000/1094"),
     "about-characters": ("About, Our mascots", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
 }
 def photo(slot, alt, cls="", eager=False, caption=""):
@@ -1721,7 +1722,7 @@ page(MASCOTS_PAGE, "Our mascots",
 head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
            "Durian Danny and Lumpia Lou bring the playful side of Lotus to life. Inspired by two favourite foods from Southeast Asia, they pop up at our events, on our prize cards and in every Phrase of the Month.",
            keep_em=True) + f'''
-<section class="danny-intro" style="padding-top:12px">
+<section class="danny-intro mascot-intro" style="padding-top:12px">
   <div class="wrap split">
     {photo("mascot-danny-intro", "Durian Danny in a yellow cap and explorer outfit with a Malaysian flag badge, giving a thumbs up and holding a paddle beside a sign that reads My First Day at Lotus Pickleball Academy")}
     <div>
@@ -1730,6 +1731,19 @@ head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
       <h2>Who is Durian Danny?</h2>
       <p class="lede-sm">Back home in Malaysia, pickleball is everywhere. Durian Danny&rsquo;s friends play it every week, and their communities are full of laughter, food and friendship. Danny wanted in on the fun, so he picked up a paddle and joined Lotus Pickleball Academy.</p>
       <p class="muted">Like every new player, he started with his very first day on court. Now you&rsquo;ll find him at our events, cheering on beginners and starring in our Phrase of the Month.</p>
+      <a class="btn" href="/first-rally/">Start your first day too</a>
+    </div>
+  </div>
+</section>
+<section class="danny-intro mascot-intro flip" style="padding-top:0">
+  <div class="wrap split">
+    {photo("mascot-lou-intro", "Lumpia Lou in sunglasses, a red bandana and a red Raptors jersey, with a Philippine flag on a belt bag, making a peace sign and holding a paddle beside a sign that reads My First Day at Lotus Pickleball Academy")}
+    <div>
+      <p class="kicker">Lou&rsquo;s story</p>
+      <hr class="rule">
+      <h2>Who is Lumpia Lou?</h2>
+      <p class="lede-sm">With roots in the Philippines and a heart in Toronto (go Raptors!), Lumpia Lou is always up for something new. When Lou heard about a pickleball community where everyone is welcome, grabbing a paddle and joining Lotus Pickleball Academy was an easy call.</p>
+      <p class="muted">These days you&rsquo;ll find Lou keeping cool in the kitchen, cheering on friends and starring alongside Danny in our Phrase of the Month.</p>
       <a class="btn" href="/first-rally/">Start your first day too</a>
     </div>
   </div>
