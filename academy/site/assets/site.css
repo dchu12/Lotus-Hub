@@ -1244,7 +1244,7 @@ section { padding: 56px 0; }
   .nav .btn { margin-top: 4px; padding-top: 10px; padding-bottom: 10px; }
 }
 /* Mascots page: Who is Durian Danny? */
-.danny-intro .photo { max-width: 460px; width: 100%; justify-self: center; border-radius: var(--radius); background: #fbf3e6; }
+.danny-intro .photo { max-width: 460px; width: 100%; justify-self: center; border-radius: 0; background: none; box-shadow: none; }
 .danny-intro .photo img { object-fit: contain; }
 .danny-intro .lede-sm { font-size: 1.15rem; line-height: 1.55; color: var(--ink); margin: 0 0 12px; }
 .danny-intro .btn { margin-top: 8px; }
