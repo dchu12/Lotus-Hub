@@ -1743,11 +1743,11 @@ head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
   <div class="wrap split">
     {photo("mascot-lou-intro", "Lumpia Lou in sunglasses, a red bandana and a red Raptors jersey, with a Philippine flag on a belt bag, making a peace sign and holding a paddle beside a sign that reads My First Day at Lotus Pickleball Academy")}
     <div>
-      <p class="kicker">Lou&rsquo;s story</p>
+      <p class="kicker">His story</p>
       <hr class="rule">
       <h2>Who is Lumpia Lou?</h2>
-      <p class="lede-sm">With roots in the Philippines and a heart in Toronto (go Raptors!), Lumpia Lou is always up for something new. When Lou heard about a pickleball community where everyone is welcome, grabbing a paddle and joining Lotus Pickleball Academy was an easy call.</p>
-      <p class="muted">Like lumpia, the crispy Filipino spring roll, Lou is crispy on the outside and calm on the inside. Even in the fastest hand battle at the kitchen line, Lou never panics, slipping into flow state and letting the game come naturally.</p>
+      <p class="lede-sm">With roots in the Philippines and a heart in Toronto (go Raptors!), Lumpia Lou is always up for something new. When he heard about a pickleball community where everyone is welcome, he grabbed a paddle and joined Lotus Pickleball Academy. Easy call.</p>
+      <p class="muted">Like lumpia, the crispy Filipino spring roll, Lou is crispy on the outside and calm on the inside. Even in the fastest hand battle at the kitchen line, he never panics. He slips into flow state and lets the game come naturally.</p>
       {mascot_facts([("From", "The Philippines, now Toronto"), ("Known as", "Cool under pressure"), ("Superpower", "Flow state"), ("Favourite snack", "Lumpia, of course")])}
       <a class="btn" href="/socials/">Find your people at a social</a>
     </div>
