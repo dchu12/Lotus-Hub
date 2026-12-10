@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "127"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "128"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -360,7 +360,6 @@ PURPLE_TITLE = 'Purple Rally: K&#8209;Pop Pickleball Party'
 PURPLE_PAGE = "/events/purple-rally/"
 PURPLE_REEL = "https://www.instagram.com/reel/DgIY51kxANk/"  # the recap video on Instagram
 RAMEN_PAGE = "/events/ramen-cup/"
-RAMEN_REEL = None  # Instagram recap link, e.g. "https://www.instagram.com/reel/..."; None = "coming soon"
 SPECIAL_PAGE = "/events/special-events/"
 SPECIAL_EVENT = "Malaysians in Toronto Community &ndash; First Rally"
 SPECIAL_REEL = "https://www.instagram.com/reel/Ddh6tKPvd1K1oP0CQSf5n8o5ZhyTuWSC1RuVKc0/"
@@ -734,8 +733,6 @@ page("/", "Lotus Pickleball Academy · Pickleball in Toronto",
 next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker hero-kicker">Warm hospitality &middot; Asian&#8209;inspired culture</p>
-      <hr class="rule">
       <h1 class="keep-em">Your <em>pickleball</em> journey <span class="nowrap">starts here.</span></h1>
       <p class="lede">Learn the game, find your people and embrace the Lotus Way. Everyone's welcome!</p>
       <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a><a class="text-link" href="/lessons/">or explore lessons</a></div>
@@ -1256,7 +1253,6 @@ head_block("Lotus Experiences &middot; Ramen Cup", "Ramen Cup",
 + ev_feature("ink", "ramen-cup-card", "The Ramen Cup Champions card: Lumpia Lou and Durian Danny in purple Team Downsview jerseys raising a Lotus ramen bowl, marked K-pop Pickleball Party, November 21, 2026, RC-001 Champion Edition",
              "Champion Edition &middot; RC&#8209;001", "Ramen Cup Champions",
              "Our first Ramen Cup was served on November 21, 2026 at the K&#8209;pop Pickleball Party. Nine players, five qualifying rounds and one championship final, won by Carl X and Adrian L. We celebrated with a Champion Edition card starring Lumpia Lou and Durian Danny.")
-+ (ev_recap("ink", "Ramen Cup", RAMEN_REEL) if RAMEN_REEL else "")
 + ev_gallery("ink", "ramen-cup", "Ramen Cup moments", alt="A moment from Ramen Cup")
 + ev_links([_champ_card, MORE_EVENTS])
 + signup_form("events", "Play in the next Ramen Cup", "Get an email as soon as the next Ramen Cup date is announced.", ("events",)),
@@ -1279,7 +1275,7 @@ head_block("Lotus Experiences &middot; Special Events", "Special Events",
 """
 + ev_recap("gold", "First Rally", SPECIAL_REEL, kicker="Malaysians in Toronto &middot; Recap", title="Watch the recap")
 + ev_gallery("gold", "special-malaysia", "Malaysians in Toronto First Rally moments", alt="A moment from the Malaysians in Toronto Community First Rally",
-             order=[2, 4, 3, 5, 6, 1])  # coaching, then action, then the toddler and the group shot
+             order=[2, 4, 3, 5, 6])  # coaching, then action, then the toddler (the group shot is the About page photo)
 + ev_links([("partner", "Bring Lotus to your community", "Want a First Rally or special event for your group? Let's plan it together.", "/partnerships/", "Partner with Lotus"), MORE_EVENTS])
 + signup_form("events", "Be first to know", "Get an email when new special events are announced.", ("events",)),
      forms=True, seo_title="Special Events · Lotus Pickleball Academy")
@@ -1430,7 +1426,7 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
 <section class="mascot-teaser-sec" style="padding-top:0">
   <div class="wrap">
     <a class="mascot-teaser" href="{MASCOTS_PAGE}">
-      <img src="/assets/photos/about-characters.webp" alt="" loading="lazy" decoding="async" width="1600" height="900">
+      <img src="/assets/photos/mascots-first-day.webp" alt="" loading="lazy" decoding="async" width="1600" height="900">
       <span><span class="potm-kicker">Our mascots</span><b>Meet Durian Danny &amp; Lumpia Lou</b><span>The playful side of Lotus, inspired by two favourite foods from Southeast Asia.</span><span class="text-link">Meet the mascots</span></span>
     </a>
   </div>
@@ -1569,7 +1565,7 @@ LUCKY_PRIZES = [
 # Lucky Draw rounds at a single event: every winner's photo with the ball they pulled and their prize.
 #   {"event": "...", "winners": [{"slot": "lucky-...", "ball": "red", "prize": "...", "name": "optional"}]}
 LUCKY_EVENTS = [
-    {"event": "BTS ARMY Lessons", "venue": "Pickleplex Social Club &ndash; Downsview", "winners": [
+    {"event": "BTS ARMY Lessons", "sub": "First Rally sessions we held for BTS ARMY Toronto fans.", "venue": "Pickleplex Social Club &ndash; Downsview", "winners": [
         {"slot": f"lucky-army-{i + 1}", "ball": b, "prize": pz} for i, (b, pz) in enumerate([
             ("yellow", "Goldfish crackers"), ("blue", "Jin ramen"), ("red", "Canada maple plush"), ("blue", "Jin ramen"),
             ("yellow", "Goldfish crackers"), ("red", "Canada maple plush"), ("red", "Canada maple plush"),
@@ -1677,7 +1673,7 @@ def colour_prizes():
     return f'<div class="colour-prizes"><p class="kicker">What each colour wins</p><ul>{rows}</ul><p class="cp-note">Past prizes. Every colour wins something.</p></div>'
 page("/lucky-draw/", "Lucky Draw",
      "The Lucky Draw: a free mini game at Lotus socials and events in Toronto. Blindfold on, pull one ball from the box and win the prize for that colour. Red is always the grand prize.",
-head_block("Lotus Experiences &middot; Just for fun", "Lucky Draw",
+head_block("Experience with Lotus Events", "Lucky Draw",
            "A free mini game at our socials and events. A few lucky players are picked to put on a blindfold, pull one ball from the box and win the prize for that colour.",
            media=head_video("/assets/video/lucky-draw.mp4", "lucky-hero", "Video: a blindfolded player reaches into the Lucky Draw box, pulls out the red ball and celebrates winning the grand prize"),
            ctas='<a class="btn" href="#how">See how it works</a><a class="text-link" href="#winners">or meet the winners</a>',
