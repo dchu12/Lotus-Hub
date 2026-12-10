@@ -1280,3 +1280,12 @@ section { padding: 56px 0; }
 /* Home: "Complete the Lotus Path" link */
 .hero-copy .lede-link { color: var(--brand); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .hero-copy .lede-link:hover { text-decoration-color: var(--brand); }
+
+/* Events: "Next one: coming soon" under a past date */
+.when.next-one { font-weight: 600; }
+/* A single review sits centred under a centred heading */
+.testimonials:has(.grid.one) .section-head { margin-left: auto; margin-right: auto; text-align: center; }
+.testimonials:has(.grid.one) .rule { margin-left: auto; margin-right: auto; }
+.testimonials .grid.one { margin-left: auto; margin-right: auto; }
+/* Home: less empty space under the top section on desktop */
+@media (min-width: 900px) { .hero { padding-bottom: 16px; } }
