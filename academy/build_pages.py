@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "130"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "131"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -734,7 +734,7 @@ next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 class="keep-em">Your <em>pickleball</em> journey <span class="nowrap">starts here.</span></h1>
-      <p class="lede">Learn the game, find your people and embrace the Lotus Way. Everyone's welcome!</p>
+      <p class="lede">Complete the <a class="lede-link" href="/lessons/#lessons">Lotus Path</a></p>
       <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a><a class="text-link" href="/lessons/">or explore lessons</a></div>
       <ul class="reassure">
         <li>No experience needed</li>

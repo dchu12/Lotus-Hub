@@ -1277,3 +1277,6 @@ section { padding: 56px 0; }
 .hero { padding-top: 6px; }
 @media (max-width: 899px) { .hero { padding-top: 6px; } }
 @media (min-width: 900px) { .hero { padding-top: 14px; } }
+/* Home: "Complete the Lotus Path" link */
+.hero-copy .lede-link { color: var(--brand); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.hero-copy .lede-link:hover { text-decoration-color: var(--brand); }
