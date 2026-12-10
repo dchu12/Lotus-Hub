@@ -1273,3 +1273,7 @@ section { padding: 56px 0; }
 /* About: mascot card shows the whole My First Day artwork */
 .mascot-teaser img { object-fit: contain; background: var(--bg); }
 .mascot-facts-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Home: no tagline above the title, so the title sits closer to the header */
+.hero { padding-top: 6px; }
+@media (max-width: 899px) { .hero { padding-top: 6px; } }
+@media (min-width: 900px) { .hero { padding-top: 14px; } }
