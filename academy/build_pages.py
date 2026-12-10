@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "131"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "132"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -404,6 +404,8 @@ def when(key):
         upcoming, past = f"{day} &middot; {time_}" if time_ else day, f"Last held {day}"
         shown = past if iso < datetime.date.today().isoformat() else upcoming
         out = f'<p class="when" data-date="{iso}" data-past="{past}">{shown}</p>'
+        if shown == past:
+            out += '<p class="when next-one">Next one: coming soon</p>'
     if EVENT_VENUES.get(key):
         out += f'<p class="when venue"><span class="pin" aria-hidden="true">{ICON["pin"]}</span>{EVENT_VENUES[key]}</p>'
     return out
@@ -771,6 +773,14 @@ next_up() + f'''<section class="hero">
   </div>
 </section>
 
+<section class="mascot-teaser-sec crew-strip" style="padding-top:0">
+  <div class="wrap">
+    <a class="mascot-teaser" href="{MASCOTS_PAGE}">
+      <img src="/assets/photos/mascots-first-day.webp" alt="" loading="lazy" decoding="async" width="1600" height="900">
+      <span><span class="potm-kicker">Meet the Lotus crew</span><b>Durian Danny &amp; Lumpia Lou</b><span>The durian and lumpia behind all the jokes. Our two mascots bring the playful side of Lotus to every event.</span><span class="text-link">Meet the mascots</span></span>
+    </a>
+  </div>
+</section>
 <section class="why-lotus" aria-labelledby="why-lotus-h">
   <div class="wrap">
     <div class="section-head"><p class="kicker">Why Lotus is different</p><hr class="rule"><h2 id="why-lotus-h">More than a game</h2></div>
