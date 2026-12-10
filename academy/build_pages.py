@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "127"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "128"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -360,7 +360,6 @@ PURPLE_TITLE = 'Purple Rally: K&#8209;Pop Pickleball Party'
 PURPLE_PAGE = "/events/purple-rally/"
 PURPLE_REEL = "https://www.instagram.com/reel/DgIY51kxANk/"  # the recap video on Instagram
 RAMEN_PAGE = "/events/ramen-cup/"
-RAMEN_REEL = None  # Instagram recap link, e.g. "https://www.instagram.com/reel/..."; None = "coming soon"
 SPECIAL_PAGE = "/events/special-events/"
 SPECIAL_EVENT = "Malaysians in Toronto Community &ndash; First Rally"
 SPECIAL_REEL = "https://www.instagram.com/reel/Ddh6tKPvd1K1oP0CQSf5n8o5ZhyTuWSC1RuVKc0/"
@@ -734,8 +733,6 @@ page("/", "Lotus Pickleball Academy · Pickleball in Toronto",
 next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker hero-kicker">Warm hospitality &middot; Asian&#8209;inspired culture</p>
-      <hr class="rule">
       <h1 class="keep-em">Your <em>pickleball</em> journey <span class="nowrap">starts here.</span></h1>
       <p class="lede">Learn the game, find your people and embrace the Lotus Way. Everyone's welcome!</p>
       <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a><a class="text-link" href="/lessons/">or explore lessons</a></div>
@@ -818,7 +815,7 @@ next_up() + f'''<section class="hero">
 # ================================================================= Lessons
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
- ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Prepare for Open Play) to get ready for public games, Bloom when you're ready to join open play on your own and Grow (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
+ ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Prepare for Open Play) to learn how open play works, Bloom when you're ready to join open play on your own and Grow (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
  ("How long is a lesson?", "Seed (First Rally) and Omakase (Private Lessons) are 1 hour. Sprout (Beginner Clinic) is 4 weekly 1&#8209;hour sessions, and Bud (Prepare for Open Play) is one 2&#8209;hour session. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
@@ -868,7 +865,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
         {icon("bud", "path-ico")}
         <p class="path-step">Stage 3 &middot; Get game&#8209;ready</p>
         <h3>Bud <span class="path-prog">Prepare for Open Play</span></h3>
-        <p>One coached session that gets you ready for open play: drop&#8209;in games where you rotate in with other players.</p>
+        <p>One coached session on how open play works: rotations, calling the score, etiquette and playing with new partners.</p>
         {length("road")}{price("road")}
         <a class="btn sm" href="{ROAD_PAGE}">See what you'll learn</a>
       </li>
@@ -986,28 +983,29 @@ head_block("Beginner Clinic &middot; 4 weeks", "Beginner Clinic",
 
 # ================================================================= Lotus Prepare for Open Play
 ROAD_TOPICS = [
-    ("Paddle and position", "How to hold the paddle, a ready stance and where to stand on court."),
-    ("Forehands and backhands", "Clean strokes, quick feet and steady rallies with a partner."),
-    ("Serve and return", "A serve you can count on and a deep, reliable return."),
-    ("The kitchen", "Soft dinks, paddle control and where to stand at the net."),
-    ("Building a point", "Serve, return, third shot and moving as a pair in doubles."),
-    ("Coached games", "Real doubles games, with tips from your coach as you play."),
+    ("How open play works", "Paddle queues, rotations, how long games last and how to join a court full of strangers."),
+    ("Calling the score", "Say the three numbers out loud with confidence and always know whose serve it is."),
+    ("Court etiquette", "Line calls, calling &ldquo;ball on!&rdquo;, fetching stray balls and the paddle tap at the end of a game."),
+    ("Playing with new partners", "Quick on&#8209;court talk like &ldquo;mine&rdquo;, &ldquo;yours&rdquo; and &ldquo;switch&rdquo;, and how to team up with someone you just met."),
+    ("Handling harder hitters", "Blocks, resets and staying calm when the ball comes at you fast."),
+    ("Practice open play", "Real rotating games with your coach watching, so your first drop&#8209;in isn&rsquo;t your first time."),
 ]
-ROAD_OUTCOMES = ["Rally with forehands and backhands", "Serve and return with confidence", "Keep a soft dink rally going",
-                 "Know where to stand and when to move in doubles", "Join a friendly doubles game without feeling lost"]
+ROAD_OUTCOMES = ["Join a drop&#8209;in game and know how the rotation works", "Call the score and keep track of whose serve it is",
+                 "Follow the etiquette regular players expect", "Talk with a new partner on court", "Stay calm against harder hitters"]
 ROAD_FAQ = [
     ("What is open play?", "Drop&#8209;in sessions where players rotate in and out of doubles games with whoever is there. Our <a href='/socials/'>Social Play</a> sessions are a friendly place to start."),
     ("Is there an age limit?", "Prepare for Open Play is for ages 15 and up."),
     ("How big is the group?", "No more than 6 players per court, so you get plenty of coaching and game time."),
-    ("Is this for complete beginners?", "It's made for beginners who have played a little and want to join public games. Never played at all? Start with <a href='/first-rally/'>Seed &middot; First Rally</a>."),
-    ("How is it different from the Beginner Clinic?", "Prepare for Open Play is one 2&#8209;hour session focused on getting you game&#8209;ready. <a href='/lessons/beginner-clinic/'>Sprout &middot; Beginner Clinic</a> covers the fundamentals in more depth over 4 weeks."),
+    ("Is this for complete beginners?", "It's for players who know the basics: you can serve, return and keep a rally going. The <a href='/lessons/beginner-clinic/'>Beginner Clinic</a> or a few social games will get you there. Never played at all? Start with <a href='/first-rally/'>Seed &middot; First Rally</a>."),
+    ("Do I have to take the Beginner Clinic first?", "It's the natural order on the Lotus path, but it isn't required. If you're already comfortable rallying, you can book this session directly."),
+    ("How is it different from the Beginner Clinic?", "The <a href='/lessons/beginner-clinic/'>Beginner Clinic</a> teaches the skills: strokes, the kitchen and doubles movement over 4 weeks. Prepare for Open Play teaches you how to use them at a real drop&#8209;in: rotations, calling the score, etiquette and playing with strangers. That's why it comes next on the Lotus path."),
     ("What should I bring?", "Sport shoes, comfortable athletic clothing and a water bottle. Paddles are provided, or bring your own."),
     ("How much does it cost?", "Rates depend on the group size. Send us a booking request or a message and we'll share current pricing and the next date."),
 ]
 page(ROAD_PAGE, "Bud · Prepare for Open Play",
-     "Bud · Prepare for Open Play: one coached 2-hour small-group session in Toronto with everything you need for your first public pickleball game.",
+     "Bud · Prepare for Open Play: one coached 2-hour small-group session in Toronto on how open play works: rotations, calling the score, etiquette and playing with new partners.",
 head_block("Prepare for Open Play &middot; Get game&#8209;ready", "Prepare for Open Play",
-           "Everything you need for your first public game. One coached 2&#8209;hour session in a small group, so you can walk into open play with confidence and enjoy it.",
+           "The bridge from lessons to real open play. One coached 2&#8209;hour session on what happens at a drop&#8209;in: how games rotate, calling the score, the unwritten rules and holding your own with new partners.",
            ctas=cta("Book your spot", "lesson", "btn", "road") + '<a class="text-link" href="#cover">or see what we\'ll cover</a>',
            after=f'<div class="clinic-facts">{length("road")}{price("road")}</div>' + path_tracker(2) + coach_byline()) + f"""
 <section id="cover" style="padding-top:12px">
@@ -1255,7 +1253,6 @@ head_block("Lotus Experiences &middot; Ramen Cup", "Ramen Cup",
 + ev_feature("ink", "ramen-cup-card", "The Ramen Cup Champions card: Lumpia Lou and Durian Danny in purple Team Downsview jerseys raising a Lotus ramen bowl, marked K-pop Pickleball Party, November 21, 2026, RC-001 Champion Edition",
              "Champion Edition &middot; RC&#8209;001", "Ramen Cup Champions",
              "Our first Ramen Cup was served on November 21, 2026 at the K&#8209;pop Pickleball Party. Nine players, five qualifying rounds and one championship final, won by Carl X and Adrian L. We celebrated with a Champion Edition card starring Lumpia Lou and Durian Danny.")
-+ (ev_recap("ink", "Ramen Cup", RAMEN_REEL) if RAMEN_REEL else "")
 + ev_gallery("ink", "ramen-cup", "Ramen Cup moments", alt="A moment from Ramen Cup")
 + ev_links([_champ_card, MORE_EVENTS])
 + signup_form("events", "Play in the next Ramen Cup", "Get an email as soon as the next Ramen Cup date is announced.", ("events",)),
@@ -1278,7 +1275,7 @@ head_block("Lotus Experiences &middot; Special Events", "Special Events",
 """
 + ev_recap("gold", "First Rally", SPECIAL_REEL, kicker="Malaysians in Toronto &middot; Recap", title="Watch the recap")
 + ev_gallery("gold", "special-malaysia", "Malaysians in Toronto First Rally moments", alt="A moment from the Malaysians in Toronto Community First Rally",
-             order=[2, 4, 3, 5, 6, 1])  # coaching, then action, then the toddler and the group shot
+             order=[2, 4, 3, 5, 6])  # coaching, then action, then the toddler (the group shot is the About page photo)
 + ev_links([("partner", "Bring Lotus to your community", "Want a First Rally or special event for your group? Let's plan it together.", "/partnerships/", "Partner with Lotus"), MORE_EVENTS])
 + signup_form("events", "Be first to know", "Get an email when new special events are announced.", ("events",)),
      forms=True, seo_title="Special Events · Lotus Pickleball Academy")
@@ -1429,7 +1426,7 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
 <section class="mascot-teaser-sec" style="padding-top:0">
   <div class="wrap">
     <a class="mascot-teaser" href="{MASCOTS_PAGE}">
-      <img src="/assets/photos/about-characters.webp" alt="" loading="lazy" decoding="async" width="1600" height="900">
+      <img src="/assets/photos/mascots-first-day.webp" alt="" loading="lazy" decoding="async" width="1600" height="900">
       <span><span class="potm-kicker">Our mascots</span><b>Meet Durian Danny &amp; Lumpia Lou</b><span>The playful side of Lotus, inspired by two favourite foods from Southeast Asia.</span><span class="text-link">Meet the mascots</span></span>
     </a>
   </div>
@@ -1568,7 +1565,7 @@ LUCKY_PRIZES = [
 # Lucky Draw rounds at a single event: every winner's photo with the ball they pulled and their prize.
 #   {"event": "...", "winners": [{"slot": "lucky-...", "ball": "red", "prize": "...", "name": "optional"}]}
 LUCKY_EVENTS = [
-    {"event": "BTS ARMY Lessons", "venue": "Pickleplex Social Club &ndash; Downsview", "winners": [
+    {"event": "BTS ARMY Lessons", "sub": "First Rally sessions we held for BTS ARMY Toronto fans.", "venue": "Pickleplex Social Club &ndash; Downsview", "winners": [
         {"slot": f"lucky-army-{i + 1}", "ball": b, "prize": pz} for i, (b, pz) in enumerate([
             ("yellow", "Goldfish crackers"), ("blue", "Jin ramen"), ("red", "Canada maple plush"), ("blue", "Jin ramen"),
             ("yellow", "Goldfish crackers"), ("red", "Canada maple plush"), ("red", "Canada maple plush"),
@@ -1676,7 +1673,7 @@ def colour_prizes():
     return f'<div class="colour-prizes"><p class="kicker">What each colour wins</p><ul>{rows}</ul><p class="cp-note">Past prizes. Every colour wins something.</p></div>'
 page("/lucky-draw/", "Lucky Draw",
      "The Lucky Draw: a free mini game at Lotus socials and events in Toronto. Blindfold on, pull one ball from the box and win the prize for that colour. Red is always the grand prize.",
-head_block("Lotus Experiences &middot; Just for fun", "Lucky Draw",
+head_block("Experience with Lotus Events", "Lucky Draw",
            "A free mini game at our socials and events. A few lucky players are picked to put on a blindfold, pull one ball from the box and win the prize for that colour.",
            media=head_video("/assets/video/lucky-draw.mp4", "lucky-hero", "Video: a blindfolded player reaches into the Lucky Draw box, pulls out the red ball and celebrates winning the grand prize"),
            ctas='<a class="btn" href="#how">See how it works</a><a class="text-link" href="#winners">or meet the winners</a>',

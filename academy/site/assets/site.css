@@ -1262,3 +1262,13 @@ section { padding: 56px 0; }
   .spot b, .spot span { padding: 0; }
   .spot b { align-self: end; }
 }
+/* Special Events gallery: 5 photos as two large on top, three below (desktop); last one full width on phones */
+.ev-gold .gallery > :last-child:nth-child(5) { grid-column: 1 / -1; }
+@media (min-width: 760px) {
+  .ev-gold .gallery { grid-template-columns: repeat(6, 1fr); }
+  .ev-gold .gallery > * { grid-column: span 2; }
+  .ev-gold .gallery > :first-child:nth-last-child(5), .ev-gold .gallery > :first-child:nth-last-child(5) + * { grid-column: span 3; }
+  .ev-gold .gallery > :last-child:nth-child(5) { grid-column: span 2; }
+}
+/* About: mascot card shows the whole My First Day artwork */
+.mascot-teaser img { object-fit: contain; background: var(--bg); }
