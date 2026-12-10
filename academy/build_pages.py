@@ -734,8 +734,8 @@ next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 class="keep-em">Your <em>pickleball</em> journey <span class="nowrap">starts here.</span></h1>
-      <p class="lede">Complete the <a class="lede-link" href="/lessons/#lessons">Lotus Path</a></p>
-      <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a><a class="text-link" href="/lessons/">or explore lessons</a></div>
+      <p class="lede">Complete the <a class="lede-link" href="/lessons/#lessons">Lotus Path</a>: five stages from your first rally to confident open play.</p>
+      <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a></div>
       <ul class="reassure">
         <li>No experience needed</li>
         <li>Paddles provided</li>
