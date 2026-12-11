@@ -23,7 +23,8 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `lessons-drilling` | Lessons, Dojo (Drilling Sessions) card | Coach and player with a full bag of practice balls. Landscape (16:9). | 16:9 |
 | `lessons-group` | Lessons, Nakama (Private Group Lessons) card | Two players together on court. Landscape (16:9). | 16:9 |
 | `lessons-hero` | Lessons, top | A coach giving feedback to a player at the kitchen line. | 4:3 |
-| `socials-hero` | Socials, top | A friendly doubles game at a social, everyone smiling. | 4:3 |
+| `socials-hero` | Socials, top | Players having fun on court. Square (1:1). | 1:1 |
+| `socials-group` | Socials, between Day Play and Night Play | Everyone together after a social. Landscape (4:3). | 4:3 |
 | `socials-1` | Socials, Moments | A group shot with Lotus shirts or the flag. Landscape (16:9). | 16:9 |
 | `socials-3` | Socials, Moments | Friends between games. Landscape (16:9). | 16:9 |
 | `socials-4` | Socials, Moments | A night selfie after games. Landscape (16:9). | 16:9 |
