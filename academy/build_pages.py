@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "137"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "138"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1044,10 +1044,12 @@ head_block("Prepare for Open Play &middot; Get game&#8209;ready", "Prepare for O
 # ================================================================= Socials
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
 CHALLENGE_REEL = "https://www.instagram.com/reel/DfNBjyCRFiT/"  # Community Challenges video on Instagram
+GATHER_POST = "https://www.instagram.com/p/DdmGl_ykUTl/"  # Community Gatherings photos on Instagram
 RALLY_REEL = "https://www.instagram.com/reel/Dfqedr0xCGV/"  # First Rally video on Instagram
-def reel_link(href, label):
-    return (f'<a class="reel-link" href="{href}" target="_blank" rel="noopener"><span class="rl-play">{PLAY_SVG}</span>'
-            f'<span><b>{label}</b><span>{ICON["instagram"]}Opens on Instagram</span></span></a>')
+def reel_link(href, label, photo=False):
+    lead = ICON["photo-cam"] if photo else PLAY_SVG
+    return (f'<a class="reel-link" href="{href}" target="_blank" rel="noopener"><span class="rl-play">{lead}</span>'
+            f'<span><b>{label}&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></b></span></a>')
 page("/socials/", "Socials",
      "Lotus Day Play and Night Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Play with Lotus Community", "Come for the game, <em>stay for the people</em>",
@@ -1076,7 +1078,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
     </div>
     <div class="grid two" style="margin-top:16px">
       {card("challenge", "Community Challenges", "Earn points and prizes for showing up and playing.", reel_link(CHALLENGE_REEL, "Watch the Award Ceremony of the October Challenge") + '<a class="btn sm" href="#notify">Hear about the next one</a>')}
-      {card("gather", "Community Gatherings", "Shared food, drinks and good company. Get to know the Lotus crew off the court, too.", '<a class="btn sm" href="#notify">Hear about the next one</a>')}
+      {card("gather", "Community Gatherings", "Shared food, drinks and good company. Get to know the Lotus crew off the court, too.", reel_link(GATHER_POST, "See photos from our last gathering", photo=True) + '<a class="btn sm" href="#notify">Hear about the next one</a>')}
     </div>
     {whatsapp_callout()}
   </div>
@@ -1146,7 +1148,7 @@ def ev_recap(theme, name, reel, kicker="The recap", title=None, text=None):
     if reel:
         text = text or f"Relive the day in our {name} recap video."
         card = (f'<a class="reel-card" href="{reel}" target="_blank" rel="noopener"><span class="reel-play">{PLAY_SVG}</span>'
-                f'<span class="reel-text"><b>Watch the {name} recap</b><span>{ICON["instagram"]}Opens on Instagram</span></span></a>')
+                f'<span class="reel-text"><b>Watch the {name} recap&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></b></span></a>')
     else:
         text = text or "Our recap video is on its way. Follow along on Instagram so you don't miss it."
         card = (f'<a class="reel-card soon" href="{IG}" target="_blank" rel="noopener"><span class="reel-play">{PLAY_SVG}</span>'
