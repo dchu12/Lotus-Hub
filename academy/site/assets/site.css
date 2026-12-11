@@ -1351,3 +1351,20 @@ section { padding: 56px 0; }
   .lp-card .lp-desc { flex: 1; }
   .lp-card .btn { white-space: nowrap; }
 }
+
+/* ---- One Lotus path style everywhere: white nodes with a gold ring and burgundy icon on a gold line;
+        "you are here" is the only filled burgundy node ---- */
+.lpath .lp-seed, .lpath .lp-sprout, .lpath .lp-bud, .lpath .lp-bloom, .lpath .lp-grow { --lp-c: var(--gold); --lp-next: var(--gold); --lp-ink: var(--burgundy); }
+.lp-node { background: var(--white); border: 2px solid var(--gold); color: var(--burgundy); box-shadow: 0 0 0 4px var(--bg); }
+.lpath > li:not(:last-child)::before { background: var(--gold) !important; }
+/* Program pages: "You're here" tracker as a row of nodes */
+.pt-steps { display: grid; grid-template-columns: repeat(5, minmax(54px, 1fr)); gap: 0; flex-wrap: nowrap; }
+.pt-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: .8rem; }
+.pt-step:not(:last-child)::before { content: ""; position: absolute; left: 50%; right: -50%; top: 14px; height: 2px; background: var(--gold); }
+.pt-node { position: relative; z-index: 1; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--white); border: 1.5px solid var(--gold); color: var(--burgundy); }
+.pt-node svg, .pt-step .pt-node svg { width: 17px; height: 17px; display: block !important; stroke-width: 1.8; }
+.pt-step.on { color: var(--brand); font-weight: 700; }
+.pt-step.on .pt-node { background: var(--burgundy); border-color: var(--burgundy); color: var(--white); }
+.pt-name { line-height: 1.2; }
+.path-track { gap: 10px; }
+@media (max-width: 560px) { .pt-steps { gap: 0; font-size: .78rem; } .pt-step { gap: 3px; } }
