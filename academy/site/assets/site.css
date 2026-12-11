@@ -1377,3 +1377,20 @@ section { padding: 56px 0; }
 .reel-link b .ig-only, .reel-card b .ig-only { display: inline; color: inherit; opacity: .75; white-space: nowrap; }
 .reel-link b .ig-only svg, .reel-card b .ig-only svg { display: inline-block; vertical-align: -3px; width: 17px; height: 17px; }
 .reel-card b .ig-only svg { width: 22px; height: 22px; vertical-align: -3px; }
+
+/* Socials: Community Challenges and Gatherings, matched cards */
+.comm-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.comm-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.comm-ico { width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--white); border: 2px solid var(--gold); color: var(--burgundy); }
+.comm-ico svg { width: 26px; height: 26px; stroke-width: 1.6; }
+.comm-card h3 { margin: 0; font-size: 1.35rem; }
+.comm-card > p { margin: 0 0 18px; color: var(--muted); flex: 1; }
+.comm-link { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--brand); font-weight: 600; text-decoration: none; }
+.comm-link:hover span:nth-child(2) { text-decoration: underline; text-underline-offset: 3px; }
+.comm-link-ico { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: var(--white); }
+.comm-link-ico svg { width: 16px; height: 16px; }
+.comm-link .ig-only { display: inline-flex; color: var(--muted); }
+.comm-link .ig-only svg { width: 17px; height: 17px; }
+.comm-link .comm-link-t .ig-only { display: inline; white-space: nowrap; }
+.comm-link .comm-link-t .ig-only svg { display: inline-block; vertical-align: -3px; }
+.comm-link:hover .comm-link-t { text-decoration: underline; text-underline-offset: 3px; }
