@@ -813,7 +813,7 @@ next_up() + f'''<section class="hero">
 <section class="deep">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Lotus Experiences</p>
+      <p class="kicker">Experience with Lotus Events</p>
       <hr class="rule">
       <h2>Pickleball, but make it a celebration</h2>
     </div>
