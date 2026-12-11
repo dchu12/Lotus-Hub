@@ -246,7 +246,7 @@ def moments():
     return f'''<section class="moments">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Lotus Play</p>
+      <p class="kicker">Play with Lotus Community</p>
       <hr class="rule">
       <h2>Life at Lotus</h2>
       <p class="muted">Rallies, high-fives and new friends. See more on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</p>
