@@ -1806,7 +1806,7 @@ def yt_embed(vid, label, by=""):
     return (f'<div class="yt"><a class="yt-play" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" data-title="{label}" target="_blank" rel="noopener">'
             f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async">'
             f'<span class="yt-btn">{PLAY_SVG}</span><span class="sr-only">Play video: {label}</span></a></div>'
-            f'<p class="yt-note">{"Video by " + by + " &middot; " if by else ""}Plays on YouTube</p>')
+            (f'<p class="yt-note">Video by {by}</p>' if by else ""))
 # ================================================================= Phrase of the Month
 # Newest first: add each new month at the TOP and the previous one moves into "Past phrases".
 # Images go in site/assets/photos/ as phrase-YYYY-MM-<word>.webp (illustration, square)
