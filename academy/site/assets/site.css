@@ -1368,3 +1368,12 @@ section { padding: 56px 0; }
 .pt-name { line-height: 1.2; }
 .path-track { gap: 10px; }
 @media (max-width: 560px) { .pt-steps { gap: 0; font-size: .78rem; } .pt-step { gap: 3px; } }
+.ig-only svg { width: 18px; height: 18px; }
+/* Instagram links: title with the Instagram logo beside it (no extra line) */
+.reel-link > span:last-child, .reel-card .reel-text { display: flex !important; flex-direction: row !important; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 2px; }
+.reel-link .ig-only, .reel-card .ig-only { display: inline-flex; align-items: center; color: var(--muted); }
+.reel-link .ig-only svg, .reel-card .ig-only svg { width: 18px; height: 18px; }
+.reel-link .rl-play svg { width: 18px; height: 18px; }
+.reel-link b .ig-only, .reel-card b .ig-only { display: inline; color: inherit; opacity: .75; white-space: nowrap; }
+.reel-link b .ig-only svg, .reel-card b .ig-only svg { display: inline-block; vertical-align: -3px; width: 17px; height: 17px; }
+.reel-card b .ig-only svg { width: 22px; height: 22px; vertical-align: -3px; }
