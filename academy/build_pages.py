@@ -810,16 +810,6 @@ next_up() + f'''<section class="hero">
     </a>
   </div>
 </section>
-<section class="why-lotus" aria-labelledby="why-lotus-h">
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Why Lotus is different</p><hr class="rule"><h2 id="why-lotus-h">More than a game</h2></div>
-    <div class="why-grid">
-      <a class="why-item" href="/about/#lotus-way">{icon("heart")}<span><b>The Lotus Way</b><span>Kindness and omotenashi, Japanese&#8209;style hospitality, in every session.</span></span></a>
-      <a class="why-item" href="/events/">{icon("music")}<span><b>Culture on and off court</b><span>K&#8209;pop parties, karaoke, the Ramen Cup and picnic pickleball demos.</span></span></a>
-      <a class="why-item" href="/lucky-draw/">{icon("star")}<span><b>Little moments of joy</b><span>Lucky Draw prizes, curry puffs, Korean muscat grapes, chrysanthemum tea and our Championship Wall.</span></span></a>
-    </div>
-  </div>
-</section>
 
 <section class="deep">
   <div class="wrap">
@@ -1403,6 +1393,16 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
   <div class="wrap grid two">
     <article class="card"><p class="kicker">Our vision</p><p class="statement">A world where pickleball brings people and cultures together into thriving communities.</p></article>
     <article class="card"><p class="kicker">Our mission</p><p class="statement">To make pickleball welcoming and accessible to everyone through learning, community, and experiences that celebrate Asian&#8209;inspired culture.</p></article>
+  </div>
+</section>
+<section class="why-lotus" aria-labelledby="why-lotus-h">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Why Lotus is different</p><hr class="rule"><h2 id="why-lotus-h">More than a game</h2></div>
+    <div class="why-grid">
+      <a class="why-item" href="#lotus-way">{icon("heart")}<span><b>The Lotus Way</b><span>Kindness and omotenashi, Japanese&#8209;style hospitality, in every session.</span></span></a>
+      <a class="why-item" href="/events/">{icon("music")}<span><b>Culture on and off court</b><span>K&#8209;pop parties, karaoke, the Ramen Cup and picnic pickleball demos.</span></span></a>
+      <a class="why-item" href="/lucky-draw/">{icon("star")}<span><b>Little moments of joy</b><span>Lucky Draw prizes, curry puffs, Korean muscat grapes, chrysanthemum tea and our Championship Wall.</span></span></a>
+    </div>
   </div>
 </section>
 <section class="deep">
