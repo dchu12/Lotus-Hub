@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "135"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "136"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -348,6 +348,32 @@ PRICES = {"first-rally": None, "clinic": None, "road": None, "private": None, "g
 DURATIONS = {"first-rally": "1 hour", "clinic": "4 weeks &middot; 1 hour a week", "road": "One 2&#8209;hour session", "private": "1 hour", "group": None, "development": None, "drilling": None}
 def length(key):
     return f'<p class="meta-line">{ICON["clock"]}<span>{DURATIONS[key]}</span></p>' if DURATIONS.get(key) else ""
+# The Lotus path on the Lessons page: (anchor id, icon, stage label, name, program, one-line description, detail, button)
+LOTUS_PATH = [
+    ("first-rally", "seed", "Stage 1 &middot; Try it", "Seed", "First Rally",
+     "Never played? Learn the basics and play real games in a relaxed first hour.", DURATIONS["first-rally"],
+     '<a class="btn sm" href="/first-rally/">Try pickleball</a>', "first-rally"),
+    ("beginner-clinic", "sprout", "Stage 2 &middot; Build skills", "Sprout", "Beginner Clinic",
+     "Four weekly small&#8209;group sessions that turn first rallies into real games.", DURATIONS["clinic"],
+     f'<a class="btn sm" href="{CLINIC_PAGE}">See the 4 weeks</a>', "clinic"),
+    ("road-to-open-play", "bud", "Stage 3 &middot; Get game&#8209;ready", "Bud", "Prepare for Open Play",
+     "How open play really works: rotations, calling the score and etiquette.", DURATIONS["road"],
+     f'<a class="btn sm" href="{ROAD_PAGE}">See the session</a>', "road"),
+    ("bloom", "bloom", "Stage 4 &middot; Play on your own", "Bloom", "Ready for Open Play",
+     "You&rsquo;re ready! Join drop&#8209;in games at our recommended clubs or a Lotus social.", "Drop&#8209;in, at your own pace",
+     '<a class="btn sm" href="#open-play">Find open play</a>', None),
+    ("grow", "grow", "Stage 5 &middot; Keep rising", "Grow", "Player Development",
+     "A structured plan tailored to you, to take your game to the next level.", "Tailored to you",
+     cta("Book Grow", "lesson", "btn sm", "development"), "development"),
+]
+def lotus_path_stage(sid, ico, step, name, prog, desc, detail, button, price_key):
+    num, tag = step.split(" &middot; ", 1)
+    step_html = f'{num}<span class="lp-tag"> &middot; {tag}</span>'
+    return (f'<li id="{sid}" class="lp-{ico}"><span class="lp-node">{ICON[ico]}</span>'
+            f'<div class="lp-card"><p class="path-step">{step_html}</p><h3>{name} <span class="path-prog">{prog}</span></h3>'
+            f'<p class="lp-desc">{desc}</p><p class="meta-line">{ICON["clock"]}<span>{detail}</span></p>'
+            f'{price(price_key) if price_key else ""}{button}</div></li>')
+
 def rates_note():
     if all(PRICES.values()):
         return ""
@@ -857,47 +883,8 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
   <div class="wrap">
     <div class="section-head"><p class="kicker">The Lotus path</p><hr class="rule"><h2>From seed to bloom, and beyond</h2>
       <p class="muted">Every player starts as a seed. Start wherever fits you, and grow one stage at a time.</p></div>
-    <ol class="path four five">
-      <li id="first-rally">
-        {icon("seed", "path-ico")}
-        <p class="path-step">Stage 1 &middot; Try it</p>
-        <h3>Seed <span class="path-prog">First Rally</span></h3>
-        <p>Never played? A relaxed first hour: learn the basics and play real games.</p>
-        {length("first-rally")}{price("first-rally")}
-        <a class="btn sm" href="/first-rally/">Try pickleball</a>
-      </li>
-      <li id="beginner-clinic">
-        {icon("sprout", "path-ico")}
-        <p class="path-step">Stage 2 &middot; Build skills</p>
-        <h3>Sprout <span class="path-prog">Beginner Clinic</span></h3>
-        <p>Four weekly small&#8209;group sessions that turn first rallies into real games.</p>
-        {length("clinic")}{price("clinic")}
-        <a class="btn sm" href="{CLINIC_PAGE}">See the 4 weeks</a>
-      </li>
-      <li id="road-to-open-play">
-        {icon("bud", "path-ico")}
-        <p class="path-step">Stage 3 &middot; Get game&#8209;ready</p>
-        <h3>Bud <span class="path-prog">Prepare for Open Play</span></h3>
-        <p>One coached session on how open play works: rotations, calling the score, etiquette and playing with new partners.</p>
-        {length("road")}{price("road")}
-        <a class="btn sm" href="{ROAD_PAGE}">See what you'll learn</a>
-      </li>
-      <li id="bloom">
-        {icon("bloom", "path-ico")}
-        <p class="path-step">Stage 4 &middot; Play on your own</p>
-        <h3>Bloom <span class="path-prog">Ready for Open Play</span></h3>
-        <p>Congratulations! You&rsquo;re ready to take on open play. Join drop&#8209;in open play games at one of our recommended pickleball clubs, or play with friends at a Lotus social.</p>
-        <a class="btn sm" href="#open-play">Find an open play near me</a>
-      </li>
-      <li id="grow">
-        {icon("grow", "path-ico")}
-        <p class="path-step">Stage 5 &middot; Keep rising</p>
-        <h3>Grow <span class="path-prog">Player Development</span></h3>
-        <p>Structured pickleball plans tailored to you, to help you grow and get to the next level.</p>
-        {length("development")}{price("development")}
-        {cta("Book Grow", "lesson", "btn sm", "development")}
-        <a class="text-link path-more" href="#grow-in-action">See Grow in action</a>
-      </li>
+    <ol class="lpath">
+      {"".join(lotus_path_stage(*st) for st in LOTUS_PATH)}
     </ol>
   </div>
 </section>

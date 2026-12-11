@@ -1310,3 +1310,44 @@ section { padding: 56px 0; }
   .play-duo .play-photo { aspect-ratio: auto !important; height: 100%; }
   .play-duo .play-photo img { height: 100%; object-fit: cover; }
 }
+
+/* ---- Lessons: the Lotus path, a journey from seed to grow ---- */
+.lpath { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.lpath > li { position: relative; display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; padding-bottom: 18px; }
+.lpath > li:last-child { padding-bottom: 0; }
+/* the connecting line, deepening from gold to burgundy */
+.lpath > li:not(:last-child)::before { content: ""; position: absolute; left: 27px; top: 56px; bottom: 0; width: 3px; border-radius: 3px;
+  background: linear-gradient(var(--lp-c), var(--lp-next)); }
+.lp-node { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--lp-c); color: var(--lp-ink);
+  box-shadow: 0 0 0 4px var(--bg), 0 6px 16px rgba(113, 8, 17, .12); position: relative; z-index: 1; }
+.lp-node svg { width: 28px; height: 28px; stroke-width: 1.8; }
+.lpath .lp-seed   { --lp-c: #F8E9C6; --lp-next: #EDCF8C; --lp-ink: var(--burgundy); }
+.lpath .lp-sprout { --lp-c: #EDCF8C; --lp-next: #D8A24A; --lp-ink: var(--burgundy); }
+.lpath .lp-bud    { --lp-c: #D8A24A; --lp-next: #A8382F; --lp-ink: #3a1d05; }
+.lpath .lp-bloom  { --lp-c: #A8382F; --lp-next: #710811; --lp-ink: #fff; }
+.lpath .lp-grow   { --lp-c: #710811; --lp-next: #710811; --lp-ink: #fff; }
+.lp-card { display: flex; flex-direction: column; align-items: flex-start; background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px 18px; }
+.lp-card .path-step { margin: 0 0 4px; }
+.lp-card h3 { margin: 0 0 6px; font-size: 1.45rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.lp-card .lp-desc { margin: 0; color: var(--muted); }
+.lp-card .meta-line { margin: 10px 0 0; color: var(--brand); }
+.lp-card .price { margin: 6px 0 0; }
+.lp-card .btn { margin-top: 14px; }
+@media (min-width: 980px) {
+  .lpath { grid-template-columns: repeat(5, 1fr); column-gap: 14px; }
+  .lpath > li { grid-template-columns: 1fr; grid-template-rows: auto 1fr; row-gap: 16px; padding-bottom: 0; justify-items: center; }
+  /* horizontal line from this node to the next one */
+  .lpath > li:not(:last-child)::before { left: 50%; right: calc(-50% - 14px); top: 27px; bottom: auto; width: auto; height: 3px;
+    background: linear-gradient(90deg, var(--lp-c), var(--lp-next)); }
+  .lp-node { width: 60px; height: 60px; }
+  .lpath > li:not(:last-child)::before { top: 29px; }
+  .lp-card { width: 100%; height: 100%; padding: 18px 16px; }
+  .lp-card h3 { flex-direction: column; gap: 2px; font-size: 1.4rem; }
+  .lp-card .btn { margin-top: auto; }
+  .lp-card .meta-line { margin: 12px 0 16px; }
+}
+@media (min-width: 980px) {
+  .lp-card .lp-tag { display: none; }
+  .lp-card .lp-desc { flex: 1; }
+  .lp-card .btn { white-space: nowrap; }
+}
