@@ -782,7 +782,7 @@ next_up() + f'''<section class="hero">
       {featured_quote()}
     </div>
     <div>
-      <p class="kicker">Learn with Lotus Academy</p>
+      <p class="kicker">New to pickleball? Learn with Lotus Academy</p>
       <hr class="rule">
       <h2>Start with First Rally</h2>
       <p class="muted"><b>What's pickleball?</b> Think tennis meets ping‑pong on a smaller court: easy to learn and social from day one. <a class="text-link inline-link" href="/pickleball/">Learn more about pickleball</a></p>
