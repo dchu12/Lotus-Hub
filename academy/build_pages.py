@@ -1072,7 +1072,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
         <div>
           <h3>Lotus Day Play</h3>
           <p>Bright, relaxed daytime games. Rotate partners, meet new people and come solo or with friends.</p>
-          <a class="btn sm" href="{DAY_PLAY_WA}" target="_blank" rel="noopener">Join Day Play</a><p class="play-note">{ICON["whatsapp"]}Opens our Day Play WhatsApp group</p>
+          <a class="btn sm" href="{DAY_PLAY_WA}" target="_blank" rel="noopener">Join Day Play Community</a>
         </div>
       </article>
       <article class="card play-card play-night">
@@ -1080,7 +1080,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
         <div>
           <h3>Lotus Night Play</h3>
           <p>Unwind after work with evening games under the lights. Same friendly rotation, new faces every time.</p>
-          <a class="btn sm" href="{NIGHT_PLAY_WA}" target="_blank" rel="noopener">Join Night Play</a><p class="play-note">{ICON["whatsapp"]}Opens our Night Play WhatsApp group</p>
+          <a class="btn sm" href="{NIGHT_PLAY_WA}" target="_blank" rel="noopener">Join Night Play Community</a>
         </div>
       </article>
     </div>
