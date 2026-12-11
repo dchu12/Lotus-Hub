@@ -14,6 +14,8 @@ IG = "https://www.instagram.com/lotuspickleballacademy_to/"
 CLINIC_PAGE = "/lessons/beginner-clinic/"
 ROAD_PAGE = "/lessons/road-to-open-play/"
 WA = "https://chat.whatsapp.com/HnR6wCyjRj1LWBX5sFAAyz"  # the Lotus WhatsApp community (invite link)
+DAY_PLAY_WA = "https://chat.whatsapp.com/JbFR6PAPHDhDuuxfaKxe9t"    # Lotus Day Play WhatsApp group
+NIGHT_PLAY_WA = "https://chat.whatsapp.com/HjHDSR2Rla6H2vuiknYTKO"  # Lotus Night Play WhatsApp group
 # Bloom: clubs we recommend for drop-in open play (Lessons page map + list). "q" is what the map searches for.
 OPEN_PLAY_CLUBS = [
     {"name": "Pickleplex Social Club &ndash; Downsview", "area": "Downsview, Toronto &middot; Indoor courts",
@@ -46,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "133"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "134"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1070,7 +1072,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
         <div>
           <h3>Lotus Day Play</h3>
           <p>Bright, relaxed daytime games. Rotate partners, meet new people and come solo or with friends.</p>
-          {cta("Join Day Play", "social", "btn sm", "day-play")}
+          <a class="btn sm" href="{DAY_PLAY_WA}" target="_blank" rel="noopener">Join Day Play</a><p class="play-note">{ICON["whatsapp"]}Opens our Day Play WhatsApp group</p>
         </div>
       </article>
       <article class="card play-card play-night">
@@ -1078,7 +1080,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
         <div>
           <h3>Lotus Night Play</h3>
           <p>Unwind after work with evening games under the lights. Same friendly rotation, new faces every time.</p>
-          {cta("Join Night Play", "social", "btn sm", "night-play")}
+          <a class="btn sm" href="{NIGHT_PLAY_WA}" target="_blank" rel="noopener">Join Night Play</a><p class="play-note">{ICON["whatsapp"]}Opens our Night Play WhatsApp group</p>
         </div>
       </article>
     </div>
