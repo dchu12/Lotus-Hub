@@ -1289,3 +1289,12 @@ section { padding: 56px 0; }
 .testimonials .grid.one { margin-left: auto; margin-right: auto; }
 /* Home: less empty space under the top section on desktop */
 @media (min-width: 900px) { .hero { padding-bottom: 16px; } }
+
+/* Socials: Lotus Day Play and Night Play */
+.play-card { display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: center; border-top-width: 4px; }
+.play-card.play-day { border-top-color: #d9541e; }
+.play-card.play-night { border-top-color: var(--burgundy); }
+.play-badge { width: 132px; height: 132px; display: block; }
+.play-card h3 { margin: 0 0 6px; font-size: 1.35rem; }
+.play-card p { margin: 0 0 14px; color: var(--muted); }
+@media (max-width: 480px) { .play-card { grid-template-columns: 1fr; justify-items: center; text-align: center; } .play-badge { width: 160px; height: 160px; } }
