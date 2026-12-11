@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "136"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "137"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -862,8 +862,9 @@ lesson_faq = [
 PATH_STAGES = [("seed", "Seed"), ("sprout", "Sprout"), ("bud", "Bud"), ("bloom", "Bloom"), ("grow", "Grow")]
 def path_tracker(i):
     """Small 'You're here' strip for a program page: the four Lotus path stages, the current one highlighted."""
-    steps = '<span class="pt-sep" aria-hidden="true">&rsaquo;</span>'.join(
-        f'<span class="pt-step{" on" if n == i else ""}">{ICON[k]}<span>{name}</span></span>' for n, (k, name) in enumerate(PATH_STAGES))
+    steps = "".join(
+        f'<span class="pt-step{" on" if n == i else ""}"><span class="pt-node">{ICON[k]}</span><span class="pt-name">{name}</span></span>'
+        for n, (k, name) in enumerate(PATH_STAGES))
     return (f'\n    <a class="path-track" href="/lessons/#lessons">'
             f'<span class="pt-steps" aria-hidden="true">{steps}</span>'
             f'<span class="pt-note">You&rsquo;re here: stage {i + 1} of the Lotus path <span class="sr-only">({PATH_STAGES[i][1]}). See the full path</span></span></a>')
