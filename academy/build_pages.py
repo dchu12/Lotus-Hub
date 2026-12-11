@@ -1209,7 +1209,7 @@ MORE_EVENTS = ("music", "More Lotus Experiences", "Purple Rally, Ramen Cup, spec
 _ld = event_ld("purple-rally", "Purple Rally: K-Pop Pickleball Party", "A K-pop-inspired pickleball gathering in Toronto with music, karaoke and Korean-inspired snacks.")
 page(PURPLE_PAGE, "Purple Rally: K-Pop Pickleball Party",
      "Purple Rally, the Lotus K-pop pickleball gathering in Toronto: games, music, karaoke and Korean-inspired snacks. Watch the recap and see the photos.",
-head_block("Lotus Experiences &middot; Purple Rally", PURPLE_TITLE,
+head_block("Experience with Lotus Events &middot; <span class=\"nowrap\">Purple Rally</span>", PURPLE_TITLE,
            "Our K&#8209;pop&#8209;inspired pickleball gathering: games, music, karaoke and Korean&#8209;inspired snacks, all under one purple balloon arch. Here's how it went.",
            "event-purple-rally", "A big group of smiling players with paddles under a purple balloon arch at Purple Rally",
            ctas='<a class="btn" href="#recap">Watch the recap</a><a class="text-link" href="#notify">or hear about the next one</a>',
@@ -1252,7 +1252,7 @@ _champ_card = ("trophy", "Ramen Cup champions",
                "/events/#champions", "See the Championship Wall")
 page(RAMEN_PAGE, "Ramen Cup",
      "Ramen Cup, the Lotus themed pickleball round robin in Toronto with a delicious twist. Meet the champions and see the photos.",
-head_block("Lotus Experiences &middot; Ramen Cup", "Ramen Cup",
+head_block("Experience with Lotus Events &middot; <span class=\"nowrap\">Ramen Cup</span>", "Ramen Cup",
            "Our friendly, themed round robin with a competitive edge and a delicious twist: real matches, ramen prizes and a title worth slurping for. Here's how it went.",
            "event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets",
            ctas='<a class="btn" href="#photos">See the photos</a><a class="text-link" href="#notify">or hear about the next one</a>',
@@ -1270,7 +1270,7 @@ head_block("Lotus Experiences &middot; Ramen Cup", "Ramen Cup",
 # ---- Special Events (one section per event; newest first)
 page(SPECIAL_PAGE, "Special Events",
      "Lotus Special Events in Toronto: seasonal celebrations, tournaments and community collaborations, like our First Rally with the Malaysians in Toronto community.",
-head_block("Lotus Experiences &middot; Special Events", "Special Events",
+head_block("Experience with Lotus Events &middot; <span class=\"nowrap\">Special Events</span>", "Special Events",
            "Seasonal celebrations, tournaments and collaborations with communities and partners we love.",
            "event-special", "Smiling players with paddles holding a Malaysian flag at the net during the Malaysians in Toronto Community First Rally",
            ctas='<a class="btn" href="#latest">See the latest</a><a class="text-link" href="#notify">or hear about the next one</a>')
