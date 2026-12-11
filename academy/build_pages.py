@@ -46,7 +46,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "132"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "133"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1003,7 +1003,7 @@ ROAD_TOPICS = [
 ROAD_OUTCOMES = ["Join a drop&#8209;in game and know how the rotation works", "Call the score and keep track of whose serve it is",
                  "Follow the etiquette regular players expect", "Talk with a new partner on court", "Stay calm against harder hitters"]
 ROAD_FAQ = [
-    ("What is open play?", "Drop&#8209;in sessions where players rotate in and out of doubles games with whoever is there. Our <a href='/socials/'>Social Play</a> sessions are a friendly place to start."),
+    ("What is open play?", "Drop&#8209;in sessions where players rotate in and out of doubles games with whoever is there. <a href='/socials/'>Lotus Day Play and Night Play</a> are a friendly place to start."),
     ("Is there an age limit?", "Prepare for Open Play is for ages 15 and up."),
     ("How big is the group?", "No more than 6 players per court, so you get plenty of coaching and game time."),
     ("Is this for complete beginners?", "It's for players who know the basics: you can serve, return and keep a rally going. The <a href='/lessons/beginner-clinic/'>Beginner Clinic</a> or a few social games will get you there. Never played at all? Start with <a href='/first-rally/'>Seed &middot; First Rally</a>."),
@@ -1058,14 +1058,31 @@ def reel_link(href, label):
     return (f'<a class="reel-link" href="{href}" target="_blank" rel="noopener"><span class="rl-play">{PLAY_SVG}</span>'
             f'<span><b>{label}</b><span>{ICON["instagram"]}Opens on Instagram</span></span></a>')
 page("/socials/", "Socials",
-     "Social Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
+     "Lotus Day Play and Night Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Play with Lotus Community", "Come for the game, <em>stay for the people</em>",
            "Friendly games, new friends and a place to belong, whatever your level.", "socials-hero", "Eleven smiling players with their paddles after a Lotus social, beside a table of snacks and water bottles") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>
-    <div class="grid three">
-      {card("social", "Social Play", "Relaxed games where you rotate partners and meet new people. Come solo or with friends.", cta("Join a social", "social", "btn sm", "social"))}
+    <div class="grid two play-duo" id="play">
+      <article class="card play-card play-day">
+        <img class="play-badge" src="/assets/photos/lotus-day-play.webp" alt="Lotus Day Play badge: a smiling red panda in a yellow headband hugging a pickleball" width="600" height="600" loading="lazy" decoding="async">
+        <div>
+          <h3>Lotus Day Play</h3>
+          <p>Bright, relaxed daytime games. Rotate partners, meet new people and come solo or with friends.</p>
+          {cta("Join Day Play", "social", "btn sm", "day-play")}
+        </div>
+      </article>
+      <article class="card play-card play-night">
+        <img class="play-badge" src="/assets/photos/lotus-night-play.webp" alt="Lotus Night Play badge: a smiling panda in a red headband hugging a pickleball" width="600" height="600" loading="lazy" decoding="async">
+        <div>
+          <h3>Lotus Night Play</h3>
+          <p>Unwind after work with evening games under the lights. Same friendly rotation, new faces every time.</p>
+          {cta("Join Night Play", "social", "btn sm", "night-play")}
+        </div>
+      </article>
+    </div>
+    <div class="grid two" style="margin-top:16px">
       {card("challenge", "Community Challenges", "Earn points and prizes for showing up and playing.", reel_link(CHALLENGE_REEL, "Watch the Award Ceremony of the October Challenge") + '<a class="btn sm" href="#notify">Hear about the next one</a>')}
       {card("gather", "Community Gatherings", "Shared food, drinks and good company. Get to know the Lotus crew off the court, too.", '<a class="btn sm" href="#notify">Hear about the next one</a>')}
     </div>
@@ -1085,7 +1102,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
     </div>
   </div>
 </section>
-''' + signup_form("socials", "Hear about the next social", "Get an email when new socials are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/first-rally/">Try pickleball</a>'), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
+''' + signup_form("socials", "Hear about the next social", "Get an email when new socials are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold") + '<a class="btn ghost" href="/first-rally/">Try pickleball</a>'), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Events
 page("/events/", "Lotus Events & Experiences",
@@ -1492,7 +1509,7 @@ rally_faq = [
  ("Can I come on my own?", "Yes, and lots of people do. First Rally is a great way to meet other people who are new to the game."),
  ("Can I bring a friend?", "Of course. Tell us when you book so we can save you both a spot."),
  ("Do I need a paddle?", "No. Paddles are provided. Just bring sport shoes and a water bottle."),
- ("What happens after First Rally?", "Most people jump into our Social Play sessions with the friends they've made. If you'd like to build real skills, <a href='/lessons/beginner-clinic/'>Sprout &middot; Beginner Clinic</a>, our 4&#8209;week program, is the natural next step."),
+ ("What happens after First Rally?", "Most people jump into Lotus Day Play or Night Play with the friends they've made. If you'd like to build real skills, <a href='/lessons/beginner-clinic/'>Sprout &middot; Beginner Clinic</a>, our 4&#8209;week program, is the natural next step."),
  ("How much does it cost?", "Rates depend on the session and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
 page("/first-rally/", "First Rally: pickleball for first-timers",
@@ -1534,7 +1551,7 @@ ld(faq_ld(rally_faq)), forms=True, sticky="book", seo_title="Seed · First Rally
 LINK_ITEMS = [
     ('<a class="link-btn primary" href="/first-rally/">', "Try pickleball", "Seed &middot; First Rally, our beginner session"),
     ('<a class="link-btn" href="/book/" data-cta="lesson">', "Book a session", "Lessons on the Lotus path, plus socials"),
-    ('<a class="link-btn" href="/socials/">', "Join a social", "Social Play and community challenges"),
+    ('<a class="link-btn" href="/socials/">', "Join a social", "Lotus Day Play, Night Play and community challenges"),
     ('<a class="link-btn" href="/events/">', "Our events", "Purple Rally, Ramen Cup and more"),
     (f'<a class="link-btn" href="{WA}" target="_blank" rel="noopener">', "Join our WhatsApp community", "Announcements, games and community chat"),
     ('<a class="link-btn" href="#notify">', "Get email updates", "Hear about new sessions first"),
@@ -1720,7 +1737,7 @@ head_block("Experience with Lotus Events", "Lucky Draw",
   </div>
 </section>
 """ + band("Want your turn?", "The Lucky Draw happens at Lotus socials and events. Come play, and you could be picked.",
-           cta("Join a social", "social", "btn gold", "social") + '<a class="btn ghost" href="/events/">Explore our events</a>'),
+           cta("Join a social", "social", "btn gold") + '<a class="btn ghost" href="/events/">Explore our events</a>'),
      ld(faq_ld(LUCKY_FAQ)), seo_title="Lucky Draw: Free Prize Game and Winners · Lotus Pickleball Academy")
 
 # ================================================================= Our mascots
@@ -1958,7 +1975,7 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
 
 # ================================================================= Book a session
 BOOK_OPTIONS = [("first-rally", "Seed · First Rally (never played)"), ("clinic", "Sprout · Beginner Clinic (4 weeks)"), ("road", "Bud · Prepare for Open Play (one session)"), ("development", "Grow · Player Development"), ("private", "Omakase · Private Lessons"), ("group", "Nakama · Private Group Lessons"),
-                ("drilling", "Dojo · Drilling Sessions"), ("social", "Social Play"),
+                ("drilling", "Dojo · Drilling Sessions"), ("day-play", "Lotus Day Play"), ("night-play", "Lotus Night Play"),
                 ("unsure", "Not sure yet")]
 LEVELS = [("", "Choose one (optional)"), ("new", "Never played"), ("beginner", "Beginner"), ("intermediate", "Intermediate"), ]
 book_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in BOOK_OPTIONS)

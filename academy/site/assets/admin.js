@@ -26,7 +26,7 @@
   var data = { bookings: [], signups: [], enquiries: [], stats: [] }, tab = "bookings", days = 30;
   var KIND = { corporate: "Corporate", partnership: "Partnership", general: "General" };
   var BOOK = { "first-rally": "Seed · First Rally", "clinic": "Sprout · Beginner Clinic", "road": "Bud · Prepare for Open Play", "private": "Omakase · Private Lessons", "group": "Nakama · Private Group Lessons", "development": "Grow · Player Development",
-               "drilling": "Dojo · Drilling Sessions", "social": "Social Play", "unsure": "Not sure yet" };
+               "drilling": "Dojo · Drilling Sessions", "social": "Social Play", "day-play": "Lotus Day Play", "night-play": "Lotus Night Play", "unsure": "Not sure yet" };
   var LEVEL = { "new": "Never played", "beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced" };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
