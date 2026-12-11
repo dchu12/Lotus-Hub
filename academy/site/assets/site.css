@@ -1298,3 +1298,6 @@ section { padding: 56px 0; }
 .play-card h3 { margin: 0 0 6px; font-size: 1.35rem; }
 .play-card p { margin: 0 0 14px; color: var(--muted); }
 @media (max-width: 480px) { .play-card { grid-template-columns: 1fr; justify-items: center; text-align: center; } .play-badge { width: 160px; height: 160px; } }
+.play-card .play-note { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
+.play-card .play-note svg { width: 16px; height: 16px; flex: none; }
+@media (max-width: 480px) { .play-card .play-note { justify-content: center; } }
