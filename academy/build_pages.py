@@ -246,7 +246,7 @@ def moments():
     return f'''<section class="moments">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Moments</p>
+      <p class="kicker">Lotus Play</p>
       <hr class="rule">
       <h2>Life at Lotus</h2>
       <p class="muted">Rallies, high-fives and new friends. See more on <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</p>
@@ -811,6 +811,7 @@ next_up() + f'''<section class="hero">
   </div>
 </section>
 
+{moments()}
 <section class="deep">
   <div class="wrap">
     <div class="section-head">
@@ -827,7 +828,6 @@ next_up() + f'''<section class="hero">
   </div>
 </section>
 
-{moments()}
 
 {testimonials(skip_featured=True)}<section class="orgs-row">
   <div class="wrap">
