@@ -767,7 +767,7 @@ next_up() + f'''<section class="hero">
         <li><a href="/lessons/#bloom">{icon("bloom", "mp-ico")}<span><b>Bloom</b> &middot; Ready for Open Play</span></a></li>
         <li><a href="/lessons/#grow">{icon("grow", "mp-ico")}<span><b>Grow</b> &middot; Player Development</span></a></li>
       </ol>
-      <div class="ctas"><a class="btn" href="/first-rally/">See how First Rally works</a><a class="text-link" href="/lessons/#lessons">See the full Lotus path</a></div>
+      <div class="ctas"><a class="btn" href="/first-rally/">See how First Rally works</a></div>
       <p class="already">Already playing? <a href="/socials/">Join a social</a> or <a href="/lessons/#keep-improving">book a lesson</a>.</p>
     </div>
   </div>
