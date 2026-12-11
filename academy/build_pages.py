@@ -433,8 +433,6 @@ def when(key):
         upcoming, past = f"{day} &middot; {time_}" if time_ else day, f"Last held {day}"
         shown = past if iso < datetime.date.today().isoformat() else upcoming
         out = f'<p class="when" data-date="{iso}" data-past="{past}">{shown}</p>'
-        if shown == past:
-            out += '<p class="when next-one">Next one: coming soon</p>'
     if EVENT_VENUES.get(key):
         out += f'<p class="when venue"><span class="pin" aria-hidden="true">{ICON["pin"]}</span>{EVENT_VENUES[key]}</p>'
     return out
