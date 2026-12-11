@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "138"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "139"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1067,8 +1067,8 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
       </article>
     </div>
     <div class="grid two" style="margin-top:16px">
-      {card("challenge", "Community Challenges", "Earn points and prizes for showing up and playing.", reel_link(CHALLENGE_REEL, "Watch the Award Ceremony of the October Challenge") + '<a class="btn sm" href="#notify">Hear about the next one</a>')}
-      {card("gather", "Community Gatherings", "Shared food, drinks and good company. Get to know the Lotus crew off the court, too.", reel_link(GATHER_POST, "See photos from our last gathering", photo=True) + '<a class="btn sm" href="#notify">Hear about the next one</a>')}
+      <article class="card comm-card"><div class="comm-head"><span class="comm-ico">{ICON["challenge"]}</span><h3>Community Challenges</h3></div><p>Earn points and prizes for showing up and playing.</p><a class="comm-link" href="{CHALLENGE_REEL}" target="_blank" rel="noopener"><span class="comm-link-ico">{PLAY_SVG}</span><span class="comm-link-t">Watch the October Challenge awards&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></span></a><a class="btn sm" href="#notify">Hear about the next one</a></article>
+      <article class="card comm-card"><div class="comm-head"><span class="comm-ico">{ICON["gather"]}</span><h3>Community Gatherings</h3></div><p>Shared food, drinks and good company. Get to know the Lotus crew off the court, too.</p><a class="comm-link" href="{GATHER_POST}" target="_blank" rel="noopener"><span class="comm-link-ico">{ICON["photo-cam"]}</span><span class="comm-link-t">See photos from our last gathering&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></span></a><a class="btn sm" href="#notify">Hear about the next one</a></article>
     </div>
     {whatsapp_callout()}
   </div>
