@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "134"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "135"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -129,7 +129,8 @@ SHOTS = {
     "lessons-drilling": ("Lessons, Dojo (Drilling Sessions) card", "Coach and player with a full bag of practice balls. Landscape (16:9).", "16/9"),
     "lessons-group": ("Lessons, Nakama (Private Group Lessons) card", "Two players together on court. Landscape (16:9).", "16/9"),
     "lessons-hero": ("Lessons, top", "A coach giving feedback to a player at the kitchen line.", "4/3"),
-    "socials-hero": ("Socials, top", "A friendly doubles game at a social, everyone smiling.", "4/3"),
+    "socials-hero": ("Socials, top", "Players having fun on court. Square (1:1).", "1/1"),
+    "socials-group": ("Socials, between Day Play and Night Play", "Everyone together after a social. Landscape (4:3).", "4/3"),
     "socials-1": ("Socials, Moments", "A group shot with Lotus shirts or the flag. Landscape (16:9).", "16/9"),
     "socials-3": ("Socials, Moments", "Friends between games. Landscape (16:9).", "16/9"),
     "socials-4": ("Socials, Moments", "A night selfie after games. Landscape (16:9).", "16/9"),
@@ -1062,11 +1063,11 @@ def reel_link(href, label):
 page("/socials/", "Socials",
      "Lotus Day Play and Night Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Play with Lotus Community", "Come for the game, <em>stay for the people</em>",
-           "Friendly games, new friends and a place to belong, whatever your level.", "socials-hero", "Eleven smiling players with their paddles after a Lotus social, beside a table of snacks and water bottles") + f'''
+           "Friendly games, new friends and a place to belong, whatever your level.", "socials-hero", "Two players jumping and laughing as they hold up the arms of a smiling friend holding paddles, on an indoor court") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>
-    <div class="grid two play-duo" id="play">
+    <div class="play-duo" id="play">
       <article class="card play-card play-day">
         <img class="play-badge" src="/assets/photos/lotus-day-play.webp" alt="Lotus Day Play badge: a smiling red panda in a yellow headband hugging a pickleball" width="600" height="600" loading="lazy" decoding="async">
         <div>
@@ -1075,6 +1076,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
           <a class="btn sm" href="{DAY_PLAY_WA}" target="_blank" rel="noopener">Join Day Play Community</a>
         </div>
       </article>
+      {photo("socials-group", "Eleven smiling players with their paddles after a Lotus social, beside a table of snacks and water bottles", "play-photo")}
       <article class="card play-card play-night">
         <img class="play-badge" src="/assets/photos/lotus-night-play.webp" alt="Lotus Night Play badge: a smiling panda in a red headband hugging a pickleball" width="600" height="600" loading="lazy" decoding="async">
         <div>

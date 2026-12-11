@@ -1301,3 +1301,12 @@ section { padding: 56px 0; }
 .play-card .play-note { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
 .play-card .play-note svg { width: 16px; height: 16px; flex: none; }
 @media (max-width: 480px) { .play-card .play-note { justify-content: center; } }
+/* Socials: Day Play, group photo, Night Play */
+.play-duo { display: grid; gap: 16px; }
+.play-duo .play-photo { border-radius: var(--radius); }
+@media (min-width: 980px) {
+  .play-duo { grid-template-columns: 1fr 1.25fr 1fr; align-items: stretch; }
+  .play-duo .play-card { grid-template-columns: 1fr; justify-items: center; text-align: center; align-content: center; }
+  .play-duo .play-photo { aspect-ratio: auto !important; height: 100%; }
+  .play-duo .play-photo img { height: 100%; object-fit: cover; }
+}
