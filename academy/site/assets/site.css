@@ -1394,3 +1394,9 @@ section { padding: 56px 0; }
 .comm-link .comm-link-t .ig-only { display: inline; white-space: nowrap; }
 .comm-link .comm-link-t .ig-only svg { display: inline-block; vertical-align: -3px; }
 .comm-link:hover .comm-link-t { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Home: "New to pickleball?" line above Start with First Rally */
+.newbie-q { margin: 0 0 4px; font: italic 500 1.2rem/1.3 var(--serif); color: var(--brand); }
+/* Home: Meet the Lotus crew card with the Danny & Lou duo art */
+.crew-strip .mascot-teaser img { aspect-ratio: auto; height: auto; max-height: 260px; object-fit: contain; background: none; }
+@media (min-width: 760px) { .crew-strip .mascot-teaser { grid-template-columns: 300px 1fr; } }

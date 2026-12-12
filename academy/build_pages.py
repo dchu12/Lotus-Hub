@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "139"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "140"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -782,8 +782,9 @@ next_up() + f'''<section class="hero">
       {featured_quote()}
     </div>
     <div>
-      <p class="kicker">New to pickleball? Learn with Lotus Academy</p>
+      <p class="kicker">Learn with Lotus Academy</p>
       <hr class="rule">
+      <p class="newbie-q">New to pickleball?</p>
       <h2>Start with First Rally</h2>
       <p class="muted"><b>What's pickleball?</b> Think tennis meets ping‑pong on a smaller court: easy to learn and social from day one. <a class="text-link inline-link" href="/pickleball/">Learn more about pickleball</a></p>
       <p class="mini-path-label">Your journey &middot; The Lotus path</p>
@@ -803,7 +804,7 @@ next_up() + f'''<section class="hero">
 <section class="mascot-teaser-sec crew-strip" style="padding-top:0">
   <div class="wrap">
     <a class="mascot-teaser" href="{MASCOTS_PAGE}">
-      <img src="/assets/photos/mascots-first-day.webp" alt="" loading="lazy" decoding="async" width="1600" height="900">
+      <img src="/assets/photos/mascots-duo.webp" alt="" loading="lazy" decoding="async" width="900" height="791">
       <span><span class="potm-kicker">Meet the Lotus crew</span><b>Durian Danny &amp; Lumpia Lou</b><span>The durian and lumpia behind all the jokes. Our two mascots bring the playful side of Lotus to every event.</span><span class="text-link">Meet the mascots</span></span>
     </a>
   </div>
