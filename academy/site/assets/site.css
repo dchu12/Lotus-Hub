@@ -1464,3 +1464,13 @@ section { padding: 56px 0; }
   .prize-card:has(> .winner-photos:not(.many)) > .prize-won { grid-area: won; }
   .prize-card:has(> .winner-photos:not(.many)) > .winner-photos { grid-area: photos; grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Special Events: more events after the latest one, text beside a wide photo */
+.ev-more-grid { display: grid; gap: 24px; }
+.ev-more { padding-bottom: 56px; }
+.ev-more .section-head { margin: 0; }
+.ev-more .ev-more-photo { border-radius: var(--radius); }
+.ev-more .section-head .muted { max-width: 62ch; }
+.ev-more-photos { display: grid; gap: 14px; }
+@media (min-width: 760px) { .ev-more-photos { grid-template-columns: 1fr 1fr; gap: 16px; } }
+.ev-more-photos > :nth-child(2) img { object-position: center 80%; }

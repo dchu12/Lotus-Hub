@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "141"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "143"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -153,6 +153,8 @@ SHOTS = {
     "ramen-cup-6": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
     "ramen-cup-video": ("Ramen Cup page, highlight video (poster)", "A still from the Ramen Cup highlight clip. Square (1:1).", "1/1"),
     "ramen-cup-card": ("Ramen Cup page, Champion card", "The Ramen Cup Champion Edition card artwork. Portrait (5:7).", "5/7"),
+    "special-social-rally": ("Special Events page, The Social Rally hosted by PB&JAM", "The group with the Lotus banner. Landscape (3:2).", "3/2"),
+    "special-social-rally-2": ("Special Events page, The Social Rally hosted by PB&JAM", "Everyone together at the end of the night. Landscape (3:2).", "3/2"),
     "special-malaysia-1": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
     "special-malaysia-2": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
     "special-malaysia-3": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
@@ -1267,7 +1269,7 @@ head_block("Experience with Lotus Events", "Ramen Cup",
 
 # ---- Special Events (one section per event; newest first)
 page(SPECIAL_PAGE, "Special Events",
-     "Lotus Special Events in Toronto: seasonal celebrations, tournaments and community collaborations, like our First Rally with the Malaysians in Toronto community.",
+     "Lotus Special Events in Toronto: seasonal celebrations, tournaments and community collaborations, like our First Rally with the Malaysians in Toronto community and The Social Rally hosted by PB&amp;JAM.",
 head_block("Experience with Lotus Events", "Special Events",
            "Seasonal celebrations, tournaments and collaborations with communities and partners we love.",
            "event-special", "Smiling players with paddles holding a Malaysian flag at the net during the Malaysians in Toronto Community First Rally",
@@ -1283,6 +1285,17 @@ head_block("Experience with Lotus Events", "Special Events",
 + ev_recap("gold", "First Rally", SPECIAL_REEL, kicker="Malaysians in Toronto &middot; Recap", title="Watch the recap")
 + ev_gallery("gold", "special-malaysia", "Malaysians in Toronto First Rally moments", alt="A moment from the Malaysians in Toronto Community First Rally",
              order=[2, 4, 3, 5, 6])  # coaching, then action, then the toddler (the group shot is the About page photo)
++ f"""<section class="ev-intro ev-more" id="social-rally">
+  <div class="wrap ev-more-grid">
+    <div class="section-head"><p class="kicker">Community collaboration &middot; Hosted by PB&amp;JAM</p><hr class="rule"><h2>The Social Rally</h2>
+      <p class="muted">PB&amp;JAM hosted The Social Rally, and Lotus Pickleball Academy led the beginner coaching, teaching 12 new players their first steps in pickleball.</p></div>
+    <div class="ev-more-photos">
+      {photo("special-social-rally", "New players with paddles and name tags gathered around the Lotus Pickleball Academy banner on an indoor court at The Social Rally hosted by PB&JAM", "ev-more-photo")}
+      {photo("special-social-rally-2", "A big group of smiling players with name tags sitting and standing together on turf at The Social Rally hosted by PB&JAM", "ev-more-photo")}
+    </div>
+  </div>
+</section>
+"""
 + ev_links([("partner", "Bring Lotus to your community", "Want a First Rally or special event for your group? Let's plan it together.", "/partnerships/", "Partner with Lotus"), MORE_EVENTS])
 + signup_form("events", "Be first to know", "Get an email when new special events are announced.", ("events",)),
      forms=True, seo_title="Special Events · Lotus Pickleball Academy")
