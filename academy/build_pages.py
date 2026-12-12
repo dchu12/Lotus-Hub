@@ -477,7 +477,7 @@ TESTIMONIALS = [
     {"quote": "You can tell how much Derek loves pickleball and genuinely enjoys helping others. His energy really rubs off on you and he makes it so much fun, especially when you&rsquo;re just starting out. I&rsquo;ve also made so many new friends through Lotus, which has been one of the best parts for me!",
      "name": "Kelly", "detail": "Prepare for Open Play graduate", "stars": 5, "program": "road"},
     {"quote": "What I really liked about Derek&rsquo;s lesson was that he didn&rsquo;t just teach us how to hit the ball. He explained the mechanics of the game, why we should play certain shots and how to actually strategize. We ended up using what he taught us during open play and won a game! It was pretty cool to see what we learned actually work in a real game.",
-     "name": "Kevin", "detail": "First Rally graduate", "stars": 5, "program": "first-rally"},
+     "name": "Kevin", "detail": "First Rally graduate", "stars": 5, "program": ("first-rally", "road")},
 ]
 def stars(n):
     return f'<p class="stars" aria-label="{n} out of 5 stars">' + "&#9733;" * n + "</p>" if n else ""
@@ -495,7 +495,7 @@ def testimonials(title="What players say", skip_featured=False, program=None, fi
     fill: top up with "Review coming soon" cards until there are this many (drop it once real reviews arrive).
     intro: extra HTML under the heading (Home uses it for the stats strip)."""
     shown = [t for t in TESTIMONIALS if not (skip_featured and t.get("featured"))
-             and (program is None or t.get("program") == program)]
+             and (program is None or program in (t.get("program") if isinstance(t.get("program"), tuple) else (t.get("program"),)))]
     shown += [{"placeholder": True}] * max(0, fill - len(shown))
     if not shown:
         return ""
