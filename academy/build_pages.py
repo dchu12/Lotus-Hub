@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "146"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "147"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -124,6 +124,10 @@ SHOTS = {
     "home-moment-5": ("Home, Moments gallery", "Coach and player in Lotus shirts on court.", "1/1"),
     "home-moment-6": ("Home, Moments gallery", "Group shot on an outdoor court at night.", "1/1"),
     "first-rally-hero": ("First Rally, top", "First Rally group on the podium. Landscape (4:3).", "4/3"),
+    "fr-moment-1": ("First Rally, moments", "A First Rally group tapping paddles. Portrait (4:5).", "4/5"),
+    "fr-moment-2": ("First Rally, moments", "A First Rally group tapping paddles. Portrait (4:5).", "4/5"),
+    "fr-moment-3": ("First Rally, moments", "A First Rally group tapping paddles. Portrait (4:5).", "4/5"),
+    "fr-moment-4": ("First Rally, moments", "A First Rally group tapping paddles. Portrait (4:5).", "4/5"),
     "first-rally-play": ("First Rally, What to expect", "Players tapping paddles over the net. Landscape (4:3).", "4/3"),
     "lessons-private": ("Lessons, Omakase (Private Lessons) card", "Coach and player on court. Landscape (3:2).", "3/2"),
     "lessons-drilling": ("Lessons, Dojo (Drilling Sessions) card", "Coach and player with a full bag of practice balls. Landscape (16:9).", "16/9"),
@@ -1571,6 +1575,18 @@ head_block("First Rally &middot; New to pickleball", "Never played? <em>Start he
   <div class="wrap grid two">
     <article class="card">{icon("first")}<h3>Who it's for</h3>{ticks(["People who have never played", "Anyone curious about pickleball", "People looking to meet new friends", "Ages 15+, all backgrounds"])}</article>
     <article class="card">{icon("gather")}<h3>What to bring</h3>{ticks(["Sport shoes", "Water bottle", "Comfortable athletic clothing"])}{price("first-rally")}</article>
+  </div>
+</section>
+<section class="fr-moments-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">First Rally moments</p><hr class="rule"><h2>Every First Rally ends with a paddle tap</h2>
+      <p class="muted">First&#8209;timers who came to try pickleball and left with new friends.</p></div>
+    <div class="fr-moments">
+      {photo("fr-moment-1", "Four smiling First Rally players tapping paddles over the net on an orange indoor court")}
+      {photo("fr-moment-2", "Four First Rally players, one in Halloween face paint, tapping paddles over the net")}
+      {photo("fr-moment-3", "Five smiling First Rally players, including a young player, tapping paddles over the net")}
+      {photo("fr-moment-4", "Four smiling First Rally players tapping paddles over the net, one holding a pickleball")}
+    </div>
   </div>
 </section>
 {testimonials("What first-timers say", program="first-rally")}<section>
