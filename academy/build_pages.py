@@ -153,6 +153,7 @@ SHOTS = {
     "ramen-cup-6": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
     "ramen-cup-video": ("Ramen Cup page, highlight video (poster)", "A still from the Ramen Cup highlight clip. Square (1:1).", "1/1"),
     "ramen-cup-card": ("Ramen Cup page, Champion card", "The Ramen Cup Champion Edition card artwork. Portrait (5:7).", "5/7"),
+    "clinic-hero": ("Beginner Clinic, top", "Clinic players at the net. Landscape (4:3).", "4/3"),
     "pickleball-hero": ("Pickleball 101, top", "A player in action on court. Landscape (4:3).", "4/3"),
     "special-social-rally": ("Special Events page, The Social Rally hosted by PB&JAM", "The group with the Lotus banner. Landscape (3:2).", "3/2"),
     "special-social-rally-2": ("Special Events page, The Social Rally hosted by PB&JAM", "Everyone together at the end of the night. Landscape (3:2).", "3/2"),
@@ -988,6 +989,7 @@ page(CLINIC_PAGE, "Sprout · Beginner Clinic",
      "Sprout · Beginner Clinic: a 4-week small-group pickleball program in Toronto, stage 2 of the Lotus path. Learn the serve, the kitchen, doubles movement and strategy, one week at a time.",
 head_block("Beginner Clinic &middot; 4 weeks", "Beginner Clinic",
            "A 4&#8209;week small&#8209;group program that takes you from first rallies to playing a full doubles game with confidence. Each week builds on the last, in a relaxed and supportive group.",
+           slot="clinic-hero", alt="Four smiling Beginner Clinic players touching paddles over the net on an indoor court",
            ctas=cta("Book the clinic", "lesson", "btn", "clinic") + '<a class="text-link" href="#weeks">or see the 4 weeks</a>',
            after=f'<div class="clinic-facts">{length("clinic")}{price("clinic")}</div>' + path_tracker(1) + coach_byline()) + f"""
 <section id="weeks" style="padding-top:12px">
