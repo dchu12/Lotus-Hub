@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "153"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "154"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -249,7 +249,7 @@ def has_photo(slot):
     return any(os.path.exists(os.path.join(PHOTO_DIR, f"{slot}.{ext}")) for ext in ("webp", "jpg", "jpeg", "png"))
 
 MOMENT_ALTS = {
-    1: "Four players laughing at a night drill session, with practice balls all over the court",
+    1: "Players laughing on an outdoor court at night with practice balls everywhere, at the first Lotus event in June 2025",
     2: "Two players with paddles sitting on a winners' podium in front of a colourful mural",
     4: "Eight players with paddles lined up on an outdoor court at dusk",
     5: "Derek and a smiling player in Lotus shirts holding paddles on an outdoor court",
@@ -559,17 +559,22 @@ def coach_byline():
     return f'\n    <a class="coach-byline" href="/lessons/#coach">{ICON["medal"]}<span class="cb-text"><b>Coached by {c["name"]}</b>{meta}</span></a>'
 
 # About: Lotus milestones, oldest first. (date, title, one line, optional (link, label))
-MILESTONES = [
-    ("June 2025", "Our first outdoor event", "Where it all began: our very first Lotus community event, played outdoors.", None),
-    ("October 2026", "BTS ARMY Lessons", "First Rally sessions for BTS ARMY Toronto fans, with a Lucky Draw at each one.", ("/lucky-draw/", "See the winners")),
-    ("November 2026", "Purple Rally: K&#8209;Pop Pickleball Party", "Music, karaoke, Korean&#8209;inspired snacks and our very first Ramen Cup.", ("/events/purple-rally/", "Relive the party")),
-    ("December 2026", "The Social Rally, hosted by PB&amp;JAM", "We led the beginner coaching and taught 12 new players their first steps in pickleball.", ("/events/special-events/#social-rally", "See the photos")),
+MILESTONES = [  # (date, title, one line, optional (link, label), optional (photo slot, alt))
+    ("June 2025", "Our first outdoor event", "Where it all began: our very first Lotus community event, played outdoors under the lights.", None,
+     ("home-moment-1", "Players laughing on an outdoor court at night with practice balls everywhere, at the first Lotus event")),
+    ("October 2026", "BTS ARMY Lessons", "First Rally sessions for BTS ARMY Toronto fans, with a Lucky Draw at each one.", ("/lucky-draw/", "See the winners"),
+     ("lucky-army-1", "A BTS ARMY Lessons player smiling with her Lucky Draw prize")),
+    ("November 2026", "Purple Rally: K&#8209;Pop Pickleball Party", "Music, karaoke, Korean&#8209;inspired snacks and our very first Ramen Cup.", ("/events/purple-rally/", "Relive the party"),
+     ("event-purple-rally", "Players with paddles under a purple balloon arch at Purple Rally")),
+    ("December 2026", "The Social Rally, hosted by PB&amp;JAM", "We led the beginner coaching and taught 12 new players their first steps in pickleball.", ("/events/special-events/#social-rally", "See the photos"),
+     ("special-social-rally", "New players with paddles and name tags around the Lotus banner at The Social Rally")),
 ]
 def milestones():
     items = "".join(
-        f'<li><p class="tl-date">{d}</p><h3>{t}</h3><p>{x}</p>'
+        f'<li><p class="tl-date">{d}</p>' + (photo(ph[0], ph[1], "tl-photo") if ph and has_photo(ph[0]) else "")
+        + f'<h3>{t}</h3><p>{x}</p>'
         + (f'<a class="text-link" href="{l[0]}">{l[1]}</a>' if l else "") + "</li>"
-        for d, t, x, l in MILESTONES)
+        for d, t, x, l, ph in MILESTONES)
     return f"""<section class="milestones" aria-labelledby="milestones-h">
   <div class="wrap">
     <div class="section-head"><p class="kicker">Our story so far</p><hr class="rule"><h2 id="milestones-h">Lotus milestones</h2></div>
