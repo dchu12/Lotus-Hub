@@ -1474,3 +1474,35 @@ section { padding: 56px 0; }
 .ev-more-photos { display: grid; gap: 14px; }
 @media (min-width: 760px) { .ev-more-photos { grid-template-columns: 1fr 1fr; gap: 16px; } }
 .ev-more-photos > :nth-child(2) img { object-position: center 80%; }
+
+/* Reviews we're still waiting on: a quiet dashed card */
+.quote.quote-soon { background: transparent; border-style: dashed; border-color: rgba(176, 141, 68, .55); box-shadow: none; }
+.quote.quote-soon .stars { color: rgba(176, 141, 68, .35); }
+.quote.quote-soon blockquote { color: var(--muted); font-style: italic; }
+.quote.quote-soon figcaption b { color: var(--muted); }
+
+/* Home: a few facts above the reviews */
+.stats-strip { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.stats-strip li { display: grid; gap: 2px; padding: 16px 18px; border-radius: var(--radius); background: var(--soft); border: 1px solid var(--line); }
+.stats-strip b { font: 600 1.9rem/1.1 var(--serif); color: var(--brand); }
+.stats-strip span { font-size: .9rem; color: var(--muted); }
+@media (min-width: 760px) { .stats-strip { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+/* With three reviews on Home, stack the heading, stats and cards normally */
+.testimonials:has(.stats-strip) .wrap { display: block; }
+
+/* About: Lotus milestones */
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; position: relative; }
+.timeline li { position: relative; padding: 0 0 26px 34px; }
+.timeline li::before { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px var(--ivory), 0 0 0 5px var(--gold); }
+.timeline li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 22px; bottom: 0; width: 2px; background: var(--gold); opacity: .6; }
+.timeline li:last-child { padding-bottom: 0; }
+.tl-date { margin: 0 0 4px; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+.timeline h3 { margin: 0 0 6px; font-size: 1.2rem; }
+.timeline li > p:not(.tl-date) { margin: 0 0 8px; color: var(--muted); }
+@media (min-width: 900px) {
+  .timeline { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; right: 0; top: 10px; height: 2px; background: var(--gold); opacity: .6; }
+  .timeline li { padding: 40px 0 0; }
+  .timeline li::before { top: 4px; }
+  .timeline li:not(:last-child)::after { display: none; }
+}
