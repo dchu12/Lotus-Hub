@@ -1571,3 +1571,7 @@ section { padding: 56px 0; }
 /* Program pages: key facts and the booking button inside "How booking works" */
 .how-book .hb-facts { margin: 4px 0 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
 .how-book .hb-facts + .btn { align-self: flex-start; }
+
+/* First Rally: four group photos */
+.fr-moments { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 900px) { .fr-moments { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
