@@ -1587,3 +1587,10 @@ section { padding: 56px 0; }
 .ag-time { align-self: start; justify-self: start; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--brand); font-weight: 700; font-size: .85rem; font-variant-numeric: tabular-nums; }
 .agenda h3 { margin: 0 0 4px; font-size: 1.15rem; }
 .agenda p { margin: 0; color: var(--muted); }
+
+/* Coach: a line from the NCCP course evaluation */
+.coach-eval { margin: 14px 0 18px; padding: 14px 16px; border-left: 3px solid var(--gold); background: var(--soft); border-radius: 0 12px 12px 0; }
+.coach-eval blockquote { margin: 0; font: italic 500 1rem/1.5 var(--serif); color: var(--ink); }
+.coach-eval figcaption { margin-top: 6px; font-size: .82rem; font-weight: 600; letter-spacing: .04em; color: var(--brand); }
+/* Social Play moments on phones: an even last row */
+@media (max-width: 759px) { .social-gallery > :last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: 16 / 9 !important; } }
