@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "155"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "156"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -848,7 +848,7 @@ next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 class="keep-em">Your <em>pickleball</em> journey <span class="nowrap">starts here.</span></h1>
-      <p class="lede">Complete the <a class="lede-link" href="/lessons/#lessons">Lotus path</a>: five stages from your first rally to confident open play.</p>
+      <p class="lede">Never played? Start with <a class="lede-link" href="/first-rally/">First Rally</a>, a relaxed one&#8209;hour intro. From there, the <a class="lede-link" href="/lessons/#lessons">Lotus path</a> takes you all the way to joining games on your own.</p>
       <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a><a class="text-link" href="/socials/">or join Social Play</a></div>
       <ul class="reassure">
         <li>No experience needed</li>
@@ -945,7 +945,7 @@ page("/lessons/", "Lessons",
 head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
            "Grow from seed to bloom on the Lotus path, with private coaching along the way.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
-           after=coach_byline()) + f'''
+           after='<a class="new-start" href="/first-rally/"><b>New to pickleball?</b> Start with First Rally, our one&#8209;hour intro for first&#8209;timers</a>' + coach_byline()) + f'''
 <nav class="jump-nav" aria-label="On this page">
   <div class="wrap"><span class="jn-label">On this page</span><a href="#lessons">The Lotus path</a><a href="#open-play">Open play</a><a href="#grow-in-action">Grow</a><a href="#keep-improving">Private &amp; group</a><a href="#coach">Your coach</a><a href="#lesson-faq">FAQ</a></div>
 </nav>
@@ -1144,7 +1144,7 @@ def reel_link(href, label, photo=False):
 page("/socials/", "Social Play",
      "Lotus Day Play and Night Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Play with Lotus Community", "Come for the game, <em>stay for the people</em>",
-           "Friendly games, new friends and a place to belong, whatever your level.", "socials-hero", "Two players jumping and laughing as they hold up the arms of a smiling friend holding paddles, on an indoor court") + f'''
+           "Social Play is drop&#8209;in doubles where everyone rotates partners: friendly games, new friends and a place to belong. Never played? Start with <a class=\"lede-link\" href=\"/first-rally/\">First Rally</a> first, then join us here.", "socials-hero", "Two players jumping and laughing as they hold up the arms of a smiling friend holding paddles, on an indoor court") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>
@@ -1646,7 +1646,8 @@ page("/first-rally/", "First Rally: pickleball for first-timers",
      "Never played pickleball? First Rally is a relaxed introduction in Toronto. Learn the basics, play real games and meet other new players.",
 head_block("First Rally &middot; New to pickleball", "Never played? <em>Start here.</em>",
            "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games and meet people who are starting out just like you.", "first-rally-hero", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club",
-           cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', caption="First Rally at The Dill Pickleball Club", after=path_tracker(0)) + f'''
+           cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', caption="First Rally at The Dill Pickleball Club",
+           after=f'<div class="clinic-facts">{length("first-rally")}<p class="meta-line">{ICON["pin"]}<span>Usually at Pickleplex Social Club &ndash; Downsview. We confirm the court when you book.</span></p></div>' + path_tracker(0)) + f'''
 <section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">How it works</p><hr class="rule"><h2>What to expect at First Rally</h2></div>
