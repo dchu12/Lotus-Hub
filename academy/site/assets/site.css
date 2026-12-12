@@ -1280,8 +1280,8 @@ section { padding: 56px 0; }
 @media (max-width: 899px) { .hero { padding-top: 6px; } }
 @media (min-width: 900px) { .hero { padding-top: 14px; } }
 /* Home: "Complete the Lotus Path" link */
-.hero-copy .lede-link { color: var(--brand); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.hero-copy .lede-link:hover { text-decoration-color: var(--brand); }
+.hero-copy .lede-link, .page-head .lede-link { color: var(--brand); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.hero-copy .lede-link:hover, .page-head .lede-link:hover { text-decoration-color: var(--brand); }
 
 /* Events: "Next one: coming soon" under a past date */
 .when.next-one { font-weight: 600; }
@@ -1685,3 +1685,14 @@ section { padding: 56px 0; }
   .social-gallery::-webkit-scrollbar { display: none; }
   .social-gallery > * { scroll-snap-align: start; aspect-ratio: 16 / 9 !important; }
 }
+
+/* Lessons: a signpost for first-timers */
+.new-start { display: block; margin-top: 16px; padding: 12px 16px; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .95rem; max-width: 520px; }
+.new-start b { color: var(--brand); }
+.new-start b { display: block; margin-bottom: 2px; }
+.new-start::after { content: "\00a0\2192"; color: var(--brand); font-weight: 700; }
+.new-start:hover { border-color: var(--gold-muted); }
+.new-start + .coach-byline { margin-top: 12px; }
+
+.clinic-facts .meta-line { align-items: flex-start; }
+.clinic-facts .meta-line svg { margin-top: .2em; }
