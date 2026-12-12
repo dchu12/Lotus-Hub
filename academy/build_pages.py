@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "152"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "153"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -468,6 +468,8 @@ def next_up():
 TESTIMONIALS = [
     {"quote": "Derek was awesome! He&rsquo;s super patient and really takes the time to listen. He&rsquo;s pretty funny too, especially with his jokes about durian and lumpia! Had a lot of fun at my First Rally session!",
      "name": "Kiran", "detail": "First Rally graduate", "stars": 5, "featured": True, "program": "first-rally"},
+    {"quote": "I was pretty nervous about trying pickleball since I&rsquo;d never played before, but Derek was so friendly, supportive and encouraging. He made it really fun and easy to learn! I enjoyed it so much that I ended up organizing a few more lessons with him and inviting friends who had never played before. I even went out and bought my own pickleball paddles!",
+     "name": "Andrea", "detail": "First Rally graduate", "stars": 5, "program": "first-rally"},
     {"quote": "Did a couple of Grow sessions with Lotus and noticed a difference in my game. My dinks are more consistent, my speed&#8209;ups are better and I&rsquo;m getting more comfortable moving up to the kitchen. Definitely worth it if you&rsquo;ve been playing for a while and want to get better.",
      "name": "Ralph", "detail": "Player Development graduate", "stars": 5, "program": "grow"},
     {"quote": "Derek makes an already fun sport even more fun and accessible. He brings an infectious passion to the game and organizes great events. I made great friends and memories because of him.",
@@ -496,7 +498,7 @@ def testimonials(title="What players say", skip_featured=False, program=None, fi
     if not shown:
         return ""
     items = "".join(quote_html(t) for t in shown)
-    cols = "three" if len(shown) >= 3 else ("two" if len(shown) == 2 else "one")
+    cols = "two" if len(shown) in (2, 4) else ("three" if len(shown) >= 3 else "one")  # 4 reviews: 2 x 2, no lone card
     return f'''<section class="testimonials">
   <div class="wrap">
     <div class="section-head"><p class="kicker">In their words</p><hr class="rule"><h2>{title}</h2></div>{intro}

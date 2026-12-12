@@ -1673,3 +1673,10 @@ section { padding: 56px 0; }
 .gc-link::after { content: " \2192"; }
 .group-card:hover .gc-link { text-decoration: underline; text-underline-offset: 3px; }
 .groups-grid > :first-child .photo img { object-position: center 75%; }
+
+/* Five reviews: three on top, two wider below (no empty slot) */
+@media (min-width: 900px) {
+  .testimonials .grid.three:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .testimonials .grid.three:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .testimonials .grid.three:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
+}
