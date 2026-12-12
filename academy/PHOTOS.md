@@ -18,6 +18,10 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `home-moment-5` | Home, Moments gallery | Coach and player in Lotus shirts on court. | 1:1 |
 | `home-moment-6` | Home, Moments gallery | Group shot on an outdoor court at night. | 1:1 |
 | `first-rally-hero` | First Rally, top | First Rally group on the podium. Landscape (4:3). | 4:3 |
+| `fr-moment-1` | First Rally, moments | A First Rally group tapping paddles. Portrait (4:5). | 4:5 |
+| `fr-moment-2` | First Rally, moments | A First Rally group tapping paddles. Portrait (4:5). | 4:5 |
+| `fr-moment-3` | First Rally, moments | A First Rally group tapping paddles. Portrait (4:5). | 4:5 |
+| `fr-moment-4` | First Rally, moments | A First Rally group tapping paddles. Portrait (4:5). | 4:5 |
 | `first-rally-play` | First Rally, What to expect | Players tapping paddles over the net. Landscape (4:3). | 4:3 |
 | `lessons-private` | Lessons, Omakase (Private Lessons) card | Coach and player on court. Landscape (3:2). | 3:2 |
 | `lessons-drilling` | Lessons, Dojo (Drilling Sessions) card | Coach and player with a full bag of practice balls. Landscape (16:9). | 16:9 |
@@ -47,6 +51,12 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `ramen-cup-6` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4). | 3:4 |
 | `ramen-cup-video` | Ramen Cup page, highlight video (poster) | A still from the Ramen Cup highlight clip. Square (1:1). | 1:1 |
 | `ramen-cup-card` | Ramen Cup page, Champion card | The Ramen Cup Champion Edition card artwork. Portrait (5:7). | 5:7 |
+| `clinic-1` | Beginner Clinic, Inside the clinic | Players rallying across the net. Square (1:1). | 1:1 |
+| `clinic-2` | Beginner Clinic, Inside the clinic | Partners in a ready position. Square (1:1). | 1:1 |
+| `clinic-hero` | Beginner Clinic, top | Clinic players at the net. Landscape (4:3). | 4:3 |
+| `pickleball-hero` | Pickleball 101, top | A player in action on court. Landscape (4:3). | 4:3 |
+| `special-social-rally` | Special Events page, The Social Rally hosted by PB&JAM | The group with the Lotus banner. Landscape (3:2). | 3:2 |
+| `special-social-rally-2` | Special Events page, The Social Rally hosted by PB&JAM | Everyone together at the end of the night. Landscape (3:2). | 3:2 |
 | `special-malaysia-1` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Landscape (4:3). | 4:3 |
 | `special-malaysia-2` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Landscape (4:3). | 4:3 |
 | `special-malaysia-3` | Special Events page, Malaysians in Toronto First Rally gallery | A moment from the Malaysians in Toronto First Rally. Landscape (4:3). | 4:3 |
