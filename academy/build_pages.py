@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "143"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "144"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -460,22 +460,28 @@ TESTIMONIALS = [
 def stars(n):
     return f'<p class="stars" aria-label="{n} out of 5 stars">' + "&#9733;" * n + "</p>" if n else ""
 def quote_html(t, cls="quote"):
+    if t.get("placeholder"):  # a review we're still waiting on: an empty, dashed card
+        return (f'<figure class="{cls} quote-soon"><p class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>'
+                f'<blockquote>Review coming soon.</blockquote><figcaption><b>A Lotus player</b></figcaption></figure>')
     return (f'<figure class="{cls}">{stars(t.get("stars"))}<blockquote>&ldquo;{t["quote"]}&rdquo;</blockquote>'
             f'<figcaption><b>{t["name"]}</b>{(" &middot; " + t["detail"]) if t.get("detail") else ""}</figcaption></figure>')
 def featured_quote():
     t = next((t for t in TESTIMONIALS if t.get("featured")), None)
     return quote_html(t, "quote featured-quote") if t else ""
-def testimonials(title="What players say", skip_featured=False, program=None):
-    """program: only show reviews for that program (e.g. "first-rally")."""
+def testimonials(title="What players say", skip_featured=False, program=None, fill=0, intro=""):
+    """program: only show reviews for that program (e.g. "first-rally").
+    fill: top up with "Review coming soon" cards until there are this many (drop it once real reviews arrive).
+    intro: extra HTML under the heading (Home uses it for the stats strip)."""
     shown = [t for t in TESTIMONIALS if not (skip_featured and t.get("featured"))
              and (program is None or t.get("program") == program)]
+    shown += [{"placeholder": True}] * max(0, fill - len(shown))
     if not shown:
         return ""
     items = "".join(quote_html(t) for t in shown)
     cols = "three" if len(shown) >= 3 else ("two" if len(shown) == 2 else "one")
     return f'''<section class="testimonials">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">In their words</p><hr class="rule"><h2>{title}</h2></div>
+    <div class="section-head"><p class="kicker">In their words</p><hr class="rule"><h2>{title}</h2></div>{intro}
     <div class="grid {cols}">{items}</div>
   </div>
 </section>
@@ -522,6 +528,25 @@ def coach_byline():
         meta = '<span class="cb-meta">' + " &middot; ".join(f'<span class="nowrap">{x.strip()}</span>' for x in c["byline"].split("&middot;")) + "</span>"
     return f'\n    <a class="coach-byline" href="/lessons/#coach">{ICON["medal"]}<span class="cb-text"><b>Coached by {c["name"]}</b>{meta}</span></a>'
 
+# About: Lotus milestones, oldest first. (date, title, one line, optional (link, label))
+MILESTONES = [
+    ("June 2025", "Our first outdoor event", "Where it all began: our very first Lotus community event, played outdoors.", None),
+    ("October 2026", "BTS ARMY Lessons", "First Rally sessions for BTS ARMY Toronto fans, with a Lucky Draw at each one.", ("/lucky-draw/", "See the winners")),
+    ("November 2026", "Purple Rally: K&#8209;Pop Pickleball Party", "Music, karaoke, Korean&#8209;inspired snacks and our very first Ramen Cup.", ("/events/purple-rally/", "Relive the party")),
+    ("December 2026", "The Social Rally, hosted by PB&amp;JAM", "We led the beginner coaching and taught 12 new players their first steps in pickleball.", ("/events/special-events/#social-rally", "See the photos")),
+]
+def milestones():
+    items = "".join(
+        f'<li><p class="tl-date">{d}</p><h3>{t}</h3><p>{x}</p>'
+        + (f'<a class="text-link" href="{l[0]}">{l[1]}</a>' if l else "") + "</li>"
+        for d, t, x, l in MILESTONES)
+    return f"""<section class="milestones" aria-labelledby="milestones-h">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Our story so far</p><hr class="rule"><h2 id="milestones-h">Lotus milestones</h2></div>
+    <ol class="timeline">{items}</ol>
+  </div>
+</section>
+"""
 def coaches_section(kicker, button="", short=False, only=None):
     if not COACHES:
         return ""
@@ -764,6 +789,12 @@ org = {"@context": "https://schema.org", "@type": "SportsOrganization", "name": 
        "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"},
        "founder": {"@type": "Person", "name": "Derek"}}
 ORG_LD = org
+# Home: a few facts above the reviews
+HOME_STATS = ('<ul class="stats-strip">'
+    + "".join(f'<li><b>{n}</b><span>{t}</span></li>' for n, t in [
+        ("100+", "beginners taught"), ("2025", "playing together since"),
+        ("5", "stages on the Lotus path"), ("NCCP", "certified coaching")])
+    + "</ul>")
 page("/", "Lotus Pickleball Academy · Pickleball in Toronto",
      "Asian-inspired pickleball in Toronto: beginner lessons, Social Play and cultural events like K-pop parties and ramen round robins, with warm hospitality. Everyone's welcome.",
 next_up() + f'''<section class="hero">
@@ -771,7 +802,7 @@ next_up() + f'''<section class="hero">
     <div class="hero-copy">
       <h1 class="keep-em">Your <em>pickleball</em> journey <span class="nowrap">starts here.</span></h1>
       <p class="lede">Complete the <a class="lede-link" href="/lessons/#lessons">Lotus path</a>: five stages from your first rally to confident open play.</p>
-      <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a></div>
+      <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a><a class="text-link" href="/socials/">or join Social Play</a></div>
       <ul class="reassure">
         <li>No experience needed</li>
         <li>Paddles provided</li>
@@ -827,7 +858,7 @@ next_up() + f'''<section class="hero">
 </section>
 
 
-{testimonials(skip_featured=True)}<section class="orgs-row">
+{testimonials(skip_featured=True, fill=3, intro=HOME_STATS)}<section class="orgs-row">
   <div class="wrap">
     <p class="kicker">For organizations</p>
     <div class="org-links">
@@ -1422,7 +1453,7 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
     </div>
   </div>
 </section>
-''' + coaches_section("Coaching", only="slot") + f'''
+''' + milestones() + coaches_section("Coaching", only="slot") + f'''
 <section class="mascot-teaser-sec crew-strip" style="padding-top:0">
   <div class="wrap">
     <a class="mascot-teaser" href="{MASCOTS_PAGE}">
