@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin/
+
+Sitemap: https://lotuspickleballacademy.com/sitemap.xml
