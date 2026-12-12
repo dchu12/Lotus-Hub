@@ -1860,7 +1860,7 @@ def phrase_teaser():
 def pickleball_video():
     if not PICKLEBALL_VIDEO:
         return ""
-    return (f'<div class="yt-lead"><p><b>New here?</b> Learn the basics in 5 minutes.</p>'
+    return (f'<div class="yt-lead"><p>Learn the basics in 5 minutes.</p>'
             f'{yt_embed(PICKLEBALL_VIDEO, PICKLEBALL_VIDEO_TITLE, PICKLEBALL_VIDEO_BY)}</div>')
 def phrase_feature(p):
     card = ""
@@ -1924,7 +1924,6 @@ head_block("Pickleball 101", "What is <em>pickleball</em>?",
   <div class="wrap">
     <h2 class="sr-only">Pickleball questions</h2>
     {faq(PICKLEBALL_FAQ)}
-    {phrase_teaser()}
   </div>
 </section>
 """ + band("Ready to try it?", "The best way to learn is to play. First Rally is a relaxed, beginner-friendly first session. Paddles provided.",
