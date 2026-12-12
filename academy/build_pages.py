@@ -801,14 +801,6 @@ next_up() + f'''<section class="hero">
   </div>
 </section>
 
-<section class="mascot-teaser-sec crew-strip" style="padding-top:0">
-  <div class="wrap">
-    <a class="mascot-teaser" href="{MASCOTS_PAGE}">
-      <img src="/assets/photos/mascots-duo.webp" alt="" loading="lazy" decoding="async" width="900" height="791">
-      <span><span class="potm-kicker">Meet the Lotus crew</span><b>Durian Danny &amp; Lumpia Lou</b><span>The durian and lumpia behind all the jokes. Our two mascots bring the playful side of Lotus to every event.</span><span class="text-link">Meet the mascots</span></span>
-    </a>
-  </div>
-</section>
 
 {moments()}
 <section class="deep">
@@ -1443,11 +1435,11 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
   </div>
 </section>
 ''' + coaches_section("Coaching") + f'''
-<section class="mascot-teaser-sec" style="padding-top:0">
+<section class="mascot-teaser-sec crew-strip" style="padding-top:0">
   <div class="wrap">
     <a class="mascot-teaser" href="{MASCOTS_PAGE}">
-      <img src="/assets/photos/mascots-first-day.webp" alt="" loading="lazy" decoding="async" width="1600" height="900">
-      <span><span class="potm-kicker">Our mascots</span><b>Meet Durian Danny &amp; Lumpia Lou</b><span>The playful side of Lotus, inspired by two favourite foods from Southeast Asia.</span><span class="text-link">Meet the mascots</span></span>
+      <img src="/assets/photos/mascots-duo.webp" alt="" loading="lazy" decoding="async" width="900" height="791">
+      <span><span class="potm-kicker">Meet the Lotus crew</span><b>Durian Danny &amp; Lumpia Lou</b><span>The durian and lumpia behind all the jokes. Our two mascots bring the playful side of Lotus to every event.</span><span class="text-link">Meet the crew</span></span>
     </a>
   </div>
 </section>
