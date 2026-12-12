@@ -461,11 +461,11 @@ def next_up():
 #   "stars": 5 (optional) shows a star rating; "featured": True also shows it under the First Rally photo on Home.
 TESTIMONIALS = [
     {"quote": "Derek was awesome! He&rsquo;s super patient and really takes the time to listen. He&rsquo;s pretty funny too, especially with his jokes about durian and lumpia! Had a lot of fun at my First Rally session!",
-     "name": "Kiran", "detail": "First Rally participant", "stars": 5, "featured": True, "program": "first-rally"},
+     "name": "Kiran", "detail": "First Rally graduate", "stars": 5, "featured": True, "program": "first-rally"},
     {"quote": "Did a couple of Grow sessions with Lotus and noticed a difference in my game. My dinks are more consistent, my speed&#8209;ups are better and I&rsquo;m getting more comfortable moving up to the kitchen. Definitely worth it if you&rsquo;ve been playing for a while and want to get better.",
-     "name": "Ralph", "detail": "Player Development participant", "stars": 5, "program": "grow"},
+     "name": "Ralph", "detail": "Player Development graduate", "stars": 5, "program": "grow"},
     {"quote": "Derek makes an already fun sport even more fun and accessible. He brings an infectious passion to the game and organizes great events. I made great friends and memories because of him.",
-     "name": "Elson", "detail": "First Rally graduate", "program": "first-rally"},
+     "name": "Elson", "detail": "First Rally graduate", "stars": 5, "program": "first-rally"},
 ]
 def stars(n):
     return f'<p class="stars" aria-label="{n} out of 5 stars">' + "&#9733;" * n + "</p>" if n else ""
