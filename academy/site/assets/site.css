@@ -1625,3 +1625,35 @@ section { padding: 56px 0; }
 /* Partnerships: three numbers */
 .stats-strip.stats-3 { margin: 18px 0 0; grid-template-columns: repeat(3, 1fr); }
 .stats-strip.stats-3 b { font-size: 1.6rem; }
+
+/* Ramen Cup: highlight clip beside a few lines */
+.ev-clip-grid { display: grid; gap: 20px; }
+.ev-clip-grid .section-head { margin: 0; }
+.ev-clip-side .ev-clip-media { max-width: 520px; }
+@media (min-width: 900px) { .ev-clip-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; } .ev-clip-side .ev-clip-media { justify-self: end; width: 100%; } }
+/* Ramen Cup gallery: four photos in a row */
+@media (min-width: 760px) { .ev-ink .gallery > :first-child:nth-last-child(4), .ev-ink .gallery > :first-child:nth-last-child(4) ~ * { grid-column: span 3; } }
+@media (min-width: 1000px) { .ev-ink .gallery:has(> :first-child:nth-last-child(4)) { grid-template-columns: repeat(4, 1fr); } .ev-ink .gallery > :first-child:nth-last-child(4), .ev-ink .gallery > :first-child:nth-last-child(4) ~ * { grid-column: auto; } }
+
+/* Teams and Partnerships: offer cards as a compact list on phones */
+@media (max-width: 759px) {
+  .compact-cards { gap: 10px; }
+  .compact-cards .card { display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; padding: 16px 18px; }
+  .compact-cards .card .icon { grid-row: 1 / 3; margin: 2px 0 0; width: 32px; height: 32px; }
+  .compact-cards .card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .compact-cards .card p { margin: 0; }
+}
+/* Partnerships numbers on phones: one per row, number beside its label */
+@media (max-width: 520px) {
+  .stats-strip.stats-3 { grid-template-columns: 1fr; gap: 8px; }
+  .stats-strip.stats-3 li { grid-template-columns: 4.2em 1fr; align-items: center; padding: 10px 16px; }
+}
+
+/* Contact: quick links in the form intro */
+.quick-links { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+.quick-links a { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--ivory); color: var(--muted); text-decoration: none; font-size: .9rem; }
+.quick-links a:hover { border-color: var(--gold-muted); }
+.quick-links svg { width: 22px; height: 22px; flex: none; color: var(--brand); }
+.quick-links span { display: grid; gap: 1px; }
+.quick-links b { color: var(--ink); font-size: .95rem; }
+.how-book .ticks { margin: 0 0 18px; }
