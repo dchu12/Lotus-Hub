@@ -153,6 +153,8 @@ SHOTS = {
     "ramen-cup-6": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
     "ramen-cup-video": ("Ramen Cup page, highlight video (poster)", "A still from the Ramen Cup highlight clip. Square (1:1).", "1/1"),
     "ramen-cup-card": ("Ramen Cup page, Champion card", "The Ramen Cup Champion Edition card artwork. Portrait (5:7).", "5/7"),
+    "clinic-1": ("Beginner Clinic, Inside the clinic", "Players rallying across the net. Square (1:1).", "1/1"),
+    "clinic-2": ("Beginner Clinic, Inside the clinic", "Partners in a ready position. Square (1:1).", "1/1"),
     "clinic-hero": ("Beginner Clinic, top", "Clinic players at the net. Landscape (4:3).", "4/3"),
     "pickleball-hero": ("Pickleball 101, top", "A player in action on court. Landscape (4:3).", "4/3"),
     "special-social-rally": ("Special Events page, The Social Rally hosted by PB&JAM", "The group with the Lotus banner. Landscape (3:2).", "3/2"),
@@ -1005,6 +1007,15 @@ head_block("Beginner Clinic &middot; 4 weeks", "Beginner Clinic",
     <div class="grid two org">
       <article class="card">{icon("first", "icon light")}<div><h3>Who it's for</h3><p>New players and anyone who has played a few times and wants a solid foundation. Ages 15+, all backgrounds.</p></div></article>
       <article class="card">{icon("group", "icon light")}<div><h3>How it works</h3><p>No more than 6 players per court, one coached hour a week for 4 weeks, with lots of rallies and games. Paddles provided.</p></div></article>
+    </div>
+  </div>
+</section>
+<section class="clinic-photos" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Inside the clinic</p><hr class="rule"><h2>Real rallies from week one</h2></div>
+    <div class="grid two">
+      {photo("clinic-1", "Two Beginner Clinic players smiling and ready at the kitchen line, seen from across the net on an indoor court")}
+      {photo("clinic-2", "Two Beginner Clinic partners in a ready position with paddles up, watching the ball")}
     </div>
   </div>
 </section>
