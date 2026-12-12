@@ -1304,18 +1304,7 @@ page(SPECIAL_PAGE, "Special Events",
 head_block("Experience with Lotus Events", "Special Events",
            "Seasonal celebrations, tournaments and collaborations with communities and partners we love.",
            "event-special", "Smiling players with paddles holding a Malaysian flag at the net during the Malaysians in Toronto Community First Rally",
-           ctas='<a class="btn" href="#latest">See the latest</a><a class="text-link" href="#notify">or hear about the next one</a>')
-+ f"""<section class="ev-intro" id="latest">
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Community collaboration</p><hr class="rule"><h2>{SPECIAL_EVENT}</h2>
-      <p class="muted">We teamed up with the Malaysians in Toronto community for a First Rally: a relaxed introduction to pickleball for people who had never played, with coaching, real games and snacks between rounds.</p>
-      <div class="event-meta ev-gold">{when("malaysia-first-rally")}</div></div>
-  </div>
-</section>
-"""
-+ ev_recap("gold", "First Rally", SPECIAL_REEL, kicker="Malaysians in Toronto &middot; Recap", title="Watch the recap")
-+ ev_gallery("gold", "special-malaysia", "Malaysians in Toronto First Rally moments", alt="A moment from the Malaysians in Toronto Community First Rally",
-             order=[2, 4, 3, 5, 6])  # coaching, then action, then the toddler (the group shot is the About page photo)
+           ctas='<a class="btn" href="#social-rally">See the latest</a><a class="text-link" href="#notify">or hear about the next one</a>')
 + f"""<section class="ev-intro ev-more" id="social-rally">
   <div class="wrap ev-more-grid">
     <div class="section-head"><p class="kicker">Community collaboration &middot; Hosted by PB&amp;JAM</p><hr class="rule"><h2>The Social Rally</h2>
@@ -1327,6 +1316,17 @@ head_block("Experience with Lotus Events", "Special Events",
   </div>
 </section>
 """
++ f"""<section class="ev-intro" id="malaysia-first-rally">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Community collaboration</p><hr class="rule"><h2>{SPECIAL_EVENT}</h2>
+      <p class="muted">We teamed up with the Malaysians in Toronto community for a First Rally: a relaxed introduction to pickleball for people who had never played, with coaching, real games and snacks between rounds.</p>
+      <div class="event-meta ev-gold">{when("malaysia-first-rally")}</div></div>
+  </div>
+</section>
+"""
++ ev_recap("gold", "First Rally", SPECIAL_REEL, kicker="Malaysians in Toronto &middot; Recap", title="Watch the recap")
++ ev_gallery("gold", "special-malaysia", "Malaysians in Toronto First Rally moments", alt="A moment from the Malaysians in Toronto Community First Rally",
+             order=[2, 4, 3, 5, 6])  # coaching, then action, then the toddler (the group shot is the About page photo)
 + ev_links([("partner", "Bring Lotus to your community", "Want a First Rally or special event for your group? Let's plan it together.", "/partnerships/", "Partner with Lotus"), MORE_EVENTS])
 + signup_form("events", "Be first to know", "Get an email when new special events are announced.", ("events",)),
      forms=True, seo_title="Special Events · Lotus Pickleball Academy")
