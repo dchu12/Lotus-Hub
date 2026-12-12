@@ -472,6 +472,8 @@ TESTIMONIALS = [
      "name": "Ralph", "detail": "Player Development graduate", "stars": 5, "program": "grow"},
     {"quote": "Derek makes an already fun sport even more fun and accessible. He brings an infectious passion to the game and organizes great events. I made great friends and memories because of him.",
      "name": "Elson", "detail": "First Rally graduate", "stars": 5, "program": "first-rally"},
+    {"quote": "You can tell how much Derek loves pickleball and genuinely enjoys helping others. His energy really rubs off on you and he makes it so much fun, especially when you&rsquo;re just starting out. I&rsquo;ve also made so many new friends through Lotus, which has been one of the best parts for me!",
+     "name": "Kelly", "detail": "Prepare for Open Play graduate", "stars": 5, "program": "road"},
 ]
 def stars(n):
     return f'<p class="stars" aria-label="{n} out of 5 stars">' + "&#9733;" * n + "</p>" if n else ""
