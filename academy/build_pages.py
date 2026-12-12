@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "140"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "141"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -354,13 +354,13 @@ LOTUS_PATH = [
      "Never played? Learn the basics and play real games in a relaxed first hour.", DURATIONS["first-rally"],
      '<a class="btn sm" href="/first-rally/">Try pickleball</a>', "first-rally"),
     ("beginner-clinic", "sprout", "Stage 2 &middot; Build skills", "Sprout", "Beginner Clinic",
-     "Four weekly small&#8209;group sessions that turn first rallies into real games.", DURATIONS["clinic"],
+     "Four weekly small&#8209;group sessions that turn first rallies into real games.", "4 weeks &middot; 1 hr/week",
      f'<a class="btn sm" href="{CLINIC_PAGE}">See the 4 weeks</a>', "clinic"),
     ("road-to-open-play", "bud", "Stage 3 &middot; Get game&#8209;ready", "Bud", "Prepare for Open Play",
      "How open play really works: rotations, calling the score and etiquette.", DURATIONS["road"],
      f'<a class="btn sm" href="{ROAD_PAGE}">See the session</a>', "road"),
     ("bloom", "bloom", "Stage 4 &middot; Play on your own", "Bloom", "Ready for Open Play",
-     "You&rsquo;re ready! Join drop&#8209;in games at our recommended clubs or Lotus Social Play.", "Drop&#8209;in, at your own pace",
+     "You&rsquo;re ready! Join drop&#8209;in games at our recommended clubs or Lotus Social Play.", "Drop&#8209;in, anytime",
      '<a class="btn sm" href="#open-play">Find open play</a>', None),
     ("grow", "grow", "Stage 5 &middot; Keep rising", "Grow", "Player Development",
      "A structured plan tailored to you, to take your game to the next level.", "Tailored to you",
@@ -493,7 +493,12 @@ COACHES = [
      "short": "Derek is very passionate about pickleball and cares deeply about his students improving. His goal: help every beginner feel confident joining open play on their own, even against the hardest hitters.",
      "bio": "Derek is very passionate about pickleball and cares deeply about his students improving. His goal is simple: help brand&#8209;new players feel confident joining open play on their own, and even hold their ground against the hardest hitters, the &ldquo;bangers&rdquo;. Expect relaxed, encouraging lessons, simple tips you can use right away and lots of rallies."},
 ]
-def coach_feature(c, button="", short=False):
+def coach_feature(c, button="", short=False, only=None):
+    """only="slot" or "slot2": show just that photo, so About and Lessons don't repeat the same pair."""
+    if only == "slot2" and c.get("slot2") and has_photo(c["slot2"]):
+        c = dict(c, slot=c["slot2"], alt=c["alt2"], slot2=None)
+    elif only:
+        c = dict(c, slot2=None)
     second = photo(c["slot2"], c["alt2"], "coach-photo-2") if c.get("slot2") and has_photo(c["slot2"]) else ""
     cls = "coach-feature two-photos" if second else "coach-feature"
     return f"""<article class="{cls}">
@@ -515,11 +520,11 @@ def coach_byline():
         meta = '<span class="cb-meta">' + " &middot; ".join(f'<span class="nowrap">{x.strip()}</span>' for x in c["byline"].split("&middot;")) + "</span>"
     return f'\n    <a class="coach-byline" href="/lessons/#coach">{ICON["medal"]}<span class="cb-text"><b>Coached by {c["name"]}</b>{meta}</span></a>'
 
-def coaches_section(kicker, button="", short=False):
+def coaches_section(kicker, button="", short=False, only=None):
     if not COACHES:
         return ""
     title = "Meet your coach" if len(COACHES) == 1 else "Meet the coaches"
-    items = "".join(coach_feature(c, button, short) for c in COACHES)
+    items = "".join(coach_feature(c, button, short, only) for c in COACHES)
     return f"""<section class="coaches" id="coach">
   <div class="wrap">
     <div class="section-head"><p class="kicker">{kicker}</p><hr class="rule"><h2>{title}</h2></div>
@@ -654,8 +659,8 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
     if path != "/" and "ORG_LD" in globals() and '"SportsOrganization"' not in extra_head:
         extra_head = ld(ORG_LD) + extra_head
     slug = "home" if path == "/" else path.strip("/").replace(".html", "") or "home"
-    # On the First Rally page, the header button books instead of reloading the page.
-    head_btn = ('<a class="btn{x}" href="/book/?for=first-rally">Book your spot</a>' if path == "/first-rally/"
+    # On the First Rally page, the header button books instead of reloading the page (same label so the menu never shifts).
+    head_btn = ('<a class="btn{x}" href="/book/?for=first-rally">Try pickleball</a>' if path == "/first-rally/"
                 else '<a class="btn{x}" href="/first-rally/">Try pickleball</a>')
     foot = lambda items: "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items)
     menu_icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
@@ -778,7 +783,7 @@ next_up() + f'''<section class="hero">
 <section class="newbie">
   <div class="wrap split">
     <div class="newbie-media">
-      {photo("home-first-rally", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club", caption="First Rally at The Dill Pickleball Club")}
+      {photo("home-first-rally", "A coach showing two new players how to hold a paddle and hit their first shots at a First Rally on an indoor court", caption="First Rally with the Malaysians in Toronto community")}
       {featured_quote()}
     </div>
     <div>
@@ -810,7 +815,7 @@ next_up() + f'''<section class="hero">
       <hr class="rule">
       <h2>Pickleball, but make it a celebration</h2>
     </div>
-    <div class="grid three">
+    <div class="grid three ev-scroll">
       {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K&#8209;pop&#8209;inspired pickleball gathering with music, karaoke and Korean&#8209;inspired snacks.", when("purple-rally"), theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
       {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A friendly, themed round robin with a competitive edge and a delicious twist.", when("ramen-cup"), theme="ink", link=(RAMEN_PAGE, "See photos &amp; video"))}
       {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", theme="gold", link=(SPECIAL_PAGE, "See our special events"))}
@@ -892,7 +897,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
     </div>
   </div>
 </section>
-{coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True)}<div class="wrap lw-after-coach">{LW_TEASER}</div>
+{coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True, only="slot2")}<div class="wrap lw-after-coach">{LW_TEASER}</div>
 {testimonials()}
 <section>
   <div class="wrap faq-book">
@@ -1058,8 +1063,8 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
       </article>
     </div>
     <div class="grid two" style="margin-top:16px">
-      <article class="card comm-card"><div class="comm-head"><span class="comm-ico">{ICON["challenge"]}</span><h3>Community Challenges</h3></div><p>Earn points and prizes for showing up and playing.</p><a class="comm-link" href="{CHALLENGE_REEL}" target="_blank" rel="noopener"><span class="comm-link-ico">{PLAY_SVG}</span><span class="comm-link-t">Watch the October Challenge awards&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></span></a><a class="btn sm" href="#notify">Hear about the next one</a></article>
-      <article class="card comm-card"><div class="comm-head"><span class="comm-ico">{ICON["gather"]}</span><h3>Community Gatherings</h3></div><p>Shared food, drinks and good company. Get to know the Lotus crew off the court, too.</p><a class="comm-link" href="{GATHER_POST}" target="_blank" rel="noopener"><span class="comm-link-ico">{ICON["photo-cam"]}</span><span class="comm-link-t">See photos from our last gathering&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></span></a><a class="btn sm" href="#notify">Hear about the next one</a></article>
+      <article class="card comm-card"><div class="comm-head"><span class="comm-ico">{ICON["challenge"]}</span><h3>Community Challenges</h3></div><p>Earn points and prizes for showing up and playing.</p><a class="comm-link" href="{CHALLENGE_REEL}" target="_blank" rel="noopener"><span class="comm-link-ico">{PLAY_SVG}</span><span class="comm-link-t">Watch the October Challenge awards&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></span></a></article>
+      <article class="card comm-card"><div class="comm-head"><span class="comm-ico">{ICON["gather"]}</span><h3>Community Gatherings</h3></div><p>Shared food, drinks and good company. Get to know the Lotus crew off the court, too.</p><a class="comm-link" href="{GATHER_POST}" target="_blank" rel="noopener"><span class="comm-link-ico">{ICON["photo-cam"]}</span><span class="comm-link-t">See photos from our last gathering&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></span></a></article>
     </div>
     {whatsapp_callout()}
   </div>
@@ -1077,7 +1082,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
     </div>
   </div>
 </section>
-''' + signup_form("socials", "Hear about the next Social Play", "Get an email when new Social Play dates are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join Social Play with the friends you've made.", cta("Join Social Play", "social", "btn gold") + '<a class="btn ghost" href="/first-rally/">Try pickleball</a>'), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
+''' + signup_form("socials", "Hear about the next Social Play", "Get an email when new Social Play dates are announced.", ("socials",)), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Events
 page("/events/", "Lotus Events & Experiences",
@@ -1088,9 +1093,9 @@ next_up() + head_block("Experience with Lotus Events", "Lotus Events &amp; Exper
   <div class="wrap">
     <h2 class="sr-only">Signature events</h2>
     <div class="grid three">
-      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K&#8209;pop&#8209;inspired pickleball gathering with music, karaoke and Korean&#8209;inspired snacks.", when("purple-rally") + '<a class="btn sm gold" href="#notify">Hear about the next one</a>', theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
-      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A friendly, themed round robin with a competitive edge and a delicious twist.", when("ramen-cup") + '<a class="btn sm" href="#notify">Hear about the next one</a>', theme="ink", link=(RAMEN_PAGE, "See photos &amp; video"))}
-      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">Follow for updates</a>', theme="gold", link=(SPECIAL_PAGE, "See our special events"))}
+      {photo_card("event-purple-rally", "Players with paddles in front of a purple balloon arch at Purple Rally", "music", PURPLE_TITLE, "A K&#8209;pop&#8209;inspired pickleball gathering with music, karaoke and Korean&#8209;inspired snacks.", when("purple-rally"), theme="purple", link=(PURPLE_PAGE, "See photos &amp; video"))}
+      {photo_card("event-ramen-cup", "The Ramen Cup table: a YOU Ramen Cup Champion sign, Lotus ramen cups, ramen packs and score sheets", "bowl", "Ramen Cup", "A friendly, themed round robin with a competitive edge and a delicious twist.", when("ramen-cup"), theme="ink", link=(RAMEN_PAGE, "See photos &amp; video"))}
+      {photo_card("event-special", "Smiling players with paddles holding a Malaysian flag at the net during a Lotus special event", "spark", "Special Events", "Seasonal celebrations, tournaments and collaborations with partners we love.", theme="gold", link=(SPECIAL_PAGE, "See our special events"))}
     </div>
     <p class="note" style="margin-top:20px">New dates are announced by email and on Instagram first. <a href="#notify">Get notified</a> so you don't miss one.</p>
   </div>
@@ -1386,34 +1391,20 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
     <article class="card"><p class="kicker">Our mission</p><p class="statement">To make pickleball welcoming and accessible to everyone through learning, community, and experiences that celebrate Asian&#8209;inspired culture.</p></article>
   </div>
 </section>
-<section class="why-lotus" aria-labelledby="why-lotus-h">
+<section class="stand-sec" aria-labelledby="why-lotus-h">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">Why Lotus is different</p><hr class="rule"><h2 id="why-lotus-h">More than a game</h2></div>
-    <div class="why-grid">
-      <a class="why-item" href="#lotus-way">{icon("heart")}<span><b>The Lotus Way</b><span>Kindness and omotenashi, Japanese&#8209;style hospitality, in every session.</span></span></a>
-      <a class="why-item" href="/events/">{icon("music")}<span><b>Culture on and off court</b><span>K&#8209;pop parties, karaoke, the Ramen Cup and picnic pickleball demos.</span></span></a>
-      <a class="why-item" href="/lucky-draw/">{icon("star")}<span><b>Little moments of joy</b><span>Lucky Draw prizes, curry puffs, Korean muscat grapes, chrysanthemum tea and our Championship Wall.</span></span></a>
-    </div>
-  </div>
-</section>
-<section class="deep">
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">What we stand for</p><hr class="rule"><h2>Play well. Celebrate together. Belong.</h2></div>
+    <div class="section-head"><p class="kicker">Why Lotus is different</p><hr class="rule"><h2 id="why-lotus-h">Play well. Celebrate together. Belong.</h2></div>
     <div class="grid three stand-for">
-      {card("learn", "Sport", "Coaching that has helped 100+ beginners find their game, plus friendly competition to keep you growing.")}
-      {card("lantern", "Culture", "From K&#8209;pop parties to the Ramen Cup, we celebrate Asian&#8209;inspired culture through food, music and fun.")}
-      {card("play", "Community", "A welcoming crew where strangers become friends and no one plays alone.")}
+      {card("learn", "Sport", "Coaching that has helped 100+ beginners find their game, plus friendly competition to keep you growing.", '<a class="text-link" href="/lessons/">See the Lotus path</a>')}
+      {card("lantern", "Culture", "K&#8209;pop parties, karaoke, the Ramen Cup and picnic pickleball demos: Asian&#8209;inspired culture through food, music and fun.", '<a class="text-link" href="/events/">Explore our events</a>')}
+      {card("play", "Community", "A welcoming crew where strangers become friends, with little moments of joy like Lucky Draw prizes, curry puffs and chrysanthemum tea.", '<a class="text-link" href="/socials/">Join Social Play</a>')}
     </div>
-  </div>
-</section>
-<section class="values-sec">
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Our values</p><hr class="rule"><h2>How we show up</h2></div>
-    <div class="grid three">
-      {card("gather", "Welcoming", "People of every background, age and level.")}
-      {card("spark", "Playful", "Serious about fun, on and off the court.")}
-      {card("star", "Authentic", "Inspired by Asian culture, open to everyone.")}
-    </div>
+    <h3 class="values-title">Our values</h3>
+    <ul class="values-row">
+      <li>{icon("gather")}<span><b>Welcoming</b>People of every background, age and level.</span></li>
+      <li>{icon("spark")}<span><b>Playful</b>Serious about fun, on and off the court.</span></li>
+      <li>{icon("star")}<span><b>Authentic</b>Inspired by Asian culture, open to everyone.</span></li>
+    </ul>
   </div>
 </section>
 <section class="lotus-way-sec" id="lotus-way">
@@ -1434,7 +1425,7 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
     </div>
   </div>
 </section>
-''' + coaches_section("Coaching") + f'''
+''' + coaches_section("Coaching", only="slot") + f'''
 <section class="mascot-teaser-sec crew-strip" style="padding-top:0">
   <div class="wrap">
     <a class="mascot-teaser" href="{MASCOTS_PAGE}">
