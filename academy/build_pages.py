@@ -1251,7 +1251,7 @@ head_block("Experience with Lotus Events", "Ramen Cup",
            ctas='<a class="btn" href="#photos">See the photos</a><a class="text-link" href="#notify">or hear about the next one</a>',
            after=ev_meta("ink", "ramen-cup"))
 + ev_clip("/assets/video/ramen-cup.mp4", "ramen-cup-video", "Ramen Cup highlight: a player in purple shorts lunges wide to hit an around-the-post shot",
-          "Around the post! An ATP at Ramen Cup.")
+          "Ramen Cup &ndash; Pickleplex Social Club &ndash; Downsview")
 + ev_feature("ink", "ramen-cup-card", "The Ramen Cup Champions card: Lumpia Lou and Durian Danny in purple Team Downsview jerseys raising a Lotus ramen bowl, marked K-pop Pickleball Party, November 21, 2026, RC-001 Champion Edition",
              "Champion Edition &middot; RC&#8209;001", "Ramen Cup Champions",
              "Our first Ramen Cup was served on November 21, 2026 at the K&#8209;pop Pickleball Party. Nine players, five qualifying rounds and one championship final, won by Carl X and Adrian L. We celebrated with a Champion Edition card starring Lumpia Lou and Durian Danny.")
