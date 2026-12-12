@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "150"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "151"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -153,7 +153,7 @@ SHOTS = {
     "purple-rally-missions": ("Purple Rally page, Inside the party", "The mission stamp card, cropped to the poster's shape.", "800/1055"),
     "ramen-cup-1": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
     "ramen-cup-2": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
-    "ramen-hero": ("Ramen Cup page, top", "The champions by the Championship Wall board. Landscape (4:3).", "4/3"),
+    "ramen-hero": ("Ramen Cup page, top", "A Ramen Cup player mid-rally. Landscape (4:3).", "4/3"),
     "ramen-cup-3": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
     "ramen-cup-4": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
     "ramen-cup-5": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
@@ -633,8 +633,8 @@ def signup_form(source, title, text, checked=()):
   </div>
 </section>'''
 
-def enquiry_form(kind, title, text, fields, button):
-    """kind: corporate | partnership | general (general shows a topic picker)."""
+def enquiry_form(kind, title, text, fields, button, extra=""):
+    """kind: corporate | partnership | general (general shows a topic picker). extra: HTML under the intro."""
     rows = []
     if kind == "general":
         rows.append('<label class="field">What is it about?<select name="kind"><option value="general">General question</option><option value="corporate">Lotus for Teams (team building)</option><option value="partnership">Partnership or sponsorship</option></select></label>')
@@ -656,7 +656,7 @@ def enquiry_form(kind, title, text, fields, button):
         <hr class="rule">
         <h2>{title}</h2>
         <p class="muted">{text}</p>
-        <p class="muted">Prefer Instagram? <a href="{DM}" target="_blank" rel="noopener">Send us a message</a>.</p>
+        {extra or f'<p class="muted">Prefer Instagram? <a href="{DM}" target="_blank" rel="noopener">Send us a message</a>.</p>'}
       </div>
       <form class="form" data-form="enquiry" data-done="Thanks! We've got your message and will reply by email." novalidate>
         {"".join(rows)}
@@ -1263,12 +1263,19 @@ def ev_gallery(theme, prefix, title, n=6, alt="A moment from a Lotus event", ord
 </section>
 """
 
-def ev_clip(src, poster_slot, label, caption=""):
+def ev_clip(src, poster_slot, label, caption="", side=""):
     """A silent looping highlight clip in its own band. Shows nothing until the video file and its poster exist."""
     if not (os.path.exists(os.path.join(ROOT, src.lstrip("/"))) and has_photo(poster_slot)):
         return ""
+    cap = f'<p class="ev-clip-cap">{caption}</p>' if caption else ""
+    clip = f'<div class="ev-clip-media">{head_video(src, poster_slot, label)}{cap}</div>'
+    if side:  # text beside the clip
+        return f'''<section class="ev-clip ev-clip-side" style="padding-top:0">
+  <div class="wrap ev-clip-grid">{side}{clip}</div>
+</section>
+'''
     return f'''<section class="ev-clip" style="padding-top:0">
-  <div class="wrap ev-clip-wrap">{head_video(src, poster_slot, label)}{f'<p class="ev-clip-cap">{caption}</p>' if caption else ""}</div>
+  <div class="wrap ev-clip-wrap">{clip}</div>
 </section>
 '''
 
@@ -1357,15 +1364,17 @@ page(RAMEN_PAGE, "Ramen Cup",
      "Ramen Cup, the Lotus themed pickleball round robin in Toronto with a delicious twist. Meet the champions and see the photos.",
 head_block("Experience with Lotus Events", "Ramen Cup",
            "Our friendly, themed round robin with a competitive edge and a delicious twist: real matches, ramen prizes and a title worth slurping for. Here's how it went.",
-           "ramen-hero", "Ramen Cup champions Carl X and Adrian L holding their paddles beside the Lotus Championship Wall board",
+           "ramen-hero", "A Ramen Cup player in purple shorts watching the ball as he lines up a shot",
            ctas='<a class="btn" href="#photos">See the photos</a><a class="text-link" href="#notify">or hear about the next one</a>',
            after=ev_meta("ink", "ramen-cup"))
 + ev_clip("/assets/video/ramen-cup.mp4", "ramen-cup-video", "Ramen Cup highlight: a player in purple shorts lunges wide to hit an around-the-post shot",
-          "Ramen Cup &ndash; Pickleplex Social Club &ndash; Downsview")
+          "Ramen Cup &ndash; Pickleplex Social Club &ndash; Downsview",
+          side='<div class="section-head"><p class="kicker">On court</p><hr class="rule"><h2>Real matches, real rallies</h2>'
+               '<p class="muted">Rotating doubles in the qualifying rounds, then one championship final for the title and the ramen. Friendly, but every point counts.</p></div>')
 + ev_feature("ink", "ramen-cup-card", "The Ramen Cup Champions card: Lumpia Lou and Durian Danny in purple Team Downsview jerseys raising a Lotus ramen bowl, marked K-Pop Pickleball Party, November 21, 2026, RC-001 Champion Edition",
              "Champion Edition &middot; RC&#8209;001", "Ramen Cup Champions",
              "Our first Ramen Cup was served on November 21, 2026, at the K&#8209;Pop Pickleball Party. Nine players, five qualifying rounds and one championship final, won by Carl X and Adrian L. We celebrated with a Champion Edition card starring Lumpia Lou and Durian Danny.")
-+ ev_gallery("ink", "ramen-cup", "Ramen Cup moments", alt="A moment from Ramen Cup", order=[1, 2, 3, 5, 6])  # 4 (the scoreboard) left out
++ ev_gallery("ink", "ramen-cup", "Ramen Cup moments", alt="A moment from Ramen Cup", order=[1, 2, 5, 3])  # 4 (scoreboard) out; 6 is the top photo
 + ev_links([_champ_card, MORE_EVENTS])
 + signup_form("events", "Play in the next Ramen Cup", "Get an email as soon as the next Ramen Cup date is announced.", ("events",)),
      extra_head=ld(_ld) if _ld else "", forms=True, seo_title="Ramen Cup Pickleball Round Robin in Toronto · Lotus Pickleball Academy")
@@ -1413,7 +1422,7 @@ head_block("Lotus for Teams &middot; Team building", "Bring your team <em>togeth
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">What we offer</h2>
-    <div class="grid three">
+    <div class="grid three compact-cards">
       {card("group", "Team-building events", "Friendly competition and coached play that gets everyone involved, whatever their level.")}
       {card("develop", "Employee wellness", "Active, social sessions that support your team's wellbeing.")}
       {card("gather", "Private group experiences", "Celebrations, offsites and outings for your group.")}
@@ -1483,7 +1492,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Partnership opportunities</h2>
-    <div class="grid three">
+    <div class="grid three compact-cards">
       {card("experience", "Event sponsorships", "Support our signature events and reach an engaged community.")}
       {card("spark", "Brand activations", "Bring your brand to life on and around the court.")}
       {card("pin", "Venue partnerships", "Host Lotus lessons, Social Play and events at your facility.")}
@@ -1569,19 +1578,14 @@ general_faq = [
 page("/contact/", "Contact",
      "Get in touch with Lotus Pickleball Academy in Toronto: lessons, Social Play, events, corporate team building and partnerships.",
 head_block("Contact", "We'd love to <em>hear from you</em>",
-           "Questions about lessons, Social Play or events? Planning something for your team? Message us on Instagram or email us, and we'll get back to you within 24 hours.") + f'''
-<section style="padding-top:12px">
-  <div class="wrap">
-    <h2 class="sr-only">Ways to reach us</h2>
-    <div class="grid two">
-      {card("chat", "Send us a message", "Lessons, Social Play, events or anything else, on Instagram or by email.", cta("Message us", "message", "btn sm") + f'<p class="card-mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>')}
-      {card("camera", "Follow along", "Upcoming Social Play, events and openings are posted on Instagram.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">@lotuspickleballacademy_to</a>')}
-      {card("whatsapp", "Join our WhatsApp community", "Session announcements, people to play with and community chat, all in one place.", f'<a class="btn sm ghost" href="{WA}" target="_blank" rel="noopener">Join on WhatsApp</a>')}
-      {card("pin", "Where we are", "Toronto, Ontario. We confirm the court and time when you book.")}
-    </div>
-  </div>
-</section>
-<section style="padding-top:0">
+           "Questions about lessons, Social Play or events? Planning something for your team? We reply within 24 hours.")
++ enquiry_form("general", "Write to us", "Send us a message here and we'll reply by email. Or reach us the way that suits you:", ["organisation"], "Send message",
+               extra=f'''<ul class="quick-links">
+          <li><a href="{DM}" target="_blank" rel="noopener">{ICON["instagram"]}<span><b>Message us on Instagram</b>@lotuspickleballacademy_to</span></a></li>
+          <li><a href="mailto:{EMAIL}">{ICON["mail"]}<span><b>Email us</b>{EMAIL.replace("@", "@<wbr>")}</span></a></li>
+          <li><a href="{WA}" target="_blank" rel="noopener">{ICON["whatsapp"]}<span><b>Join our WhatsApp community</b>Announcements and people to play with</span></a></li>
+        </ul>''') + f'''
+<section style="padding-bottom:0">
   <div class="wrap">
     <div class="grid two org">
       <article class="card">{icon("corporate", "icon light")}<div><h3>Lotus for Teams</h3><p>Team building and company events. Group size, dates and goals: tell us and we'll plan it.</p><a class="btn sm" href="/corporate/#enquire">Plan a corporate event</a></div></article>
@@ -1589,24 +1593,30 @@ head_block("Contact", "We'd love to <em>hear from you</em>",
     </div>
   </div>
 </section>
-''' + enquiry_form("general", "Write to us", "Questions about lessons, Social Play or events? Planning something bigger? Write to us here and we'll reply by email within 24 hours.", ["organisation"], "Send message") + f'''
-<section>
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">FAQ</p><hr class="rule"><h2>Common questions</h2></div>
-    {faq(general_faq)}
+<section id="faq">
+  <div class="wrap faq-book">
+    <div class="faq-col">
+      <div class="section-head"><p class="kicker">FAQ</p><hr class="rule"><h2>Common questions</h2></div>
+      {faq(general_faq)}
+    </div>
+    <aside class="how-book" aria-labelledby="wh-h">
+      <h2 id="wh-h">Good to know</h2>
+      <ul class="ticks">
+        <li><b>We reply within 24 hours</b>, by email or Instagram.</li>
+        <li><b>Toronto, Ontario.</b> We confirm the court and time when you book.</li>
+        <li><b>Social Play</b> happens at Pickleplex Social Club &ndash; Downsview.</li>
+        <li><b>Paddles provided</b> at every session.</li>
+      </ul>
+      <a class="btn" href="/book/" data-cta="lesson">Book a session</a>
+    </aside>
   </div>
 </section>''', ld(faq_ld(general_faq)), forms=True)
 
 # ================================================================= First Rally
 rally_faq = [
  ("I've never played any racket sport. Is that OK?", "Absolutely. First Rally is made for complete beginners. Pickleball is one of the easiest sports to pick up, and you'll be playing real games on your very first day."),
- ("How long is First Rally?", "One hour: a short welcome, the basics, then lots of real games."),
- ("Is there an age limit?", "First Rally and our lessons are for ages 15 and up."),
  ("Do I need to be fit or sporty?", "No. Pickleball is easy on the body and easy to pick up. Play at your own pace and take a break whenever you like."),
- ("How big is the group?", "Small: no more than 6 players per court, so everyone gets plenty of time with the coach and lots of games."),
- ("Can I come on my own?", "Yes, and lots of people do. First Rally is a great way to meet other people who are new to the game."),
- ("Can I bring a friend?", "Of course. Tell us when you book so we can save you both a spot."),
- ("Do I need a paddle?", "No. Paddles are provided. Just bring sport shoes and a water bottle."),
+ ("Can I come on my own, or bring a friend?", "Both work. Lots of people come on their own, and First Rally is a great way to meet other people who are new to the game. Bringing a friend? Tell us when you book so we can save you both a spot."),
  ("What happens after First Rally?", "Most people jump into Lotus Day Play or Night Play with the friends they've made. If you'd like to build real skills, <a href='/lessons/beginner-clinic/'>Sprout &middot; Beginner Clinic</a>, our 4&#8209;week program, is the natural next step."),
  ("How much does it cost?", "Rates depend on the session and group size. Send us a booking request or a message and we'll share current pricing."),
 ]
@@ -1648,10 +1658,13 @@ head_block("First Rally &middot; New to pickleball", "Never played? <em>Start he
     </div>
   </div>
 </section>
-{testimonials("What first-timers say", program="first-rally")}<section>
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>First Rally FAQ</h2></div>
-    {faq(rally_faq)}
+{testimonials("What first-timers say", program="first-rally")}<section id="faq">
+  <div class="wrap faq-book">
+    <div class="faq-col">
+      <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>First Rally FAQ</h2></div>
+      {faq(rally_faq)}
+    </div>
+    {booking_card(cta("Book your First Rally", "lesson", "btn", "first-rally"), "1 hour &middot; Up to 6 players per court &middot; Ages 15+ &middot; Paddles provided")}
   </div>
 </section>
 ''' + signup_form("first-rally", "Tell me about the next First Rally", "Leave your email and we'll let you know when the next First Rally is scheduled.", ("first-rally",)),
