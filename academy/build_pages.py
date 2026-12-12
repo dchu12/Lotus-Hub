@@ -1745,7 +1745,7 @@ head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
       <h2>Who is Lumpia Lou?</h2>
       <p class="lede-sm">Lumpia Lou has always been a competitor. He grew up playing competitive basketball and is a die&#8209;hard Raptors fan (yes, that&rsquo;s his jersey). When a major injury cut his basketball career short, Lou picked up pickleball to help him rehab, and he was hooked from the very first rally. Now he&rsquo;s at Lotus Pickleball Academy to keep getting better.</p>
       <p class="muted">Like lumpia, the crispy Filipino spring roll, Lou is crispy on the outside and calm on the inside. He brings that basketball focus to every point: even in the fastest hand battle at the kitchen line, he never panics. He slips into flow state and lets the game come naturally.</p>
-      {mascot_facts([("From", "The Philippines, now Toronto"), ("Known as", "The Banger"), ("Before pickleball", "Competitive basketball"), ("Superpower", "Wingspan"), ("Favourite shot", "Forehand drive")])}
+      {mascot_facts([("From", "The Philippines"), ("Known as", "The Banger"), ("Before pickleball", "Competitive basketball"), ("Superpower", "Wingspan"), ("Favourite shot", "Forehand drive")])}
       <a class="btn" href="/lessons/">Level up your game</a>
     </div>
   </div>
