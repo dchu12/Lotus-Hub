@@ -465,7 +465,7 @@ TESTIMONIALS = [
     {"quote": "Did a couple of Grow sessions with Lotus and noticed a difference in my game. My dinks are more consistent, my speed&#8209;ups are better and I&rsquo;m getting more comfortable moving up to the kitchen. Definitely worth it if you&rsquo;ve been playing for a while and want to get better.",
      "name": "Ralph", "detail": "Player Development participant", "stars": 5, "program": "grow"},
     {"quote": "Derek makes an already fun sport even more fun and accessible. He brings an infectious passion to the game and organizes great events. I made great friends and memories because of him.",
-     "name": "Elson", "detail": "Lotus community member"},
+     "name": "Elson", "detail": "First Rally graduate", "program": "first-rally"},
 ]
 def stars(n):
     return f'<p class="stars" aria-label="{n} out of 5 stars">' + "&#9733;" * n + "</p>" if n else ""
