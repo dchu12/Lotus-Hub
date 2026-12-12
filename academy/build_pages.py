@@ -52,11 +52,11 @@ V = "140"  # bump after changing site.css or site.js so browsers fetch the new f
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
-PLAY_LINKS = [("/lessons/", "Lessons"), ("/socials/", "Socials"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
+PLAY_LINKS = [("/lessons/", "Lessons"), ("/socials/", "Social Play"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
 ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 # Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
 PHRASE_PAGE = "/phrase-of-the-month/"
-NAV_HINTS = {"/about/": "Our story &amp; coaches", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/mascots/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "From First Rally to Grow", "/socials/": "Socials &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
+NAV_HINTS = {"/about/": "Our story &amp; coaches", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/mascots/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "From First Rally to Grow", "/socials/": "Social Play &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
 NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/", PHRASE_PAGE, "/about/", "/about/mascots/"}
 # Phone menu: a group heading shown before an item, and different link text on phones.
 # "Learn" opens a dropdown on desktop and is a small heading in the phone menu.
@@ -211,7 +211,7 @@ def photo(slot, alt, cls="", eager=False, caption=""):
             return f'<figure class="photo {cls}" style="aspect-ratio:{ratio}">{img}</figure>'
     return f'<figure class="photo ph {cls}" style="aspect-ratio:{ratio}" data-slot="{slot}" data-shot="{shot}" aria-hidden="true"></figure>'
 
-def whatsapp_callout(text="Be the first to hear about new socials, find people to play with and chat with fellow players."):
+def whatsapp_callout(text="Be the first to hear about new Social Play dates, find people to play with and chat with fellow players."):
     return f'''<div class="wa-callout">
       <span class="wa-icon">{ICON["whatsapp"]}</span>
       <div><h3>Join our WhatsApp community</h3><p>{text}</p></div>
@@ -360,7 +360,7 @@ LOTUS_PATH = [
      "How open play really works: rotations, calling the score and etiquette.", DURATIONS["road"],
      f'<a class="btn sm" href="{ROAD_PAGE}">See the session</a>', "road"),
     ("bloom", "bloom", "Stage 4 &middot; Play on your own", "Bloom", "Ready for Open Play",
-     "You&rsquo;re ready! Join drop&#8209;in games at our recommended clubs or a Lotus social.", "Drop&#8209;in, at your own pace",
+     "You&rsquo;re ready! Join drop&#8209;in games at our recommended clubs or Lotus Social Play.", "Drop&#8209;in, at your own pace",
      '<a class="btn sm" href="#open-play">Find open play</a>', None),
     ("grow", "grow", "Stage 5 &middot; Keep rising", "Grow", "Player Development",
      "A structured plan tailored to you, to take your game to the next level.", "Tailored to you",
@@ -535,7 +535,7 @@ def coach_card(c):
     return f'<article class="card coach"><div class="avatar">{pic}</div><div><h3>{c["name"]}</h3><p class="role">{c["role"]}</p><p>{c["bio"]}</p></div></article>'
 
 CONSENT = "Yes, email me Lotus news, events and openings. I can unsubscribe at any time."
-INTERESTS = [("first-rally", "First Rally"), ("lessons", "Lessons"), ("socials", "Socials"), ("events", "Events")]
+INTERESTS = [("first-rally", "First Rally"), ("lessons", "Lessons"), ("socials", "Social Play"), ("events", "Events")]
 HONEYPOT = '<div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>'
 
 def signup_form(source, title, text, checked=()):
@@ -752,13 +752,13 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
 org = {"@context": "https://schema.org", "@type": "SportsOrganization", "name": "Lotus Pickleball Academy",
        "url": SITE + "/", "logo": SITE + "/assets/logo-480.png", "sport": "Pickleball",
        "slogan": "Bringing people together through pickleball",
-       "description": "A Toronto pickleball community: lessons, social play and signature cultural events.",
+       "description": "A Toronto pickleball community: lessons, Social Play and signature cultural events.",
        "areaServed": "Toronto, Ontario", "email": EMAIL, "sameAs": [IG],
        "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"},
        "founder": {"@type": "Person", "name": "Derek"}}
 ORG_LD = org
 page("/", "Lotus Pickleball Academy · Pickleball in Toronto",
-     "Asian-inspired pickleball in Toronto: beginner lessons, socials and cultural events like K-pop parties and ramen round robins, with warm hospitality. Everyone's welcome.",
+     "Asian-inspired pickleball in Toronto: beginner lessons, Social Play and cultural events like K-pop parties and ramen round robins, with warm hospitality. Everyone's welcome.",
 next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -796,7 +796,7 @@ next_up() + f'''<section class="hero">
         <li><a href="/lessons/#grow">{icon("grow", "mp-ico")}<span><b>Grow</b> &middot; Player Development</span></a></li>
       </ol>
       <div class="ctas"><a class="btn" href="/first-rally/">See how First Rally works</a></div>
-      <p class="already">Already playing? <a href="/socials/">Join a social</a> or <a href="/lessons/#keep-improving">book a lesson</a>.</p>
+      <p class="already">Already playing? <a href="/socials/">Join Social Play</a> or <a href="/lessons/#keep-improving">book a lesson</a>.</p>
     </div>
   </div>
 </section>
@@ -830,7 +830,7 @@ next_up() + f'''<section class="hero">
   </div>
 </section>
 
-''' + signup_form("home", "Join the Lotus community", "Hear about new First Rallies, socials and events first."), ld(org), forms=True)
+''' + signup_form("home", "Join the Lotus community", "Hear about new First Rallies, Social Play and events first."), ld(org), forms=True)
 
 # ================================================================= Lessons
 lesson_faq = [
@@ -910,7 +910,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
     </div>
   </div>
 </section>
-''' + band("Not sure where to start?", "Tell us your level and what you'd like to work on. We'll point you to the right lesson.", cta("Book a lesson", "lesson", "btn gold") + '<a class="btn ghost" href="/socials/">Or join a social</a>'),
+''' + band("Not sure where to start?", "Tell us your level and what you'd like to work on. We'll point you to the right lesson.", cta("Book a lesson", "lesson", "btn gold") + '<a class="btn ghost" href="/socials/">Or join Social Play</a>'),
 ld(faq_ld(lesson_faq)), seo_title="Pickleball Lessons in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Lotus Beginner Clinic
@@ -1031,7 +1031,7 @@ def reel_link(href, label, photo=False):
     lead = ICON["photo-cam"] if photo else PLAY_SVG
     return (f'<a class="reel-link" href="{href}" target="_blank" rel="noopener"><span class="rl-play">{lead}</span>'
             f'<span><b>{label}&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></b></span></a>')
-page("/socials/", "Socials",
+page("/socials/", "Social Play",
      "Lotus Day Play and Night Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Play with Lotus Community", "Come for the game, <em>stay for the people</em>",
            "Friendly games, new friends and a place to belong, whatever your level.", "socials-hero", "Two players jumping and laughing as they hold up the arms of a smiling friend holding paddles, on an indoor court") + f'''
@@ -1047,7 +1047,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
           <a class="btn sm" href="{DAY_PLAY_WA}" target="_blank" rel="noopener">Join Day Play Community</a>
         </div>
       </article>
-      {photo("socials-group", "Eleven smiling players with their paddles after a Lotus social, beside a table of snacks and water bottles", "play-photo")}
+      {photo("socials-group", "Eleven smiling players with their paddles after Lotus Social Play, beside a table of snacks and water bottles", "play-photo")}
       <article class="card play-card play-night">
         <img class="play-badge" src="/assets/photos/lotus-night-play.webp" alt="Lotus Night Play badge: a smiling panda in a red headband hugging a pickleball" width="600" height="600" loading="lazy" decoding="async">
         <div>
@@ -1066,18 +1066,18 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
 </section>
 <section class="social-moments" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">Lotus Community</p><hr class="rule"><h2>Moments from our socials</h2>
+    <div class="section-head"><p class="kicker">Lotus Community</p><hr class="rule"><h2>Moments from Social Play</h2>
       <p class="muted">New faces, rotating partners and plenty of laughs.</p></div>
     <div class="social-gallery">
       {photo("socials-6", "Four friends smiling for a selfie at an indoor pickleball club, one holding up a paddle")}
       {photo("socials-5", "Nine players with paddles smiling together on an outdoor court under the night lights")}
       {photo("socials-4", "A night selfie of six smiling players with their paddles on an outdoor court, one making a peace sign")}
-      {photo("socials-3", "Four friends grinning for a selfie between games at a Lotus social, one making a peace sign")}
+      {photo("socials-3", "Four friends grinning for a selfie between games at Lotus Social Play, one making a peace sign")}
       {photo("socials-1", "Five players behind the net holding up Lotus Pickleball Academy shirts and a big Lotus flag")}
     </div>
   </div>
 </section>
-''' + signup_form("socials", "Hear about the next social", "Get an email when new socials are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join a social with the friends you've made.", cta("Join a social", "social", "btn gold") + '<a class="btn ghost" href="/first-rally/">Try pickleball</a>'), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
+''' + signup_form("socials", "Hear about the next Social Play", "Get an email when new Social Play dates are announced.", ("socials",)) + band("Find your people", "New to pickleball? Start with First Rally, then join Social Play with the friends you've made.", cta("Join Social Play", "social", "btn gold") + '<a class="btn ghost" href="/first-rally/">Try pickleball</a>'), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Events
 page("/events/", "Lotus Events & Experiences",
@@ -1348,7 +1348,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
     <div class="grid three">
       {card("experience", "Event sponsorships", "Support our signature events and reach an engaged community.")}
       {card("spark", "Brand activations", "Bring your brand to life on and around the court.")}
-      {card("pin", "Venue partnerships", "Host Lotus lessons, socials and events at your facility.")}
+      {card("pin", "Venue partnerships", "Host Lotus lessons, Social Play and events at your facility.")}
       {card("play", "Community collaborations", "Team up with us on programs that bring people together.")}
       {card("learn", "Product partnerships", "Get your products into the hands of active, curious players.")}
       {card("partner", "Co-branded experiences", "Create a one-of-a-kind event together.")}
@@ -1443,7 +1443,7 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
     </a>
   </div>
 </section>
-''' + band("Come be part of it", "Start with First Rally, join a social or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore our events</a>'))
+''' + band("Come be part of it", "Start with First Rally, join Social Play or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore our events</a>'))
 
 # ================================================================= Contact
 general_faq = [
@@ -1454,15 +1454,15 @@ general_faq = [
  ("Do you run private or corporate events?", "Yes. See <a href='/corporate/'>Lotus for Teams</a>, or send us a message with your group size and dates."),
 ]
 page("/contact/", "Contact",
-     "Get in touch with Lotus Pickleball Academy in Toronto: lessons, socials, events, corporate team building and partnerships.",
+     "Get in touch with Lotus Pickleball Academy in Toronto: lessons, Social Play, events, corporate team building and partnerships.",
 head_block("Contact", "We'd love to <em>hear from you</em>",
-           "Questions about lessons, socials or events? Planning something for your team? Message us on Instagram or email us, and we'll get back to you.") + f'''
+           "Questions about lessons, Social Play or events? Planning something for your team? Message us on Instagram or email us, and we'll get back to you.") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to reach us</h2>
     <div class="grid two">
-      {card("chat", "Send us a message", "Lessons, socials, events or anything else, on Instagram or by email.", cta("Message us", "message", "btn sm") + f'<p class="card-mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>')}
-      {card("camera", "Follow along", "Upcoming socials, events and openings are posted on Instagram.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">@lotuspickleballacademy_to</a>')}
+      {card("chat", "Send us a message", "Lessons, Social Play, events or anything else, on Instagram or by email.", cta("Message us", "message", "btn sm") + f'<p class="card-mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>')}
+      {card("camera", "Follow along", "Upcoming Social Play, events and openings are posted on Instagram.", f'<a class="btn sm ghost" href="{IG}" target="_blank" rel="noopener">@lotuspickleballacademy_to</a>')}
       {card("whatsapp", "Join our WhatsApp community", "Session announcements, people to play with and community chat, all in one place.", f'<a class="btn sm ghost" href="{WA}" target="_blank" rel="noopener">Join on WhatsApp</a>')}
       {card("pin", "Where we are", "Toronto, Ontario. We confirm the court and time when you book.")}
     </div>
@@ -1476,7 +1476,7 @@ head_block("Contact", "We'd love to <em>hear from you</em>",
     </div>
   </div>
 </section>
-''' + enquiry_form("general", "Write to us", "Questions about lessons, socials or events? Planning something bigger? Write to us here and we'll reply by email.", ["organisation"], "Send message") + f'''
+''' + enquiry_form("general", "Write to us", "Questions about lessons, Social Play or events? Planning something bigger? Write to us here and we'll reply by email.", ["organisation"], "Send message") + f'''
 <section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">FAQ</p><hr class="rule"><h2>Common questions</h2></div>
@@ -1510,7 +1510,7 @@ head_block("First Rally &middot; New to pickleball", "Never played? <em>Start he
       <li><h3>Arrive and meet the group</h3><p>We'll greet you, hand you a paddle and introduce you to everyone. Just bring sport shoes and a water bottle.</p></li>
       <li><h3>Learn the basics</h3><p>Grip, serve, gameplay, scoring and the rules of the &ldquo;kitchen&rdquo;, the zone right next to the net.</p></li>
       <li><h3>Play real games</h3><p>Less talking, more playing. You'll be in your first game before you know it.</p></li>
-      <li><h3>Keep playing</h3><p>Come back anytime for a social with the friends you've made, and join our <a href="{WA}" target="_blank" rel="noopener">WhatsApp community</a> to hear about the next one.</p></li>
+      <li><h3>Keep playing</h3><p>Come back anytime for Social Play with the friends you've made, and join our <a href="{WA}" target="_blank" rel="noopener">WhatsApp community</a> to hear about the next one.</p></li>
     </ol>
     {photo("first-rally-play", "Six smiling players tapping their paddles together over the net")}
     </div>
@@ -1535,8 +1535,8 @@ ld(faq_ld(rally_faq)), forms=True, sticky="book", seo_title="Seed · First Rally
 # ================================================================= Link in bio (for Instagram)
 LINK_ITEMS = [
     ('<a class="link-btn primary" href="/first-rally/">', "Try pickleball", "Seed &middot; First Rally, our beginner session"),
-    ('<a class="link-btn" href="/book/" data-cta="lesson">', "Book a session", "Lessons on the Lotus path, plus socials"),
-    ('<a class="link-btn" href="/socials/">', "Join a social", "Lotus Day Play, Night Play and community challenges"),
+    ('<a class="link-btn" href="/book/" data-cta="lesson">', "Book a session", "Lessons on the Lotus path, plus Social Play"),
+    ('<a class="link-btn" href="/socials/">', "Join Social Play", "Lotus Day Play, Night Play and community challenges"),
     ('<a class="link-btn" href="/events/">', "Our events", "Purple Rally, Ramen Cup and more"),
     (f'<a class="link-btn" href="{WA}" target="_blank" rel="noopener">', "Join our WhatsApp community", "Announcements, games and community chat"),
     ('<a class="link-btn" href="#notify">', "Get email updates", "Hear about new sessions first"),
@@ -1545,7 +1545,7 @@ LINK_ITEMS = [
 ]
 links_html = "".join(f'{a}<b>{t}</b><span>{d}</span></a>' for a, t, d in LINK_ITEMS)
 page("/links/", "Links",
-     "Lotus Pickleball Academy: First Rally, lessons, socials, events and more, all in one place.",
+     "Lotus Pickleball Academy: First Rally, lessons, Social Play, events and more, all in one place.",
 f'''<section class="links-page">
   <div class="wrap">
     <picture class="links-logo"><source srcset="/assets/logo-480.webp" type="image/webp"><img src="/assets/logo-480.png" alt="" width="480" height="371"></picture>
@@ -1554,7 +1554,7 @@ f'''<section class="links-page">
     <nav class="link-list" aria-label="Quick links">{links_html}</nav>
   </div>
 </section>
-''' + signup_form("links", "Get email updates", "New First Rallies, socials and events, straight to your inbox."),
+''' + signup_form("links", "Get email updates", "New First Rallies, Social Play and events, straight to your inbox."),
 forms=True, sticky="", minimal=True)
 
 # ================================================================= Lucky Draw
@@ -1658,10 +1658,10 @@ def lucky_prize(pz):
     </article>"""
 LUCKY_FAQ = [
     ("Is it free?", "Yes. The Lucky Draw is always free."),
-    ("Who gets to play?", "At each Lotus social or event, we pick a few lucky players to take a turn. Come along and it could be you."),
+    ("Who gets to play?", "At each Lotus Social Play or event, we pick a few lucky players to take a turn. Come along and it could be you."),
     ("How many pulls do I get?", "One. Put on the blindfold, reach into the box and pull out a single ball."),
     ("What can I win?", "Red is always the grand prize, like BTS concert screening tickets. Every other colour wins a prize too, from Goldfish crackers to Jin ramen."),
-    ("How do I get a chance?", "Come to a Lotus <a href='/socials/'>social</a> or <a href='/events/'>event</a>. That's where the Lucky Draw happens."),
+    ("How do I get a chance?", "Come to Lotus <a href='/socials/'>Social Play</a> or an <a href='/events/'>event</a>. That's where the Lucky Draw happens."),
 ]
 def colour_prizes():
     """'What each colour wins': prizes from the winners lists, grouped under each ball colour."""
@@ -1684,12 +1684,12 @@ def colour_prizes():
         rows += f'<li class="cp-{c}">{ball(c, 40 if c == "red" else 32)}<div><p class="cp-name">{label}</p><p class="cp-list">{prizes}</p></div></li>'
     return f'<div class="colour-prizes"><p class="kicker">What each colour wins</p><ul>{rows}</ul><p class="cp-note">Past prizes. Every colour wins something.</p></div>'
 page("/lucky-draw/", "Lucky Draw",
-     "The Lucky Draw: a free mini game at Lotus socials and events in Toronto. Blindfold on, pull one ball from the box and win the prize for that colour. Red is always the grand prize.",
+     "The Lucky Draw: a free mini game at Lotus Social Play and events in Toronto. Blindfold on, pull one ball from the box and win the prize for that colour. Red is always the grand prize.",
 head_block("Experience with Lotus Events", "Lucky Draw",
-           "A free mini game at our socials and events. A few lucky players are picked to put on a blindfold, pull one ball from the box and win the prize for that colour.",
+           "A free mini game at Lotus Social Play and events. A few lucky players are picked to put on a blindfold, pull one ball from the box and win the prize for that colour.",
            media=head_video("/assets/video/lucky-draw.mp4", "lucky-hero", "Video: a blindfolded player reaches into the Lucky Draw box, pulls out the red ball and celebrates winning the grand prize"),
            ctas='<a class="btn" href="#how">See how it works</a><a class="text-link" href="#winners">or meet the winners</a>',
-           after='<ul class="reassure"><li>Free to play</li><li>At Lotus socials and events</li><li>Red is always the grand prize</li></ul>') + f"""
+           after='<ul class="reassure"><li>Free to play</li><li>At Lotus Social Play and events</li><li>Red is always the grand prize</li></ul>') + f"""
 <section style="padding-top:8px" id="how">
   <div class="wrap">
     <div class="lucky-how">
@@ -1698,7 +1698,7 @@ head_block("Experience with Lotus Events", "Lucky Draw",
         <hr class="rule">
         <h2>Four steps to a prize</h2>
         <ol class="mini-steps">
-          <li><b>Get picked.</b> At each social or event, a few lucky players are chosen.</li>
+          <li><b>Get picked.</b> At each Social Play or event, a few lucky players are chosen.</li>
           <li><b>Put on the blindfold.</b> No peeking!</li>
           <li><b>Pull one ball</b> from the box.</li>
           <li><b>Win the prize</b> for that colour.</li>
@@ -1721,8 +1721,8 @@ head_block("Experience with Lotus Events", "Lucky Draw",
     {faq(LUCKY_FAQ)}
   </div>
 </section>
-""" + band("Want your turn?", "The Lucky Draw happens at Lotus socials and events. Come play, and you could be picked.",
-           cta("Join a social", "social", "btn gold") + '<a class="btn ghost" href="/events/">Explore our events</a>'),
+""" + band("Want your turn?", "The Lucky Draw happens at Lotus Social Play and events. Come play, and you could be picked.",
+           cta("Join Social Play", "social", "btn gold") + '<a class="btn ghost" href="/events/">Explore our events</a>'),
      ld(faq_ld(LUCKY_FAQ)), seo_title="Lucky Draw: Free Prize Game and Winners · Lotus Pickleball Academy")
 
 # ================================================================= Our mascots
@@ -1743,7 +1743,7 @@ head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
       <h2>Who is Durian Danny?</h2>
       <p class="lede-sm">Back home in Malaysia, pickleball is everywhere. Durian Danny&rsquo;s friends play it every week, and their communities are full of laughter, food and friendship. Danny wanted in on the fun, so he picked up a paddle and joined Lotus Pickleball Academy.</p>
       <p class="muted">Like the durian, Malaysia&rsquo;s king of fruits, Danny is spiky on the outside and sweet on the inside. He looks fierce, but he&rsquo;s always the first to welcome a new player, and he never turns down a soft, patient dink rally.</p>
-      {mascot_facts([("From", "Malaysia"), ("Known as", "King of the Dink"), ("Signature shot", "The dink"), ("Favourite snack", "Durian, obviously")])}
+      {mascot_facts([("From", "Malaysia"), ("Known as", "King of the Dink"), ("Favourite snack", "Durian, obviously"), ("Favourite shot", "The dink")])}
       <a class="btn" href="/first-rally/">Start your first day too</a>
     </div>
   </div>
@@ -1965,7 +1965,7 @@ LEVELS = [("", "Choose one (optional)"), ("new", "Never played"), ("beginner", "
 book_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in BOOK_OPTIONS)
 level_opts = "".join(f'<option value="{v}">{t}</option>' for v, t in LEVELS)
 page("/book/", "Book a session",
-     "Book a Lotus pickleball lesson in Toronto, from Seed (First Rally) to Grow, private and drilling sessions, or a social. Tell us what you'd like and when you're free.",
+     "Book a Lotus pickleball lesson in Toronto, from Seed (First Rally) to Grow, private and drilling sessions, or Social Play. Tell us what you'd like and when you're free.",
 head_block("Book a session", "Tell us what you'd like",
            "Pick a session, tell us when you're free and we'll confirm your spot by email. It takes about a minute.") + f"""
 <section style="padding-top:8px">
