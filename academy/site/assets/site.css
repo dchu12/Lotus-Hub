@@ -275,7 +275,7 @@ section { padding: 56px 0; }
 .link-btn.primary span { color: var(--on-dark-muted); }
 
 /* Long-form text (privacy) */
-.prose .wrap { max-width: 760px; }
+.prose .wrap > * { max-width: 760px; }  /* text column lines up with the page heading */
 .prose h2 { font-size: 1.4rem; margin-top: 1.6em; }
 .prose ul { padding-left: 1.2em; }
 .prose li { margin: .4em 0; }
@@ -1575,3 +1575,15 @@ section { padding: 56px 0; }
 /* First Rally: four group photos */
 .fr-moments { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 @media (min-width: 900px) { .fr-moments { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+
+/* Lotus for Teams: sample agenda */
+.agenda-grid { display: grid; gap: 24px; }
+@media (min-width: 900px) { .agenda-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 56px; align-items: start; } }
+.agenda-grid .section-head { margin: 0; }
+.agenda-notes { margin-top: 16px; }
+.agenda { list-style: none; padding: 8px 24px; margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+.agenda li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+.agenda li:first-child { border-top: 0; }
+.ag-time { align-self: start; justify-self: start; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--brand); font-weight: 700; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.agenda h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.agenda p { margin: 0; color: var(--muted); }
