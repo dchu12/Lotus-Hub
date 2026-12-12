@@ -1567,3 +1567,7 @@ section { padding: 56px 0; }
 .op-map::before { content: "Loading map\2026"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: .95rem; }
 .op-map iframe { position: relative; z-index: 1; }
 @media (max-width: 759px) { .jump-nav .wrap { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); padding-right: 40px; } }
+
+/* Program pages: key facts and the booking button inside "How booking works" */
+.how-book .hb-facts { margin: 4px 0 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
+.how-book .hb-facts + .btn { align-self: flex-start; }
