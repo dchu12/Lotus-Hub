@@ -39,7 +39,7 @@ def open_play_section():
     return f'''<section class="open-play-sec" id="open-play" style="padding-top:0">
   <div class="wrap">
     <div class="section-head"><p class="kicker">Stage 4 &middot; Bloom</p><hr class="rule"><h2>Where to play open play</h2>
-      <p class="muted">Our recommended clubs for drop&#8209;in open play. Check each club for its open play times, and bring a friend from your class.</p></div>
+      <p class="muted">Every club here has been personally vetted by Lotus Pickleball Academy and shares the values we bring to every session. Check each club for its open play times and bring a friend from your class.</p></div>
     <div class="op-map"><iframe src="{embed(OPEN_PLAY_CLUBS[0]["q"])}" title="Map of our recommended open play clubs" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     <ul class="op-list">{"".join(club(c, i) for i, c in enumerate(OPEN_PLAY_CLUBS))}</ul>
     <p class="op-more">Looking for more? See <a href="{OPEN_PLAY_TO}" target="_blank" rel="noopener">City of Toronto drop&#8209;in pickleball</a>.</p>
