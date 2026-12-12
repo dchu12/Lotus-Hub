@@ -1391,22 +1391,6 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
     <article class="card"><p class="kicker">Our mission</p><p class="statement">To make pickleball welcoming and accessible to everyone through learning, community, and experiences that celebrate Asian&#8209;inspired culture.</p></article>
   </div>
 </section>
-<section class="stand-sec" aria-labelledby="why-lotus-h">
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Why Lotus is different</p><hr class="rule"><h2 id="why-lotus-h">Play well. Celebrate together. Belong.</h2></div>
-    <div class="grid three stand-for">
-      {card("learn", "Sport", "Coaching that has helped 100+ beginners find their game, plus friendly competition to keep you growing.", '<a class="text-link" href="/lessons/">See the Lotus path</a>')}
-      {card("lantern", "Culture", "K&#8209;pop parties, karaoke, the Ramen Cup and picnic pickleball demos: Asian&#8209;inspired culture through food, music and fun.", '<a class="text-link" href="/events/">Explore our events</a>')}
-      {card("play", "Community", "A welcoming crew where strangers become friends, with little moments of joy like Lucky Draw prizes, curry puffs and chrysanthemum tea.", '<a class="text-link" href="/socials/">Join Social Play</a>')}
-    </div>
-    <h3 class="values-title">Our values</h3>
-    <ul class="values-row">
-      <li>{icon("gather")}<span><b>Welcoming</b>People of every background, age and level.</span></li>
-      <li>{icon("spark")}<span><b>Playful</b>Serious about fun, on and off the court.</span></li>
-      <li>{icon("star")}<span><b>Authentic</b>Inspired by Asian culture, open to everyone.</span></li>
-    </ul>
-  </div>
-</section>
 <section class="lotus-way-sec" id="lotus-way">
   <div class="wrap">
     <div class="lotus-way">
