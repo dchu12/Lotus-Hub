@@ -1657,3 +1657,19 @@ section { padding: 56px 0; }
 .quick-links span { display: grid; gap: 1px; }
 .quick-links b { color: var(--ink); font-size: .95rem; }
 .how-book .ticks { margin: 0 0 18px; }
+
+/* Lotus for Teams: groups we've played with */
+.groups-grid { align-items: stretch; }
+.group-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+.group-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.group-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.group-card .photo { aspect-ratio: 4 / 3 !important; border-radius: 0; margin: 0; }
+.group-card .photo img { object-fit: cover; object-position: center 30%; }
+.gc-body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; flex: 1; }
+.gc-tag { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+.gc-body b { font: 600 1.25rem/1.25 var(--serif); }
+.gc-body > span:not(.gc-tag):not(.gc-link) { color: var(--muted); flex: 1; }
+.gc-link { color: var(--brand); font-weight: 600; margin-top: 4px; }
+.gc-link::after { content: " \2192"; }
+.group-card:hover .gc-link { text-decoration: underline; text-underline-offset: 3px; }
+.groups-grid > :first-child .photo img { object-position: center 75%; }
