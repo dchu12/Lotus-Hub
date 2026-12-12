@@ -1680,3 +1680,7 @@ section { padding: 56px 0; }
   .testimonials .grid.three:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
   .testimonials .grid.three:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
 }
+
+/* About: a photo for each milestone */
+.timeline .tl-photo { aspect-ratio: 4 / 3 !important; border-radius: 14px; margin: 4px 0 12px; max-width: 360px; }
+.timeline .tl-photo img { object-fit: cover; object-position: center 35%; }
