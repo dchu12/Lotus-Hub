@@ -462,7 +462,7 @@ section { padding: 56px 0; }
 @media (max-width: 859px) { .newbie .split > .photo, .newbie .split > .photo-with-cap { order: 2; } .hero { padding-bottom: 12px; } }
 
 /* Lotus Championship Wall (Events): photo + gold-trimmed plaque per title */
-.champ { display: grid; gap: 0; max-width: 960px; margin: 0 auto 20px; border: 1px solid rgba(228, 196, 119, .45); border-radius: var(--radius); overflow: hidden; background: rgba(255, 245, 225, .05); }
+.champ { display: grid; gap: 0; margin: 0 0 20px; border: 1px solid rgba(228, 196, 119, .45); border-radius: var(--radius); overflow: hidden; background: rgba(255, 245, 225, .05); }
 .champ .photo { border-radius: 0; }
 .champ-plaque { padding: 28px 26px 30px; display: flex; flex-direction: column; justify-content: center; }
 .champ-plaque .icon { width: 44px; height: 44px; margin-bottom: 10px; }
@@ -1284,9 +1284,6 @@ section { padding: 56px 0; }
 /* Events: "Next one: coming soon" under a past date */
 .when.next-one { font-weight: 600; }
 /* A single review sits centred under a centred heading */
-.testimonials:has(.grid.one) .section-head { margin-left: auto; margin-right: auto; text-align: center; }
-.testimonials:has(.grid.one) .rule { margin-left: auto; margin-right: auto; }
-.testimonials .grid.one { margin-left: auto; margin-right: auto; }
 /* Home: less empty space under the top section on desktop */
 @media (min-width: 900px) { .hero { padding-bottom: 16px; } }
 
@@ -1400,3 +1397,70 @@ section { padding: 56px 0; }
 /* Home: Meet the Lotus crew card with the Danny & Lou duo art */
 .crew-strip .mascot-teaser img { aspect-ratio: auto; height: auto; max-height: 260px; object-fit: contain; background: none; }
 @media (min-width: 760px) { .crew-strip .mascot-teaser { grid-template-columns: 300px 1fr; } }
+
+/* ---- Design polish, December 2026 ---- */
+/* Event cards: the description takes the slack, so date, venue, links and buttons line up across a row */
+.card.has-photo .card-body:has(.more-link) > p:first-of-type { margin-bottom: auto; padding-bottom: 14px; }
+
+/* Play: Day Play and Night Play cards line up title to title and button to button */
+@media (min-width: 980px) {
+  .play-duo .play-card { align-content: stretch; align-items: stretch; grid-template-rows: auto 1fr; }
+  .play-duo .play-badge { align-self: start; }
+  .play-duo .play-card > div { display: flex; flex-direction: column; align-items: center; }
+  .play-duo .play-card > div > p { flex: 1; }
+}
+/* Phones: smaller Day Play and Night Play badges */
+@media (max-width: 480px) { .play-badge { width: 104px; height: 104px; } }
+
+/* One review: heading beside the quote on desktop, everything left-aligned like other sections */
+@media (min-width: 900px) {
+  .testimonials:has(.grid.one) .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 56px; align-items: center; }
+  .testimonials:has(.grid.one) .section-head { margin: 0; }
+  .testimonials .grid.one { max-width: none; margin: 0; }
+}
+
+/* Championship Wall: full content width, photo fills its half */
+@media (min-width: 760px) {
+  .champ { grid-template-columns: 1fr 1fr; }
+  .champ .photo { aspect-ratio: auto !important; min-height: 440px; position: relative; }
+  .champ .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* About: one "why Lotus" section with the values underneath */
+.stand-sec .stand-for .text-link { margin-top: auto; padding-top: 10px; align-self: flex-start; }
+@media (max-width: 759px) { .stand-sec .stand-for .text-link { grid-column: 1 / -1; justify-self: start; } }
+.values-title { font: 700 .8rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin: 40px 0 6px; }
+.values-row { list-style: none; padding: 0; margin: 0; display: grid; }
+.values-row li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-top: 1px solid var(--line); }
+.values-row .icon { width: 32px; height: 32px; margin: 0; color: var(--brand); flex: none; }
+.values-row .icon svg { width: 28px; height: 28px; }
+.values-row span { color: var(--muted); }
+.values-row b { display: block; font: 600 1.15rem/1.25 var(--serif); color: var(--ink); margin-bottom: 2px; }
+@media (min-width: 760px) { .values-row { grid-template-columns: repeat(3, 1fr); column-gap: 24px; } }
+
+/* Phones: home event cards swipe sideways instead of stacking three tall cards */
+@media (max-width: 759px) {
+  .ev-scroll { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -20px; padding: 0 20px 10px; scroll-padding: 0 20px; scrollbar-width: none; }
+  .ev-scroll::-webkit-scrollbar { display: none; }
+  .ev-scroll > * { scroll-snap-align: start; }
+}
+/* Phones: Social Play moments as a grid, one wide photo then squares */
+@media (max-width: 759px) {
+  .social-gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .social-gallery > :first-child { grid-column: 1 / -1; }
+  .social-gallery > :not(:first-child) { aspect-ratio: 1 / 1 !important; }
+}
+/* Phones: when two buttons stack, both run full width */
+@media (max-width: 520px) {
+  .ctas:has(> .btn + .btn) { flex-direction: column; align-items: stretch; }
+  .ctas:has(> .btn + .btn) > .btn { justify-content: center; text-align: center; }
+}
+
+/* Lucky Draw: a prize with a couple of winner photos sits beside its details on desktop */
+@media (min-width: 900px) {
+  .prize-card:has(> .winner-photos:not(.many)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-areas: "top won" "top photos"; column-gap: 40px; align-items: start; }
+  .prize-card:has(> .winner-photos:not(.many)) > .prize-top { grid-area: top; align-self: center; }
+  .prize-card:has(> .winner-photos:not(.many)) > .prize-won { grid-area: won; }
+  .prize-card:has(> .winner-photos:not(.many)) > .winner-photos { grid-area: photos; grid-template-columns: repeat(2, 1fr); }
+}
