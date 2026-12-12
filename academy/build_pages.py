@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "151"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "152"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1418,7 +1418,7 @@ head_block("Experience with Lotus Events", "Special Events",
 page("/corporate/", "Lotus for Teams",
      "Pickleball team building, employee wellness and private group experiences in Toronto, customized for your organization.",
 head_block("Lotus for Teams &middot; Team building", "Bring your team <em>together</em>",
-           "Pickleball is easy to learn, fun to play and naturally social. That makes it a great way to bring colleagues together. We plan the experience, you enjoy it.", "corporate-hero", "A group of adults with paddles smiling together at an indoor pickleball venue") + f'''
+           "Pickleball is easy to learn, fun to play and naturally social. That makes it a great way to bring colleagues together. We plan the experience, you enjoy it.", "special-social-rally", "A group of new players with paddles and name tags gathered around the Lotus Pickleball Academy banner at The Social Rally hosted by PB&JAM") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">What we offer</h2>
@@ -1440,6 +1440,17 @@ head_block("Lotus for Teams &middot; Team building", "Bring your team <em>togeth
       <li><h3>We design the experience</h3><p>We plan the format, coaching and extras to suit your team.</p></li>
       <li><h3>Your team plays</h3><p>Show up and have fun. No experience needed.</p></li>
     </ol>
+  </div>
+</section>
+<section class="groups-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Groups we&rsquo;ve played with</p><hr class="rule"><h2>Built for groups, from day one</h2>
+      <p class="muted">We plan and coach sessions for organizations and communities, many of them full of people who&rsquo;ve never played.</p></div>
+    <div class="grid three groups-grid">
+      <a class="group-card" href="/events/special-events/#social-rally">{photo("special-social-rally-2", "A big group of smiling players with name tags at The Social Rally hosted by PB&JAM")}<span class="gc-body"><span class="gc-tag">Hosted by PB&amp;JAM</span><b>The Social Rally</b><span>We led the beginner coaching and taught 12 new players their first steps in pickleball.</span><span class="gc-link">See the photos</span></span></a>
+      <a class="group-card" href="/events/special-events/#malaysia-first-rally">{photo("special-malaysia-2", "A Lotus coach showing new players how to hit at the Malaysians in Toronto Community First Rally")}<span class="gc-body"><span class="gc-tag">Community group</span><b>Malaysians in Toronto</b><span>A First Rally for a community group: coaching, real games and snacks between rounds.</span><span class="gc-link">See the recap</span></span></a>
+      <a class="group-card" href="/lucky-draw/#winners">{photo("lucky-army-1", "A BTS ARMY Lessons player smiling with her Lucky Draw prize")}<span class="gc-body"><span class="gc-tag">Fan community</span><b>BTS ARMY Lessons</b><span>First Rally sessions for BTS ARMY Toronto fans, with a Lucky Draw at each one.</span><span class="gc-link">Meet the winners</span></span></a>
+    </div>
   </div>
 </section>
 <section class="agenda-sec" style="padding-top:0">
