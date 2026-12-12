@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "148"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "149"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -135,6 +135,7 @@ SHOTS = {
     "lessons-hero": ("Lessons, top", "A coach giving feedback to a player at the kitchen line.", "4/3"),
     "socials-hero": ("Socials, top", "Players having fun on court. Square (1:1).", "1/1"),
     "socials-group": ("Socials, between Day Play and Night Play", "Everyone together after a social. Landscape (4:3).", "4/3"),
+    "socials-7": ("Socials, Moments", "A group on an outdoor court at dusk. Landscape (16:9).", "16/9"),
     "socials-1": ("Socials, Moments", "A group shot with Lotus shirts or the flag. Landscape (16:9).", "16/9"),
     "socials-3": ("Socials, Moments", "Friends between games. Landscape (16:9).", "16/9"),
     "socials-4": ("Socials, Moments", "A night selfie after games. Landscape (16:9).", "16/9"),
@@ -511,9 +512,17 @@ COACHES = [
      "byline": "Certified coach &middot; 100+ beginners taught",
      "highlights": ["Introduced and taught 100+ brand&#8209;new beginner students how to play pickleball",
                     "Pickleball Canada NCCP Instructor 1: Instructing Beginners"],
+     # From Derek's NCCP Instructor 1 evaluation (trimmed, two typos fixed)
+     "evaluation": ("You ran an excellent session with good energy and enthusiasm&hellip; Your conversations and demonstrations were clear and concise.",
+                    "NCCP Instructor 1 course evaluator"),
      "short": "Derek is very passionate about pickleball and cares deeply about his students improving. His goal: help every beginner feel confident joining open play on their own, even against the hardest hitters.",
      "bio": "Derek is very passionate about pickleball and cares deeply about his students improving. His goal is simple: help brand&#8209;new players feel confident joining open play on their own, and even hold their ground against the hardest hitters, the &ldquo;bangers&rdquo;. Expect relaxed, encouraging lessons, simple tips you can use right away and lots of rallies."},
 ]
+def coach_eval(c):
+    if not c.get("evaluation"):
+        return ""
+    q, who = c["evaluation"]
+    return f'<figure class="coach-eval"><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption>{who}</figcaption></figure>'
 def coach_feature(c, button="", short=False, only=None):
     """only="slot" or "slot2": show just that photo, so About and Lessons don't repeat the same pair."""
     if only == "slot2" and c.get("slot2") and has_photo(c["slot2"]):
@@ -528,7 +537,7 @@ def coach_feature(c, button="", short=False, only=None):
         <div class="ct-main"><h3>{c["name"]}</h3>
         <p class="role">{c["role"]}</p>
         <p>{c["short"] if short and c.get("short") else c["bio"]}</p></div>
-        <div class="ct-side">{ticks(c["highlights"]) if c.get("highlights") else ""}{button}</div>
+        <div class="ct-side">{ticks(c["highlights"]) if c.get("highlights") else ""}{coach_eval(c)}{button}</div>
       </div>
     </article>"""
 def coach_byline():
@@ -1157,6 +1166,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
     <div class="section-head"><p class="kicker">Lotus Community</p><hr class="rule"><h2>Moments from Social Play</h2>
       <p class="muted">New faces, rotating partners and plenty of laughs.</p></div>
     <div class="social-gallery">
+      {photo("socials-7", "Eight smiling players with paddles lined up on an outdoor court at dusk, the court lights just coming on")}
       {photo("socials-6", "Four friends smiling for a selfie at an indoor pickleball club, one holding up a paddle")}
       {photo("socials-5", "Nine players with paddles smiling together on an outdoor court under the night lights")}
       {photo("socials-4", "A night selfie of six smiling players with their paddles on an outdoor court, one making a peace sign")}

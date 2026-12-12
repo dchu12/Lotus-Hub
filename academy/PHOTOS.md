@@ -29,6 +29,7 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `lessons-hero` | Lessons, top | A coach giving feedback to a player at the kitchen line. | 4:3 |
 | `socials-hero` | Socials, top | Players having fun on court. Square (1:1). | 1:1 |
 | `socials-group` | Socials, between Day Play and Night Play | Everyone together after a social. Landscape (4:3). | 4:3 |
+| `socials-7` | Socials, Moments | A group on an outdoor court at dusk. Landscape (16:9). | 16:9 |
 | `socials-1` | Socials, Moments | A group shot with Lotus shirts or the flag. Landscape (16:9). | 16:9 |
 | `socials-3` | Socials, Moments | Friends between games. Landscape (16:9). | 16:9 |
 | `socials-4` | Socials, Moments | A night selfie after games. Landscape (16:9). | 16:9 |
