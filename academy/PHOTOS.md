@@ -53,6 +53,9 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `ramen-cup-card` | Ramen Cup page, Champion card | The Ramen Cup Champion Edition card artwork. Portrait (5:7). | 5:7 |
 | `clinic-1` | Beginner Clinic, Inside the clinic | Players rallying across the net. Square (1:1). | 1:1 |
 | `clinic-2` | Beginner Clinic, Inside the clinic | Partners in a ready position. Square (1:1). | 1:1 |
+| `road-hero` | Prepare for Open Play, top | New partners at the net. Landscape (4:3). | 4:3 |
+| `road-1` | Prepare for Open Play, Inside the session | Drilling on court. Landscape (4:3). | 4:3 |
+| `road-2` | Prepare for Open Play, Inside the session | Drilling on court. Landscape (4:3). | 4:3 |
 | `clinic-hero` | Beginner Clinic, top | Clinic players at the net. Landscape (4:3). | 4:3 |
 | `pickleball-hero` | Pickleball 101, top | A player in action on court. Landscape (4:3). | 4:3 |
 | `special-social-rally` | Special Events page, The Social Rally hosted by PB&JAM | The group with the Lotus banner. Landscape (3:2). | 3:2 |

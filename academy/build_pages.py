@@ -159,6 +159,9 @@ SHOTS = {
     "ramen-cup-card": ("Ramen Cup page, Champion card", "The Ramen Cup Champion Edition card artwork. Portrait (5:7).", "5/7"),
     "clinic-1": ("Beginner Clinic, Inside the clinic", "Players rallying across the net. Square (1:1).", "1/1"),
     "clinic-2": ("Beginner Clinic, Inside the clinic", "Partners in a ready position. Square (1:1).", "1/1"),
+    "road-hero": ("Prepare for Open Play, top", "New partners at the net. Landscape (4:3).", "4/3"),
+    "road-1": ("Prepare for Open Play, Inside the session", "Drilling on court. Landscape (4:3).", "4/3"),
+    "road-2": ("Prepare for Open Play, Inside the session", "Drilling on court. Landscape (4:3).", "4/3"),
     "clinic-hero": ("Beginner Clinic, top", "Clinic players at the net. Landscape (4:3).", "4/3"),
     "pickleball-hero": ("Pickleball 101, top", "A player in action on court. Landscape (4:3).", "4/3"),
     "special-social-rally": ("Special Events page, The Social Rally hosted by PB&JAM", "The group with the Lotus banner. Landscape (3:2).", "3/2"),
@@ -1060,6 +1063,7 @@ page(ROAD_PAGE, "Bud · Prepare for Open Play",
      "Bud · Prepare for Open Play: one coached 2-hour small-group session in Toronto on how open play works: rotations, calling the score, etiquette and playing with new partners.",
 head_block("Prepare for Open Play &middot; Get game&#8209;ready", "Prepare for Open Play",
            "The bridge from lessons to real open play. One coached 2&#8209;hour session on what happens at a drop&#8209;in: how games rotate, calling the score, the unwritten rules and holding your own with new partners.",
+           slot="road-hero", alt="Four smiling players posing at the net on an orange indoor court, two making peace signs and one holding a paddle up high",
            ctas=cta("Book your spot", "lesson", "btn", "road") + '<a class="text-link" href="#cover">or see what we\'ll cover</a>',
            after=f'<div class="clinic-facts">{length("road")}{price("road")}</div>' + path_tracker(2) + coach_byline()) + f"""
 <section id="cover" style="padding-top:12px">
@@ -1081,6 +1085,15 @@ head_block("Prepare for Open Play &middot; Get game&#8209;ready", "Prepare for O
         {icon("social", "icon light")}
         <p><b>The goal:</b> walk into your first open play feeling ready, not nervous.</p>
       </div>
+    </div>
+  </div>
+</section>
+<section class="clinic-photos" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Inside the session</p><hr class="rule"><h2>Reps before your first drop&#8209;in</h2></div>
+    <div class="grid two">
+      {photo("road-1", "A smiling player in a ready position on an outdoor court, surrounded by practice balls")}
+      {photo("road-2", "A player waiting for the next ball on an outdoor court, beside a cart of practice balls")}
     </div>
   </div>
 </section>
@@ -1442,7 +1455,7 @@ def community_section():
 page("/partnerships/", "Partnerships",
      "Partner with Lotus Pickleball Academy: event sponsorships, brand activations, venue partnerships and co-branded experiences in Toronto.",
 head_block("Lotus Partnerships · Collaborate", "Let's create <em>something together</em>",
-           "We collaborate with businesses, pickleball facilities, community organizations, cultural groups and brands that share our values.", "partnerships-hero", "The Lotus Pickleball Academy booth with a branded tablecloth, Lucky Draw board and treats at a tournament") + f'''
+           "We collaborate with businesses, pickleball facilities, community organizations, cultural groups and brands that share our values.", "partnerships-hero", "A Lotus Pickleball Academy banner hanging on the net of an indoor court at Pickleplex Social Club") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Partnership opportunities</h2>
