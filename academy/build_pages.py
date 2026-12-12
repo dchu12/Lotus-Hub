@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "144"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "145"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -153,6 +153,7 @@ SHOTS = {
     "ramen-cup-6": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
     "ramen-cup-video": ("Ramen Cup page, highlight video (poster)", "A still from the Ramen Cup highlight clip. Square (1:1).", "1/1"),
     "ramen-cup-card": ("Ramen Cup page, Champion card", "The Ramen Cup Champion Edition card artwork. Portrait (5:7).", "5/7"),
+    "pickleball-hero": ("Pickleball 101, top", "A player in action on court. Landscape (4:3).", "4/3"),
     "special-social-rally": ("Special Events page, The Social Rally hosted by PB&JAM", "The group with the Lotus banner. Landscape (3:2).", "3/2"),
     "special-social-rally-2": ("Special Events page, The Social Rally hosted by PB&JAM", "Everyone together at the end of the night. Landscape (3:2).", "3/2"),
     "special-malaysia-1": ("Special Events page, Malaysians in Toronto First Rally gallery", "A moment from the Malaysians in Toronto First Rally. Landscape (4:3).", "4/3"),
@@ -899,6 +900,9 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
            "Grow from seed to bloom on the Lotus path, with private coaching along the way.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
            after=coach_byline()) + f'''
+<nav class="jump-nav" aria-label="On this page">
+  <div class="wrap"><span class="jn-label">On this page</span><a href="#lessons">The Lotus path</a><a href="#open-play">Open play</a><a href="#grow-in-action">Grow</a><a href="#keep-improving">Private &amp; group</a><a href="#coach">Your coach</a><a href="#lesson-faq">FAQ</a></div>
+</nav>
 <section class="path-sec" id="lessons" style="padding-top:12px">
   <div class="wrap">
     <div class="section-head"><p class="kicker">The Lotus path</p><hr class="rule"><h2>From seed to bloom, and beyond</h2>
@@ -932,7 +936,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
 </section>
 {coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True, only="slot2")}<div class="wrap lw-after-coach">{LW_TEASER}</div>
 {testimonials()}
-<section>
+<section id="lesson-faq">
   <div class="wrap faq-book">
     <div class="faq-col">
       <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Lesson FAQ</h2></div>
@@ -1776,7 +1780,7 @@ head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
       <h2>Who is Lumpia Lou?</h2>
       <p class="lede-sm">Lumpia Lou has always been a competitor. He grew up playing competitive basketball and is a die&#8209;hard Raptors fan (yes, that&rsquo;s his jersey). When a major injury cut his basketball career short, Lou picked up pickleball to help him rehab, and he was hooked from the very first rally. Now he&rsquo;s at Lotus Pickleball Academy to keep getting better.</p>
       <p class="muted">Like lumpia, the crispy Filipino spring roll, Lou is crispy on the outside and calm on the inside. He brings that basketball focus to every point: even in the fastest hand battle at the kitchen line, he never panics. He slips into flow state and lets the game come naturally.</p>
-      {mascot_facts([("From", "The Philippines"), ("Known as", "The Banger"), ("Before pickleball", "Competitive basketball"), ("Superpower", "Wingspan"), ("Favourite shot", "Forehand drive")])}
+      {mascot_facts([("From", "The Philippines"), ("Known as", "The Banger"), ("Superpower", "Wingspan"), ("Favourite shot", "Forehand drive")])}
       <a class="btn" href="/lessons/">Level up your game</a>
     </div>
   </div>
@@ -1785,9 +1789,9 @@ head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
   <div class="wrap">
     <div class="section-head"><p class="kicker">Spot them</p><hr class="rule"><h2>Where you&rsquo;ll find them</h2></div>
     <div class="grid three spot-grid">
-      <a class="spot" href="{PHRASE_PAGE}"><img src="/assets/photos/phrase-kitchen.webp" alt="" loading="lazy" decoding="async"><b>Phrase of the Month</b><span>A new illustrated pickleball word every month.</span></a>
-      <a class="spot" href="{RAMEN_PAGE}"><img src="/assets/photos/ramen-cup-card.webp" alt="" loading="lazy" decoding="async"><b>Ramen Cup Champions card</b><span>Champion Edition RC&#8209;001.</span></a>
-      <a class="spot" href="{PURPLE_PAGE}"><img src="/assets/photos/purple-rally-4.webp" alt="" loading="lazy" decoding="async"><b>Purple Rally photo board</b><span>The Pickleball Debut Studio.</span></a>
+      <a class="spot" href="{PHRASE_PAGE}"><img src="/assets/photos/phrase-kitchen.webp" alt="" loading="lazy" decoding="async"><b>Phrase of the Month</b><span>A new illustrated pickleball word every month.</span><span class="spot-go">See this month&rsquo;s phrase</span></a>
+      <a class="spot" href="{RAMEN_PAGE}#feature"><img src="/assets/photos/ramen-cup-card.webp" alt="" loading="lazy" decoding="async"><b>Ramen Cup Champions card</b><span>Champion Edition RC&#8209;001.</span><span class="spot-go">See the card</span></a>
+      <a class="spot" href="{PURPLE_PAGE}#photos"><img src="/assets/photos/purple-rally-4.webp" alt="" loading="lazy" decoding="async"><b>Purple Rally photo board</b><span>The Pickleball Debut Studio.</span><span class="spot-go">See the photos</span></a>
     </div>
   </div>
 </section>
@@ -1876,6 +1880,71 @@ def phrase_teaser():
         <b>{p["phrase"]}</b><span>{p["desc"]}</span><span class="text-link">See all phrases</span></span>
     </a>'''
 
+# Pickleball 101: a top-down court in Lotus colours. vertical=True draws it portrait for phones.
+COURT_KEY = [
+    ("Baseline", "The back line. Serve from behind it."),
+    ("Sideline", "The long edges of the court."),
+    ("Kitchen (non&#8209;volley zone)", "7 feet on each side of the net. No volleys while you&rsquo;re standing in it."),
+    ("Kitchen line", "The front edge of the kitchen. It counts as part of the kitchen."),
+    ("Centre line", "Splits the left and right service courts."),
+    ("Net", "36 inches high at the sides, 34 inches in the middle."),
+]
+def court_svg(vertical=False):
+    L, W, pad = 44, 20, 3
+    s = 9 if vertical else 12
+    m = 30
+    cw, ch = (W * s, L * s) if vertical else (L * s, W * s)
+    ox = oy = m + pad * s
+    tw, th = cw + 2 * (m + pad * s), ch + 2 * (m + pad * s)
+    def P(u, v):
+        return (ox + v * s, oy + u * s) if vertical else (ox + u * s, oy + v * s)
+    def rect(u0, v0, u1, v1, cls, rx=0):
+        (x0, y0), (x1, y1) = P(u0, v0), P(u1, v1)
+        return (f'<rect class="{cls}" x="{min(x0, x1):g}" y="{min(y0, y1):g}" width="{abs(x1 - x0):g}" height="{abs(y1 - y0):g}"'
+                + (f' rx="{rx}"' if rx else "") + "/>")
+    def line(u0, v0, u1, v1, cls="ct-line"):
+        (x0, y0), (x1, y1) = P(u0, v0), P(u1, v1)
+        return f'<line class="{cls}" x1="{x0:g}" y1="{y0:g}" x2="{x1:g}" y2="{y1:g}"/>'
+    out = [rect(-pad, -pad, L + pad, W + pad, "ct-out", 16),
+           rect(0, 0, 15, W, "ct-svc"), rect(29, 0, L, W, "ct-svc"),
+           rect(15, 0, 22, W, "ct-kit"), rect(22, 0, 29, W, "ct-kit"),
+           rect(0, 0, L, W, "ct-edge"),
+           line(15, 0, 15, W), line(29, 0, 29, W), line(0, 10, 15, 10), line(29, 10, L, 10),
+           line(22, -1.3, 22, W + 1.3, "ct-net")]
+    for v in (-1.3, W + 1.3):
+        x, y = P(22, v)
+        out.append(f'<circle class="ct-post" cx="{x:g}" cy="{y:g}" r="4"/>')
+    for u in (18.5, 25.5):  # "KITCHEN" written in each kitchen
+        x, y = P(u, 10)
+        rot = "" if vertical else f' transform="rotate(-90 {x:g} {y:g})"'
+        out.append(f'<text class="ct-kt" x="{x:g}" y="{y:g}" dy=".35em"{rot}>KITCHEN</text>')
+    # Lotus badge at centre court
+    x, y = P(22, 10)
+    r = 2.1 * s
+    out.append(f'<circle class="ct-badge" cx="{x:g}" cy="{y:g}" r="{r:g}"/>'
+               f'<image href="/assets/logo-160.webp" x="{x - r * .8:g}" y="{y - r * .62:g}" width="{r * 1.6:g}" height="{r * 1.24:g}"/>')
+    # Dimensions
+    (lx, ly), (rx_, ry) = P(0, -pad), P(L, -pad)
+    (ax, ay), (bx, by) = P(-pad, 0), P(-pad, W)
+    if vertical:
+        out.append(f'<text class="ct-dim" x="{(ax + bx) / 2:g}" y="{m - 10:g}">20 ft</text>')
+        out.append(f'<text class="ct-dim" x="{m - 10:g}" y="{(ly + ry) / 2:g}" transform="rotate(-90 {m - 10:g} {(ly + ry) / 2:g})">44 ft</text>')
+    else:
+        out.append(f'<text class="ct-dim" x="{(lx + rx_) / 2:g}" y="{m - 10:g}">44 ft</text>')
+        out.append(f'<text class="ct-dim" x="{m - 10:g}" y="{(ay + by) / 2:g}" transform="rotate(-90 {m - 10:g} {(ay + by) / 2:g})">20 ft</text>')
+    # Numbered markers that match the key
+    for i, (u, v) in enumerate([(0, 15.5), (7.5, W), (18.5, 3.2), (29, 15.5), (36.5, 10), (22, 16.2)], 1):
+        x, y = P(u, v)
+        out.append(f'<g class="ct-mark"><circle cx="{x:g}" cy="{y:g}" r="12"/><text x="{x:g}" y="{y:g}" dy=".35em">{i}</text></g>')
+    cls = "court court-v" if vertical else "court court-h"
+    tid = "court-t-v" if vertical else "court-t-h"
+    return (f'<svg class="{cls}" viewBox="0 0 {tw:g} {th:g}" role="img" aria-labelledby="{tid}">'
+            f'<title id="{tid}">A pickleball court from above: 44 by 20 feet, with a 7-foot kitchen on each side of the net</title>'
+            + "".join(out) + "</svg>")
+PB_FACTS = [("Court", "20 &times; 44 ft, the size of a badminton court"), ("Net", "36 in at the sides, 34 in in the middle"),
+            ("Kitchen", "7 ft from the net on each side"), ("Games", "To 11, win by 2"),
+            ("Serve", "Underhand and diagonal"), ("Usually played", "Doubles"),
+            ("Bring", "Sport shoes and water. Paddles are provided at Lotus.")]
 def pickleball_video():
     if not PICKLEBALL_VIDEO:
         return ""
@@ -1938,11 +2007,30 @@ page("/pickleball/", "What is pickleball?",
      "New to pickleball? Learn what it is, how the court and the kitchen work, how to serve and score and what you need to start playing in Toronto.",
 head_block("Pickleball 101", "What is <em>pickleball</em>?",
            "Everything you need to know before your first game: the basics, the rules and the questions every beginner asks.",
-           after=pickleball_video()) + f"""
-<section style="padding-top:12px">
+           "pickleball-hero", "A player in a black t-shirt bending low to hit a forehand with an orange paddle on an indoor court") + f"""
+<section class="pb-video" style="padding-top:0">
+  <div class="wrap">{pickleball_video()}</div>
+</section>
+<section class="court-sec" id="court">
   <div class="wrap">
-    <h2 class="sr-only">Pickleball questions</h2>
-    {faq(PICKLEBALL_FAQ)}
+    <div class="section-head"><p class="kicker">The court</p><hr class="rule"><h2>Know your court</h2>
+      <p class="muted">The same size as a badminton court: 20 by 44 feet, with a 7&#8209;foot kitchen on each side of the net.</p></div>
+    <div class="court-grid">
+      <figure class="court-fig">{court_svg()}{court_svg(True)}</figure>
+      <ol class="court-key">{"".join(f"<li><b>{t}</b><span>{x}</span></li>" for t, x in COURT_KEY)}</ol>
+    </div>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap faq-book">
+    <div class="faq-col">
+      <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Pickleball FAQ</h2></div>
+      {faq(PICKLEBALL_FAQ)}
+    </div>
+    <aside class="how-book quick-facts" aria-labelledby="qf-h">
+      <h2 id="qf-h">Quick facts</h2>
+      <dl>{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in PB_FACTS)}</dl>
+    </aside>
   </div>
 </section>
 """ + band("Ready to try it?", "The best way to learn is to play. First Rally is a relaxed, beginner-friendly first session. Paddles provided.",
