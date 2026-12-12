@@ -1448,12 +1448,6 @@ section { padding: 56px 0; }
   .ev-scroll::-webkit-scrollbar { display: none; }
   .ev-scroll > * { scroll-snap-align: start; }
 }
-/* Phones: Social Play moments as a grid, one wide photo then squares */
-@media (max-width: 759px) {
-  .social-gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .social-gallery > :first-child { grid-column: 1 / -1; }
-  .social-gallery > :not(:first-child) { aspect-ratio: 1 / 1 !important; }
-}
 /* Phones: when two buttons stack, both run full width */
 @media (max-width: 520px) {
   .ctas:has(> .btn + .btn) { flex-direction: column; align-items: stretch; }
@@ -1596,7 +1590,6 @@ section { padding: 56px 0; }
 .coach-eval blockquote { margin: 0; font: italic 500 1rem/1.5 var(--serif); color: var(--ink); }
 .coach-eval figcaption { margin-top: 6px; font-size: .82rem; font-weight: 600; letter-spacing: .04em; color: var(--brand); }
 /* Social Play moments on phones: an even last row */
-@media (max-width: 759px) { .social-gallery > :last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: 16 / 9 !important; } }
 
 /* Event recaps: a video-style thumbnail with a play button */
 .reel-thumb { position: relative; display: block; max-width: 720px; border-radius: var(--radius); overflow: hidden; color: #fff; text-decoration: none; box-shadow: 0 18px 40px rgba(0, 0, 0, .25); }
@@ -1684,3 +1677,11 @@ section { padding: 56px 0; }
 /* About: a photo for each milestone */
 .timeline .tl-photo { aspect-ratio: 4 / 3 !important; border-radius: 14px; margin: 4px 0 12px; max-width: 360px; }
 .timeline .tl-photo img { object-fit: cover; object-position: center 35%; }
+
+/* Social Play moments on phones: swipe through full photos (no faces cropped) */
+@media (max-width: 759px) {
+  .social-gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -20px; padding: 0 20px 8px; scroll-padding: 0 20px; scrollbar-width: none; }
+  .social-gallery::-webkit-scrollbar { display: none; }
+  .social-gallery > * { scroll-snap-align: start; aspect-ratio: 16 / 9 !important; }
+}
