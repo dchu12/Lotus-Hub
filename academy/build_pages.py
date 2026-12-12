@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "145"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "146"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -548,6 +548,18 @@ def milestones():
   </div>
 </section>
 """
+def booking_card(button, facts):
+    """'How booking works' beside a program page's FAQ, with the key facts and the booking button."""
+    return f'''<aside class="how-book" aria-labelledby="hb-h">
+      <h2 id="hb-h">How booking works</h2>
+      <ol class="mini-steps">
+        <li><b>Send a request.</b> Tell us when you&rsquo;re free. No payment needed yet.</li>
+        <li><b>We confirm by email</b> with the time, place and price.</li>
+        <li><b>Show up and play.</b> Paddles provided.</li>
+      </ol>
+      <p class="hb-facts">{facts}</p>
+      {button}
+    </aside>'''
 def coaches_section(kicker, button="", short=False, only=None):
     if not COACHES:
         return ""
@@ -968,7 +980,6 @@ CLINIC_WEEKS = [
 ]
 CLINIC_FAQ = [
     ("Do I need to have played before?", "No. The clinic starts from the very beginning. If you'd like a taste first, <a href='/first-rally/'>Seed &middot; First Rally</a> is a relaxed one&#8209;hour try."),
-    ("Is there an age limit?", "The Beginner Clinic is for ages 15 and up."),
     ("Do I have to come to all four weeks?", "Yes, please. Each week builds on the one before, so the clinic works best when you join all four."),
     ("What should I bring?", "Sport shoes, comfortable athletic clothing and a water bottle. Paddles are provided, or bring your own."),
     ("How much does it cost?", "Rates depend on the group size. Send us a booking request or a message and we'll share current pricing and the next start date."),
@@ -995,10 +1006,13 @@ head_block("Beginner Clinic &middot; 4 weeks", "Beginner Clinic",
     </div>
   </div>
 </section>
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Clinic FAQ</h2></div>
-    {faq(CLINIC_FAQ)}
+{testimonials("What clinic players say", program="clinic", fill=1)}<section id="faq" style="padding-top:0">
+  <div class="wrap faq-book">
+    <div class="faq-col">
+      <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Clinic FAQ</h2></div>
+      {faq(CLINIC_FAQ)}
+    </div>
+    {booking_card(cta("Book the clinic", "lesson", "btn", "clinic"), "4 weeks &middot; Up to 6 players per court &middot; Ages 15+")}
   </div>
 </section>
 """ + band("Ready to build your game?", "Tell us when you're free and we'll save your spot in the next Beginner Clinic.",
@@ -1018,11 +1032,8 @@ ROAD_OUTCOMES = ["Join a drop&#8209;in game and know how the rotation works", "C
                  "Follow the etiquette regular players expect", "Talk with a new partner on court", "Stay calm against harder hitters"]
 ROAD_FAQ = [
     ("What is open play?", "Drop&#8209;in sessions where players rotate in and out of doubles games with whoever is there. <a href='/socials/'>Lotus Day Play and Night Play</a> are a friendly place to start."),
-    ("Is there an age limit?", "Prepare for Open Play is for ages 15 and up."),
-    ("How big is the group?", "No more than 6 players per court, so you get plenty of coaching and game time."),
     ("Is this for complete beginners?", "It's for players who know the basics: you can serve, return and keep a rally going. The <a href='/lessons/beginner-clinic/'>Beginner Clinic</a> or a few social games will get you there. Never played at all? Start with <a href='/first-rally/'>Seed &middot; First Rally</a>."),
-    ("Do I have to take the Beginner Clinic first?", "It's the natural order on the Lotus path, but it isn't required. If you're already comfortable rallying, you can book this session directly."),
-    ("How is it different from the Beginner Clinic?", "The <a href='/lessons/beginner-clinic/'>Beginner Clinic</a> teaches the skills: strokes, the kitchen and doubles movement over 4 weeks. Prepare for Open Play teaches you how to use them at a real drop&#8209;in: rotations, calling the score, etiquette and playing with strangers. That's why it comes next on the Lotus path."),
+    ("How is it different from the Beginner Clinic, and do I need it first?", "The <a href='/lessons/beginner-clinic/'>Beginner Clinic</a> teaches the skills: strokes, the kitchen and doubles movement over 4 weeks. Prepare for Open Play teaches you how to use them at a real drop&#8209;in: rotations, calling the score, etiquette and playing with strangers. That's why it comes next on the Lotus path. The clinic is the natural order on the Lotus path, but it isn&rsquo;t required: if you&rsquo;re already comfortable rallying, you can book this session directly."),
     ("What should I bring?", "Sport shoes, comfortable athletic clothing and a water bottle. Paddles are provided, or bring your own."),
     ("How much does it cost?", "Rates depend on the group size. Send us a booking request or a message and we'll share current pricing and the next date."),
 ]
@@ -1054,10 +1065,13 @@ head_block("Prepare for Open Play &middot; Get game&#8209;ready", "Prepare for O
     </div>
   </div>
 </section>
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Prepare for Open Play FAQ</h2></div>
-    {faq(ROAD_FAQ)}
+{testimonials("What players say", program="road", fill=1)}<section id="faq" style="padding-top:0">
+  <div class="wrap faq-book">
+    <div class="faq-col">
+      <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Prepare for Open Play FAQ</h2></div>
+      {faq(ROAD_FAQ)}
+    </div>
+    {booking_card(cta("Book your spot", "lesson", "btn", "road"), "One 2&#8209;hour session &middot; Up to 6 players per court &middot; Ages 15+")}
   </div>
 </section>
 """ + band("Ready for your first public game?", "Tell us when you're free and we'll save your spot in the next Prepare for Open Play session.",
