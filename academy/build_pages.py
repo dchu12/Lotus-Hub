@@ -513,7 +513,7 @@ def coach_byline():
     meta = ""
     if c.get("byline"):
         meta = '<span class="cb-meta">' + " &middot; ".join(f'<span class="nowrap">{x.strip()}</span>' for x in c["byline"].split("&middot;")) + "</span>"
-    return f'\n    <a class="coach-byline" href="#coach">{ICON["medal"]}<span class="cb-text"><b>Coached by {c["name"]}</b>{meta}</span></a>'
+    return f'\n    <a class="coach-byline" href="/lessons/#coach">{ICON["medal"]}<span class="cb-text"><b>Coached by {c["name"]}</b>{meta}</span></a>'
 
 def coaches_section(kicker, button="", short=False):
     if not COACHES:
@@ -763,7 +763,7 @@ next_up() + f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 class="keep-em">Your <em>pickleball</em> journey <span class="nowrap">starts here.</span></h1>
-      <p class="lede">Complete the <a class="lede-link" href="/lessons/#lessons">Lotus Path</a>: five stages from your first rally to confident open play.</p>
+      <p class="lede">Complete the <a class="lede-link" href="/lessons/#lessons">Lotus path</a>: five stages from your first rally to confident open play.</p>
       <div class="ctas hero-ctas"><a class="btn" href="/first-rally/">Try pickleball</a></div>
       <ul class="reassure">
         <li>No experience needed</li>
@@ -884,7 +884,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
 <section class="improve-sec" id="keep-improving" style="padding-top:0">
   <div class="wrap">
     <div class="section-head"><p class="kicker">Beyond the path</p><hr class="rule"><h2>More ways to learn</h2>
-      <p class="muted">One&#8209;on&#8209;one, with your own group, or focused drills.</p></div>
+      <p class="muted">One&#8209;on&#8209;one, with your own group or focused drills.</p></div>
     <div class="grid two lesson-grid">
       {photo_card("lessons-private", "A coach and a player smiling for a selfie on an outdoor court, with paddles and a bag of practice balls", "private", 'Omakase <span class="prog-name">Private Lessons</span>', "&ldquo;Leave it to the coach.&rdquo; One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
       {photo_card("lessons-group", "Two smiling players in Lotus shirts holding their paddles on an outdoor court", "group", 'Nakama <span class="prog-name">Private Group Lessons</span>', "&ldquo;Your crew.&rdquo; A private session for your own friends, family or coworkers.", best("groups of 2&ndash;6") + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
@@ -918,7 +918,7 @@ CLINIC_WEEKS = [
     ("Week 1", "Grip, serve and your first rallies",
      "Rules and scoring made simple, how to hold the paddle, a ready position that sets you up and serves and returns that land. We finish with forehand and backhand rallies."),
     ("Week 2", "Life at the kitchen line",
-     "Why the kitchen matters and how to play near it: soft dinks, simple volleys, and what to do in the space between the baseline and the net."),
+     "Why the kitchen matters and how to play near it: soft dinks, simple volleys and what to do in the space between the baseline and the net."),
     ("Week 3", "Moving as a team",
      "Footwork, where to stand in doubles, moving up to the net together and your first drop shots and resets to slow the game down."),
     ("Week 4", "Putting it all together",
@@ -1252,9 +1252,9 @@ head_block("Experience with Lotus Events", "Ramen Cup",
            after=ev_meta("ink", "ramen-cup"))
 + ev_clip("/assets/video/ramen-cup.mp4", "ramen-cup-video", "Ramen Cup highlight: a player in purple shorts lunges wide to hit an around-the-post shot",
           "Ramen Cup &ndash; Pickleplex Social Club &ndash; Downsview")
-+ ev_feature("ink", "ramen-cup-card", "The Ramen Cup Champions card: Lumpia Lou and Durian Danny in purple Team Downsview jerseys raising a Lotus ramen bowl, marked K-pop Pickleball Party, November 21, 2026, RC-001 Champion Edition",
++ ev_feature("ink", "ramen-cup-card", "The Ramen Cup Champions card: Lumpia Lou and Durian Danny in purple Team Downsview jerseys raising a Lotus ramen bowl, marked K-Pop Pickleball Party, November 21, 2026, RC-001 Champion Edition",
              "Champion Edition &middot; RC&#8209;001", "Ramen Cup Champions",
-             "Our first Ramen Cup was served on November 21, 2026 at the K&#8209;pop Pickleball Party. Nine players, five qualifying rounds and one championship final, won by Carl X and Adrian L. We celebrated with a Champion Edition card starring Lumpia Lou and Durian Danny.")
+             "Our first Ramen Cup was served on November 21, 2026, at the K&#8209;Pop Pickleball Party. Nine players, five qualifying rounds and one championship final, won by Carl X and Adrian L. We celebrated with a Champion Edition card starring Lumpia Lou and Durian Danny.")
 + ev_gallery("ink", "ramen-cup", "Ramen Cup moments", alt="A moment from Ramen Cup")
 + ev_links([_champ_card, MORE_EVENTS])
 + signup_form("events", "Play in the next Ramen Cup", "Get an email as soon as the next Ramen Cup date is announced.", ("events",)),
@@ -1439,11 +1439,11 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
   <div class="wrap">
     <a class="mascot-teaser" href="{MASCOTS_PAGE}">
       <img src="/assets/photos/mascots-duo.webp" alt="" loading="lazy" decoding="async" width="900" height="791">
-      <span><span class="potm-kicker">Meet the Lotus crew</span><b>Durian Danny &amp; Lumpia Lou</b><span>The durian and lumpia behind all the jokes. Our two mascots bring the playful side of Lotus to every event.</span><span class="text-link">Meet the crew</span></span>
+      <span><span class="potm-kicker">Meet the Lotus crew</span><b>Durian Danny &amp; Lumpia Lou</b><span>Two snacks with big personalities. Our mascots bring the playful side of Lotus to every event.</span><span class="text-link">Meet the crew</span></span>
     </a>
   </div>
 </section>
-''' + band("Come be part of it", "Start with First Rally, join a social, or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore our events</a>'))
+''' + band("Come be part of it", "Start with First Rally, join a social or come celebrate at one of our events.", '<a class="btn gold" href="/first-rally/">Try pickleball</a><a class="btn ghost" href="/events/">Explore our events</a>'))
 
 # ================================================================= Contact
 general_faq = [
@@ -1778,11 +1778,11 @@ head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
 # Edit, add or remove questions here; each is (question, answer). Answers can use simple HTML links.
 PICKLEBALL_FAQ = [
  ("What is pickleball?", "A paddle sport that mixes elements of tennis, badminton and ping-pong. You play with a solid paddle and a light plastic ball with holes, over a low net, usually in doubles."),
- ("Why is it so popular?", "It's easy to learn, quick to get playing and very social. Games are short, rallies are fun from day one, and people of all ages and fitness levels can play together."),
+ ("Why is it so popular?", "It's easy to learn, quick to get playing and very social. Games are short, rallies are fun from day one and people of all ages and fitness levels can play together."),
  ("How big is the court?", "The same size as a badminton court: 20 by 44 feet. The net is 36 inches high at the sides and 34 inches in the middle."),
  ("What is the &ldquo;kitchen&rdquo;?", "The 7-foot zone on each side of the net, officially the non-volley zone. You can't hit the ball out of the air (a volley) while standing in it, but you can step in to play a ball that has bounced."),
  ("How do you serve?", "Underhand, from behind the baseline, diagonally across the court. The serve has to clear the kitchen and land in the opposite service box."),
- ("What is the two-bounce rule?", "After the serve, the ball must bounce once on each side before anyone can volley it. So the serve bounces, the return bounces, and then the rally is open."),
+ ("What is the two-bounce rule?", "After the serve, the ball must bounce once on each side before anyone can volley it. So the serve bounces, the return bounces and then the rally is open."),
  ("How does scoring work?", "Games are usually played to 11, and you have to win by 2. In the most common format, only the serving team can score a point. In doubles the score is called as three numbers: your score, their score and which partner is serving (1 or 2)."),
  ("What do I need to play?", "Comfortable athletic clothing, sport shoes with good grip and a water bottle. At Lotus, paddles and balls are provided, so you don't need your own to start."),
  ("I've never played any racket sport. Can I still learn?", "Absolutely. Pickleball is one of the easiest sports to pick up. <a href='/first-rally/'>Seed &middot; First Rally</a>, the first stage of our Lotus path, is made for complete beginners."),
@@ -1939,7 +1939,7 @@ head_block("Privacy", "Privacy notice", "Plain and simple: what we collect throu
     <h2>What we collect</h2>
     <p>We only collect what you choose to send us through our forms:</p>
     <ul>
-      <li><b>Email updates:</b> your email address, your first name if you give it, the things you're interested in, and your consent to receive emails.</li>
+      <li><b>Email updates:</b> your email address, your first name if you give it, the things you're interested in and your consent to receive emails.</li>
       <li><b>Booking requests:</b> your name, email address, the session you'd like, and your phone number, level, group size, availability and message if you provide them.</li>
       <li><b>Inquiries:</b> your name, email address, organization, group size, preferred dates and message, if you provide them.</li>
     </ul>
