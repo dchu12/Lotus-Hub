@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "147"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "148"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1382,6 +1382,7 @@ head_block("Lotus for Teams &middot; Team building", "Bring your team <em>togeth
       {card("gather", "Private group experiences", "Celebrations, offsites and outings for your group.")}
       {card("chat", "Networking events", "Pickleball as an icebreaker for clients, partners and communities.")}
       {card("spark", "Custom experiences", "Themed events built around your organization and your goals.")}
+      {card("lantern", "Lotus touches", "Add a Lucky Draw, Asian&#8209;inspired snacks or music to make it feel like a Lotus event.")}
     </div>
   </div>
 </section>
@@ -1392,6 +1393,20 @@ head_block("Lotus for Teams &middot; Team building", "Bring your team <em>togeth
       <li><h3>Tell us about your group</h3><p>Group size, goals, dates and anything special you have in mind.</p></li>
       <li><h3>We design the experience</h3><p>We plan the format, coaching and extras to suit your team.</p></li>
       <li><h3>Your team plays</h3><p>Show up and have fun. No experience needed.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="agenda-sec" style="padding-top:0">
+  <div class="wrap agenda-grid">
+    <div class="section-head"><p class="kicker">Sample agenda</p><hr class="rule"><h2>A 2&#8209;hour team event</h2>
+      <p class="muted">Here&rsquo;s how a typical session flows. We tailor the length, format and extras to your group.</p>
+      <ul class="ticks agenda-notes"><li>No experience needed</li><li>Paddles and balls provided</li><li>Coached by a certified coach</li></ul></div>
+    <ol class="agenda">
+      <li><span class="ag-time">0:00</span><div><h3>Welcome and warm&#8209;up</h3><p>Name tags, paddles in hand and a quick warm&#8209;up to get everyone moving.</p></div></li>
+      <li><span class="ag-time">0:15</span><div><h3>Coached basics</h3><p>The serve, the return and the kitchen. Everyone is rallying within minutes.</p></div></li>
+      <li><span class="ag-time">0:45</span><div><h3>Round robin</h3><p>Friendly doubles games with rotating partners, so everyone plays with everyone.</p></div></li>
+      <li><span class="ag-time">1:30</span><div><h3>Lucky Draw and treats</h3><p>Blindfold on, pull a ball from the box and win the prize for that colour.</p></div></li>
+      <li><span class="ag-time">1:50</span><div><h3>Wrap&#8209;up</h3><p>A group photo and a team paddle tap to finish.</p></div></li>
     </ol>
   </div>
 </section>
@@ -1607,7 +1622,6 @@ LINK_ITEMS = [
     ('<a class="link-btn" href="/socials/">', "Join Social Play", "Lotus Day Play, Night Play and community challenges"),
     ('<a class="link-btn" href="/events/">', "Our events", "Purple Rally, Ramen Cup and more"),
     (f'<a class="link-btn" href="{WA}" target="_blank" rel="noopener">', "Join our WhatsApp community", "Announcements, games and community chat"),
-    ('<a class="link-btn" href="#notify">', "Get email updates", "Hear about new sessions first"),
     ('<a class="link-btn" href="/corporate/">', "Lotus for Teams", "Team building and company events"),
     ('<a class="link-btn" href="/">', "Visit our website", "lotuspickleballacademy.com"),
 ]
