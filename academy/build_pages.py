@@ -1163,7 +1163,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
         <img class="play-badge" src="/assets/photos/lotus-night-play.webp" alt="Lotus Night Play badge: a smiling panda in a red headband hugging a pickleball" width="600" height="600" loading="lazy" decoding="async">
         <div>
           <h3>Lotus Night Play</h3>
-          <p>Unwind after work with evening games under the lights. Same friendly rotation, new faces every time.</p>
+          <p>Destress after work and therapy&#8209;smash the ball in friendly evening games. Same easy rotation, new faces every time.</p>
           <p class="play-note">{ICON["pin"]}<span>Pickleplex Social Club &ndash; Downsview</span></p>
           <a class="btn sm" href="{NIGHT_PLAY_WA}" target="_blank" rel="noopener">Join Night Play Community</a>
         </div>
