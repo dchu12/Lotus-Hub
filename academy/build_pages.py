@@ -512,9 +512,9 @@ COACHES = [
      "byline": "Certified coach &middot; 100+ beginners taught",
      "highlights": ["Introduced and taught 100+ brand&#8209;new beginner students how to play pickleball",
                     "Pickleball Canada NCCP Instructor 1: Instructing Beginners"],
-     # From Derek's NCCP Instructor 1 evaluation (trimmed, two typos fixed)
+     # From Derek's NCCP Instructor 1 evaluation by Cameron Taylor (trimmed, two typos fixed)
      "evaluation": ("You ran an excellent session with good energy and enthusiasm&hellip; Your conversations and demonstrations were clear and concise.",
-                    "NCCP Instructor 1 course evaluator"),
+                    "Cameron Taylor, Canadian National Pickleball League Co&#8209;Founder"),
      "short": "Derek is very passionate about pickleball and cares deeply about his students improving. His goal: help every beginner feel confident joining open play on their own, even against the hardest hitters.",
      "bio": "Derek is very passionate about pickleball and cares deeply about his students improving. His goal is simple: help brand&#8209;new players feel confident joining open play on their own, and even hold their ground against the hardest hitters, the &ldquo;bangers&rdquo;. Expect relaxed, encouraging lessons, simple tips you can use right away and lots of rallies."},
 ]
