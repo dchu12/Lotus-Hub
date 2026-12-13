@@ -191,7 +191,35 @@ service cloud.firestore {
         && optText(request.resource.data, 'page', 100)
         && request.resource.data.createdAt == request.time;
       allow read, delete: if isLeaderboardCoach();
-      allow update: if false;
+      // The academy account can track each request on the admin dashboard:
+      // status (new, replied, booked, lost), when it last changed, and when it
+      // was first replied to (set once, never moved).
+      allow update: if isLeaderboardCoach()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'statusAt', 'repliedAt'])
+        && request.resource.data.status in ['new', 'replied', 'booked', 'lost']
+        && request.resource.data.statusAt == request.time
+        && (!('repliedAt' in request.resource.data)
+            || request.resource.data.repliedAt == resource.data.get('repliedAt', request.time));
+    }
+    // Sessions the academy ran, logged on the admin dashboard: who came, what
+    // it earned and what the court cost. Private to the academy account.
+    function isMoney(v) { return (v is int || v is float) && v >= 0 && v <= 100000; }
+    function isValidSession(d) {
+      return d.keys().hasOnly(['date', 'program', 'venue', 'capacity', 'players', 'revenue', 'cost', 'notes', 'updatedAt'])
+        && d.keys().hasAll(['date', 'program', 'players', 'updatedAt'])
+        && d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.program in ['first-rally', 'clinic', 'road', 'development', 'private', 'group', 'drilling', 'day-play', 'night-play', 'event', 'corporate', 'other']
+        && optText(d, 'venue', 80)
+        && optText(d, 'notes', 500)
+        && (!('capacity' in d) || (d.capacity is int && d.capacity >= 0 && d.capacity <= 200))
+        && d.players is list && d.players.size() <= 120
+        && (!('revenue' in d) || isMoney(d.revenue))
+        && (!('cost' in d) || isMoney(d.cost))
+        && d.updatedAt == request.time;
+    }
+    match /academySessions/{id} {
+      allow read, delete: if isLeaderboardCoach();
+      allow create, update: if isLeaderboardCoach() && isValidSession(request.resource.data);
     }
     // Anonymous visit counts (no cookies, nothing personal): one document per
     // day, kind, page and source/target, e.g. 2026-12-01_view_home_instagram,
