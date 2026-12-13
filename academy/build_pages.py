@@ -56,11 +56,11 @@ PLAY_LINKS = [("/lessons/", "Lessons"), ("/socials/", "Social Play"), ("/events/
 ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 # Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
 PHRASE_PAGE = "/phrase-of-the-month/"
-NAV_HINTS = {"/about/": "Our story &amp; coaches", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/mascots/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "From First Rally to Grow", "/socials/": "Social Play &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
-NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/", PHRASE_PAGE, "/about/", "/about/mascots/"}
+NAV_HINTS = {"/about/": "Our story &amp; coaches", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/brand-ambassadors/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "From First Rally to Grow", "/socials/": "Social Play &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
+NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/", PHRASE_PAGE, "/about/", "/about/brand-ambassadors/"}
 # Phone menu: a group heading shown before an item, and different link text on phones.
 # "Learn" opens a dropdown on desktop and is a small heading in the phone menu.
-MASCOTS_PAGE = "/about/mascots/"
+MASCOTS_PAGE = "/about/brand-ambassadors/"
 # Menu groups: a dropdown on desktop, a small heading with its pages under it on phones.
 NAV_DROPS = [
     ("/about/", "About", [("/about/", "About Lotus"), (MASCOTS_PAGE, "Our Brand Ambassadors")]),

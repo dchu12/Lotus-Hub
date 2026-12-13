@@ -102,6 +102,16 @@
           "type": 301
         },
         {
+          "source": "/about/mascots",
+          "destination": "/about/brand-ambassadors/",
+          "type": 301
+        },
+        {
+          "source": "/about/mascots/**",
+          "destination": "/about/brand-ambassadors/",
+          "type": 301
+        },
+        {
           "source": "/programs",
           "destination": "/lessons/",
           "type": 301
