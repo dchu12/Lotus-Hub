@@ -28,7 +28,8 @@
     enquiries: { col: "academyEnquiries", btn: "tabEnquiries", n: "nEnquiries" },
     stats: { btn: "tabStats" },
   };
-  var data = { sessions: [], bookings: [], signups: [], enquiries: [], stats: [] };
+  var data = { sessions: [], bookings: [], signups: [], enquiries: [], stats: [], settings: { prices: {}, costs: {}, capacity: {}, venue: "" } };
+  var settingsOpen = false;
   var tab = "dash", days = 30, period = "month", editing = null, formOpen = false;
   var KIND = { corporate: "Corporate", partnership: "Partnership", general: "General" };
   var BOOK = { "first-rally": "Seed · First Rally", "clinic": "Sprout · Beginner Clinic", "road": "Bud · Prepare for Open Play", "private": "Omakase · Private Lessons", "group": "Nakama · Private Group Lessons", "development": "Grow · Player Development",
@@ -211,8 +212,34 @@
   }
 
   // ---------------------------------------------------------------- session log
+  // Booking requests marked Booked for this program, not yet logged at a session of it since they asked.
+  function bookedFor(program) {
+    var kinds = program === "day-play" ? ["day-play", "social"] : [program];
+    var logged = {};
+    data.sessions.forEach(function (x) { if (x.d.program === program) (x.d.players || []).forEach(function (n) { logged[key(n)] = (logged[key(n)] || []).concat(x.d.date); }); });
+    var out = [], seen = {};
+    data.bookings.forEach(function (b) {
+      if (b.d.status !== "booked" || kinds.indexOf(b.d.kind) < 0 || !b.d.name) return;
+      var k = key(b.d.name), asked = ts(b.d.createdAt) ? iso(ts(b.d.createdAt)) : "0000-00-00";
+      if (seen[k] || (logged[k] || []).some(function (dt) { return dt >= asked; })) return;
+      seen[k] = 1; out.push(b.d.name.trim());
+    });
+    return out;
+  }
+  function dflt(kind, program) { var v = (data.settings[kind] || {})[program]; return v == null || v === "" ? null : Number(v); }
+  function bookedBox(program) {
+    var list = bookedFor(program);
+    return list.length ? '<p class="sub" style="margin:0 0 6px;font-size:.85rem;color:var(--muted)">Booked through the website for this program. Untick anyone who didn&rsquo;t come:</p><div class="known booked-list">' +
+      list.map(function (n) { return '<label class="bk"><input type="checkbox" name="booked" value="' + esc(n) + '" checked> ' + esc(n) + "</label>"; }).join("") + "</div>" : "";
+  }
   function sessionForm() {
     var s = editing ? editing.d : { date: iso(new Date()), program: "first-rally", players: [] };
+    if (!editing) {  // start from the saved defaults for this program
+      var c = dflt("capacity", s.program), co = dflt("costs", s.program);
+      if (c != null) s.capacity = c;
+      if (co != null) s.cost = co;
+      if (data.settings.venue) s.venue = data.settings.venue;
+    }
     var known = playersFrom(data.sessions).sort(function (a, b) { return b.visits - a.visits; }).slice(0, 40);
     return '<form class="sess-form" id="sessForm">' +
       "<h2 style=\"margin:0;font-size:1.2rem\">" + (editing ? "Edit session" : "Log a session") + "</h2>" +
@@ -220,10 +247,11 @@
         '<label>Date<input type="date" name="date" required value="' + esc(s.date) + '"></label>' +
         '<label>Program<select name="program">' + Object.keys(PROGRAM).map(function (k) { return '<option value="' + k + '"' + (k === s.program ? " selected" : "") + ">" + esc(PROGRAM[k]) + "</option>"; }).join("") + "</select></label>" +
         '<label>Venue <small>(optional)</small><input type="text" name="venue" maxlength="80" value="' + esc(s.venue || "") + '" placeholder="e.g. Pickleplex Downsview"></label>' +
-        '<label>Spots available <small>(optional)</small><input type="number" name="capacity" min="0" max="200" step="1" inputmode="numeric" value="' + esc(s.capacity == null ? "" : s.capacity) + '" placeholder="e.g. 8"></label>' +
-        '<label>Revenue $ <small>(optional)</small><input type="number" name="revenue" min="0" max="100000" step="0.01" inputmode="decimal" value="' + esc(s.revenue == null ? "" : s.revenue) + '"></label>' +
-        '<label>Court cost $ <small>(optional)</small><input type="number" name="cost" min="0" max="100000" step="0.01" inputmode="decimal" value="' + esc(s.cost == null ? "" : s.cost) + '"></label>' +
+        '<label>Spots available <small>(optional)</small><input type="number" name="capacity" min="0" max="200" step="1" inputmode="numeric" data-auto="' + (editing ? 0 : 1) + '" value="' + esc(s.capacity == null ? "" : s.capacity) + '" placeholder="e.g. 8"></label>' +
+        '<label>Revenue $ <small id="revHint">(optional)</small><input type="number" name="revenue" min="0" max="100000" step="0.01" inputmode="decimal" data-auto="' + (editing ? 0 : 1) + '" value="' + esc(s.revenue == null ? "" : s.revenue) + '"></label>' +
+        '<label>Court cost $ <small>(optional)</small><input type="number" name="cost" min="0" max="100000" step="0.01" inputmode="decimal" data-auto="' + (editing ? 0 : 1) + '" value="' + esc(s.cost == null ? "" : s.cost) + '"></label>' +
       "</div>" +
+      '<div id="bookedBox">' + (editing ? "" : bookedBox(s.program)) + "</div>" +
       '<label>Players <small>(one per line, or separated by commas)</small><textarea name="players" id="playersBox" placeholder="Andrea&#10;Kevin&#10;Kelly">' + esc((s.players || []).join("\n")) + "</textarea></label>" +
       (known.length ? '<div><p class="sub" style="margin:0 0 6px;font-size:.85rem;color:var(--muted)">Tap to add a player you&rsquo;ve logged before:</p><div class="known">' + known.map(function (p) { return '<button type="button" data-add="' + esc(p.name) + '">' + esc(p.name) + "</button>"; }).join("") + "</div></div>" : "") +
       '<label>Notes <small>(optional)</small><textarea name="notes" maxlength="500" style="min-height:60px">' + esc(s.notes || "") + "</textarea></label>" +
@@ -232,7 +260,8 @@
   }
   function renderSessions() {
     var list = data.sessions.slice().sort(function (a, b) { return a.d.date < b.d.date ? 1 : -1; });
-    var head = formOpen ? sessionForm() : '<div class="ctas" style="margin-bottom:14px"><button class="btn" type="button" id="newSess">+ Log a session</button></div>';
+    var hasDefaults = Object.keys(data.settings.prices || {}).length > 0;
+    var head = settingsOpen ? settingsPanel() : formOpen ? sessionForm() : '<div class="ctas" style="margin-bottom:14px"><button class="btn" type="button" id="newSess">+ Log a session</button><button class="btn ghost" type="button" id="openSet">' + (hasDefaults ? "Default prices &amp; court costs" : "Set your prices (fills in revenue for you)") + "</button></div>";
     var rows = list.length ? '<div class="rows">' + list.map(function (r) {
       var s = r.d, n = (s.players || []).length;
       var bits = [n + (n === 1 ? " player" : " players") + (s.capacity ? " of " + s.capacity + (s.capacity === 1 ? " spot" : " spots") : "")];
@@ -245,10 +274,12 @@
         '<div class="acts"><button class="edit" type="button" data-edit="' + esc(r.id) + '">Edit</button>' + del(r) + "</div></div>";
     }).join("") + "</div>" : '<p class="empty">No sessions logged yet.</p>';
     $("panel").innerHTML = head + rows;
+    if (formOpen && !settingsOpen && $("sessForm")) autoFill($("sessForm"), false);
   }
   function saveSession(form) {
     var f = form.elements, num = function (v, int) { if (v === "") return null; var n = int ? parseInt(v, 10) : Math.round(parseFloat(v) * 100) / 100; return isNaN(n) || n < 0 ? NaN : n; };
-    var names = f.players.value.split(/[\n,]+/).map(function (x) { return x.trim().replace(/\s+/g, " ").slice(0, 60); }).filter(Boolean);
+    var names = f.players.value.split(/[\n,]+/).concat(Array.prototype.slice.call(form.querySelectorAll("input[name=booked]:checked")).map(function (c) { return c.value; }))
+      .map(function (x) { return x.trim().replace(/\s+/g, " ").slice(0, 60); }).filter(Boolean);
     var seen = {}; names = names.filter(function (x) { var k = key(x); if (seen[k]) return false; seen[k] = 1; return true; });
     var d = { date: f.date.value, program: f.program.value, players: names, updatedAt: SERVER_TIME() };
     var cap = num(f.capacity.value, true), rev = num(f.revenue.value), cost = num(f.cost.value);
@@ -263,6 +294,52 @@
     var ref = editing ? db.collection("academySessions").doc(editing.id) : db.collection("academySessions").doc();
     ref.set(d).then(function () { editing = null; formOpen = false; load(); })
       .catch(function () { $("sessMsg").className = "form-status err"; $("sessMsg").textContent = "Couldn't save. Check your connection and that you're signed in with the academy account."; });
+  }
+
+  function formCount(form) {
+    var n = {};
+    form.elements.players.value.split(/[\n,]+/).concat(Array.prototype.slice.call(form.querySelectorAll("input[name=booked]:checked")).map(function (c) { return c.value; }))
+      .forEach(function (x) { if (x.trim()) n[key(x)] = 1; });
+    return Object.keys(n).length;
+  }
+  // Revenue = price per player x players, until you type your own amount.
+  function autoFill(form, programChanged) {
+    var f = form.elements, prog = f.program.value;
+    if (programChanged) {
+      [["capacity", "capacity"], ["cost", "costs"]].forEach(function (x) {
+        var el = f[x[0]]; if (el.getAttribute("data-auto") !== "1") return;
+        var v = dflt(x[1], prog); el.value = v == null ? "" : v;
+      });
+      $("bookedBox").innerHTML = editing ? "" : bookedBox(prog);
+    }
+    var price = dflt("prices", prog), n = formCount(form), hint = $("revHint");
+    if (price == null) { hint.textContent = "(optional)"; return; }
+    if (f.revenue.getAttribute("data-auto") === "1") f.revenue.value = Math.round(price * n * 100) / 100;
+    hint.textContent = f.revenue.getAttribute("data-auto") === "1" ? "(auto: " + n + " × " + money(price) + ")" : "(you set this)";
+  }
+  function settingsPanel() {
+    var st = data.settings, cell = function (kind, k, step) {
+      var v = (st[kind] || {})[k];
+      return '<input type="number" min="0" max="' + (kind === "capacity" ? 200 : 100000) + '" step="' + step + '" inputmode="decimal" data-set="' + kind + '" data-prog="' + k + '" value="' + esc(v == null ? "" : v) + '" aria-label="' + esc(SHORT[k] + " " + kind) + '">';
+    };
+    return '<form class="sess-form" id="setForm"><h2 style="margin:0;font-size:1.2rem">Default prices &amp; court costs</h2>' +
+      '<p class="sub" style="margin:0;color:var(--muted);font-size:.88rem">Fill in what you usually charge and pay. New sessions start with these, and revenue is worked out as price per player × players. You can still change any number on a session.</p>' +
+      '<div class="set-table"><div class="set-h"><span>Program</span><span>Price per player $</span><span>Court cost $</span><span>Spots</span></div>' +
+      Object.keys(PROGRAM).map(function (k) { return '<div class="set-r"><span>' + esc(SHORT[k] || k) + "</span>" + cell("prices", k, "0.01") + cell("costs", k, "0.01") + cell("capacity", k, "1") + "</div>"; }).join("") + "</div>" +
+      '<label>Usual venue <small>(optional)</small><input type="text" name="venue" maxlength="80" value="' + esc(st.venue || "") + '" placeholder="e.g. Pickleplex Downsview"></label>' +
+      '<div class="ctas"><button class="btn" type="submit">Save defaults</button><button class="btn ghost" type="button" id="closeSet">Close</button></div><p class="form-status" id="setMsg" role="status"></p></form>';
+  }
+  function saveSettings(form) {
+    var out = { prices: {}, costs: {}, capacity: {}, venue: form.elements.venue.value.trim().slice(0, 80), updatedAt: SERVER_TIME() }, bad = false;
+    form.querySelectorAll("[data-set]").forEach(function (el) {
+      if (el.value === "") return;
+      var kind = el.getAttribute("data-set"), v = kind === "capacity" ? parseInt(el.value, 10) : Math.round(parseFloat(el.value) * 100) / 100;
+      if (isNaN(v) || v < 0) bad = true; else out[kind][el.getAttribute("data-prog")] = v;
+    });
+    if (bad) { $("setMsg").className = "form-status err"; $("setMsg").textContent = "Numbers can't be negative."; return; }
+    $("setMsg").className = "form-status"; $("setMsg").textContent = "Saving…";
+    db.collection("academySettings").doc("defaults").set(out).then(function () { settingsOpen = false; load(); })
+      .catch(function () { $("setMsg").className = "form-status err"; $("setMsg").textContent = "Couldn't save the defaults. Check your connection and refresh."; });
   }
 
   // ---------------------------------------------------------------- website lists
@@ -349,7 +426,10 @@
     var docs = function (q) { return q.docs.map(function (x) { return { id: x.id, d: x.data() }; }); };
     var stats = db.collection("academyStats").orderBy(firebase.firestore.FieldPath.documentId()).startAt(since(400)).limit(10000).get();
     var sessions = db.collection("academySessions").orderBy("date", "desc").limit(3000).get();
-    Promise.all([get("academyBookings"), get("academySignups"), get("academyEnquiries"), stats, sessions]).then(function (res) {
+    var settings = db.collection("academySettings").get().catch(function () { return { docs: [] }; });
+    Promise.all([get("academyBookings"), get("academySignups"), get("academyEnquiries"), stats, sessions, settings]).then(function (res) {
+      var st = res[5].docs.filter(function (x) { return x.id === "defaults"; })[0];
+      data.settings = st ? Object.assign({ prices: {}, costs: {}, capacity: {}, venue: "" }, st.data()) : { prices: {}, costs: {}, capacity: {}, venue: "" };
       data.bookings = docs(res[0]); data.signups = docs(res[1]); data.enquiries = docs(res[2]); data.sessions = docs(res[4]);
       data.stats = res[3].docs.map(function (x) {
         var m = x.id.match(/^(\d{4}-\d{2}-\d{2})_(view|click)_([a-z0-9-]+)_([a-z0-9-]+)$/);
@@ -400,13 +480,16 @@
     if ((t = e.target.closest("[data-period]"))) { period = t.getAttribute("data-period"); return render(); }
     if ((t = e.target.closest("[data-days]"))) { days = Number(t.getAttribute("data-days")); return render(); }
     if ((t = e.target.closest("[data-go]"))) { tab = t.getAttribute("data-go"); formOpen = true; editing = null; return render(); }
-    if (e.target.closest("#newSess")) { formOpen = true; editing = null; return render(); }
+    if (e.target.closest("#newSess")) { formOpen = true; editing = null; settingsOpen = false; return render(); }
+    if (e.target.closest("#openSet")) { settingsOpen = true; formOpen = false; return render(); }
+    if (e.target.closest("#closeSet")) { settingsOpen = false; return render(); }
     if (e.target.closest("#cancelSess")) { formOpen = false; editing = null; return render(); }
     if ((t = e.target.closest("[data-edit]"))) { editing = data.sessions.filter(function (x) { return x.id === t.getAttribute("data-edit"); })[0] || null; formOpen = !!editing; render(); window.scrollTo(0, 0); return; }
     if ((t = e.target.closest("[data-add]"))) {
       var box = $("playersBox"), name = t.getAttribute("data-add");
       var have = box.value.split(/[\n,]+/).map(key);
       if (have.indexOf(key(name)) < 0) box.value = (box.value.trim() ? box.value.replace(/\s+$/, "") + "\n" : "") + name;
+      autoFill($("sessForm"), false);
       return;
     }
     if ((t = e.target.closest("[data-s]"))) return setStatus(t.getAttribute("data-bid"), t.getAttribute("data-s"));
@@ -414,7 +497,19 @@
     if (!b || !TABS[tab].col || !window.confirm("Delete this entry? This can't be undone.")) return;
     db.collection(TABS[tab].col).doc(b.getAttribute("data-id")).delete().then(load).catch(function () { $("loadMsg").textContent = "Couldn't delete that entry."; });
   });
-  $("panel").addEventListener("submit", function (e) { if (e.target.id === "sessForm") { e.preventDefault(); saveSession(e.target); } });
+  $("panel").addEventListener("submit", function (e) {
+    if (e.target.id === "sessForm") { e.preventDefault(); saveSession(e.target); }
+    if (e.target.id === "setForm") { e.preventDefault(); saveSettings(e.target); }
+  });
+  $("panel").addEventListener("input", function (e) {
+    var form = e.target.form; if (!form || form.id !== "sessForm") return;
+    if (["revenue", "capacity", "cost"].indexOf(e.target.name) >= 0) e.target.setAttribute("data-auto", e.target.value === "" ? "1" : "0");
+    autoFill(form, false);
+  });
+  $("panel").addEventListener("change", function (e) {
+    var form = e.target.form; if (!form || form.id !== "sessForm") return;
+    autoFill(form, e.target.name === "program");
+  });
   $("signInBtn").addEventListener("click", function () {
     $("authMsg").textContent = "";
     auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) {

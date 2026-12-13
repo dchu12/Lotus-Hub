@@ -88,6 +88,13 @@
   .known button { font: 500 .8rem var(--sans); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--ivory); cursor: pointer; }
   .known button:hover { border-color: var(--gold-muted); }
   .sess-form .ctas { margin: 0; }
+  .booked-list .bk { display: inline-flex; align-items: center; gap: 6px; font: 500 .85rem var(--sans); padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--gold-muted); background: var(--soft); cursor: pointer; }
+  .booked-list .bk input { width: 16px; height: 16px; accent-color: var(--burgundy); margin: 0; padding: 0; }
+  .set-table { display: grid; gap: 6px; }
+  .set-h, .set-r { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; }
+  .set-h span { font-size: .78rem; font-weight: 700; color: var(--muted); }
+  .set-r span { font-size: .9rem; }
+  .set-r input { font: inherit; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; min-width: 0; width: 100%; }
 </style>
 </head>
 <body>
@@ -122,6 +129,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
-<script src="/assets/admin.js?v=29"></script>
+<script src="/assets/admin.js?v=31"></script>
 </body>
 </html>
