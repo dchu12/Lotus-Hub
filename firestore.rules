@@ -217,6 +217,19 @@ service cloud.firestore {
         && (!('cost' in d) || isMoney(d.cost))
         && d.updatedAt == request.time;
     }
+    // Default prices, court costs and spots per program, used to pre-fill the
+    // session log. One document ("defaults"), private to the academy account.
+    match /academySettings/{id} {
+      allow read: if isLeaderboardCoach();
+      allow create, update: if isLeaderboardCoach() && id == 'defaults'
+        && request.resource.data.keys().hasOnly(['prices', 'costs', 'capacity', 'venue', 'updatedAt'])
+        && request.resource.data.prices is map && request.resource.data.prices.size() <= 20
+        && request.resource.data.costs is map && request.resource.data.costs.size() <= 20
+        && request.resource.data.capacity is map && request.resource.data.capacity.size() <= 20
+        && optText(request.resource.data, 'venue', 80)
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
     match /academySessions/{id} {
       allow read, delete: if isLeaderboardCoach();
       allow create, update: if isLeaderboardCoach() && isValidSession(request.resource.data);
