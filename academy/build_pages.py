@@ -1647,7 +1647,7 @@ page("/first-rally/", "First Rally: pickleball for first-timers",
 head_block("First Rally &middot; New to pickleball", "Never played? <em>Start here.</em>",
            "First Rally is a relaxed, welcoming introduction to pickleball. Learn the basics, play real games and meet people who are starting out just like you.", "first-rally-hero", "Six smiling First Rally players with paddles on a winners' podium under a colourful balloon arch at The Dill Pickleball Club",
            cta("Book your First Rally", "lesson", "btn", "first-rally") + '<a class="text-link" href="#notify">or get the next date by email</a>', caption="First Rally at The Dill Pickleball Club",
-           after=f'<div class="clinic-facts">{length("first-rally")}<p class="meta-line">{ICON["pin"]}<span>Usually at Pickleplex Social Club &ndash; Downsview. We confirm the court when you book.</span></p></div>' + path_tracker(0)) + f'''
+           after=f'<div class="clinic-facts">{length("first-rally")}<p class="meta-line">{ICON["pin"]}<span>Toronto. We confirm the court when you book.</span></p></div>' + path_tracker(0)) + f'''
 <section>
   <div class="wrap">
     <div class="section-head"><p class="kicker">How it works</p><hr class="rule"><h2>What to expect at First Rally</h2></div>
