@@ -4,10 +4,6 @@
    (who came, what it earned, what the court cost). Every number on the
    Dashboard tab is worked out from those, in the browser. */
 (function () {
-  // Wait behind the admin password screen (admin/index.html) before starting sign-in.
-  if (document.documentElement.classList.contains("admin-locked")) { document.addEventListener("admin-unlock", start, { once: true }); return; }
-  start();
-  function start() {
   if (typeof firebase === "undefined") {
     document.getElementById("signedOut").hidden = false;
     document.getElementById("signInBtn").hidden = true;
@@ -430,9 +426,7 @@
   auth.onAuthStateChanged(function (user) {
     $("signedOut").hidden = !!user;
     $("signedIn").hidden = !user;
-    $("userBox").innerHTML = user ? '<span class="muted" style="font-size:.88rem">' + esc(user.email) + '</span><button class="btn sm ghost" type="button" id="outBtn">Sign out</button><button class="btn sm ghost" type="button" id="lockBtn">Lock</button>' : "";
-    if (user) $("lockBtn").addEventListener("click", function () { try { localStorage.removeItem("lpa-admin"); } catch (e) {} location.reload(); });
+    $("userBox").innerHTML = user ? '<span class="muted" style="font-size:.88rem">' + esc(user.email) + '</span><button class="btn sm ghost" type="button" id="outBtn">Sign out</button>' : "";
     if (user) { $("outBtn").addEventListener("click", function () { auth.signOut(); }); load(); }
   });
-  }
 })();
