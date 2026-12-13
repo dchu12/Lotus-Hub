@@ -63,7 +63,7 @@ NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/", PHRASE_PAGE, "/about/", 
 MASCOTS_PAGE = "/about/mascots/"
 # Menu groups: a dropdown on desktop, a small heading with its pages under it on phones.
 NAV_DROPS = [
-    ("/about/", "About", [("/about/", "About Lotus"), (MASCOTS_PAGE, "Our mascots")]),
+    ("/about/", "About", [("/about/", "About Lotus"), (MASCOTS_PAGE, "Our Brand Ambassadors")]),
     ("/lessons/", "Learn", [("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons &amp; the Lotus path"), (PHRASE_PAGE, "Phrase of the Month")]),
 ]
 
@@ -208,9 +208,9 @@ SHOTS = {
     "about-story": ("About, top", "A group shot that shows the Lotus community. Landscape (4:3).", "4/3"),
     "grow-video": ("Lessons, Grow in action (video poster)", "A still from the Player Development drill clip. Landscape (16:9).", "16/9"),
     "grow-2": ("Lessons, Grow in action", "A Player Development group. Landscape (16:9).", "16/9"),
-    "mascot-danny-intro": ("Our mascots, Who is Durian Danny?", "Durian Danny on his first day at Lotus. Portrait (about 11:12).", "1000/1094"),
-    "mascot-lou-intro": ("Our mascots, Who is Lumpia Lou?", "Lumpia Lou on a first day at Lotus. Portrait (about 11:12).", "1000/1094"),
-    "about-characters": ("About, Our mascots", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
+    "mascot-danny-intro": ("Our Brand Ambassadors, Who is Durian Danny?", "Durian Danny on his first day at Lotus. Portrait (about 11:12).", "1000/1094"),
+    "mascot-lou-intro": ("Our Brand Ambassadors, Who is Lumpia Lou?", "Lumpia Lou on a first day at Lotus. Portrait (about 11:12).", "1000/1094"),
+    "about-characters": ("About, Our Brand Ambassadors", "Artwork of Durian Danny and Lumpia Lou together. Landscape (16:9).", "16/9"),
 }
 def photo(slot, alt, cls="", eager=False, caption=""):
     where, shot, ratio = SHOTS[slot]
@@ -802,7 +802,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
         </div>
         <div>
           <h2>About</h2>
-          <ul>{foot([("/about/", "About Lotus"), (MASCOTS_PAGE, "Our mascots"), ("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships"), ("/contact/", "Contact")])}</ul>
+          <ul>{foot([("/about/", "About Lotus"), (MASCOTS_PAGE, "Our Brand Ambassadors"), ("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships"), ("/contact/", "Contact")])}</ul>
         </div>
       </div>
     </div>
@@ -1580,7 +1580,7 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
   <div class="wrap">
     <a class="mascot-teaser" href="{MASCOTS_PAGE}">
       <img src="/assets/photos/mascots-duo.webp" alt="" loading="lazy" decoding="async" width="900" height="791">
-      <span><span class="potm-kicker">Meet the Lotus crew</span><b>Durian Danny &amp; Lumpia Lou</b><span>Two snacks with big personalities. Our mascots bring the playful side of Lotus to every event.</span><span class="text-link">Meet the crew</span></span>
+      <span><span class="potm-kicker">Meet the Lotus crew</span><b>Durian Danny &amp; Lumpia Lou</b><span>Two snacks with big personalities. Our Brand Ambassadors bring the playful side of Lotus to every event.</span><span class="text-link">Meet the crew</span></span>
     </a>
   </div>
 </section>
@@ -1882,13 +1882,13 @@ head_block("Experience with Lotus Events", "Lucky Draw",
            cta("Join Social Play", "social", "btn gold") + '<a class="btn ghost" href="/events/">Explore our events</a>'),
      ld(faq_ld(LUCKY_FAQ)), seo_title="Lucky Draw: Free Prize Game and Winners · Lotus Pickleball Academy")
 
-# ================================================================= Our mascots
+# ================================================================= Our Brand Ambassadors
 def mascot_facts(items):
     return '<ul class="mascot-facts-list">' + "".join(f'<li><span>{k}</span><b>{v}</b></li>' for k, v in items) + '</ul>'
 
-page(MASCOTS_PAGE, "Our mascots",
-     "Meet Durian Danny and Lumpia Lou, the Lotus Pickleball Academy mascots, inspired by two favourite foods from Southeast Asia.",
-head_block("About &middot; Our mascots", "Meet the <em>Lotus crew</em>",
+page(MASCOTS_PAGE, "Our Brand Ambassadors",
+     "Meet Durian Danny and Lumpia Lou, the Lotus Pickleball Academy Brand Ambassadors, inspired by two favourite foods from Southeast Asia.",
+head_block("About &middot; Our Brand Ambassadors", "Meet the <em>Lotus crew</em>",
            "Durian Danny and Lumpia Lou bring the playful side of Lotus to life. Inspired by two favourite foods from Southeast Asia, they cheer on our players at every event.",
            keep_em=True) + f'''
 <section class="danny-intro mascot-intro" style="padding-top:12px">
@@ -1965,7 +1965,7 @@ PHRASES = [
      "more": "A dink is a gentle shot, usually hit from near the net, that drops into the kitchen (the non‑volley zone) on the other side. "
              "It's hard to attack, so dink rallies become a test of patience: keep it low, stay calm and wait for the right ball.",
      "img": "phrase-2026-12-dink",
-     "alt": "Durian Danny, the Lotus mascot, on a golden dragon throne in red royal robes and sunglasses, raising a paddle beside a banner that reads King of the Dink",
+     "alt": "Durian Danny, a Lotus Brand Ambassador, on a golden dragon throne in red royal robes and sunglasses, raising a paddle beside a banner that reads King of the Dink",
      "card": "phrase-2026-12-dink-card",
      "tag": "Durian Danny, King of the Dink"},
     {"id": "2026-11", "month": "November 2026", "phrase": "Reset",
