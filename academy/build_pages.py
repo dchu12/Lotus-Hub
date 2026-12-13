@@ -685,7 +685,7 @@ def enquiry_form(kind, title, text, fields, button, extra=""):
 # new one here:  python3 -c "import hashlib;print(hashlib.sha256(b'NEW').hexdigest())"
 # It's a "please don't look yet" screen, not real security: it keeps casual
 # visitors and forwarded links out, but the pages themselves are still public.
-GATE_SHA256 = "577f165988aed8c8cc016feed6dc68d6acdc866df0dd010a73d2222c8cadf360"
+GATE_SHA256 = None  # launched December 13, 2026 (was the lotus2026 preview password)
 GATE_PAGES = ["/"]  # only the home page is password protected; every other page is open
 def gate_head(path):
     if not GATE_SHA256 or path not in GATE_PAGES:
