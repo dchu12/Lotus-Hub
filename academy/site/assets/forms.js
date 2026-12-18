@@ -52,6 +52,18 @@
     b.setAttribute("aria-busy", String(busy));
   }
   var OPENED = Date.now();
+  // Email alerts: after a booking request or inquiry is saved, a copy goes to the academy's
+  // Google Apps Script (academy/email-alerts/Code.gs), which emails it to the academy Gmail.
+  // Empty = alerts off. Paste the script's Web app URL (ends in /exec) here to turn them on.
+  var ALERT_URL = "";
+  var ALERT_KEY = "lotus-alerts-v1";
+  function alertEmail(type, data) {
+    if (!ALERT_URL) return;
+    try {
+      fetch(ALERT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, keepalive: true,
+        body: JSON.stringify({ key: ALERT_KEY, type: type, fields: data }) }).catch(function () {});
+    } catch (e) {}
+  }
   var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
   function onSubmit(e) {
@@ -93,6 +105,7 @@
     status(form, "Sending…");
     save(collection, data).then(function () {
       var what = kind === "booking" ? data.kind : kind;
+      if (kind === "booking" || kind === "enquiry") alertEmail(kind, data);
       form.reset();
       if (window.lotusStat) window.lotusStat("click", "submit-" + what);
       var done = form.getAttribute("data-done") || "Thanks! We’ll be in touch.";
