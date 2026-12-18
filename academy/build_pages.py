@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "156"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "157"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -612,7 +612,9 @@ def coach_card(c):
 
 CONSENT = "Yes, email me Lotus news, events and openings. I can unsubscribe at any time."
 INTERESTS = [("first-rally", "First Rally"), ("lessons", "Lessons"), ("socials", "Social Play"), ("events", "Events")]
-HONEYPOT = '<div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>'
+# Spam trap: a hidden field only bots fill. Its name and label mean nothing to browser autofill,
+# and forms.js only drops a submission if it's filled AND sent within seconds of the page opening.
+HONEYPOT = '<div class="hp" aria-hidden="true"><label>Leave this empty <input name="lpa_hp" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label></div>'
 
 def signup_form(source, title, text, checked=()):
     boxes = "".join(f'<label class="chip"><input type="checkbox" name="interest" value="{v}"{" checked" if v in checked else ""}><span>{t}</span></label>' for v, t in INTERESTS)

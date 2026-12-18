@@ -51,14 +51,16 @@
     b.disabled = busy;
     b.setAttribute("aria-busy", String(busy));
   }
+  var OPENED = Date.now();
   var EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
   function onSubmit(e) {
     var form = e.target;
     if (!form.matches("form[data-form]")) return;
     e.preventDefault();
-    // Bots fill the hidden field; people never see it.
-    if (text(form, "website")) { status(form, "Thanks!", "ok"); return; }
+    // Bots fill the hidden field and submit instantly. A person (even one whose browser autofilled
+    // that field) takes longer than a few seconds, so their request is always saved.
+    if (text(form, "lpa_hp") && Date.now() - OPENED < 4000) { status(form, "Thanks!", "ok"); return; }
     if (!form.reportValidity()) return;
     var email = text(form, "email");
     if (!EMAIL.test(email)) { status(form, "Please check your email address.", "err"); form.elements.email.focus(); return; }
