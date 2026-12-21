@@ -513,8 +513,8 @@ def testimonials(title="What players say", skip_featured=False, program=None, fi
 #    "slot2": "coach-name-2", "alt2": "..."  (optional second photo),
 #    "highlights": ["...", "..."]}  (optional ticked list: experience, certifications)
 COACHES = [
-    {"name": "Derek", "role": "Founder &amp; Head Coach", "slot": "coach-derek",
-     "alt": "Derek, Founder and Head Coach, in a ready position on court with a paddle and ball",
+    {"name": "Derek", "role": "Founder &amp; One&#8209;Man Team", "slot": "coach-derek",
+     "alt": "Derek, founder and one-man team behind Lotus, in a ready position on court with a paddle and ball",
      "slot2": "coach-derek-2",
      "alt2": "A Lotus coaching session: Derek explains a shot at the net while players listen",
      "byline": "Certified coach &middot; 100+ beginners taught",
