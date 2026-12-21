@@ -1143,7 +1143,7 @@ def reel_link(href, label, photo=False):
 page("/socials/", "Social Play",
      "Lotus Day Play and Night Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Play with Lotus Community", "Come for the game, <em>stay for the people</em>",
-           "Social Play is drop&#8209;in doubles where everyone rotates partners: friendly games, new friends and a place to belong. <span class=\"lede-next\">Never played? Start with <a class=\"lede-link\" href=\"/first-rally/\">First Rally</a>, <span class=\"nowrap\">then join us here.</span></span>", "socials-hero", "Two players jumping and laughing as they hold up the arms of a smiling friend holding paddles, on an indoor court") + f'''
+           "Social Play is drop&#8209;in doubles where everyone rotates partners: friendly games, new friends and a place to belong. <span class=\"lede-next\">Start with <a class=\"lede-link\" href=\"/first-rally/\">First Rally</a> to pick up the basics, then join us in our <span class=\"nowrap\">Community Plays.</span></span>", "socials-hero", "Two players jumping and laughing as they hold up the arms of a smiling friend holding paddles, on an indoor court") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>
