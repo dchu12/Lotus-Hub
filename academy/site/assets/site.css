@@ -1717,3 +1717,8 @@ section { padding: 56px 0; }
 /* Play: "Find a game" lands on the cards below the header; phones skip the middle group photo */
 #play { scroll-margin-top: 90px; }
 @media (max-width: 979px) { .play-duo .play-photo { display: none; } }
+
+/* A small link right under a page title (Play: The Lotus Way) */
+.page-head .h1-sub { margin: -4px 0 16px; font-size: .9rem; }
+.page-head .h1-sub a { color: var(--brand); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.page-head .h1-sub a::after { content: " \2192"; text-decoration: none; display: inline-block; }

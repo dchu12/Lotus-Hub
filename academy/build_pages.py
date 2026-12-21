@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "164"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "165"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -293,13 +293,13 @@ def head_video(src, poster_slot, label):
             f'<button class="vid-toggle" type="button" aria-label="Pause video" hidden><span class="i-pause">{pause}</span><span class="i-play">{play}</span></button>'
             f'</figure>')
 
-def head_block(kicker, title, lede, slot=None, alt="", ctas="", after="", caption="", before_ctas="", media="", keep_em=False):
+def head_block(kicker, title, lede, slot=None, alt="", ctas="", after="", caption="", before_ctas="", media="", keep_em=False, under_title=""):
     """ctas: optional buttons under the lede (above the photo on phones)."""
     buttons = f'\n    <div class="ctas hero-ctas head-ctas">{ctas}</div>' if ctas else ""
     text = f'''<div>
     <p class="kicker">{kicker}</p>
     <hr class="rule">
-    <h1{' class="keep-em"' if keep_em else ""}>{title}</h1>
+    <h1{' class="keep-em"' if keep_em else ""}>{title}</h1>{under_title}
     <p class="lede">{lede}</p>{before_ctas}{buttons}{after}
   </div>'''
     if media or (slot and has_photo(slot)):  # no photo yet: a clean text-only top instead of a placeholder
@@ -1142,9 +1142,10 @@ def reel_link(href, label, photo=False):
             f'<span><b>{label}&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></b></span></a>')
 page("/socials/", "Social Play",
      "Lotus Day Play and Night Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
-head_block("Play with Lotus Community", "Come for the game, <em>stay for the people</em>",
+head_block("Play with Lotus Community", 'Join a community with a touch of <em lang="ja">omotenashi</em>',
            "Social Play is drop&#8209;in doubles where everyone rotates partners: friendly games, new friends and a place to belong. <span class=\"lede-next\">Best if you can serve and keep a rally going. New to pickleball? Start with <a class=\"lede-link\" href=\"/first-rally/\">First Rally</a> to pick up the basics, <span class=\"nowrap\">then join us here.</span></span>", "socials-hero", "Two players jumping and laughing as they hold up the arms of a smiling friend holding paddles, on an indoor court",
-           ctas='<a class="btn" href="#play">Find a game</a>') + f'''
+           ctas='<a class="btn" href="#play">Find a game</a>',
+           keep_em=True, under_title='<p class="h1-sub"><a href="/about/#lotus-way">What&rsquo;s omotenashi? See <span class="nowrap">The Lotus Way</span></a></p>') + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>
