@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "158"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "159"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1787,13 +1787,21 @@ def lucky_event(ev):
         text = w.get("prize") or w.get("caption", "")
         name = (w["name"] + " &middot; ") if w.get("name") else ""
         return f'{ball(w["ball"], 22) if w.get("ball") else ""}<span>{name}{text}</span>'
-    tiles = "".join(f'''<figure class="winner-photo small">{photo(w["slot"], alt(w))}<figcaption class="ball-cap">{cap(w)}</figcaption></figure>''' for w in ws)
-    n = sum(1 for w in ws if w.get("prize"))
-    count = ev.get("count") or f"{n} winners"
+    tile = lambda w: f'''<figure class="winner-photo small">{photo(w["slot"], alt(w))}<figcaption class="ball-cap">{cap(w)}</figcaption></figure>'''
+    grid = lambda lst: f'<div class="winner-photos many{" four" if len(lst) % 4 == 0 and len(lst) % 5 else ""}">' + "".join(tile(w) for w in lst) + "</div>"
+    won = [w for w in ws if w.get("prize")]
+    moments = [w for w in ws if not w.get("prize")]
+    count = ev.get("count") or f"{len(won)} winner{'' if len(won) == 1 else 's'}"
     sub = f'<p class="prize-sub">{ev["sub"]}</p>' if ev.get("sub") else ""
+    top = f'<div class="prize-top"><div><p class="prize-tag">{ev.get("tag", "Lucky Draw at")}</p><h3>{ev["event"]}</h3>{sub}{lucky_where(ev)}'
+    if moments and won:  # photos of the draw first, then the winners under their own heading
+        body = (top + "</div></div>"
+                + f'<p class="draw-h">How it works</p>{grid(moments)}'
+                + f'<p class="draw-h">{count}</p>{grid(won)}')
+    else:
+        body = top + f'<p class="prize-count">{count}</p></div></div>' + grid(ws)
     return f"""<article class="prize-card event-draw">
-      <div class="prize-top"><div><p class="prize-tag">{ev.get("tag", "Lucky Draw at")}</p><h3>{ev["event"]}</h3>{sub}{lucky_where(ev)}<p class="prize-count">{count}</p></div></div>
-      <div class="winner-photos many{" four" if len(ws) % 4 == 0 and len(ws) % 5 else ""}">{tiles}</div>
+      {body}
     </article>"""
 
 def lucky_prize(pz):
