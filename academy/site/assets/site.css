@@ -1705,3 +1705,5 @@ section { padding: 56px 0; }
 
 /* A short follow-up line in a page intro, on its own line */
 .lede .lede-next { display: block; margin-top: 10px; }
+/* Small phones: keep the Community card links on one line */
+@media (max-width: 374px) { .comm-link { font-size: .92rem; gap: 8px; } .comm-link-ico { width: 30px; height: 30px; } }
