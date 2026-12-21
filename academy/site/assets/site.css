@@ -1304,10 +1304,11 @@ section { padding: 56px 0; }
 .play-duo { display: grid; gap: 16px; }
 .play-duo .play-photo { border-radius: var(--radius); }
 @media (min-width: 980px) {
-  .play-duo { grid-template-columns: 1fr 1.25fr 1fr; align-items: stretch; }
+  .play-duo { grid-template-columns: 1fr 1fr; grid-template-areas: "day night" "photo photo"; align-items: stretch; }
+  .play-duo .play-day { grid-area: day; } .play-duo .play-night { grid-area: night; } .play-duo .play-photo { grid-area: photo; }
   .play-duo .play-card { grid-template-columns: 1fr; justify-items: center; text-align: center; align-content: center; }
-  .play-duo .play-photo { aspect-ratio: auto !important; height: 100%; }
-  .play-duo .play-photo img { height: 100%; object-fit: cover; }
+  .play-duo .play-photo { aspect-ratio: 21 / 9 !important; }
+  .play-duo .play-photo img { height: 100%; object-fit: cover; object-position: center 52%; }
 }
 
 /* ---- Lessons: the Lotus path, a journey from seed to grow ---- */
@@ -1411,6 +1412,7 @@ section { padding: 56px 0; }
   .play-duo .play-card > div { display: flex; flex-direction: column; align-items: center; }
   .play-duo .play-card > div > p:first-of-type { flex: 1; }
   .play-duo .play-card .play-note { justify-content: center; margin: 0 0 14px; }
+  .play-duo .play-card .btn { align-self: center; }
 }
 /* Phones: smaller Day Play and Night Play badges */
 @media (max-width: 480px) { .play-badge { width: 104px; height: 104px; } }
