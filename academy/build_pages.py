@@ -592,8 +592,8 @@ def booking_card(button, facts):
       {button}
     </aside>'''
 # Everything Derek does at Lotus, shown as chips in "Meet the one-man team behind Lotus".
-ONE_MAN_ROLES = ["Head coach", "Event host", "Photographer", "Creator of Danny &amp; Lou",
-                 "Social media", "Website builder"]
+ONE_MAN_ROLES = ["Head Beginner Coach", "Event Planner", "Photographer", "Social Media Specialist",
+                 "Vibe Coder", "AI Expert", "Snack Buyer", "Creator of Danny &amp; Lou"]
 def coaches_section(kicker, button="", short=False, only=None):
     if not COACHES:
         return ""
