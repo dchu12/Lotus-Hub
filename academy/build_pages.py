@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "167"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "168"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -519,7 +519,9 @@ COACHES = [
      "alt2": "A Lotus coaching session: Derek explains a shot at the net while players listen",
      "byline": "Certified coach &middot; 100+ beginners taught",
      "highlights": ["Introduced and taught 100+ brand&#8209;new beginner students how to play pickleball",
+                    "Planned and hosted 5+ community events",
                     "Pickleball Canada NCCP Instructor 1: Instructing Beginners"],
+     "about": "After seeing how pickleball brought people together in Malaysia, Derek started Lotus to bring that same feeling home to Toronto. He coaches every session, plans every event and still answers every message himself, so everyone who steps on the court feels welcome.",
      "short": "Derek is very passionate about pickleball and cares deeply about his students improving. His goal: help every beginner feel confident joining open play on their own, even against the hardest hitters.",
      "bio": "Derek is very passionate about pickleball and cares deeply about his students improving. His goal is simple: help brand&#8209;new players feel confident joining open play on their own, and even hold their ground against the hardest hitters, the &ldquo;bangers&rdquo;. Expect relaxed, encouraging lessons, simple tips you can use right away and lots of rallies."},
 ]
@@ -528,7 +530,7 @@ def coach_eval(c):
         return ""
     q, who = c["evaluation"]
     return f'<figure class="coach-eval"><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption>{who}</figcaption></figure>'
-def coach_feature(c, button="", short=False, only=None):
+def coach_feature(c, button="", short=False, only=None, about=False):
     """only="slot" or "slot2": show just that photo, so About and Lessons don't repeat the same pair."""
     if only == "slot2" and c.get("slot2") and has_photo(c["slot2"]):
         c = dict(c, slot=c["slot2"], alt=c["alt2"], slot2=None)
@@ -541,7 +543,7 @@ def coach_feature(c, button="", short=False, only=None):
       <div class="coach-text">
         <div class="ct-main"><h3>{c["name"]}</h3>
         <p class="role">{c["role"]}</p>
-        <p>{c["short"] if short and c.get("short") else c["bio"]}</p></div>
+        <p>{c["about"] if about and c.get("about") else c["short"] if short and c.get("short") else c["bio"]}</p></div>
         <div class="ct-side">{ticks(c["highlights"]) if c.get("highlights") else ""}{coach_eval(c)}{button}</div>
       </div>
     </article>"""
@@ -563,7 +565,7 @@ MILESTONES = [  # (date, title, one line, optional (link, label), optional (phot
      ("lucky-army-1", "A BTS ARMY Lessons player smiling with her Lucky Draw prize")),
     ("November 2026", "Purple Rally: K&#8209;Pop Pickleball Party", "Music, karaoke, Korean&#8209;inspired snacks and our very first Ramen Cup.", ("/events/purple-rally/", "Relive the party"),
      ("event-purple-rally", "Players with paddles under a purple balloon arch at Purple Rally")),
-    ("December 2026", "The Social Rally, hosted by PB&amp;JAM", "We led the beginner coaching and taught 12 new players their first steps in pickleball.", ("/events/special-events/#social-rally", "See the photos"),
+    ("December 2026", "The Social Rally, hosted by PB&amp;JAM", "Derek led the beginner coaching and taught 12 new players their first steps in pickleball.", ("/events/special-events/#social-rally", "See the photos"),
      ("special-social-rally", "New players with paddles and name tags around the Lotus banner at The Social Rally")),
 ]
 def milestones():
@@ -594,10 +596,12 @@ def booking_card(button, facts):
 # Everything Derek does at Lotus, shown as chips in "Meet the one-man team behind Lotus".
 ONE_MAN_ROLES = ["Head Beginner Coach", "Event Planner", "Photographer", "Social Media Specialist",
                  "Vibe Coder", "AI Expert", "Snack Buyer", "Creator of Danny &amp; Lou"]
-def coaches_section(kicker, button="", short=False, only=None):
+def coaches_section(kicker, button="", short=False, only=None, about=False, quote=None):
     if not COACHES:
         return ""
-    items = "".join(coach_feature(c, button, short, only) for c in COACHES)
+    items = "".join(coach_feature(c, button, short, only, about) for c in COACHES)
+    if quote:  # one player's words right under the card
+        items += f'<div class="coach-quote">{quote_html(quote)}</div>'
     if len(COACHES) == 1:  # Derek runs Lotus on his own: say so
         head = ('<p class="kicker">Founder, coach and everything in between</p><hr class="rule"><h2>Meet the one&#8209;man team behind Lotus</h2>'
                 '<p class="muted">Derek does it all at Lotus, from every lesson to this website.</p>'
@@ -1561,12 +1565,12 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
 page("/about/", "About Lotus",
      "Lotus Pickleball Academy is a Toronto pickleball community where sport, culture and community meet. Our vision, mission and story.",
 head_block("About Lotus", "Bringing people <em>together</em> through pickleball.",
-           "Lotus was inspired by a trip to Malaysia, where we saw first&#8209;hand how pickleball, community and culture thrive together in everyday life. We brought that recipe home to Toronto: learn the game, make real friends and enjoy culture on and off the court, from K&#8209;pop parties to the Ramen Cup.", "about-story", "Four smiling players touching paddles over the net at a Lotus community First Rally", keep_em=True) + f'''
+           "Lotus was inspired by Derek&rsquo;s trip to Malaysia, where he saw first&#8209;hand how pickleball, community and culture thrive together in everyday life. He brought that recipe home to Toronto: learn the game, make real friends and enjoy culture on and off the court, from K&#8209;pop parties to the Ramen Cup.", "about-story", "Four smiling players touching paddles over the net at a Lotus community First Rally", keep_em=True) + f'''
 <section style="padding-top:12px">
   <h2 class="sr-only">Vision and mission</h2>
-  <div class="wrap grid two">
+  <div class="wrap grid two vision-mission">
     <article class="card"><p class="kicker">Our vision</p><p class="statement">A world where pickleball brings people and cultures together into thriving communities.</p></article>
-    <article class="card"><p class="kicker">Our mission</p><p class="statement">To make pickleball welcoming and accessible to everyone through learning, community, and experiences that celebrate Asian&#8209;inspired culture.</p></article>
+    <article class="card"><p class="kicker">Our mission</p><p class="statement">To make pickleball welcoming and accessible to everyone through learning, community and experiences that celebrate Asian&#8209;inspired culture.</p></article>
   </div>
 </section>
 <section class="lotus-way-sec" id="lotus-way">
@@ -1587,7 +1591,7 @@ head_block("About Lotus", "Bringing people <em>together</em> through pickleball.
     </div>
   </div>
 </section>
-''' + milestones() + coaches_section("Coaching", only="slot") + f'''
+''' + milestones() + coaches_section("Coaching", only="slot", about=True, quote=next(t for t in TESTIMONIALS if t["name"] == "Elson")) + f'''
 <section class="mascot-teaser-sec crew-strip" style="padding-top:0">
   <div class="wrap">
     <a class="mascot-teaser" href="{MASCOTS_PAGE}">

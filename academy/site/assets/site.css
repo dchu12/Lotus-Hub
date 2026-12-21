@@ -1729,3 +1729,9 @@ section { padding: 56px 0; }
 .roles { margin: 10px 0 0; font-size: .95rem; font-weight: 600; color: var(--brand); line-height: 1.8; }
 .roles > span:not([aria-hidden]) { white-space: nowrap; }
 .roles > span[aria-hidden] { color: var(--gold, #b08d44); }
+
+/* About: vision and mission cards share a height, so centre their text instead of leaving a gap below */
+.vision-mission .card { display: flex; flex-direction: column; justify-content: center; }
+/* About: one player's words under the coach card */
+.coach-quote { margin-top: 20px; }
+.coach-quote .quote { max-width: none; }
