@@ -1152,7 +1152,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
         <img class="play-badge" src="/assets/photos/lotus-day-play.webp" alt="Lotus Day Play badge: a smiling red panda in a yellow headband hugging a pickleball" width="600" height="600" loading="lazy" decoding="async">
         <div>
           <h3>Lotus Day Play</h3>
-          <p>Bright, relaxed daytime games. Rotate partners, meet new people and come solo or with friends.</p>
+          <p>Need your daytime pickleball fix? Join our daytime socials for doubles play, snacks, laughter and plenty of balls flying off the court. Come solo or with friends!</p>
           <p class="play-note">{ICON["pin"]}<span>Pickleplex Social Club &ndash; Downsview</span></p>
           <a class="btn sm" href="{DAY_PLAY_WA}" target="_blank" rel="noopener">Join Day Play Community</a>
         </div>
