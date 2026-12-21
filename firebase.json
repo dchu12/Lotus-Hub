@@ -102,13 +102,23 @@
           "type": 301
         },
         {
+          "source": "/about/brand-ambassadors",
+          "destination": "/about/happiness-managers/",
+          "type": 301
+        },
+        {
+          "source": "/about/brand-ambassadors/**",
+          "destination": "/about/happiness-managers/",
+          "type": 301
+        },
+        {
           "source": "/about/mascots",
-          "destination": "/about/brand-ambassadors/",
+          "destination": "/about/happiness-managers/",
           "type": 301
         },
         {
           "source": "/about/mascots/**",
-          "destination": "/about/brand-ambassadors/",
+          "destination": "/about/happiness-managers/",
           "type": 301
         },
         {
