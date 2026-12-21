@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "163"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "164"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1143,7 +1143,8 @@ def reel_link(href, label, photo=False):
 page("/socials/", "Social Play",
      "Lotus Day Play and Night Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Play with Lotus Community", "Come for the game, <em>stay for the people</em>",
-           "Social Play is drop&#8209;in doubles where everyone rotates partners: friendly games, new friends and a place to belong. <span class=\"lede-next\">Best if you can serve and keep a rally going. New to pickleball? Start with <a class=\"lede-link\" href=\"/first-rally/\">First Rally</a> to pick up the basics, <span class=\"nowrap\">then join us here.</span></span>", "socials-hero", "Two players jumping and laughing as they hold up the arms of a smiling friend holding paddles, on an indoor court") + f'''
+           "Social Play is drop&#8209;in doubles where everyone rotates partners: friendly games, new friends and a place to belong. <span class=\"lede-next\">Best if you can serve and keep a rally going. New to pickleball? Start with <a class=\"lede-link\" href=\"/first-rally/\">First Rally</a> to pick up the basics, <span class=\"nowrap\">then join us here.</span></span>", "socials-hero", "Two players jumping and laughing as they hold up the arms of a smiling friend holding paddles, on an indoor court",
+           ctas='<a class="btn" href="#play">Find a game</a>') + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>

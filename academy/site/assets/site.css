@@ -1713,3 +1713,7 @@ section { padding: 56px 0; }
   .wa-callout { grid-template-columns: 1fr; gap: 12px; }
   .wa-callout .btn { margin-top: 2px; }
 }
+
+/* Play: "Find a game" lands on the cards below the header; phones skip the middle group photo */
+#play { scroll-margin-top: 90px; }
+@media (max-width: 979px) { .play-duo .play-photo { display: none; } }
