@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "162"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "163"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -473,9 +473,9 @@ TESTIMONIALS = [
     {"quote": "Did a couple of Grow sessions with Lotus and noticed a difference in my game. My dinks are more consistent, my speed&#8209;ups are better and I&rsquo;m getting more comfortable moving up to the kitchen. Definitely worth it if you&rsquo;ve been playing for a while and want to get better.",
      "name": "Ralph", "detail": "Player Development graduate", "stars": 5, "program": "grow"},
     {"quote": "Derek makes an already fun sport even more fun and accessible. He brings an infectious passion to the game and organizes great events. I made great friends and memories because of him.",
-     "name": "Elson", "detail": "First Rally graduate", "stars": 5, "program": "first-rally"},
+     "name": "Elson", "detail": "First Rally graduate", "stars": 5, "program": ("first-rally", "social")},
     {"quote": "You can tell how much Derek loves pickleball and genuinely enjoys helping others. His energy really rubs off on you and he makes it so much fun, especially when you&rsquo;re just starting out. I&rsquo;ve also made so many new friends through Lotus, which has been one of the best parts for me!",
-     "name": "Kelly", "detail": "Prepare for Open Play graduate", "stars": 5, "program": "road"},
+     "name": "Kelly", "detail": "Prepare for Open Play graduate", "stars": 5, "program": ("road", "social")},
     {"quote": "What I really liked about Derek&rsquo;s lesson was that he didn&rsquo;t just teach us how to hit the ball. He explained the mechanics of the game, why we should play certain shots and how to actually strategize. We ended up using what he taught us during open play and won a game! It was pretty cool to see what we learned actually work in a real game.",
      "name": "Kevin", "detail": "First Rally graduate", "stars": 5, "program": ("first-rally", "road")},
 ]
@@ -1143,7 +1143,7 @@ def reel_link(href, label, photo=False):
 page("/socials/", "Social Play",
      "Lotus Day Play and Night Play, community challenges and gatherings in Toronto. Play regularly, meet new people and belong.",
 head_block("Play with Lotus Community", "Come for the game, <em>stay for the people</em>",
-           "Social Play is drop&#8209;in doubles where everyone rotates partners: friendly games, new friends and a place to belong. <span class=\"lede-next\">Start with <a class=\"lede-link\" href=\"/first-rally/\">First Rally</a> to pick up the basics, <span class=\"nowrap\">then join us here.</span></span>", "socials-hero", "Two players jumping and laughing as they hold up the arms of a smiling friend holding paddles, on an indoor court") + f'''
+           "Social Play is drop&#8209;in doubles where everyone rotates partners: friendly games, new friends and a place to belong. <span class=\"lede-next\">Best if you can serve and keep a rally going. New to pickleball? Start with <a class=\"lede-link\" href=\"/first-rally/\">First Rally</a> to pick up the basics, <span class=\"nowrap\">then join us here.</span></span>", "socials-hero", "Two players jumping and laughing as they hold up the arms of a smiling friend holding paddles, on an indoor court") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
     <h2 class="sr-only">Ways to play</h2>
@@ -1152,7 +1152,7 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
         <img class="play-badge" src="/assets/photos/lotus-day-play.webp" alt="Lotus Day Play badge: a smiling red panda in a yellow headband hugging a pickleball" width="600" height="600" loading="lazy" decoding="async">
         <div>
           <h3>Lotus Day Play</h3>
-          <p>Need your daytime pickleball fix? Join our socials for doubles play, snacks, laughter and plenty of balls flying off the court. Come solo or with friends!</p>
+          <p>Need your daytime pickleball fix? Join Social Play for doubles, snacks, laughter and plenty of balls flying off the court. Come solo or with friends!</p>
           <p class="play-note">{ICON["pin"]}<span>Pickleplex Social Club &ndash; Downsview</span></p>
           <a class="btn sm" href="{DAY_PLAY_WA}" target="_blank" rel="noopener">Join Day Play Community</a>
         </div>
@@ -1170,14 +1170,14 @@ head_block("Play with Lotus Community", "Come for the game, <em>stay for the peo
     </div>
     <div class="grid two" style="margin-top:16px">
       <article class="card comm-card"><div class="comm-head"><span class="comm-ico">{ICON["challenge"]}</span><h3>Community Challenges</h3></div><p>Earn points and prizes for showing up and playing.</p><a class="comm-link" href="{CHALLENGE_REEL}" target="_blank" rel="noopener"><span class="comm-link-ico">{PLAY_SVG}</span><span class="comm-link-t">Watch the award ceremony&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></span></a></article>
-      <article class="card comm-card"><div class="comm-head"><span class="comm-ico">{ICON["gather"]}</span><h3>Community Gatherings</h3></div><p>Shared food, drinks and good company. Get to know the Lotus crew off the court, too.</p><a class="comm-link" href="{GATHER_POST}" target="_blank" rel="noopener"><span class="comm-link-ico">{ICON["photo-cam"]}</span><span class="comm-link-t">See photos from our last gathering&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></span></a></article>
+      <article class="card comm-card"><div class="comm-head"><span class="comm-ico">{ICON["gather"]}</span><h3>Community Gatherings</h3></div><p>Shared food, drinks and good company. Get to know the Lotus crew off the court, too.</p><a class="comm-link" href="{GATHER_POST}" target="_blank" rel="noopener"><span class="comm-link-ico">{ICON["photo-cam"]}</span><span class="comm-link-t">See the last gathering&nbsp;<span class="ig-only">{ICON["instagram"]}<span class="sr-only">Opens on Instagram</span></span></span></a></article>
     </div>
-    {whatsapp_callout()}
+    {whatsapp_callout("Lotus news, new Social Play dates and people to play with, all in one chat. To sign up for games, join the Day Play or Night Play group above.")}
   </div>
 </section>
-<section class="social-moments" style="padding-top:0">
+{testimonials("What players say", program="social")}<section class="social-moments" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">Lotus Community</p><hr class="rule"><h2>Moments from Social Play</h2>
+    <div class="section-head"><p class="kicker">Social Play</p><hr class="rule"><h2>Moments from Social Play</h2>
       <p class="muted">New faces, rotating partners and plenty of laughs.</p></div>
     <div class="social-gallery">
       {photo("socials-7", "Eight smiling players with paddles lined up on an outdoor court at dusk, the court lights just coming on")}
