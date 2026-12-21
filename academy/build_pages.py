@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "165"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "166"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -591,14 +591,22 @@ def booking_card(button, facts):
       <p class="hb-facts">{facts}</p>
       {button}
     </aside>'''
+# Everything Derek does at Lotus, shown as chips in "Meet the one-man team behind Lotus".
+ONE_MAN_ROLES = ["Head coach", "Event planner &amp; host", "Lucky Draw host", "Photographer &amp; videographer",
+                 "Creator of Danny &amp; Lou", "Social media", "Community builder", "Website builder"]
 def coaches_section(kicker, button="", short=False, only=None):
     if not COACHES:
         return ""
-    title = "Meet your coach" if len(COACHES) == 1 else "Meet the coaches"
     items = "".join(coach_feature(c, button, short, only) for c in COACHES)
+    if len(COACHES) == 1:  # Derek runs Lotus on his own: say so
+        head = ('<p class="kicker">Founder, coach and everything in between</p><hr class="rule"><h2>Meet the one&#8209;man team behind Lotus</h2>'
+                '<p class="muted">Everything at Lotus, from the lessons to this website, is done by Derek.</p>'
+                '<ul class="roles">' + "".join(f"<li>{r}</li>" for r in ONE_MAN_ROLES) + "</ul>")
+    else:
+        head = f'<p class="kicker">{kicker}</p><hr class="rule"><h2>Meet the coaches</h2>'
     return f"""<section class="coaches" id="coach">
   <div class="wrap">
-    <div class="section-head"><p class="kicker">{kicker}</p><hr class="rule"><h2>{title}</h2></div>
+    <div class="section-head">{head}</div>
     {items}
   </div>
 </section>

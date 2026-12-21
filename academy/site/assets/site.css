@@ -1722,3 +1722,8 @@ section { padding: 56px 0; }
 .page-head .h1-sub { margin: -4px 0 16px; font-size: .9rem; }
 .page-head .h1-sub a { color: var(--brand); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 .page-head .h1-sub a::after { content: " \2192"; text-decoration: none; display: inline-block; }
+
+/* Meet the one-man team: every role as a chip */
+.coaches .section-head .muted { max-width: 64ch; }
+.roles { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.roles li { font-size: .85rem; font-weight: 600; color: var(--brand); background: var(--soft); border: 1px solid rgba(176, 141, 68, .45); padding: 6px 12px; border-radius: 999px; }
