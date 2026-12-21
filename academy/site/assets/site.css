@@ -1696,3 +1696,7 @@ section { padding: 56px 0; }
 
 .clinic-facts .meta-line { align-items: flex-start; }
 .clinic-facts .meta-line svg { margin-top: .2em; }
+
+/* Lucky Draw: "How it works" photos, then the winners, each under its own label */
+.event-draw .draw-h { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 22px 0 10px; }
+.event-draw .draw-h:first-of-type { margin-top: 18px; }
