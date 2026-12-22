@@ -142,6 +142,7 @@ SHOTS = {
     "socials-5": ("Socials, Moments", "A group under the lights. Landscape (16:9).", "16/9"),
     "socials-6": ("Socials, Moments", "Friends at an indoor social. Landscape (16:9).", "16/9"),
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
+    "about-social-rally": ("About milestones, The Social Rally", "The Social Rally group shot, cropped to 4:3.", "4/3"),
     "about-purple-rally": ("About milestones, Purple Rally", "The Purple Rally group shot, extended to 4:3 so everyone fits.", "4/3"),
     "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally group shot under the purple balloon arch. Landscape.", "16/9"),
     "purple-rally-1": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
@@ -568,7 +569,7 @@ MILESTONES = [  # (date, title, one line, optional (link, label), optional (phot
     ("November 2026", "Purple Rally: K&#8209;Pop Pickleball Party", "Music, karaoke, Korean&#8209;inspired snacks and our very first Ramen Cup.", ("/events/purple-rally/", "Relive the party"),
      ("about-purple-rally", "Players with paddles under a purple balloon arch at Purple Rally")),
     ("December 2026", "The Social Rally, hosted by PB&amp;JAM", "Derek led the beginner coaching and taught 12 new players their first steps in pickleball.", ("/events/special-events/#social-rally", "See the photos"),
-     ("special-social-rally", "New players with paddles and name tags around the Lotus banner at The Social Rally")),
+     ("about-social-rally", "New players with paddles and name tags around the Lotus banner at The Social Rally")),
 ]
 def milestones():
     items = "".join(
