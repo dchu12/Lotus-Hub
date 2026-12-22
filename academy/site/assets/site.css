@@ -1237,7 +1237,7 @@ section { padding: 56px 0; }
 .spot b { font-family: var(--serif); font-size: 1.2rem; color: var(--brand); padding: 0 6px; }
 .spot span { color: var(--muted); padding: 0 6px; }
 /* Short phones: keep the whole menu on one screen (tap targets stay 42px+) */
-@media (max-width: 1099px) and (max-height: 800px) {
+@media (max-width: 1099px) and (max-height: 860px) {
   .nav { padding: 6px; gap: 0; }
   .nav a { min-height: 42px; padding-top: 4px; padding-bottom: 4px; line-height: 1.2; }
   .nav .nav-hint { font-size: .74rem; line-height: 1.2; }
