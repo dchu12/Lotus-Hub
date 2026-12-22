@@ -1566,7 +1566,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
 page("/about/", "About",
      "Lotus Pickleball Academy is a Toronto pickleball community where sport, culture and community meet. Our vision, mission and story.",
 head_block("About &middot; Our Story", "Bringing people <em>together</em> through pickleball.",
-           "Lotus was inspired by Derek&rsquo;s trip to Malaysia, where he saw first&#8209;hand how pickleball, community and culture thrive together in everyday life. He brought that recipe home to Toronto: learn the game, make real friends and enjoy culture on and off the court, from K&#8209;Pop Pickleball Karaoke Parties to Ramen Cup Pickleball Tournaments.", "about-story", "Four smiling players touching paddles over the net at a Lotus community First Rally", keep_em=True) + f'''
+           "Lotus Pickleball Academy was inspired by Derek&rsquo;s trip to Malaysia, where he saw first&#8209;hand how pickleball, community and culture thrive together in everyday life. He brought that recipe home to Toronto: learn the game, make real friends and enjoy culture on and off the court, from K&#8209;Pop Pickleball Karaoke Parties to Ramen Cup Pickleball Tournaments.", "about-story", "Four smiling players touching paddles over the net at a Lotus community First Rally", keep_em=True) + f'''
 <section style="padding-top:12px">
   <h2 class="sr-only">Vision and mission</h2>
   <div class="wrap grid two vision-mission">
