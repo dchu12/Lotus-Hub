@@ -52,7 +52,7 @@ V = "173"  # bump after changing site.css or site.js so browsers fetch the new f
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
-PLAY_LINKS = [("/lessons/", "The Lotus Path"), ("/private-lessons/", "Private Lessons"), ("/socials/", "Social Play"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
+PLAY_LINKS = [("/lessons/", "The Lotus Path"), ("/private-lessons/", "Opportunities Beyond the Path"), ("/socials/", "Social Play"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
 ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 # Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
 PHRASE_PAGE = "/phrase-of-the-month/"
@@ -933,7 +933,7 @@ next_up() + f'''<section class="hero">
 # ================================================================= Lessons
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
- ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Prepare for Open Play) to learn how open play works, Bloom when you're ready to join open play on your own and Grow (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path: see <a href='/private-lessons/'>Private Lessons</a>. Not sure? Send us a message and we'll recommend one."),
+ ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Prepare for Open Play) to learn how open play works, Bloom when you're ready to join open play on your own and Grow (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path: see <a href='/private-lessons/'>Opportunities Beyond the Path</a>. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
  ("How long is a lesson?", "Seed (First Rally) and Omakase (Private Lessons) are 1 hour. Sprout (Beginner Clinic) is 4 weekly 1&#8209;hour sessions, and Bud (Prepare for Open Play) is one 2&#8209;hour session. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
@@ -1014,9 +1014,9 @@ private_faq = [
  ("How long is a session?", "Omakase (Private Lessons) is 1 hour. For Nakama and Dojo, tell us what you&rsquo;d like when you book and we&rsquo;ll suggest a length."),
  ("How much does it cost?", "Rates depend on the session and group size. Send us a booking request or a message and we&rsquo;ll share current pricing."),
 ]
-page("/private-lessons/", "Private Lessons",
+page("/private-lessons/", "Opportunities Beyond the Path",
      "Private pickleball lessons in Toronto with Lotus Pickleball Academy: Omakase one-on-one lessons, Nakama private group lessons for 2-6 and Dojo drilling sessions.",
-head_block("Private Lessons &middot; Beyond the Path", "Coaching built <em>around you</em>.",
+head_block("Opportunities Beyond the Path", "Coaching built <em>around you</em>.",
            "One&#8209;on&#8209;one, with your own crew or focused drills on one skill. Book on its own or alongside the Lotus path.",
            "coach-derek", "Derek, founder and head coach, in a ready position on court with a paddle and ball",
            ctas=cta("Book a private lesson", "lesson", "btn", "private") + '<a class="text-link" href="#options">or see all three</a>',
