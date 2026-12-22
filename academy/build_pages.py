@@ -816,7 +816,7 @@ def page(path, title, desc, body, extra_head="", forms=False, sticky="rally", mi
         </div>
         <div>
           <h2>About</h2>
-          <ul>{foot([("/about/", "About Lotus"), (MASCOTS_PAGE, "Our Happiness Managers"), ("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships"), ("/contact/", "Contact")])}</ul>
+          <ul>{foot([("/about/", "About"), (MASCOTS_PAGE, "Our Happiness Managers"), ("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships"), ("/contact/", "Contact")])}</ul>
         </div>
       </div>
     </div>
@@ -1562,7 +1562,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
 ''' + enquiry_form("partnership", "Partner with Lotus", "Tell us about your organization and what you'd like to create together. We'd love to hear from you.", ["organisation"], "Send inquiry"), forms=True)
 
 # ================================================================= About
-page("/about/", "About Lotus",
+page("/about/", "About",
      "Lotus Pickleball Academy is a Toronto pickleball community where sport, culture and community meet. Our vision, mission and story.",
 head_block("About", "Bringing people <em>together</em> through pickleball.",
            "Lotus was inspired by Derek&rsquo;s trip to Malaysia, where he saw first&#8209;hand how pickleball, community and culture thrive together in everyday life. He brought that recipe home to Toronto: learn the game, make real friends and enjoy culture on and off the court, from K&#8209;pop parties to the Ramen Cup.", "about-story", "Four smiling players touching paddles over the net at a Lotus community First Rally", keep_em=True) + f'''
