@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "170"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "171"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -142,6 +142,7 @@ SHOTS = {
     "socials-5": ("Socials, Moments", "A group under the lights. Landscape (16:9).", "16/9"),
     "socials-6": ("Socials, Moments", "Friends at an indoor social. Landscape (16:9).", "16/9"),
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
+    "about-purple-rally": ("About milestones, Purple Rally", "The Purple Rally group shot, extended to 4:3 so everyone fits.", "4/3"),
     "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally group shot under the purple balloon arch. Landscape.", "16/9"),
     "purple-rally-1": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
     "purple-rally-2": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
@@ -564,7 +565,7 @@ MILESTONES = [  # (date, title, one line, optional (link, label), optional (phot
     ("October 2026", "BTS ARMY Lessons", "First Rally sessions for BTS ARMY Toronto fans, with a Lucky Draw at each one.", ("/lucky-draw/", "See the winners"),
      ("lucky-army-3", "A BTS ARMY Lessons Lucky Draw winner holding her red ball and Canada maple plush beside the prize box")),
     ("November 2026", "Purple Rally: K&#8209;Pop Pickleball Party", "Music, karaoke, Korean&#8209;inspired snacks and our very first Ramen Cup.", ("/events/purple-rally/", "Relive the party"),
-     ("event-purple-rally", "Players with paddles under a purple balloon arch at Purple Rally")),
+     ("about-purple-rally", "Players with paddles under a purple balloon arch at Purple Rally")),
     ("December 2026", "The Social Rally, hosted by PB&amp;JAM", "Derek led the beginner coaching and taught 12 new players their first steps in pickleball.", ("/events/special-events/#social-rally", "See the photos"),
      ("special-social-rally", "New players with paddles and name tags around the Lotus banner at The Social Rally")),
 ]
@@ -1564,7 +1565,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
 # ================================================================= About
 page("/about/", "About",
      "Lotus Pickleball Academy is a Toronto pickleball community where sport, culture and community meet. Our vision, mission and story.",
-head_block("Our Story", "Bringing people <em>together</em> through pickleball.",
+head_block("About &middot; Our Story", "Bringing people <em>together</em> through pickleball.",
            "Lotus was inspired by Derek&rsquo;s trip to Malaysia, where he saw first&#8209;hand how pickleball, community and culture thrive together in everyday life. He brought that recipe home to Toronto: learn the game, make real friends and enjoy culture on and off the court, from K&#8209;Pop Pickleball Karaoke Parties to Ramen Cup Pickleball Tournaments.", "about-story", "Four smiling players touching paddles over the net at a Lotus community First Rally", keep_em=True) + f'''
 <section style="padding-top:12px">
   <h2 class="sr-only">Vision and mission</h2>

@@ -36,6 +36,7 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `socials-5` | Socials, Moments | A group under the lights. Landscape (16:9). | 16:9 |
 | `socials-6` | Socials, Moments | Friends at an indoor social. Landscape (16:9). | 16:9 |
 | `events-hero` | Events, top | A crowd at a Lotus event, music and energy. | 4:3 |
+| `about-purple-rally` | About milestones, Purple Rally | The Purple Rally group shot, extended to 4:3 so everyone fits. | 4:3 |
 | `event-purple-rally` | Events + Home, Purple Rally card | Purple Rally group shot under the purple balloon arch. Landscape. | 16:9 |
 | `purple-rally-1` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
 | `purple-rally-2` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
