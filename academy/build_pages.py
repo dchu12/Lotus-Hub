@@ -559,8 +559,8 @@ def coach_byline():
 
 # About: Lotus milestones, oldest first. (date, title, one line, optional (link, label))
 MILESTONES = [  # (date, title, one line, optional (link, label), optional (photo slot, alt))
-    ("June 2025", "Our first outdoor event", "Where it all began: our very first Lotus community event, played outdoors under the lights.", None,
-     ("home-moment-1", "Players laughing on an outdoor court at night with practice balls everywhere, at the first Lotus event")),
+    ("June 2025", "Our first outdoor event", "Where it all began: our very first Lotus First Rally session was played outdoors under the lights.", None,
+     ("home-moment-1", "Players laughing on an outdoor court at night with practice balls everywhere, at the first Lotus First Rally session")),
     ("October 2026", "BTS ARMY Lessons", "First Rally sessions for BTS ARMY Toronto fans, with a Lucky Draw at each one.", ("/lucky-draw/", "See the winners"),
      ("lucky-army-3", "A BTS ARMY Lessons Lucky Draw winner holding her red ball and Canada maple plush beside the prize box")),
     ("November 2026", "Purple Rally: K&#8209;Pop Pickleball Party", "Music, karaoke, Korean&#8209;inspired snacks and our very first Ramen Cup.", ("/events/purple-rally/", "Relive the party"),
