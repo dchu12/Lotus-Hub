@@ -64,7 +64,7 @@ MASCOTS_PAGE = "/about/happiness-managers/"
 # Menu groups: a dropdown on desktop, a small heading with its pages under it on phones.
 NAV_DROPS = [
     ("/about/", "About", [("/about/", "Our Story"), (MASCOTS_PAGE, "Our Happiness Managers")]),
-    ("/lessons/", "Learn", [("/lessons/", "The Lotus Path"), ("/private-lessons/", "Opportunities Beyond the Path"), ("/pickleball/", "Pickleball 101"), (PHRASE_PAGE, "Phrase of the Month")]),
+    ("/lessons/", "Learn", [("/lessons/", "The Lotus Path for Beginners"), ("/private-lessons/", "Opportunities Beyond the Path"), ("/pickleball/", "Pickleball 101"), (PHRASE_PAGE, "Phrase of the Month")]),
 ]
 
 # Gold line-art icons (24×24, stroke = currentColor)
