@@ -1737,3 +1737,10 @@ section { padding: 56px 0; }
 .coach-quote .quote { max-width: none; }
 /* About milestones: the BTS ARMY winner's face sits near the top of her photo */
 .timeline .tl-photo img[src*="lucky-army-3."] { object-position: center 6%; }
+/* About milestones: the Purple Rally group shot is wide; show all of it so nobody at the edges is cut off */
+.timeline .tl-photo:has(img[src*="event-purple-rally."]) { aspect-ratio: 16 / 9 !important; }
+@media (min-width: 900px) { /* side by side: every milestone photo wide, so the titles line up */
+  .timeline .tl-photo { aspect-ratio: 16 / 9 !important; }
+  .timeline .tl-photo img[src*="lucky-army-3."] { object-position: center 12%; }
+  .timeline .tl-photo img[src*="special-social-rally."] { object-position: center 80%; }
+}
