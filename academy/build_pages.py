@@ -150,6 +150,7 @@ SHOTS = {
     "purple-rally-4": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
     "purple-rally-5": ("Purple Rally page, Moments", "A Purple Rally moment. Portrait (4:5).", "4/5"),
     "purple-rally-winner": ("Purple Rally page, Inside the party", "A grand prize winner, cropped to the poster's shape.", "800/1055"),
+    "purple-rally-grand-prize": ("Purple Rally page, Inside the party", "The grand prize poster: pick the red ball, win BTS screening tickets.", "800/1055"),
     "purple-rally-poster": ("Purple Rally page, Inside the party", "The event poster.", "800/1055"),
     "purple-rally-missions": ("Purple Rally page, Inside the party", "The mission stamp card, cropped to the poster's shape.", "800/1055"),
     "ramen-cup-1": ("Ramen Cup page, photo gallery", "A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4).", "3/4"),
@@ -1392,7 +1393,7 @@ head_block("Experience with Lotus Events", PURPLE_TITLE,
     <div class="pr-designs">
       {photo("purple-rally-poster", "Purple Rally poster: a K-pop pickleball party with K-pop karaoke, snacks and a Lucky Draw, Saturday November 21, 2 to 5 pm at Pickleplex Downsview. Beginner-friendly, paddles provided, K-pop inspired outfits encouraged", caption="The poster")}
       {photo("purple-rally-missions", "Purple Rally mission stamp card: meet a new friend, play pickleball, sing a karaoke song and post a photo on social media. Complete 3 of 4 missions to receive a raffle ticket", caption="The mission stamp card")}
-      {photo("purple-rally-winner", "Hanny C, a Purple Rally Lucky Draw winner, smiling with her BTS concert screening ticket and the red ball", caption="The grand prize: BTS concert screening tickets")}
+      {photo("purple-rally-grand-prize", "Grand prize poster: pick the red pickleball and win two tickets to the BTS Movie Party Screening in Toronto. Lumpia Lou cheers while a fan holds up two tickets in front of a BTS concert movie screen.", caption="The grand prize: BTS concert screening tickets")}
     </div>
   </div>
 </section>

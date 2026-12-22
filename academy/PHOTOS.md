@@ -44,6 +44,7 @@ and backgrounds, edited with the same warm look. Leave some empty space in the w
 | `purple-rally-4` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
 | `purple-rally-5` | Purple Rally page, Moments | A Purple Rally moment. Portrait (4:5). | 4:5 |
 | `purple-rally-winner` | Purple Rally page, Inside the party | A grand prize winner, cropped to the poster's shape. | 800:1055 |
+| `purple-rally-grand-prize` | Purple Rally page, Inside the party | The grand prize poster: pick the red ball, win BTS screening tickets. | 800:1055 |
 | `purple-rally-poster` | Purple Rally page, Inside the party | The event poster. | 800:1055 |
 | `purple-rally-missions` | Purple Rally page, Inside the party | The mission stamp card, cropped to the poster's shape. | 800:1055 |
 | `ramen-cup-1` | Ramen Cup page, photo gallery | A Ramen Cup moment: matches, the champions, the ramen prizes. Portrait (3:4). | 3:4 |
