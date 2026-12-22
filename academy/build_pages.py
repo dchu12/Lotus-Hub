@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "173"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "174"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -982,8 +982,17 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
     <div class="ctas grow-ctas">{cta("Book Grow", "lesson", "btn", "development")}</div>
   </div>
 </section>
-<section class="beyond-link-sec" style="padding-top:0">
-  <div class="wrap"><a class="new-start" href="/private-lessons/"><b>Beyond the path:</b> private lessons, private group lessons and drilling sessions</a></div>
+<section class="beyond-sec" id="beyond" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Beyond the path</p><hr class="rule"><h2>Opportunities Beyond the Path</h2>
+      <p class="muted">Want coaching built around you? Book on its own or alongside the path.</p></div>
+    <div class="beyond-tiles">
+      <a href="/private-lessons/#options">{icon("private")}<span><b>Omakase</b><small>Private Lessons</small>One&#8209;on&#8209;one coaching built around your goals.</span></a>
+      <a href="/private-lessons/#options">{icon("group")}<span><b>Nakama</b><small>Private Group Lessons</small>A private session for your own group of 2&ndash;6.</span></a>
+      <a href="/private-lessons/#options">{icon("drill")}<span><b>Dojo</b><small>Drilling Sessions</small>Lots of reps on one skill: dinks, drives, drops or resets.</span></a>
+    </div>
+    <p class="beyond-more"><a class="text-link" href="/private-lessons/">See all three</a></p>
+  </div>
 </section>
 {coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True, only="slot2")}<div class="wrap lw-after-coach">{LW_TEASER}</div>
 {testimonials()}

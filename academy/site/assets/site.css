@@ -1737,3 +1737,14 @@ section { padding: 56px 0; }
 .coach-quote .quote { max-width: none; }
 /* About milestones: the BTS ARMY winner's face sits near the top of her photo */
 .timeline .tl-photo img[src*="lucky-army-3."] { object-position: center 6%; }
+
+/* The Lotus Path page: Opportunities Beyond the Path, three small cards linking to the page */
+.beyond-tiles { display: grid; gap: 12px; }
+@media (min-width: 760px) { .beyond-tiles { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+.beyond-tiles a { display: flex; gap: 14px; align-items: flex-start; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--muted); text-decoration: none; font-size: .95rem; line-height: 1.5; transition: border-color .2s, transform .2s; }
+.beyond-tiles a:hover { border-color: var(--gold); transform: translateY(-2px); }
+.beyond-tiles .icon { margin: 0; width: 36px; height: 36px; flex: none; }
+.beyond-tiles .icon svg { width: 32px; height: 32px; }
+.beyond-tiles b { display: block; font: 600 1.15rem/1.25 var(--serif); color: var(--brand); }
+.beyond-tiles small { display: block; font-size: .8rem; font-weight: 600; color: var(--ink); margin: 2px 0 6px; }
+.beyond-more { margin: 16px 0 0; }
