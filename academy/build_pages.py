@@ -56,14 +56,14 @@ PLAY_LINKS = [("/lessons/", "Lessons"), ("/socials/", "Social Play"), ("/events/
 ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 # Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
 PHRASE_PAGE = "/phrase-of-the-month/"
-NAV_HINTS = {"/about/": "Our story &amp; coaches", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/happiness-managers/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "From First Rally to Grow", "/socials/": "Social Play &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
+NAV_HINTS = {"/about/": "The Lotus Way", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/happiness-managers/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "From First Rally to Grow", "/socials/": "Social Play &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
 NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/", PHRASE_PAGE, "/about/", "/about/happiness-managers/"}
 # Phone menu: a group heading shown before an item, and different link text on phones.
 # "Learn" opens a dropdown on desktop and is a small heading in the phone menu.
 MASCOTS_PAGE = "/about/happiness-managers/"
 # Menu groups: a dropdown on desktop, a small heading with its pages under it on phones.
 NAV_DROPS = [
-    ("/about/", "About", [("/about/", "About Lotus"), (MASCOTS_PAGE, "Our Happiness Managers")]),
+    ("/about/", "About", [("/about/", "Our Story"), (MASCOTS_PAGE, "Our Happiness Managers")]),
     ("/lessons/", "Learn", [("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons &amp; the Lotus path"), (PHRASE_PAGE, "Phrase of the Month")]),
 ]
 
@@ -1564,7 +1564,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
 # ================================================================= About
 page("/about/", "About",
      "Lotus Pickleball Academy is a Toronto pickleball community where sport, culture and community meet. Our vision, mission and story.",
-head_block("About", "Bringing people <em>together</em> through pickleball.",
+head_block("Our Story", "Bringing people <em>together</em> through pickleball.",
            "Lotus was inspired by Derek&rsquo;s trip to Malaysia, where he saw first&#8209;hand how pickleball, community and culture thrive together in everyday life. He brought that recipe home to Toronto: learn the game, make real friends and enjoy culture on and off the court, from K&#8209;pop parties to the Ramen Cup.", "about-story", "Four smiling players touching paddles over the net at a Lotus community First Rally", keep_em=True) + f'''
 <section style="padding-top:12px">
   <h2 class="sr-only">Vision and mission</h2>
