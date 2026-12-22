@@ -2108,7 +2108,7 @@ PB_FACTS = [("Court", "20 &times; 44 ft, the size of a badminton court"), ("Net"
 def pickleball_video():
     if not PICKLEBALL_VIDEO:
         return ""
-    return (f'<div class="yt-lead"><p>Learn the basics in 5 minutes.</p>'
+    return (f'<div class="yt-lead"><p>Watch the video below to learn the basics in 5 minutes.</p>'
             f'{yt_embed(PICKLEBALL_VIDEO, PICKLEBALL_VIDEO_TITLE, PICKLEBALL_VIDEO_BY)}</div>')
 def phrase_feature(p):
     card = ""
