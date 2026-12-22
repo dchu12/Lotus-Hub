@@ -27,7 +27,9 @@ var LABELS = {
     "development": "Grow · Player Development", "private": "Omakase · Private Lessons", "group": "Nakama · Private Group Lessons",
     "drilling": "Dojo · Drilling Sessions", "day-play": "Lotus Day Play", "night-play": "Lotus Night Play", "social": "Social Play", "unsure": "Not sure yet"
   },
-  enquiry: { "corporate": "Lotus for Teams", "partnership": "Partnership or sponsorship", "general": "General question" },
+  enquiry: { "corporate": "Lotus for Teams", "partnership": "Partnership or sponsorship", "general": "General question",
+    "first-rally": "Seed · First Rally", "clinic": "Sprout · Beginner Clinic", "road": "Bud · Prepare for Open Play", "development": "Grow · Player Development",
+    "private": "Omakase · Private Lessons", "group": "Nakama · Private Group Lessons", "drilling": "Dojo · Drilling Sessions", "social": "Social Play" },
   level: { "new": "Never played", "beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced" }
 };
 
