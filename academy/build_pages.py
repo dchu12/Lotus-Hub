@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "168"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "169"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -562,7 +562,7 @@ MILESTONES = [  # (date, title, one line, optional (link, label), optional (phot
     ("June 2025", "Our first outdoor event", "Where it all began: our very first Lotus community event, played outdoors under the lights.", None,
      ("home-moment-1", "Players laughing on an outdoor court at night with practice balls everywhere, at the first Lotus event")),
     ("October 2026", "BTS ARMY Lessons", "First Rally sessions for BTS ARMY Toronto fans, with a Lucky Draw at each one.", ("/lucky-draw/", "See the winners"),
-     ("lucky-army-1", "A BTS ARMY Lessons player smiling with her Lucky Draw prize")),
+     ("lucky-army-3", "A BTS ARMY Lessons Lucky Draw winner holding her red ball and Canada maple plush beside the prize box")),
     ("November 2026", "Purple Rally: K&#8209;Pop Pickleball Party", "Music, karaoke, Korean&#8209;inspired snacks and our very first Ramen Cup.", ("/events/purple-rally/", "Relive the party"),
      ("event-purple-rally", "Players with paddles under a purple balloon arch at Purple Rally")),
     ("December 2026", "The Social Rally, hosted by PB&amp;JAM", "Derek led the beginner coaching and taught 12 new players their first steps in pickleball.", ("/events/special-events/#social-rally", "See the photos"),

@@ -1735,3 +1735,5 @@ section { padding: 56px 0; }
 /* About: one player's words under the coach card */
 .coach-quote { margin-top: 20px; }
 .coach-quote .quote { max-width: none; }
+/* About milestones: the BTS ARMY winner's face sits near the top of her photo */
+.timeline .tl-photo img[src*="lucky-army-3."] { object-position: center 6%; }
