@@ -48,23 +48,23 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "171"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "172"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
-PLAY_LINKS = [("/lessons/", "Lessons"), ("/socials/", "Social Play"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
+PLAY_LINKS = [("/lessons/", "The Lotus Path"), ("/private-lessons/", "Private Lessons"), ("/socials/", "Social Play"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
 ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 # Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
 PHRASE_PAGE = "/phrase-of-the-month/"
-NAV_HINTS = {"/about/": "Vision, Mission &amp; The Lotus Way", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/happiness-managers/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "From First Rally to Grow", "/socials/": "Social Play &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
-NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/", PHRASE_PAGE, "/about/", "/about/happiness-managers/"}
+NAV_HINTS = {"/private-lessons/": "Beyond the Path", "/about/": "Vision, Mission &amp; The Lotus Way", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/happiness-managers/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "From First Rally to Grow", "/socials/": "Social Play &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
+NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/", "/private-lessons/", PHRASE_PAGE, "/about/", "/about/happiness-managers/"}
 # Phone menu: a group heading shown before an item, and different link text on phones.
 # "Learn" opens a dropdown on desktop and is a small heading in the phone menu.
 MASCOTS_PAGE = "/about/happiness-managers/"
 # Menu groups: a dropdown on desktop, a small heading with its pages under it on phones.
 NAV_DROPS = [
     ("/about/", "About", [("/about/", "Our Story"), (MASCOTS_PAGE, "Our Happiness Managers")]),
-    ("/lessons/", "Learn", [("/pickleball/", "Pickleball 101"), ("/lessons/", "Lessons &amp; the Lotus path"), (PHRASE_PAGE, "Phrase of the Month")]),
+    ("/lessons/", "Learn", [("/pickleball/", "Pickleball 101"), ("/lessons/", "The Lotus Path"), ("/private-lessons/", "Private Lessons"), (PHRASE_PAGE, "Phrase of the Month")]),
 ]
 
 # Gold line-art icons (24×24, stroke = currentColor)
@@ -893,7 +893,7 @@ next_up() + f'''<section class="hero">
         <li><a href="/lessons/#grow">{icon("grow", "mp-ico")}<span><b>Grow</b> &middot; Player Development</span></a></li>
       </ol>
       <div class="ctas"><a class="btn" href="/first-rally/">See how First Rally works</a></div>
-      <p class="already">Already playing? <a href="/socials/">Join Social Play</a> or <a href="/lessons/#keep-improving">book a lesson</a>.</p>
+      <p class="already">Already playing? <a href="/socials/">Join Social Play</a> or <a href="/private-lessons/">book a private lesson</a>.</p>
     </div>
   </div>
 </section>
@@ -932,7 +932,7 @@ next_up() + f'''<section class="hero">
 # ================================================================= Lessons
 lesson_faq = [
  ("I've never played. Where do I start?", "First Rally. It's made for people who have never played, and it's the easiest way to try pickleball and meet other new players."),
- ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Prepare for Open Play) to learn how open play works, Bloom when you're ready to join open play on your own and Grow (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path. Not sure? Send us a message and we'll recommend one."),
+ ("Which lesson is right for me?", "Follow the Lotus path: Seed (First Rally) if you've never played, Sprout (the 4&#8209;week Beginner Clinic) to build real skills, Bud (Prepare for Open Play) to learn how open play works, Bloom when you're ready to join open play on your own and Grow (Player Development) to keep improving. Omakase (Private Lessons), Nakama (Private Group Lessons) and Dojo (Drilling Sessions) are extra ways to learn alongside the path: see <a href='/private-lessons/'>Private Lessons</a>. Not sure? Send us a message and we'll recommend one."),
  ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
  ("How long is a lesson?", "Seed (First Rally) and Omakase (Private Lessons) are 1 hour. Sprout (Beginner Clinic) is 4 weekly 1&#8209;hour sessions, and Bud (Prepare for Open Play) is one 2&#8209;hour session. For other programs, ask us when you book."),
  ("How much do lessons cost?", "Rates depend on the program and group size. Send us a booking request or a message and we'll share current pricing."),
@@ -952,14 +952,14 @@ LW_TEASER = f'''
       <blockquote><p>&ldquo;Kindness is costless but also priceless.&rdquo;</p></blockquote>
       <figcaption>The Lotus Way &middot; <a href="/about/#lotus-way">How we coach</a></figcaption>
     </figure>'''
-page("/lessons/", "Lessons",
-     "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: Seed (First Rally), Sprout (Beginner Clinic), Bud (Prepare for Open Play), Bloom (Ready for Open Play) and Grow (Player Development), plus Omakase private lessons, Nakama private group lessons and Dojo drilling sessions.",
+page("/lessons/", "The Lotus Path",
+     "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: Seed (First Rally), Sprout (Beginner Clinic), Bud (Prepare for Open Play), Bloom (Ready for Open Play) and Grow (Player Development).",
 head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
            "Grow from seed to bloom on the Lotus path, with private coaching along the way.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
            after='<a class="new-start" href="/first-rally/"><b>New to pickleball?</b> Start with First Rally, our one&#8209;hour intro for first&#8209;timers</a>' + coach_byline()) + f'''
 <nav class="jump-nav" aria-label="On this page">
-  <div class="wrap"><span class="jn-label">On this page</span><a href="#lessons">The Lotus path</a><a href="#open-play">Open play</a><a href="#grow-in-action">Grow</a><a href="#keep-improving">Private &amp; group</a><a href="#coach">Your coach</a><a href="#lesson-faq">FAQ</a></div>
+  <div class="wrap"><span class="jn-label">On this page</span><a href="#lessons">The Lotus path</a><a href="#open-play">Open play</a><a href="#grow-in-action">Grow</a><a href="#coach">Your coach</a><a href="#lesson-faq">FAQ</a></div>
 </nav>
 <section class="path-sec" id="lessons" style="padding-top:12px">
   <div class="wrap">
@@ -981,16 +981,8 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
     <div class="ctas grow-ctas">{cta("Book Grow", "lesson", "btn", "development")}</div>
   </div>
 </section>
-<section class="improve-sec" id="keep-improving" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Beyond the path</p><hr class="rule"><h2>More ways to learn</h2>
-      <p class="muted">One&#8209;on&#8209;one, with your own group or focused drills.</p></div>
-    <div class="grid two lesson-grid">
-      {photo_card("lessons-private", "A coach and a player smiling for a selfie on an outdoor court, with paddles and a bag of practice balls", "private", 'Omakase <span class="prog-name">Private Lessons</span>', "&ldquo;Leave it to the coach.&rdquo; One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
-      {photo_card("lessons-group", "Two smiling players in Lotus shirts holding their paddles on an outdoor court", "group", 'Nakama <span class="prog-name">Private Group Lessons</span>', "&ldquo;Your crew.&rdquo; A private session for your own friends, family or coworkers.", best("groups of 2&ndash;6") + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
-      {photo_card("lessons-drilling", "A coach and a player smiling on an indoor court, with paddles and a full bag of practice balls", "drill", 'Dojo <span class="prog-name">Drilling Sessions</span>', "&ldquo;The practice hall.&rdquo; Lots of reps on one skill: dinks, drives, drops or resets.", best("sharpening a specific shot") + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
-    </div>
-  </div>
+<section class="beyond-link-sec" style="padding-top:0">
+  <div class="wrap"><a class="new-start" href="/private-lessons/"><b>Beyond the path:</b> private lessons, private group lessons and drilling sessions</a></div>
 </section>
 {coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True, only="slot2")}<div class="wrap lw-after-coach">{LW_TEASER}</div>
 {testimonials()}
@@ -1012,6 +1004,52 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
 </section>
 ''' + band("Not sure where to start?", "Tell us your level and what you'd like to work on. We'll point you to the right lesson.", cta("Book a lesson", "lesson", "btn gold") + '<a class="btn ghost" href="/socials/">Or join Social Play</a>'),
 ld(faq_ld(lesson_faq)), seo_title="Pickleball Lessons in Toronto · Lotus Pickleball Academy")
+
+# ================================================================= Private Lessons (Beyond the Path)
+private_faq = [
+ ("Who are private lessons for?", "Anyone who wants coaching built around them: brand&#8209;new players who&rsquo;d rather learn one&#8209;on&#8209;one, players on the Lotus path who want extra help and anyone working on a specific shot."),
+ ("Can I bring friends?", "Yes. Nakama (Private Group Lessons) is a private session for your own group of 2&ndash;6 friends, family or coworkers."),
+ ("What should I bring?", "Just sport shoes and a water bottle. Paddles are provided, or bring your own if you have one."),
+ ("How long is a session?", "Omakase (Private Lessons) is 1 hour. For Nakama and Dojo, tell us what you&rsquo;d like when you book and we&rsquo;ll suggest a length."),
+ ("How much does it cost?", "Rates depend on the session and group size. Send us a booking request or a message and we&rsquo;ll share current pricing."),
+]
+page("/private-lessons/", "Private Lessons",
+     "Private pickleball lessons in Toronto with Lotus Pickleball Academy: Omakase one-on-one lessons, Nakama private group lessons for 2-6 and Dojo drilling sessions.",
+head_block("Private Lessons &middot; Beyond the Path", "Coaching built <em>around you</em>.",
+           "One&#8209;on&#8209;one, with your own crew or focused drills on one skill. Book on its own or alongside the Lotus path.",
+           "coach-derek", "Derek, founder and head coach, in a ready position on court with a paddle and ball",
+           ctas=cta("Book a private lesson", "lesson", "btn", "private") + '<a class="text-link" href="#options">or see all three</a>',
+           after='<a class="new-start" href="/lessons/"><b>Prefer a step&#8209;by&#8209;step plan?</b> Follow the Lotus path, from First Rally to Grow</a>') + f'''
+<section class="improve-sec" id="options" style="padding-top:12px">
+  <div class="wrap">
+    <div class="section-head"><p class="kicker">Beyond the path</p><hr class="rule"><h2>Three ways to train</h2>
+      <p class="muted">One&#8209;on&#8209;one, with your own group or focused drills.</p></div>
+    <div class="grid two lesson-grid">
+      {photo_card("lessons-private", "A coach and a player smiling for a selfie on an outdoor court, with paddles and a bag of practice balls", "private", 'Omakase <span class="prog-name">Private Lessons</span>', "&ldquo;Leave it to the coach.&rdquo; One&#8209;on&#8209;one coaching built around your goals.", length("private") + best("beginner and low&#8209;intermediate players") + price("private") + cta("Book a private lesson", "lesson", "btn sm", "private"))}
+      {photo_card("lessons-group", "Two smiling players in Lotus shirts holding their paddles on an outdoor court", "group", 'Nakama <span class="prog-name">Private Group Lessons</span>', "&ldquo;Your crew.&rdquo; A private session for your own friends, family or coworkers.", best("groups of 2&ndash;6") + price("group") + cta("Book a group lesson", "lesson", "btn sm", "group"))}
+      {photo_card("lessons-drilling", "A coach and a player smiling on an indoor court, with paddles and a full bag of practice balls", "drill", 'Dojo <span class="prog-name">Drilling Sessions</span>', "&ldquo;The practice hall.&rdquo; Lots of reps on one skill: dinks, drives, drops or resets.", best("sharpening a specific shot") + price("drilling") + cta("Book a drilling session", "lesson", "btn sm", "drilling"))}
+    </div>
+  </div>
+</section>
+{coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True, only="slot2")}
+<section id="private-faq">
+  <div class="wrap faq-book">
+    <div class="faq-col">
+      <div class="section-head"><p class="kicker">Questions</p><hr class="rule"><h2>Private lesson FAQ</h2></div>
+      {faq(private_faq)}
+    </div>
+    <div class="how-book">
+      <h2>How booking works</h2>
+      <ol class="mini-steps">
+        <li><b>Send a request.</b> Pick a session and tell us when you're free. No payment needed yet.</li>
+        <li><b>We confirm by email</b> within 24 hours, with the time, place and price.</li>
+        <li><b>Show up and play.</b> Paddles provided.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+''' + band("Not sure which one fits?", "Tell us your level and what you'd like to work on. We'll point you to the right session.", cta("Book a lesson", "lesson", "btn gold", "private") + '<a class="btn ghost" href="/lessons/">See the Lotus Path</a>'),
+ld(faq_ld(private_faq)), seo_title="Private Pickleball Lessons in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Lotus Beginner Clinic
 CLINIC_WEEKS = [
@@ -2291,7 +2329,7 @@ open(os.path.join(os.path.dirname(ROOT), "PHOTOS.md"), "w").write(
     "Style: warm natural light, real candid moments (laughing, high-fives, first serves), a mix of ages\n"
     "and backgrounds, edited with the same warm look. Leave some empty space in the wide shots.\n\n"
     "| Slot | Where | What to shoot | Shape |\n|---|---|---|---|\n" + shot_rows)
-PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", CLINIC_PAGE, ROAD_PAGE, "/socials/", "/events/", PURPLE_PAGE, RAMEN_PAGE, SPECIAL_PAGE, "/lucky-draw/", PHRASE_PAGE, MASCOTS_PAGE, "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
+PAGES = ["/", "/book/", "/pickleball/", "/first-rally/", "/lessons/", "/private-lessons/", CLINIC_PAGE, ROAD_PAGE, "/socials/", "/events/", PURPLE_PAGE, RAMEN_PAGE, SPECIAL_PAGE, "/lucky-draw/", PHRASE_PAGE, MASCOTS_PAGE, "/corporate/", "/partnerships/", "/about/", "/contact/", "/links/", "/privacy/"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in PAGES) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(
