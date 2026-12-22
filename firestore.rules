@@ -160,11 +160,11 @@ service cloud.firestore {
       allow read, delete: if isLeaderboardCoach();
       allow update: if false;
     }
-    // Corporate, partnership and general enquiries.
+    // Contact form enquiries: general, a lesson or Social Play, corporate or partnership.
     match /academyEnquiries/{id} {
       allow create: if request.resource.data.keys().hasOnly(['kind', 'name', 'email', 'organisation', 'groupSize', 'dates', 'message', 'page', 'createdAt'])
         && request.resource.data.keys().hasAll(['kind', 'name', 'email', 'message', 'createdAt'])
-        && request.resource.data.kind in ['corporate', 'partnership', 'general']
+        && request.resource.data.kind in ['corporate', 'partnership', 'general', 'first-rally', 'clinic', 'road', 'development', 'private', 'group', 'drilling', 'social']
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
         && isEmail(request.resource.data.email)
         && request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 2000

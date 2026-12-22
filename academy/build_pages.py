@@ -662,7 +662,21 @@ def enquiry_form(kind, title, text, fields, button, extra=""):
     """kind: corporate | partnership | general (general shows a topic picker). extra: HTML under the intro."""
     rows = []
     if kind == "general":
-        rows.append('<label class="field">What is it about?<select name="kind"><option value="general">General question</option><option value="corporate">Lotus for Teams (team building)</option><option value="partnership">Partnership or sponsorship</option></select></label>')
+        rows.append('<label class="field">What is it about?<select name="kind">'
+                    '<option value="general">General question</option>'
+                    '<optgroup label="Lessons">'
+                    '<option value="first-rally">Seed &middot; First Rally</option>'
+                    '<option value="clinic">Sprout &middot; Beginner Clinic</option>'
+                    '<option value="road">Bud &middot; Prepare for Open Play</option>'
+                    '<option value="development">Grow &middot; Player Development</option>'
+                    '<option value="private">Omakase &middot; Private Lessons</option>'
+                    '<option value="group">Nakama &middot; Private Group Lessons</option>'
+                    '<option value="drilling">Dojo &middot; Drilling Sessions</option>'
+                    '</optgroup>'
+                    '<option value="social">Social Play (Day or Night Play)</option>'
+                    '<option value="corporate">Lotus for Teams (team building)</option>'
+                    '<option value="partnership">Partnership or sponsorship</option>'
+                    '</select></label>')
     else:
         rows.append(f'<input type="hidden" name="kind" value="{kind}">')
     rows.append('<div class="field-row"><label class="field">Your name<input type="text" name="name" autocomplete="name" required maxlength="80"></label><label class="field">Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label></div>')

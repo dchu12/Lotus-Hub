@@ -368,7 +368,7 @@
         "<div>" + (d.interests || []).map(function (i) { return '<span class="pill">' + esc(i) + "</span>"; }).join("") + '</div><div class="acts">';
     },
     enquiries: function (d) {
-      return '<div class="top"><b>' + esc(d.name) + ' <span class="pill">' + esc(KIND[d.kind] || d.kind) + "</span></b><span class=\"when\">" + esc(when(d)) + "</span></div>" +
+      return '<div class="top"><b>' + esc(d.name) + ' <span class="pill">' + esc(KIND[d.kind] || BOOK[d.kind] || d.kind) + "</span></b><span class=\"when\">" + esc(when(d)) + "</span></div>" +
         '<div class="meta">' + mail(d.email) +
         (d.organisation ? " · " + esc(d.organisation) : "") + (d.groupSize ? " · group of " + esc(d.groupSize) : "") + (d.dates ? " · " + esc(d.dates) : "") + "</div>" +
         '<div class="msg">' + esc(d.message) + '</div><div class="acts">';
@@ -458,7 +458,7 @@
       return [d.email, d.name || "", (d.interests || []).join("; "), d.source || "", when(d)];
     }],
     enquiries: [["Type", "Name", "Email", "Organization", "Group size", "Dates", "Message", "Sent"], function (d) {
-      return [KIND[d.kind] || d.kind, d.name, d.email, d.organisation || "", d.groupSize || "", d.dates || "", d.message, when(d)];
+      return [KIND[d.kind] || BOOK[d.kind] || d.kind, d.name, d.email, d.organisation || "", d.groupSize || "", d.dates || "", d.message, when(d)];
     }],
   };
   function csv() {
