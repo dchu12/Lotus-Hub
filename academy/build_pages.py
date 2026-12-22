@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "172"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "173"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -56,7 +56,7 @@ PLAY_LINKS = [("/lessons/", "The Lotus Path"), ("/private-lessons/", "Private Le
 ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 # Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
 PHRASE_PAGE = "/phrase-of-the-month/"
-NAV_HINTS = {"/private-lessons/": "Beyond the Path", "/about/": "Vision, Mission &amp; The Lotus Way", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/happiness-managers/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "From First Rally to Grow", "/socials/": "Social Play &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
+NAV_HINTS = {"/private-lessons/": "Omakase, Nakama &amp; Dojo", "/about/": "Vision, Mission &amp; The Lotus Way", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/happiness-managers/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "First Rally, Beginner Clinic &amp; Prepare for Open Play", "/socials/": "Social Play &amp; community", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
 NAV_SUB = {"/lucky-draw/", "/pickleball/", "/lessons/", "/private-lessons/", PHRASE_PAGE, "/about/", "/about/happiness-managers/"}
 # Phone menu: a group heading shown before an item, and different link text on phones.
 # "Learn" opens a dropdown on desktop and is a small heading in the phone menu.
@@ -64,7 +64,7 @@ MASCOTS_PAGE = "/about/happiness-managers/"
 # Menu groups: a dropdown on desktop, a small heading with its pages under it on phones.
 NAV_DROPS = [
     ("/about/", "About", [("/about/", "Our Story"), (MASCOTS_PAGE, "Our Happiness Managers")]),
-    ("/lessons/", "Learn", [("/pickleball/", "Pickleball 101"), ("/lessons/", "The Lotus Path"), ("/private-lessons/", "Private Lessons"), (PHRASE_PAGE, "Phrase of the Month")]),
+    ("/lessons/", "Learn", [("/lessons/", "The Lotus Path"), ("/private-lessons/", "Private Lessons"), ("/pickleball/", "Pickleball 101"), (PHRASE_PAGE, "Phrase of the Month")]),
 ]
 
 # Gold line-art icons (24×24, stroke = currentColor)
