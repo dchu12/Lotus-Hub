@@ -52,11 +52,11 @@ V = "177"  # bump after changing site.css or site.js so browsers fetch the new f
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
-PLAY_LINKS = [("/lessons/", "The Lotus Path"), ("/private-lessons/", "Opportunities Beyond the Path"), ("/socials/", "Social Play"), ("/community/", "The Greater Community"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
+PLAY_LINKS = [("/lessons/", "The Lotus Path for Beginners"), ("/private-lessons/", "Opportunities Beyond the Path"), ("/socials/", "Social Play"), ("/community/", "The Greater Community"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
 ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 # Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
 PHRASE_PAGE = "/phrase-of-the-month/"
-NAV_HINTS = {"/community/": "Pickleball in Toronto &middot; coming soon", "/private-lessons/": "Private Lessons &ndash; Omakase, Nakama &amp; Dojo Sessions", "/about/": "Vision, Mission &amp; The Lotus Way", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/happiness-managers/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "First Rally, Beginner Clinic &amp; Prepare for Open Play", "/socials/": "Day Play &amp; Night Play", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
+NAV_HINTS = {"/community/": "Pickleball in Toronto &middot; coming soon", "/private-lessons/": "Private Lessons &ndash; Omakase, Nakama &amp; Dojo Sessions", "/about/": "Vision, Mission &amp; The Lotus Way", "/contact/": "Instagram, email &amp; WhatsApp", "/corporate/": "Team building &amp; company events", "/partnerships/": "Sponsors &amp; collaborations", "/pickleball/": "The basics &amp; rules", PHRASE_PAGE: "One pickleball word a month", "/about/happiness-managers/": "Durian Danny &amp; Lumpia Lou", "/lessons/": "First Rally, Beginner Clinic &amp; Prepare for Open Play", "/socials/": "Day Time &amp; Night Time Play", "/events/": "Events &amp; celebrations", "/lucky-draw/": "Our free prize game"}
 NAV_SUB = {"/socials/", "/community/", "/lucky-draw/", "/pickleball/", "/lessons/", "/private-lessons/", PHRASE_PAGE, "/about/", "/about/happiness-managers/"}
 # Phone menu: a group heading shown before an item, and different link text on phones.
 # "Learn" opens a dropdown on desktop and is a small heading in the phone menu.
@@ -970,7 +970,7 @@ LW_TEASER = f'''
       <blockquote><p>&ldquo;Kindness is costless but also priceless.&rdquo;</p></blockquote>
       <figcaption>The Lotus Way &middot; <a href="/about/#lotus-way">How we coach</a></figcaption>
     </figure>'''
-page("/lessons/", "The Lotus Path",
+page("/lessons/", "The Lotus Path for Beginners",
      "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: Seed (First Rally), Sprout (Beginner Clinic), Bud (Prepare for Open Play), Bloom (Ready for Open Play) and Grow (Player Development).",
 head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
            "Grow from seed to bloom on the Lotus path, with private coaching along the way.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
@@ -1030,7 +1030,7 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
   </div>
 </section>
 ''' + band("Not sure where to start?", "Tell us your level and what you'd like to work on. We'll point you to the right lesson.", cta("Book a lesson", "lesson", "btn gold") + '<a class="btn ghost" href="/socials/">Or join Social Play</a>'),
-ld(faq_ld(lesson_faq)), seo_title="Pickleball Lessons in Toronto · Lotus Pickleball Academy")
+ld(faq_ld(lesson_faq)), seo_title="The Lotus Path for Beginners · Pickleball Lessons in Toronto")
 
 # ================================================================= Private Lessons (Beyond the Path)
 private_faq = [
