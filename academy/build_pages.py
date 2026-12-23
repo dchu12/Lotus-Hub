@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "178"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "179"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -66,7 +66,7 @@ NAV_DROPS = [
     ("/about/", "About", [("/about/", "Our Story"), (MASCOTS_PAGE, "Our Happiness Managers")]),
     ("/lessons/", "Learn", [("/lessons/", "The Lotus Path for Beginners"), ("/private-lessons/", "Opportunities Beyond the Path"), ("/pickleball/", "Pickleball 101"), (PHRASE_PAGE, "Phrase of the Month")]),
     ("/socials/", "Play", [("/socials/", "Social Play"), ("/community/", "The Greater Community")]),
-    ("/events/", "Experience", [("/events/", "Events &amp; Celebrations"), ("/lucky-draw/", "Lucky Draw")]),
+    ("/events/", "Experience", [("/events/", "Premium Events &amp; Celebrations"), ("/lucky-draw/", "Lucky Draw")]),
 ]
 
 # Gold line-art icons (24×24, stroke = currentColor)
