@@ -52,7 +52,7 @@ V = "179"  # bump after changing site.css or site.js so browsers fetch the new f
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
-PLAY_LINKS = [("/lessons/", "The Lotus Path for Beginners"), ("/private-lessons/", "Opportunities Beyond the Path"), ("/socials/", "Social Play"), ("/community/", "The Greater Community"), ("/events/", "Events"), ("/lucky-draw/", "Lucky Draw")]
+PLAY_LINKS = [("/lessons/", "The Lotus Path for Beginners"), ("/private-lessons/", "Opportunities Beyond the Path"), ("/socials/", "Social Play"), ("/community/", "The Greater Community"), ("/events/", "Signature Events &amp; Celebrations"), ("/lucky-draw/", "Lucky Draw")]
 ORGS = [("/corporate/", "Lotus for Teams"), ("/partnerships/", "Partnerships")]
 # Phone menu: a small hint under these items (hidden in the desktop bar); NAV_SUB items sit indented under the item before them.
 PHRASE_PAGE = "/phrase-of-the-month/"
@@ -66,7 +66,7 @@ NAV_DROPS = [
     ("/about/", "About", [("/about/", "Our Story"), (MASCOTS_PAGE, "Our Happiness Managers")]),
     ("/lessons/", "Learn", [("/lessons/", "The Lotus Path for Beginners"), ("/private-lessons/", "Opportunities Beyond the Path"), ("/pickleball/", "Pickleball 101"), (PHRASE_PAGE, "Phrase of the Month")]),
     ("/socials/", "Play", [("/socials/", "Social Play"), ("/community/", "The Greater Community")]),
-    ("/events/", "Experience", [("/events/", "Premium Events &amp; Celebrations"), ("/lucky-draw/", "Lucky Draw")]),
+    ("/events/", "Experience", [("/events/", "Signature Events &amp; Celebrations"), ("/lucky-draw/", "Lucky Draw")]),
 ]
 
 # Gold line-art icons (24×24, stroke = currentColor)
@@ -1285,9 +1285,9 @@ head_block("Play with Lotus Community", 'Join a community with a touch of <em la
 ''' + signup_form("socials", "Hear about the next Social Play", "Get an email when new Social Play dates are announced.", ("socials",)), forms=True, seo_title="Social Pickleball in Toronto · Lotus Pickleball Academy")
 
 # ================================================================= Events
-page("/events/", "Lotus Events & Experiences",
+page("/events/", "Signature Events & Celebrations",
      "Lotus Experiences: Purple Rally, Ramen Cup and more. Signature Toronto pickleball events that mix sport, music, food and culture.",
-next_up() + head_block("Experience with Lotus Events", "Lotus Events &amp; Experiences",
+next_up() + head_block("Experience &middot; Signature Events", "Signature Events &amp; Celebrations",
            "Our signature events combine pickleball with culture, music, food and entertainment. Bring friends who've never played, because everyone's welcome.", "events-hero", "A big group of smiling players with paddles and a pickle mascot at a Lotus night event") + f'''
 <section style="padding-top:12px">
   <div class="wrap">
@@ -1308,7 +1308,7 @@ next_up() + head_block("Experience with Lotus Events", "Lotus Events &amp; Exper
     </div>
   </div>
 </section>
-''' + signup_form("events", "Be first to know", "Get an email as soon as dates for Purple Rally, Ramen Cup and other events are announced.", ("events",)), forms=True, seo_title="Lotus Events & Experiences: Pickleball Events in Toronto · Lotus Pickleball Academy")
+''' + signup_form("events", "Be first to know", "Get an email as soon as dates for Purple Rally, Ramen Cup and other events are announced.", ("events",)), forms=True, seo_title="Signature Events & Celebrations · Pickleball Events in Toronto")
 
 # ================================================================= Event pages
 # Purple Rally, Ramen Cup and Special Events each have a page with a recap
