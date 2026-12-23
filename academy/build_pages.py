@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "179"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "180"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1640,6 +1640,7 @@ head_block("Lotus Partnerships · Collaborate", "Let's create <em>something toge
 </section>
 ''' + enquiry_form("partnership", "Partner with Lotus", "Tell us about your organization and what you'd like to create together. We'd love to hear from you.", ["organisation"], "Send inquiry"), forms=True)
 
+OMO_V = hashlib.sha1(open(os.path.join(ROOT, "assets", "omotenashi-badge.webp"), "rb").read()).hexdigest()[:8]  # new address when the badge changes
 # ================================================================= About
 page("/about/", "About",
      "Lotus Pickleball Academy is a Toronto pickleball community where sport, culture and community meet. Our vision, mission and story.",
@@ -1658,6 +1659,7 @@ head_block("About &middot; Our Story", "Bringing people <em>together</em> throug
     <div class="lotus-way">
       <div class="lw-quote">
         <p class="kicker">The Lotus Way</p>
+        <img class="lw-badge" src="/assets/omotenashi-badge.webp?v={OMO_V}" width="900" height="561" loading="lazy" decoding="async" alt="Omotenashi (おもてなし): a little hospitality, from Lotus Pickleball Academy">
         <blockquote>{icon("heart")}<p>Kindness is costless but also priceless.</p></blockquote>
         <p class="lw-intro">Inspired by <em lang="ja">omotenashi</em>, the Japanese art of thoughtful hospitality, we care about the little details so everyone feels genuinely welcome.</p>
         <p class="lw-close">At Lotus, how you feel matters just as much as how you play.</p>
