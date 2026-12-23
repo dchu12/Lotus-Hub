@@ -1241,7 +1241,7 @@ section { padding: 56px 0; }
   .nav { padding: 6px; gap: 0; }
   .nav a { min-height: 42px; padding-top: 4px; padding-bottom: 4px; line-height: 1.2; }
   .nav .nav-hint { font-size: .74rem; line-height: 1.2; }
-  .nav .nav-group { min-height: 24px; padding-top: 0; }
+  .nav .nav-group { min-height: 20px; padding-top: 0; line-height: 1.2; }
   .nav .nav-label { padding-top: 6px; margin-top: 0; }
   .nav .btn { margin-top: 4px; padding-top: 8px; padding-bottom: 8px; }
 }
