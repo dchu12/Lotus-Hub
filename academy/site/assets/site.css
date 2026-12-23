@@ -1758,3 +1758,7 @@ section { padding: 56px 0; }
 .uc-page .uc-art img { object-fit: contain; }
 .uc-page .uc-text { max-width: 34ch; margin: 0 auto 16px; font-size: 1.15rem; color: var(--muted); text-wrap: balance; }
 .uc-page .uc-ctas { justify-content: center; margin-top: 24px; }
+
+/* The Lotus Way: the omotenashi speech-bubble badge, like a sticker on the card */
+.lotus-way .lw-badge { display: block; width: min(100%, 340px); height: auto; margin: 6px auto 18px; transform: rotate(-3deg); filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .28)); }
+@media (min-width: 900px) { .lotus-way .lw-badge { width: min(100%, 320px); margin: 4px 0 20px -6px; } }
