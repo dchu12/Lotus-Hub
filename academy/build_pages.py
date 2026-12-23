@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "175"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "176"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -142,6 +142,7 @@ SHOTS = {
     "socials-5": ("Socials, Moments", "A group under the lights. Landscape (16:9).", "16/9"),
     "socials-6": ("Socials, Moments", "Friends at an indoor social. Landscape (16:9).", "16/9"),
     "events-hero": ("Events, top", "A crowd at a Lotus event, music and energy.", "4/3"),
+    "community-under-construction": ("The Greater Community", "Durian Danny in a hard hat with an Under Construction sign.", "1000/1094"),
     "about-social-rally": ("About milestones, The Social Rally", "The Social Rally group shot, cropped to 4:3.", "4/3"),
     "about-purple-rally": ("About milestones, Purple Rally", "The Purple Rally group shot, extended to 4:3 so everyone fits.", "4/3"),
     "event-purple-rally": ("Events + Home, Purple Rally card", "Purple Rally group shot under the purple balloon arch. Landscape.", "16/9"),
@@ -1075,6 +1076,18 @@ head_block("Opportunities Beyond the Path", "Coaching built <em>around you</em>.
 </section>
 ''' + band("Not sure which one fits?", "Tell us your level and what you'd like to work on. We'll point you to the right session.", cta("Book a lesson", "lesson", "btn gold", "private") + '<a class="btn ghost" href="/lessons/">See the Lotus Path</a>'),
 ld(faq_ld(private_faq)), seo_title="Private Pickleball Lessons in Toronto · Lotus Pickleball Academy")
+
+# ================================================================= The Greater Community (coming soon)
+page("/community/", "The Greater Community",
+     "The Greater Community: what's happening in the world of pickleball in Toronto. Coming soon from Lotus Pickleball Academy.",
+f'''<section class="uc-page">
+  <div class="wrap">
+    <h1>The Greater Community</h1>
+    {photo("community-under-construction", "Durian Danny in a yellow hard hat and safety vest, winking and giving a thumbs up beside an Under Construction sign and a traffic cone", "uc-art", eager=True)}
+    <p class="uc-text">This page is currently under construction. Come back soon to see what&rsquo;s happening in the world of pickleball in Toronto.</p>
+  </div>
+</section>
+''', robots='\n<meta name="robots" content="noindex">')
 
 # ================================================================= Lotus Beginner Clinic
 CLINIC_WEEKS = [

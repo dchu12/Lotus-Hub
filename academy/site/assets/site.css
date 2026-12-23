@@ -1748,3 +1748,12 @@ section { padding: 56px 0; }
 .beyond-tiles b { display: block; font: 600 1.15rem/1.25 var(--serif); color: var(--brand); }
 .beyond-tiles small { display: block; font-size: .8rem; font-weight: 600; color: var(--ink); margin: 2px 0 6px; }
 .beyond-more { margin: 16px 0 0; }
+
+/* The Greater Community: coming-soon page */
+.uc-page { text-align: center; padding-top: 40px; }
+.uc-page .rule { margin-left: auto; margin-right: auto; }
+.uc-page h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0 0 8px; }
+.uc-page .uc-art { max-width: 420px; margin: 12px auto 16px; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(90, 20, 20, .10); }
+.uc-page .uc-art img { object-fit: contain; }
+.uc-page .uc-text { max-width: 34ch; margin: 0 auto 16px; font-size: 1.15rem; color: var(--muted); text-wrap: balance; }
+.uc-page .uc-ctas { justify-content: center; margin-top: 24px; }
