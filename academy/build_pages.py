@@ -48,7 +48,7 @@ def open_play_section():
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "181"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "182"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -1660,7 +1660,7 @@ head_block("About &middot; Our Story", "Bringing people <em>together</em> throug
       <header class="lw-head">
         <p class="lw-eyebrow">Our philosophy</p>
         <h2>The Lotus Way</h2>
-        <span class="lw-orn" aria-hidden="true"><i></i><svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M20 2.5c-4.2 4-5.4 9.5-2.6 15.6.9 1.9 4.3 1.9 5.2 0C25.4 12 24.2 6.5 20 2.5z"/><path d="M17.6 19.6C12.4 18.8 8 15.4 6 9.4c5.6.2 9.8 3.6 11.6 10.2z"/><path d="M22.4 19.6c5.2-.8 9.6-4.2 11.6-10.2-5.6.2-9.8 3.6-11.6 10.2z"/><path d="M8 21.5h24"/></svg><i></i></span>
+        <hr class="rule lw-rule">
       </header>
       <div class="lw-quote">
         <img class="lw-badge" src="/assets/omotenashi-badge.webp?v={OMO_V}" width="900" height="561" loading="lazy" decoding="async" alt="Omotenashi (おもてなし): a little hospitality, from Lotus Pickleball Academy">
