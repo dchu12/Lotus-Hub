@@ -1664,7 +1664,7 @@ head_block("About &middot; Our Story", "Bringing people <em>together</em> throug
       </header>
       <div class="lw-quote">
         <img class="lw-badge" src="/assets/omotenashi-badge.webp?v={OMO_V}" width="900" height="561" loading="lazy" decoding="async" alt="Omotenashi (おもてなし): a little hospitality, from Lotus Pickleball Academy">
-        <p class="lw-intro">Inspired by <em lang="ja">omotenashi</em>, the Japanese art of thoughtful hospitality, we care about the little details so everyone feels genuinely welcome.</p>
+        <p class="lw-intro">The Japanese art of thoughtful hospitality. We care about the little details so everyone feels genuinely welcome.</p>
         <p class="lw-close">At Lotus, how you feel matters just as much as how you play.</p>
       </div>
       <ul class="lw-points">
