@@ -1767,8 +1767,5 @@ section { padding: 56px 0; }
 .lw-head { grid-column: 1 / -1; text-align: center; margin: 0 0 4px; }
 .lw-head .lw-eyebrow { margin: 0 0 6px; font-size: .78rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
 .lw-head h2 { margin: 0; font: 600 clamp(2.1rem, 6vw, 3rem)/1.05 var(--serif); letter-spacing: -.01em; color: var(--ivory); }
-.lw-head .lw-orn { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; color: var(--gold); }
-.lw-head .lw-orn i { display: block; width: 56px; height: 1px; background: linear-gradient(90deg, transparent, rgba(228, 196, 119, .8)); }
-.lw-head .lw-orn i:last-child { background: linear-gradient(90deg, rgba(228, 196, 119, .8), transparent); }
-.lw-head .lw-orn svg { width: 34px; height: 21px; }
-@media (min-width: 900px) { .lw-head { margin-bottom: 8px; } .lw-head .lw-orn i { width: 88px; } }
+@media (min-width: 900px) { .lw-head { margin-bottom: 8px; } }
+.lw-head .lw-rule { margin: 14px auto 0; }
