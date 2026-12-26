@@ -1769,3 +1769,16 @@ section { padding: 56px 0; }
 .lw-head h2 { margin: 0; font: 600 clamp(2.1rem, 6vw, 3rem)/1.05 var(--serif); letter-spacing: -.01em; color: var(--ivory); }
 @media (min-width: 900px) { .lw-head { margin-bottom: 8px; } }
 .lw-head .lw-rule { margin: 14px auto 0; }
+
+/* Open play: a lone club card spans the full width */
+@media (min-width: 760px) { .op-list.op-single { grid-template-columns: 1fr; } }
+/* Reviews: "See more reviews" opens the rest */
+.more-reviews { margin-top: 16px; }
+.more-reviews > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px 18px; border: 1.5px solid var(--brand); border-radius: 999px; color: var(--brand); font-weight: 600; font-size: .95rem; }
+.more-reviews > summary::-webkit-details-marker { display: none; }
+.more-reviews > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+.more-reviews[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.more-reviews > summary:hover { background: var(--soft); }
+.more-reviews .mr-close, .more-reviews[open] .mr-open { display: none; }
+.more-reviews[open] .mr-close { display: inline; }
+.more-reviews > .grid { margin-top: 16px; }
