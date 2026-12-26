@@ -29,6 +29,9 @@ def open_play_section():
     if not OPEN_PLAY_CLUBS:
         return ""
     embed = lambda q: f"https://maps.google.com/maps?q={quote_plus(q)}&z=14&output=embed"
+    OP_INTRO = ("Our home court has been personally vetted by Lotus Pickleball Academy and shares the values we bring to every session. Check its open play times and bring a friend from your class."
+                if len(OPEN_PLAY_CLUBS) == 1 else
+                "Every club here has been personally vetted by Lotus Pickleball Academy and shares the values we bring to every session. Check each club for its open play times and bring a friend from your class.")
     def club(c, i):
         show = (f'<button class="op-show" type="button" data-map="{embed(c["q"])}" aria-pressed="{"true" if i == 0 else "false"}">Show on map</button>'
                 if len(OPEN_PLAY_CLUBS) > 1 else "")
@@ -39,16 +42,16 @@ def open_play_section():
     return f'''<section class="open-play-sec" id="open-play" style="padding-top:0">
   <div class="wrap">
     <div class="section-head"><p class="kicker">Stage 4 &middot; Bloom</p><hr class="rule"><h2>Where to play open play</h2>
-      <p class="muted">Every club here has been personally vetted by Lotus Pickleball Academy and shares the values we bring to every session. Check each club for its open play times and bring a friend from your class.</p></div>
+      <p class="muted">{OP_INTRO}</p></div>
     <div class="op-map"><iframe src="{embed(OPEN_PLAY_CLUBS[0]["q"])}" title="Map of our recommended open play clubs" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-    <ul class="op-list">{"".join(club(c, i) for i, c in enumerate(OPEN_PLAY_CLUBS))}</ul>
+    <ul class="op-list{" op-single" if len(OPEN_PLAY_CLUBS) == 1 else ""}">{"".join(club(c, i) for i, c in enumerate(OPEN_PLAY_CLUBS))}</ul>
     <p class="op-more">Looking for more? See <a href="{OPEN_PLAY_TO}" target="_blank" rel="noopener">City of Toronto drop&#8209;in pickleball</a>.</p>
   </div>
 </section>
 '''
 
 EMAIL = "lotuspickleballacademy@gmail.com"
-V = "182"  # bump after changing site.css or site.js so browsers fetch the new files
+V = "183"  # bump after changing site.css or site.js so browsers fetch the new files
 
 PRIMARY = [("/about/", "About"), ("/pickleball/", "Pickleball 101"), ("/lessons/", "Learn"), ("/socials/", "Play"), ("/events/", "Experience"), ("/lucky-draw/", "Lucky Draw"), ("/contact/", "Contact")]
 # Footer "Learn · Play · Experience" links
@@ -374,19 +377,19 @@ def length(key):
 LOTUS_PATH = [
     ("first-rally", "seed", "Stage 1 &middot; Try it", "Seed", "First Rally",
      "Never played? Learn the basics and play real games in a relaxed first hour.", DURATIONS["first-rally"],
-     '<a class="btn sm" href="/first-rally/">Try pickleball</a>', "first-rally"),
+     '<a class="btn sm" href="/first-rally/">Try First Rally</a>', "first-rally"),
     ("beginner-clinic", "sprout", "Stage 2 &middot; Build skills", "Sprout", "Beginner Clinic",
      "Four weekly small&#8209;group sessions that turn first rallies into real games.", "4 weeks &middot; 1 hr/week",
-     f'<a class="btn sm" href="{CLINIC_PAGE}">See the 4 weeks</a>', "clinic"),
+     f'<a class="btn sm" href="{CLINIC_PAGE}">See the Clinic</a>', "clinic"),
     ("road-to-open-play", "bud", "Stage 3 &middot; Get game&#8209;ready", "Bud", "Prepare for Open Play",
      "How open play really works: rotations, calling the score and etiquette.", DURATIONS["road"],
-     f'<a class="btn sm" href="{ROAD_PAGE}">See the session</a>', "road"),
+     f'<a class="btn sm" href="{ROAD_PAGE}">See Bud</a>', "road"),
     ("bloom", "bloom", "Stage 4 &middot; Play on your own", "Bloom", "Ready for Open Play",
      "You&rsquo;re ready! Join drop&#8209;in games at our recommended clubs or Lotus Social Play.", "Drop&#8209;in, anytime",
      '<a class="btn sm" href="#open-play">Find open play</a>', None),
     ("grow", "grow", "Stage 5 &middot; Keep rising", "Grow", "Player Development",
      "A structured plan tailored to you, to take your game to the next level.", "Tailored to you",
-     cta("Book Grow", "lesson", "btn sm", "development"), "development"),
+     '<a class="btn sm" href="#grow-in-action">See Grow</a>', "development"),
 ]
 def lotus_path_stage(sid, ico, step, name, prog, desc, detail, button, price_key):
     num, tag = step.split(" &middot; ", 1)
@@ -496,7 +499,7 @@ def quote_html(t, cls="quote"):
 def featured_quote():
     t = next((t for t in TESTIMONIALS if t.get("featured")), None)
     return quote_html(t, "quote featured-quote") if t else ""
-def testimonials(title="What players say", skip_featured=False, program=None, fill=0, intro=""):
+def testimonials(title="What players say", skip_featured=False, program=None, fill=0, intro="", show=None):
     """program: only show reviews for that program (e.g. "first-rally").
     fill: top up with "Review coming soon" cards until there are this many (drop it once real reviews arrive).
     intro: extra HTML under the heading (Home uses it for the stats strip)."""
@@ -505,12 +508,17 @@ def testimonials(title="What players say", skip_featured=False, program=None, fi
     shown += [{"placeholder": True}] * max(0, fill - len(shown))
     if not shown:
         return ""
+    more = ""
+    if show and len(shown) > show:  # show the first few; the rest open under "See more reviews"
+        rest = shown[show:]; shown = shown[:show]
+        more = (f'<details class="more-reviews"><summary><span class="mr-open">See more reviews ({len(rest)})</span><span class="mr-close">Show fewer reviews</span></summary>'
+                f'<div class="grid three">{"".join(quote_html(t) for t in rest)}</div></details>')
     items = "".join(quote_html(t) for t in shown)
     cols = "two" if len(shown) in (2, 4) else ("three" if len(shown) >= 3 else "one")  # 4 reviews: 2 x 2, no lone card
     return f'''<section class="testimonials">
   <div class="wrap">
     <div class="section-head"><p class="kicker">In their words</p><hr class="rule"><h2>{title}</h2></div>{intro}
-    <div class="grid {cols}">{items}</div>
+    <div class="grid {cols}">{items}</div>{more}
   </div>
 </section>
 '''
@@ -602,13 +610,16 @@ def booking_card(button, facts):
 # Everything Derek does at Lotus, shown as chips in "Meet the one-man team behind Lotus".
 ONE_MAN_ROLES = ["Head Beginner Coach", "Event Planner", "Photographer", "Social Media Specialist",
                  "Vibe Coder", "AI Expert", "Snack Buyer", "Creator of Danny &amp; Lou"]
-def coaches_section(kicker, button="", short=False, only=None, about=False, quote=None):
+def coaches_section(kicker, button="", short=False, only=None, about=False, quote=None, compact=False):
     if not COACHES:
         return ""
     items = "".join(coach_feature(c, button, short, only, about) for c in COACHES)
     if quote:  # one player's words right under the card
         items += f'<div class="coach-quote">{quote_html(quote)}</div>'
-    if len(COACHES) == 1:  # Derek runs Lotus on his own: say so
+    roles = '<p class="roles">' + '<span aria-hidden="true">&nbsp;&nbsp;&middot;</span>&nbsp; '.join(f"<span>{r}</span>" for r in ONE_MAN_ROLES) + "</p>"
+    if len(COACHES) == 1 and compact:  # Lessons: a short "Your coach" heading, the full story lives on About
+        head = '<p class="kicker">Your coach</p><hr class="rule"><h2>Meet your coach</h2>' + roles
+    elif len(COACHES) == 1:  # Derek runs Lotus on his own: say so
         head = ('<p class="kicker">Founder, coach and everything in between</p><hr class="rule"><h2>Meet the one&#8209;man team behind Lotus</h2>'
                 '<p class="muted">Derek does it all at Lotus, from every lesson to this website.</p>'
                 '<p class="roles">' + '<span aria-hidden="true">&nbsp;&nbsp;&middot;</span>&nbsp; '.join(f"<span>{r}</span>" for r in ONE_MAN_ROLES) + "</p>")
@@ -968,17 +979,17 @@ def path_tracker(i):
 
 LW_TEASER = f'''
     <figure class="lw-quote-mini">
-      <blockquote><p>&ldquo;Kindness is costless but also priceless.&rdquo;</p></blockquote>
+      <blockquote><p>&ldquo;Kindness is costless but priceless.&rdquo;</p></blockquote>
       <figcaption>The Lotus Way &middot; <a href="/about/#lotus-way">How we coach</a></figcaption>
     </figure>'''
 page("/lessons/", "The Lotus Path for Beginners",
      "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: Seed (First Rally), Sprout (Beginner Clinic), Bud (Prepare for Open Play), Bloom (Ready for Open Play) and Grow (Player Development).",
-head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
+head_block("The Lotus Path for Beginners", "Learn pickleball,<br>one stage at a time.",
            "A step&#8209;by&#8209;step program that takes you from your very first rally to joining open play with confidence. Start wherever fits your level.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
-           after='<a class="new-start" href="/first-rally/"><b>New to pickleball?</b> Start with First Rally, our one&#8209;hour intro for first&#8209;timers</a>' + coach_byline()) + f'''
+           after='<a class="new-start" href="/first-rally/"><b>New to pickleball?</b> Start with First Rally, our one&#8209;hour intro for first&#8209;timers</a>') + f'''
 <nav class="jump-nav" aria-label="On this page">
-  <div class="wrap"><span class="jn-label">On this page</span><a href="#lessons">The Lotus path</a><a href="#open-play">Open play</a><a href="#grow-in-action">Grow</a><a href="#coach">Your coach</a><a href="#lesson-faq">FAQ</a></div>
+  <div class="wrap"><span class="jn-label">On this page</span><a href="#lessons">The Lotus Path</a><a href="#open-play">Open play</a><a href="#grow-in-action">Grow</a><a href="#beyond">Beyond the Path</a><a href="#coach">Your coach</a><a href="#lesson-faq">FAQ</a></div>
 </nav>
 <section class="path-sec" id="lessons" style="padding-top:12px">
   <div class="wrap">
@@ -1012,8 +1023,8 @@ head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
     <p class="beyond-more"><a class="text-link" href="/private-lessons/">See all three</a></p>
   </div>
 </section>
-{coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True, only="slot2")}<div class="wrap lw-after-coach">{LW_TEASER}</div>
-{testimonials()}
+{coaches_section("Coaching", cta("Book a private lesson", "lesson", "btn", "private"), short=True, only="slot2", compact=True)}<div class="wrap lw-after-coach">{LW_TEASER}</div>
+{testimonials(show=3)}
 <section id="lesson-faq">
   <div class="wrap faq-book">
     <div class="faq-col">
