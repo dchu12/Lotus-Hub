@@ -974,7 +974,7 @@ LW_TEASER = f'''
 page("/lessons/", "The Lotus Path for Beginners",
      "Pickleball lessons in Toronto on the Lotus path, from seed to bloom: Seed (First Rally), Sprout (Beginner Clinic), Bud (Prepare for Open Play), Bloom (Ready for Open Play) and Grow (Player Development).",
 head_block("Learn with Lotus Academy", "Learn pickleball,<br>The Lotus Way.",
-           "Grow from seed to bloom on the Lotus path, with private coaching along the way.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
+           "A step&#8209;by&#8209;step program that takes you from your very first rally to joining open play with confidence. Start wherever fits your level.", "lessons-hero", "Derek coaching two players on an outdoor court on a sunny day",
            ctas=cta("Book a lesson", "lesson", "btn") + '<a class="text-link" href="#lessons">or browse lessons</a>',
            after='<a class="new-start" href="/first-rally/"><b>New to pickleball?</b> Start with First Rally, our one&#8209;hour intro for first&#8209;timers</a>' + coach_byline()) + f'''
 <nav class="jump-nav" aria-label="On this page">
